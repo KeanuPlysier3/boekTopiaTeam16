@@ -1,0 +1,6 @@
+*.crt
+node_modules/
+*.key
+cert.pem
+.lastIP
+.env
