@@ -14,6 +14,7 @@ const server = require('https').Server(options, app);
 const port = process.env.PORT || 443;
 
 app.use(express.static('public'));
+app.use('/vendor', express.static('node_modules')); // three and rapier for the import map in index.html
 
 const { Server } = require("socket.io");
 const io = new Server(server);

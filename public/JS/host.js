@@ -1,7 +1,11 @@
+import { init as initThree } from './three.js';
+
 let socket;
 let peer;
+let three; // the renderer, scene, camera, playerMesh and joints
 
-const init = () => {
+const init = async () => {
+    three = await initThree();
     initSocket();
 };
 
