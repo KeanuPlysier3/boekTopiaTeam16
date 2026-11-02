@@ -1,0 +1,131 @@
+<script setup>
+import { ref, onMounted, onUnmounted } from "vue";
+defineProps({ player1: Boolean });
+
+const ageOptions = ["8-10", "11-13", "14-16", "17+"];
+const selectedAge = ref(null);
+const ageState = ref(0);
+const emit = defineEmits(["ready"]);
+
+const selectAge = (age) => {
+  selectedAge.value = age;
+};
+
+const pressReady = () => {
+  ageState.value = 1;
+  emit("ready", selectedAge.value);
+};
+</script>
+
+<template>
+  <section v-if="ageState === 0" class="age-screen">
+    <h2>Kies je leeftijdsgroep:</h2>
+    <ul class="age-cards">
+      <li v-for="age in ageOptions" :key="age">
+        <button
+          class="age-card"
+          :class="{ selected: selectedAge === age }"
+          @click="selectAge(age)"
+        >
+          {{ age }} jaar
+        </button>
+      </li>
+    </ul>
+
+    <button class="action" :disabled="!selectedAge" @click="pressReady">Klaar</button>
+  </section>
+
+  <section v-if="ageState === 1" class="age-screen">
+    <div v-if="player1==true" class="message">
+      <h2>Jij bent speler 1</h2>
+      <p>Start het spel</p>
+      <button class="action">Start</button>
+    </div>
+    <div v-else class="message">
+      <h2>Wacht op speler 1</h2>
+      <p>Speler 1 moet het spel starten</p>
+    </div>
+  </section>
+</template>
+
+<style scoped>
+.age-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 16px;
+  background: #14161c;
+  color: #fff;
+  font-family: sans-serif;
+  text-align: center;
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 40px;
+}
+
+p {
+  margin: 0;
+  font-size: 22px;
+}
+
+.action {
+  padding: 18px 56px;
+  border: 0;
+  border-radius: 8px;
+  background: #3fbf7f;
+  color: #000;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.action:disabled {
+  background: #444;
+  color: #999;
+  cursor: not-allowed;
+}
+
+.age-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  width: 100%;
+  max-width: 640px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.age-card {
+  width: 100%;
+  min-height: 140px;
+  border: 4px solid transparent;
+  border-radius: 8px;
+  background: #23262f;
+  color: #fff;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.age-card.selected {
+  border-color: #3fbf7f;
+}
+</style>

@@ -4,3 +4,5 @@ node_modules/
 cert.pem
 .lastIP
 .env
+otherProjects
+dist/

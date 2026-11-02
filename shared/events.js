@@ -1,0 +1,21 @@
+// Every socket event name, imported by server, booth and screen.
+
+// Booth to server: "I am booth X". Sent on every (re)connect.
+export const BOOTH_JOIN = 'booth:join';
+export const SCREEN_JOIN = 'screen:join';
+// Server to screen: how many booths are connected right now.
+export const BOOTHS_CONNECTED = 'booths:connected';
+
+// Screen to server: go to this step. Server to booths and screen: this is the step now.
+export const UPDATE_GAME_STATE = 'game:state';
+
+
+
+// Booth to server: this player pressed Klaar. Server to booth: you are player 1.
+export const PLAYER_READY = 'player:ready';
+export const PLAYER1 = 'player:1';
+// Server to screen: which booths have pressed Klaar.
+export const PLAYERS_READY = 'players:ready';
+
+// The steps the booths and the screen move through.
+export const GAME_STATE = { WAITING: 0, LOBBY: 1, GAME: 2 };

@@ -1,4 +1,5 @@
 {
+  "type": "module",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
@@ -11,5 +12,6 @@
     "express": "^5.2.1",
     "socket.io": "^4.8.3",
     "three": "^0.186.1"
+    
   }
 }

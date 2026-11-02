@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screen</title>
+    <style>
+        html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+        #c { display: block; width: 100%; height: 100%; }
+
+        #setup, #lobby {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            background: #14161c;
+            color: #fff;
+            font-family: sans-serif;
+            text-align: center;
+        }
+        #setup[hidden], #lobby[hidden] { display: none; }
+        #setup h1, #lobby h1 { margin: 0; font-size: 40px; }
+        #lobby { gap: 48px; }
+        #lobby h1 { max-width: 760px; }
+
+        #activate {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            background: #e04b4f;
+        }
+
+        #players { display: flex; gap: 24px; }
+        .player {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            width: 150px;
+            padding: 24px 0 16px;
+            border-radius: 8px;
+            background: #23262f;
+            color: #999;
+            font-size: 18px;
+        }
+        .hat {
+            width: 0;
+            border-left: 28px solid transparent;
+            border-right: 28px solid transparent;
+            border-bottom: 40px solid #555;
+        }
+        .head { width: 48px; height: 48px; border-radius: 50%; background: #555; }
+        .body { width: 72px; height: 48px; border-radius: 8px; background: #555; }
+        .player.ready { background: #3fbf7f; }
+        .player.ready .head, .player.ready .body { background: #fff; }
+        .player.ready .hat { border-bottom-color: #fff; }
+        #setup p { margin: 0; font-size: 22px; }
+
+        #qr { border-radius: 8px; }
+        #link { color: #9ec5ff; font-size: 18px; }
+        #status { font-weight: bold; }
+
+        #start {
+            padding: 18px 56px;
+            border: 0;
+            border-radius: 8px;
+            background: #3fbf7f;
+            color: #000;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        #start:disabled { background: #444; color: #999; cursor: not-allowed; }
+    </style>
+</head>
+
+<body>
+    <canvas id="c"></canvas>
+
+    <section id="setup">
+        <h1>Booths verbinden</h1>
+        <p>Scan de QR-code op elke iPad, of open de link.</p>
+        <canvas id="qr"></canvas>
+        <a href="#" target="_blank" id="link"></a>
+        <p id="status">Wachten op de server...</p>
+        <button id="start" disabled>Volgende</button>
+        <p>Druk pas op Volgende als alle booths verbonden zijn.</p>
+    </section>
+
+    <section id="lobby" hidden>
+        <h1>Vul je leeftijd in en activeer je spreukenboek met de knop</h1>
+        <div id="activate"></div>
+        <div id="players"></div>
+    </section>
+
+    <script type="module" src="/js/host.js"></script>
+</body>
+
+</html>
