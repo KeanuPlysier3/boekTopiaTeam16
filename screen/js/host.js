@@ -1,7 +1,7 @@
 import { io } from 'socket.io-client';
 import QRCode from 'qrcode';
 import { init as initThree } from './three.js';
-import { SCREEN_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYERS_READY } from '../../shared/events.js';
+import { SCREEN_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYERS_READY} from '../../shared/events.js';
 
 const MAX_BOOTHS = 4;
 
@@ -51,6 +51,7 @@ const showBoothLink = () => {
 const showState = (state) => {
     document.querySelector('#setup').hidden = state !== GAME_STATE.WAITING;
     document.querySelector('#lobby').hidden = state !== GAME_STATE.LOBBY;
+    document.querySelector('#video').hidden = state !== GAME_STATE.VIDEO;
 
     if (state === GAME_STATE.GAME && !three) {
         three = initThree();
