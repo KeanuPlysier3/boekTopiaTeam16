@@ -1,7 +1,7 @@
 // constants/spell.js: all sizes in metres
 export const Spell = {
   radius: 0.08, // how thick the beam is
-  fadeTime: 0.6, // seconds to fade from bright back to invisible
+  fadeSpeed: 0.05, // how much of the remaining glow disappears each frame, from 0 to 1
 
   // the glow (bloom): only pixels brighter than glowThreshold glow, so the beam is made brighter than everything else
   brightness: 3, // the beam's colour is multiplied by this, a normal object is at most 1
