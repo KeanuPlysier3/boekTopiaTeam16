@@ -4,6 +4,9 @@ import { io } from "socket.io-client";
 import { BOOTH_JOIN, UPDATE_GAME_STATE, GAME_STATE, PLAYER_READY, PLAYER1 } from "../../shared/events.js";
 import Waiting from "./components/waiting.vue";
 import Age from "./components/Age.vue";
+import Video from "./components/Video.vue";
+import Game from "./components/Game.vue";
+
 
 let socket;
 let player1 = ref(false);
@@ -15,6 +18,18 @@ const sendReady = (age) => {
   socket.emit(PLAYER_READY, { age });
 };
 
+const setVideoState = () => {
+  updateGameState(GAME_STATE.VIDEO);
+};
+
+const setGameState = () => {
+  updateGameState(GAME_STATE.GAME);
+};
+
+const updateGameState = (state) => {
+    socket.emit(UPDATE_GAME_STATE, state);
+}
+
 onMounted(() => {
   socket = io();
 
@@ -22,9 +37,9 @@ onMounted(() => {
     gameState.value = update.gameState;
   });
 
-  socket.on(PLAYER1, () => {
-    player1.value = true;
-  });
+socket.on(PLAYER1, (player1Booth) => {
+  player1.value = true;
+});
 
   socket.on("connect", () => {
     console.log(`Connected booth: ${socket.id}`);
@@ -35,6 +50,7 @@ onMounted(() => {
       booth.value = reply.number;
       gameState.value = reply.gameState;
       localStorage.setItem("booth", reply.number);
+      player1.value = reply.player1;
     });
   });
 });
@@ -47,7 +63,9 @@ const count = ref(0);
 <template>
   <main>
     <Waiting v-if="gameState === GAME_STATE.WAITING" :booth="booth" />
-    <Age v-else-if="gameState === GAME_STATE.LOBBY" :player1="player1" @ready="(age) => sendReady(age)" />
+    <Age v-else-if="gameState === GAME_STATE.LOBBY" :player1="player1" @video="setVideoState" @ready="(age) => sendReady(age)" />
+    <Video v-else-if="gameState === GAME_STATE.VIDEO" :player1="player1" @game="setGameState" />
+    <Game v-else-if="gameState === GAME_STATE.GAME" />
   </main>
 </template>
 

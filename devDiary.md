@@ -60,3 +60,23 @@
 **Why:** Players need to see on the big screen that they joined, at the spot matching their booth.
 
 **How:** The server sends the full list of ready booths instead of one event per player, also on `SCREEN_JOIN`, so a refreshed screen recolours every card at once. Each card has a `data-booth` attribute, so it matches its booth from left to right.
+
+## 2026-11-03: Game explanation under the intro video
+
+**AI usage:** Claude Code built the explanation in `booth/src/components/Video.vue` and cropped three panels from the team's storyboard into `booth/public/explanation/`.
+
+**Prompt:** "ok generate a the explanation part, and add the a start button only visible for player1. similar to what we did for the previous component. just a horizontal list of cards that has a visual, and an explanation. So just gues the character and click yr answer, swing the want and watch the screen to see yr damage. you can use different illustrations from the following image." and "no logic behind the button yet pls."
+
+**Why:** After the intro video, players need a short, visual explanation of how to play before player 1 starts the game.
+
+**How:** The three steps live in one `steps` array and are drawn with `v-for`, so a step is easy to change or add. The illustrations come from the storyboard, so they match the team's own style, and they sit in `public/` so they load from the laptop without internet. The Start button only shows for player 1, through the `player1` prop, and has no logic yet.
+
+## 2026-11-03: Start the game step
+
+**AI usage:** Claude Code connected the Start button in `booth/src/components/Video.vue` to the `GAME` step, added the player 1 check in `server/index.js`, and added `booth/src/components/Game.vue`.
+
+**Prompt:** "ok the same way we did earlier actually you can also implement a gameState change. So this will set it to game. Do not deviate from our previous way of handling this. On the server you can also check on who the GamestateUpdate comesfrom (player1). This will trigger the Threejs env on the screen. And toggle the game components on the screen. For now this component will only have a button that allows players to do spells, but dont worry about all that logic yet."
+
+**Why:** After the explanation, player 1 starts the actual game on every booth and on the big screen.
+
+**How:** The same pattern as the video step: `Video.vue` emits `game`, `App.vue` sends `UPDATE_GAME_STATE` with `GAME`, and the server only accepts it from player 1 while in the `VIDEO` step. The screen needed no change, since `showState` already hides every page and starts three.js on `GAME`. `Game.vue` only holds a Spreuk button for now.

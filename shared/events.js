@@ -18,4 +18,4 @@ export const PLAYER1 = 'player:1';
 export const PLAYERS_READY = 'players:ready';
 
 // The steps the booths and the screen move through.
-export const GAME_STATE = { WAITING: 0, LOBBY: 1, GAME: 2 };
+export const GAME_STATE = { WAITING: 0, LOBBY: 1, GAME: 2, VIDEO: 3 };

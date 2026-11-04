@@ -9,7 +9,7 @@
         html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
         #c { display: block; width: 100%; height: 100%; }
 
-        #setup, #lobby {
+        #setup, #lobby, #video {
             position: absolute;
             inset: 0;
             display: flex;
@@ -22,8 +22,8 @@
             font-family: sans-serif;
             text-align: center;
         }
-        #setup[hidden], #lobby[hidden] { display: none; }
-        #setup h1, #lobby h1 { margin: 0; font-size: 40px; }
+        #setup[hidden], #lobby[hidden], #video[hidden] { display: none; }
+        #setup h1, #lobby h1, #video h1 { margin: 0; font-size: 40px; }
         #lobby { gap: 48px; }
         #lobby h1 { max-width: 760px; }
 
@@ -95,6 +95,10 @@
         <h1>Vul je leeftijd in en activeer je spreukenboek met de knop</h1>
         <div id="activate"></div>
         <div id="players"></div>
+    </section>
+
+    <section id="video" hidden>
+        <h1>Kijk naar de video op jullie schermen</h1>
     </section>
 
     <script type="module" src="/js/host.js"></script>

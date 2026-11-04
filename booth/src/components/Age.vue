@@ -5,7 +5,8 @@ defineProps({ player1: Boolean });
 const ageOptions = ["8-10", "11-13", "14-16", "17+"];
 const selectedAge = ref(null);
 const ageState = ref(0);
-const emit = defineEmits(["ready"]);
+
+const emit = defineEmits(["ready", "video"]); 
 
 const selectAge = (age) => {
   selectedAge.value = age;
@@ -15,6 +16,11 @@ const pressReady = () => {
   ageState.value = 1;
   emit("ready", selectedAge.value);
 };
+
+const pressStartVideo = () => {
+  emit("video");
+};
+
 </script>
 
 <template>
@@ -39,7 +45,7 @@ const pressReady = () => {
     <div v-if="player1==true" class="message">
       <h2>Jij bent speler 1</h2>
       <p>Start het spel</p>
-      <button class="action">Start</button>
+      <button class="action" @click="pressStartVideo">Start</button>
     </div>
     <div v-else class="message">
       <h2>Wacht op speler 1</h2>
