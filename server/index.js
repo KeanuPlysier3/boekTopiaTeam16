@@ -109,6 +109,12 @@ io.on('connection', socket => {
       const boothNumber = Number(Object.keys(booths).find(key => booths[key] === socket.id));
       if (gameState !== GAME_STATE.LOBBY || players[0]?.boothNumber !== boothNumber) return; // only player 1, from the lobby
     }
+
+    //ONLY PLAYER 1 CAN START THE GAME
+    if (state === GAME_STATE.GAME) {
+      const boothNumber = Number(Object.keys(booths).find(key => booths[key] === socket.id));
+      if (gameState !== GAME_STATE.VIDEO || players[0]?.boothNumber !== boothNumber) return; // only player 1, from the video
+    }
     gameState = state;
     const connectedBooths = getConnectedBooths();
     io.emit(UPDATE_GAME_STATE, { connectedBooths, gameState });
