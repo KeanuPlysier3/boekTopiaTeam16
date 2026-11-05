@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from "vue";
 import { io } from "socket.io-client";
-import { BOOTH_JOIN, UPDATE_GAME_STATE, GAME_STATE, PLAYER_READY, PLAYER1, CAST_SPELL } from "../../shared/events.js";
+import { BOOTH_JOIN, UPDATE_GAME_STATE, GAME_STATE, PLAYER_READY, PLAYER1, CAST_SPELL, SEND_RIDDLE, RIDDLE_ANSWER } from "../../shared/events.js";
 import Waiting from "./components/waiting.vue";
 import Age from "./components/Age.vue";
 import Video from "./components/Video.vue";
@@ -9,8 +9,12 @@ import Game from "./components/Game.vue";
 import End from "./components/End.vue";
 
 
+// io.to(booths[player.boothNumber]).emit(SEND_RIDDLE, { riddleId: riddle.id });
+
 let socket;
 let player1 = ref(false);
+let riddles = Riddles
+let riddle = ref(null);
 
 const booth = ref(null);
 const gameState = ref(GAME_STATE.WAITING);
@@ -46,6 +50,10 @@ socket.on(PLAYER1, (player1Booth) => {
   player1.value = true;
 });
 
+socket.on(SEND_RIDDLE, ({ riddleId }) => {
+  riddle.value = riddles.find(r => r.id === riddleId);
+});
+
   socket.on("connect", () => {
     console.log(`Connected booth: ${socket.id}`);
     const saved = Number(localStorage.getItem("booth")) || null; // number from an earlier visit
@@ -70,7 +78,7 @@ const count = ref(0);
     <Waiting v-if="gameState === GAME_STATE.WAITING" :booth="booth" />
     <Age v-else-if="gameState === GAME_STATE.LOBBY" :player1="player1" @video="setVideoState" @ready="(age) => sendReady(age)" />
     <Video v-else-if="gameState === GAME_STATE.VIDEO" :player1="player1" @game="setGameState" />
-    <Game v-else-if="gameState === GAME_STATE.GAME" :player1="player1" @castSpell="castSpell" />
+    <Game v-else-if="gameState === GAME_STATE.GAME" :riddles="riddles" :player1="player1" @castSpell="castSpell" />
     <End v-else-if="gameState === GAME_STATE.END" />
   </main>
 </template>

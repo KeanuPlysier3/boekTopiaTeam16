@@ -1,0 +1,6050 @@
+{
+  "8-10": [
+    {
+      "id": 1,
+      "character": "Jommeke",
+      "book": "Jommeke",
+      "author": "Jef Nys",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik woon in Zonnedorp.",
+        "Mijn papegaai kan praten.",
+        "Mijn beste vriend is Filiberke."
+      ],
+      "answers": [
+        "Jommeke",
+        "Grote Smurf",
+        "Konstantinopel",
+        "Wiske"
+      ],
+      "correct": "Jommeke"
+    },
+    {
+      "id": 2,
+      "character": "Filiberke",
+      "book": "Jommeke",
+      "author": "Jef Nys",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik woon in Zonnedorp.",
+        "Ik heb zwart haar.",
+        "Mijn beste vriend is Jommeke."
+      ],
+      "answers": [
+        "Jolly Jumper",
+        "Robbedoes",
+        "Filiberke",
+        "Rikki"
+      ],
+      "correct": "Filiberke"
+    },
+    {
+      "id": 3,
+      "character": "Flip",
+      "book": "Jommeke",
+      "author": "Jef Nys",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik kan vliegen.",
+        "Ik kan praten.",
+        "Ik ben de papegaai van Jommeke."
+      ],
+      "answers": [
+        "Kabouter Plop",
+        "Grote Smurf",
+        "Flip",
+        "Schanulleke"
+      ],
+      "correct": "Flip"
+    },
+    {
+      "id": 4,
+      "character": "Suske",
+      "book": "Suske en Wiske",
+      "author": "Willy Vandersteen",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik reis door de tijd.",
+        "Ik woon bij tante Sidonia.",
+        "Mijn beste vriendin heet Wiske."
+      ],
+      "answers": [
+        "Otje",
+        "Dolfje Weerwolfje",
+        "Hielke",
+        "Suske"
+      ],
+      "correct": "Suske"
+    },
+    {
+      "id": 5,
+      "character": "Wiske",
+      "book": "Suske en Wiske",
+      "author": "Willy Vandersteen",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik draag een strik in mijn haar.",
+        "Mijn pop heet Schanulleke.",
+        "Mijn beste vriend heet Suske."
+      ],
+      "answers": [
+        "Wiske",
+        "Bianca Castafiore",
+        "Nijntje",
+        "Schanulleke"
+      ],
+      "correct": "Wiske"
+    },
+    {
+      "id": 6,
+      "character": "Lambik",
+      "book": "Suske en Wiske",
+      "author": "Willy Vandersteen",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik heb bijna geen haar.",
+        "Ik denk dat ik de slimste ben.",
+        "Ik ben een vriend van Suske en Wiske."
+      ],
+      "answers": [
+        "Urbanus",
+        "Johan",
+        "Cedric",
+        "Lambik"
+      ],
+      "correct": "Lambik"
+    },
+    {
+      "id": 7,
+      "character": "Jerom",
+      "book": "Suske en Wiske",
+      "author": "Willy Vandersteen",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben heel erg sterk.",
+        "Ik kom uit de oertijd.",
+        "Ik ben een vriend van Suske en Wiske."
+      ],
+      "answers": [
+        "Nijntje",
+        "Boer Boris",
+        "Jerom",
+        "Polleke"
+      ],
+      "correct": "Jerom"
+    },
+    {
+      "id": 8,
+      "character": "Schanulleke",
+      "book": "Suske en Wiske",
+      "author": "Willy Vandersteen",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik kan niet praten.",
+        "Ik ben een pop.",
+        "Wiske neemt mij overal mee."
+      ],
+      "answers": [
+        "Schanulleke",
+        "Abeltje",
+        "Joe Dalton",
+        "Floddertje"
+      ],
+      "correct": "Schanulleke"
+    },
+    {
+      "id": 9,
+      "character": "Tante Sidonia",
+      "book": "Suske en Wiske",
+      "author": "Willy Vandersteen",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben heel lang en mager.",
+        "Ik zorg voor twee kinderen.",
+        "Ik ben de tante van Wiske."
+      ],
+      "answers": [
+        "Grote Smurf",
+        "Nijntje",
+        "Tante Sidonia",
+        "Urbanus"
+      ],
+      "correct": "Tante Sidonia"
+    },
+    {
+      "id": 10,
+      "character": "Professor Barabas",
+      "book": "Suske en Wiske",
+      "author": "Willy Vandersteen",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een uitvinder.",
+        "Ik heb een tijdmachine gemaakt.",
+        "Ik help Suske en Wiske."
+      ],
+      "answers": [
+        "Marcel Kiekeboe",
+        "Professor Barabas",
+        "Lampje",
+        "Cedric"
+      ],
+      "correct": "Professor Barabas"
+    },
+    {
+      "id": 11,
+      "character": "Marcel Kiekeboe",
+      "book": "De Kiekeboes",
+      "author": "Merho",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik heb een snor.",
+        "Mijn vrouw heet Charlotte.",
+        "Mijn dochter heet Fanny."
+      ],
+      "answers": [
+        "Haas",
+        "Pirrewiet",
+        "Dikkie Dik",
+        "Marcel Kiekeboe"
+      ],
+      "correct": "Marcel Kiekeboe"
+    },
+    {
+      "id": 12,
+      "character": "Fanny Kiekeboe",
+      "book": "De Kiekeboes",
+      "author": "Merho",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik heb lang blond haar.",
+        "Ik heb een klein broertje.",
+        "Mijn papa heet Marcel Kiekeboe."
+      ],
+      "answers": [
+        "Professor Zonnebloem",
+        "Olivier B. Bommel",
+        "Tante Sidonia",
+        "Fanny Kiekeboe"
+      ],
+      "correct": "Fanny Kiekeboe"
+    },
+    {
+      "id": 13,
+      "character": "Konstantinopel",
+      "book": "De Kiekeboes",
+      "author": "Merho",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben de jongste van mijn gezin.",
+        "Mijn naam is ook een stad.",
+        "Mijn zus heet Fanny."
+      ],
+      "answers": [
+        "Professor Barabas",
+        "Paulus de boskabouter",
+        "Konstantinopel",
+        "Lambik"
+      ],
+      "correct": "Konstantinopel"
+    },
+    {
+      "id": 14,
+      "character": "Charlotte Kiekeboe",
+      "book": "De Kiekeboes",
+      "author": "Merho",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een mama.",
+        "Ik zorg voor het huis.",
+        "Mijn man heet Marcel Kiekeboe."
+      ],
+      "answers": [
+        "Tom Poes",
+        "Billie",
+        "Urbanus",
+        "Charlotte Kiekeboe"
+      ],
+      "correct": "Charlotte Kiekeboe"
+    },
+    {
+      "id": 15,
+      "character": "Nero",
+      "book": "De avonturen van Nero",
+      "author": "Marc Sleen",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik slaap graag.",
+        "Mijn zoon is heel slim.",
+        "Mijn zoon heet Adhemar."
+      ],
+      "answers": [
+        "Nero",
+        "De kleine kapitein",
+        "Cedric",
+        "Jip"
+      ],
+      "correct": "Nero"
+    },
+    {
+      "id": 16,
+      "character": "Adhemar",
+      "book": "De avonturen van Nero",
+      "author": "Marc Sleen",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben nog jong.",
+        "Ik ben een wonderkind.",
+        "Mijn papa heet Nero."
+      ],
+      "answers": [
+        "Tante Sidonia",
+        "Charlotte Kiekeboe",
+        "Boma",
+        "Adhemar"
+      ],
+      "correct": "Adhemar"
+    },
+    {
+      "id": 17,
+      "character": "Kuifje",
+      "book": "De avonturen van Kuifje",
+      "author": "Hergé",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik heb een kuif.",
+        "Ik heb een wit hondje.",
+        "Mijn hond heet Bobbie."
+      ],
+      "answers": [
+        "Boma",
+        "Kuifje",
+        "Billie",
+        "Bollie"
+      ],
+      "correct": "Kuifje"
+    },
+    {
+      "id": 18,
+      "character": "Bobbie",
+      "book": "De avonturen van Kuifje",
+      "author": "Hergé",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een hond.",
+        "Ik ben helemaal wit.",
+        "Mijn baasje is Kuifje."
+      ],
+      "answers": [
+        "Professor Zonnebloem",
+        "Otje",
+        "Jansen en Janssen",
+        "Bobbie"
+      ],
+      "correct": "Bobbie"
+    },
+    {
+      "id": 19,
+      "character": "Kapitein Haddock",
+      "book": "De avonturen van Kuifje",
+      "author": "Hergé",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik heb een baard.",
+        "Ik ben kapitein van een schip.",
+        "Ik ben een vriend van Kuifje."
+      ],
+      "answers": [
+        "Piet Piraat",
+        "Boma",
+        "Kapitein Haddock",
+        "Flip"
+      ],
+      "correct": "Kapitein Haddock"
+    },
+    {
+      "id": 20,
+      "character": "Professor Zonnebloem",
+      "book": "De avonturen van Kuifje",
+      "author": "Hergé",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik hoor niet zo goed.",
+        "Ik ben een uitvinder.",
+        "Ik ben een vriend van Kuifje."
+      ],
+      "answers": [
+        "Superjuffie",
+        "Kabouter Plop",
+        "Professor Zonnebloem",
+        "Bollie"
+      ],
+      "correct": "Professor Zonnebloem"
+    },
+    {
+      "id": 21,
+      "character": "Jansen en Janssen",
+      "book": "De avonturen van Kuifje",
+      "author": "Hergé",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Wij zijn met twee.",
+        "Wij dragen een bolhoed.",
+        "Wij zijn detectives bij Kuifje."
+      ],
+      "answers": [
+        "Kruimeltje",
+        "Adhemar",
+        "Jansen en Janssen",
+        "Urbanus"
+      ],
+      "correct": "Jansen en Janssen"
+    },
+    {
+      "id": 22,
+      "character": "Bianca Castafiore",
+      "book": "De avonturen van Kuifje",
+      "author": "Hergé",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik zing heel luid.",
+        "Ik hou van juwelen.",
+        "Ik ken kapitein Haddock."
+      ],
+      "answers": [
+        "Minoes",
+        "Kabouter Plop",
+        "Nero",
+        "Bianca Castafiore"
+      ],
+      "correct": "Bianca Castafiore"
+    },
+    {
+      "id": 23,
+      "character": "Smurfin",
+      "book": "De Smurfen",
+      "author": "Peyo",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben blauw.",
+        "Ik heb lang blond haar.",
+        "Ik woon in het Smurfendorp."
+      ],
+      "answers": [
+        "Piet Piraat",
+        "Smurfin",
+        "Charlotte Kiekeboe",
+        "Bollie"
+      ],
+      "correct": "Smurfin"
+    },
+    {
+      "id": 24,
+      "character": "Grote Smurf",
+      "book": "De Smurfen",
+      "author": "Peyo",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben blauw.",
+        "Ik heb een witte baard.",
+        "Ik draag een rode muts."
+      ],
+      "answers": [
+        "Grote Smurf",
+        "Tom Poes",
+        "Bollie",
+        "Professor Zonnebloem"
+      ],
+      "correct": "Grote Smurf"
+    },
+    {
+      "id": 25,
+      "character": "Gargamel",
+      "book": "De Smurfen",
+      "author": "Peyo",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een tovenaar.",
+        "Mijn kat heet Azraël.",
+        "Ik wil de Smurfen vangen."
+      ],
+      "answers": [
+        "Vos",
+        "Charlotte Kiekeboe",
+        "Bobbie",
+        "Gargamel"
+      ],
+      "correct": "Gargamel"
+    },
+    {
+      "id": 26,
+      "character": "Brilsmurf",
+      "book": "De Smurfen",
+      "author": "Peyo",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben blauw.",
+        "Ik draag een bril.",
+        "Ik denk dat ik alles weet."
+      ],
+      "answers": [
+        "Mega Mindy",
+        "Kikker",
+        "Brilsmurf",
+        "Samson"
+      ],
+      "correct": "Brilsmurf"
+    },
+    {
+      "id": 27,
+      "character": "Azraël",
+      "book": "De Smurfen",
+      "author": "Peyo",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een kat.",
+        "Ik wil Smurfen opeten.",
+        "Mijn baas is Gargamel."
+      ],
+      "answers": [
+        "Azraël",
+        "Grote Smurf",
+        "Polleke",
+        "Pirrewiet"
+      ],
+      "correct": "Azraël"
+    },
+    {
+      "id": 28,
+      "character": "Lucky Luke",
+      "book": "Lucky Luke",
+      "author": "Morris",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een cowboy.",
+        "Ik heb een paard.",
+        "Mijn paard heet Jolly Jumper."
+      ],
+      "answers": [
+        "Lucky Luke",
+        "Johan",
+        "Kapitein Haddock",
+        "Marsupilami"
+      ],
+      "correct": "Lucky Luke"
+    },
+    {
+      "id": 29,
+      "character": "Rataplan",
+      "book": "Lucky Luke",
+      "author": "Morris",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een hond.",
+        "Ik ben niet zo slim.",
+        "Ik woon bij de gevangenis van de Daltons."
+      ],
+      "answers": [
+        "Tante Sidonia",
+        "Minoes",
+        "Rataplan",
+        "Schanulleke"
+      ],
+      "correct": "Rataplan"
+    },
+    {
+      "id": 30,
+      "character": "Jolly Jumper",
+      "book": "Lucky Luke",
+      "author": "Morris",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een paard.",
+        "Ik ben wit.",
+        "Ik draag Lucky Luke."
+      ],
+      "answers": [
+        "Adhemar",
+        "Meester Kees",
+        "Piet Piraat",
+        "Jolly Jumper"
+      ],
+      "correct": "Jolly Jumper"
+    },
+    {
+      "id": 31,
+      "character": "Joe Dalton",
+      "book": "Lucky Luke",
+      "author": "Morris",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik heb drie broers.",
+        "Ik ben de kleinste.",
+        "Ik ben altijd boos op Lucky Luke."
+      ],
+      "answers": [
+        "Jip",
+        "Yoko Tsuno",
+        "Nero",
+        "Joe Dalton"
+      ],
+      "correct": "Joe Dalton"
+    },
+    {
+      "id": 32,
+      "character": "Robbedoes",
+      "book": "Robbedoes en Kwabbernoot",
+      "author": "Rob-Vel en André Franquin",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik draag een rood pakje.",
+        "Ik heb een eekhoorn.",
+        "Mijn vriend heet Kwabbernoot."
+      ],
+      "answers": [
+        "Robbedoes",
+        "Tante Sidonia",
+        "Azraël",
+        "Lambik"
+      ],
+      "correct": "Robbedoes"
+    },
+    {
+      "id": 33,
+      "character": "Kwabbernoot",
+      "book": "Robbedoes en Kwabbernoot",
+      "author": "André Franquin",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben journalist.",
+        "Ik word snel boos.",
+        "Mijn vriend heet Robbedoes."
+      ],
+      "answers": [
+        "Kid Paddle",
+        "Kwabbernoot",
+        "Bobbie",
+        "De kleine kapitein"
+      ],
+      "correct": "Kwabbernoot"
+    },
+    {
+      "id": 34,
+      "character": "Guust Flater",
+      "book": "Guust",
+      "author": "André Franquin",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik werk op een kantoor.",
+        "Ik ben heel onhandig.",
+        "Ik doe liever een dutje dan werken."
+      ],
+      "answers": [
+        "Jerom",
+        "Dikkie Dik",
+        "Guust Flater",
+        "Bollie"
+      ],
+      "correct": "Guust Flater"
+    },
+    {
+      "id": 35,
+      "character": "Marsupilami",
+      "book": "Marsupilami",
+      "author": "André Franquin",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben geel met zwarte vlekken.",
+        "Ik heb een heel lange staart.",
+        "Ik roep: \"Houba!\""
+      ],
+      "answers": [
+        "Marsupilami",
+        "Billie",
+        "Brilsmurf",
+        "Pirrewiet"
+      ],
+      "correct": "Marsupilami"
+    },
+    {
+      "id": 36,
+      "character": "Urbanus",
+      "book": "Urbanus",
+      "author": "Urbanus en Willy Linthout",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik woon in Tollembeek.",
+        "Ik heb een grote neus.",
+        "Mijn strip is heel gek."
+      ],
+      "answers": [
+        "Kabouter Plop",
+        "Jerom",
+        "Urbanus",
+        "Samson"
+      ],
+      "correct": "Urbanus"
+    },
+    {
+      "id": 37,
+      "character": "Nijntje",
+      "book": "Nijntje",
+      "author": "Dick Bruna",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een konijn.",
+        "Ik ben helemaal wit.",
+        "Mijn mond is een kruisje."
+      ],
+      "answers": [
+        "Pietje Bell",
+        "Nijntje",
+        "Professor Barabas",
+        "Yoko Tsuno"
+      ],
+      "correct": "Nijntje"
+    },
+    {
+      "id": 38,
+      "character": "Dikkie Dik",
+      "book": "Dikkie Dik",
+      "author": "Jet Boeke",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een kat.",
+        "Ik ben oranje.",
+        "Ik ben een beetje dik."
+      ],
+      "answers": [
+        "Dikkie Dik",
+        "Kruimeltje",
+        "Kwabbernoot",
+        "Minoes"
+      ],
+      "correct": "Dikkie Dik"
+    },
+    {
+      "id": 39,
+      "character": "Kikker",
+      "book": "Kikker",
+      "author": "Max Velthuijs",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben groen.",
+        "Ik draag een gestreepte broek.",
+        "Ik kwaak."
+      ],
+      "answers": [
+        "Fanny Kiekeboe",
+        "Kikker",
+        "Polleke",
+        "Cedric"
+      ],
+      "correct": "Kikker"
+    },
+    {
+      "id": 40,
+      "character": "Rikki",
+      "book": "Rikki",
+      "author": "Guido Van Genechten",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een konijn.",
+        "Ik ben wit.",
+        "Eén oor hangt naar beneden."
+      ],
+      "answers": [
+        "Jerom",
+        "Rikki",
+        "Rataplan",
+        "Lucky Luke"
+      ],
+      "correct": "Rikki"
+    },
+    {
+      "id": 41,
+      "character": "Mega Mindy",
+      "book": "Mega Mindy",
+      "author": "Studio 100",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een superheld.",
+        "Ik draag een rood pak.",
+        "Ik heet ook Mieke."
+      ],
+      "answers": [
+        "Lampje",
+        "Lucky Luke",
+        "Gargamel",
+        "Mega Mindy"
+      ],
+      "correct": "Mega Mindy"
+    },
+    {
+      "id": 42,
+      "character": "Kabouter Plop",
+      "book": "Kabouter Plop",
+      "author": "Studio 100",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben klein.",
+        "Ik draag een rode puntmuts.",
+        "Ik woon in het bos."
+      ],
+      "answers": [
+        "Brilsmurf",
+        "Kabouter Plop",
+        "Floddertje",
+        "Konstantinopel"
+      ],
+      "correct": "Kabouter Plop"
+    },
+    {
+      "id": 43,
+      "character": "Piet Piraat",
+      "book": "Piet Piraat",
+      "author": "Studio 100",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik woon op een schip.",
+        "Ik ben een piraat.",
+        "Mijn schip heet de Scheve Schuit."
+      ],
+      "answers": [
+        "Piet Piraat",
+        "Schanulleke",
+        "Bollie",
+        "Konstantinopel"
+      ],
+      "correct": "Piet Piraat"
+    },
+    {
+      "id": 44,
+      "character": "Samson",
+      "book": "Samson en Gert",
+      "author": "Studio 100",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een hond.",
+        "Ik kan praten.",
+        "Mijn baasje heet Gert."
+      ],
+      "answers": [
+        "Samson",
+        "Johan",
+        "Pirrewiet",
+        "Yoko Tsuno"
+      ],
+      "correct": "Samson"
+    },
+    {
+      "id": 45,
+      "character": "Pluk",
+      "book": "Pluk van de Petteflet",
+      "author": "Annie M.G. Schmidt",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een jongen.",
+        "Ik heb een kraanwagentje.",
+        "Ik woon in een hoge toren."
+      ],
+      "answers": [
+        "Konstantinopel",
+        "Pluk",
+        "Jansen en Janssen",
+        "Pietje Bell"
+      ],
+      "correct": "Pluk"
+    },
+    {
+      "id": 46,
+      "character": "Jip",
+      "book": "Jip en Janneke",
+      "author": "Annie M.G. Schmidt",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een jongen.",
+        "Ik heb een hondje, Takkie.",
+        "Mijn buurmeisje heet Janneke."
+      ],
+      "answers": [
+        "De kleine kapitein",
+        "Cedric",
+        "Marsupilami",
+        "Jip"
+      ],
+      "correct": "Jip"
+    },
+    {
+      "id": 47,
+      "character": "Otje",
+      "book": "Otje",
+      "author": "Annie M.G. Schmidt",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een meisje.",
+        "Mijn papa is kok.",
+        "Ik reis veel rond."
+      ],
+      "answers": [
+        "Otje",
+        "Jommeke",
+        "De kleine kapitein",
+        "Cedric"
+      ],
+      "correct": "Otje"
+    },
+    {
+      "id": 48,
+      "character": "Abeltje",
+      "book": "Abeltje",
+      "author": "Annie M.G. Schmidt",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een jongen.",
+        "Ik werk in een lift.",
+        "Mijn lift kan vliegen."
+      ],
+      "answers": [
+        "Abeltje",
+        "Grote Smurf",
+        "Jerom",
+        "Kikker"
+      ],
+      "correct": "Abeltje"
+    },
+    {
+      "id": 49,
+      "character": "Minoes",
+      "book": "Minoes",
+      "author": "Annie M.G. Schmidt",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik was eerst een kat.",
+        "Nu ben ik een mevrouw.",
+        "Ik klim nog steeds graag in bomen."
+      ],
+      "answers": [
+        "Azraël",
+        "Vos",
+        "Cedric",
+        "Minoes"
+      ],
+      "correct": "Minoes"
+    },
+    {
+      "id": 50,
+      "character": "Floddertje",
+      "book": "Floddertje",
+      "author": "Annie M.G. Schmidt",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een meisje.",
+        "Ik maak alles vuil.",
+        "Mijn hond heet Smeerkees."
+      ],
+      "answers": [
+        "Lucky Luke",
+        "Floddertje",
+        "Bollie",
+        "Flip"
+      ],
+      "correct": "Floddertje"
+    },
+    {
+      "id": 51,
+      "character": "Dolfje Weerwolfje",
+      "book": "Dolfje Weerwolfje",
+      "author": "Paul van Loon",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een jongen.",
+        "Soms krijg ik veel haar.",
+        "Bij volle maan word ik een wolf."
+      ],
+      "answers": [
+        "Jolly Jumper",
+        "Dolfje Weerwolfje",
+        "Urbanus",
+        "Professor Zonnebloem"
+      ],
+      "correct": "Dolfje Weerwolfje"
+    },
+    {
+      "id": 52,
+      "character": "Dummie de mummie",
+      "book": "Dummie de mummie",
+      "author": "Tosca Menten",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben heel oud.",
+        "Ik ben in doeken gewikkeld.",
+        "Ik kom uit Egypte."
+      ],
+      "answers": [
+        "Mega Mindy",
+        "Dummie de mummie",
+        "Nero",
+        "Olivier B. Bommel"
+      ],
+      "correct": "Dummie de mummie"
+    },
+    {
+      "id": 53,
+      "character": "Lampje",
+      "book": "Lampje",
+      "author": "Annet Schaap",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een meisje.",
+        "Ik woon bij de zee.",
+        "Mijn papa past op een vuurtoren."
+      ],
+      "answers": [
+        "Boer Boris",
+        "Lampje",
+        "Meester Kees",
+        "Samson"
+      ],
+      "correct": "Lampje"
+    },
+    {
+      "id": 54,
+      "character": "Meester Kees",
+      "book": "Mees Kees",
+      "author": "Mirjam Oldenhave",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een meester.",
+        "Ik geef les.",
+        "Ik ben heel grappig."
+      ],
+      "answers": [
+        "Gargamel",
+        "Brilsmurf",
+        "Jommeke",
+        "Meester Kees"
+      ],
+      "correct": "Meester Kees"
+    },
+    {
+      "id": 55,
+      "character": "Superjuffie",
+      "book": "Superjuffie",
+      "author": "Janneke Schotveld",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een juf.",
+        "Ik heb een supercape.",
+        "Ik help kinderen."
+      ],
+      "answers": [
+        "Lampje",
+        "Cedric",
+        "Guust Flater",
+        "Superjuffie"
+      ],
+      "correct": "Superjuffie"
+    },
+    {
+      "id": 56,
+      "character": "Vos",
+      "book": "Vos en Haas",
+      "author": "Sylvia Vanden Heede",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben rood.",
+        "Ik heb een lange staart.",
+        "Mijn beste vriend is Haas."
+      ],
+      "answers": [
+        "Vos",
+        "Kabouter Plop",
+        "Kapitein Haddock",
+        "Kruimeltje"
+      ],
+      "correct": "Vos"
+    },
+    {
+      "id": 57,
+      "character": "Haas",
+      "book": "Vos en Haas",
+      "author": "Sylvia Vanden Heede",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik heb lange oren.",
+        "Ik eet graag.",
+        "Mijn beste vriend is Vos."
+      ],
+      "answers": [
+        "Haas",
+        "Professor Barabas",
+        "Yoko Tsuno",
+        "Bianca Castafiore"
+      ],
+      "correct": "Haas"
+    },
+    {
+      "id": 58,
+      "character": "Uil",
+      "book": "Vos en Haas",
+      "author": "Sylvia Vanden Heede",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik kan vliegen.",
+        "Ik ben wakker in de nacht.",
+        "Ik ben een vriend van Vos en Haas."
+      ],
+      "answers": [
+        "Robbedoes",
+        "Meester Kees",
+        "Uil",
+        "Piet Piraat"
+      ],
+      "correct": "Uil"
+    },
+    {
+      "id": 59,
+      "character": "Bollie",
+      "book": "Bollie en Billie",
+      "author": "Jean Roba",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een jongen.",
+        "Ik heb rood haar.",
+        "Mijn hond heet Billie."
+      ],
+      "answers": [
+        "Lampje",
+        "Piet Piraat",
+        "Bollie",
+        "Abeltje"
+      ],
+      "correct": "Bollie"
+    },
+    {
+      "id": 60,
+      "character": "Billie",
+      "book": "Bollie en Billie",
+      "author": "Jean Roba",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een hond.",
+        "Ik heb lange oren.",
+        "Mijn baasje heet Bollie."
+      ],
+      "answers": [
+        "Joe Dalton",
+        "Uil",
+        "Billie",
+        "Pluk"
+      ],
+      "correct": "Billie"
+    },
+    {
+      "id": 61,
+      "character": "Cedric",
+      "book": "Cedric",
+      "author": "Laudec en Raoul Cauvin",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een jongen.",
+        "Ik ben verliefd.",
+        "Ik woon bij mijn opa."
+      ],
+      "answers": [
+        "Schanulleke",
+        "Uil",
+        "Cedric",
+        "Yoko Tsuno"
+      ],
+      "correct": "Cedric"
+    },
+    {
+      "id": 62,
+      "character": "Kid Paddle",
+      "book": "Kid Paddle",
+      "author": "Midam",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een jongen.",
+        "Ik hou van games.",
+        "Ik hou van monsters."
+      ],
+      "answers": [
+        "Haas",
+        "Yoko Tsuno",
+        "Kid Paddle",
+        "Dikkie Dik"
+      ],
+      "correct": "Kid Paddle"
+    },
+    {
+      "id": 63,
+      "character": "Johan",
+      "book": "Johan en Pirrewiet",
+      "author": "Peyo",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een ridder.",
+        "Ik woon in een kasteel.",
+        "Mijn vriend heet Pirrewiet."
+      ],
+      "answers": [
+        "Abeltje",
+        "Johan",
+        "Rikki",
+        "Tom Poes"
+      ],
+      "correct": "Johan"
+    },
+    {
+      "id": 64,
+      "character": "Pirrewiet",
+      "book": "Johan en Pirrewiet",
+      "author": "Peyo",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben klein.",
+        "Ik heb een geit.",
+        "Mijn vriend heet Johan."
+      ],
+      "answers": [
+        "Fanny Kiekeboe",
+        "Minoes",
+        "Abeltje",
+        "Pirrewiet"
+      ],
+      "correct": "Pirrewiet"
+    },
+    {
+      "id": 65,
+      "character": "Boma",
+      "book": "F.C. De Kampioenen",
+      "author": "Hec Leemans",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben de baas.",
+        "Ik hou van voetbal.",
+        "Ik ben de voorzitter van de club."
+      ],
+      "answers": [
+        "Jommeke",
+        "Boma",
+        "Rataplan",
+        "Kikker"
+      ],
+      "correct": "Boma"
+    },
+    {
+      "id": 66,
+      "character": "Pietje Bell",
+      "book": "Pietje Bell",
+      "author": "Chris van Abkoude",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een jongen.",
+        "Ik ben heel stout.",
+        "Ik haal streken uit."
+      ],
+      "answers": [
+        "Kabouter Plop",
+        "Pietje Bell",
+        "Kruimeltje",
+        "Kikker"
+      ],
+      "correct": "Pietje Bell"
+    },
+    {
+      "id": 67,
+      "character": "Kruimeltje",
+      "book": "Kruimeltje",
+      "author": "Chris van Abkoude",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een jongen.",
+        "Ik heb een hondje.",
+        "Ik heb geen ouders."
+      ],
+      "answers": [
+        "Dolfje Weerwolfje",
+        "Fanny Kiekeboe",
+        "Kruimeltje",
+        "Uil"
+      ],
+      "correct": "Kruimeltje"
+    },
+    {
+      "id": 68,
+      "character": "Paulus de boskabouter",
+      "book": "Paulus de boskabouter",
+      "author": "Jean Dulieu",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben klein.",
+        "Ik woon in het bos.",
+        "Ik ben een kabouter."
+      ],
+      "answers": [
+        "Vos",
+        "Paulus de boskabouter",
+        "Kikker",
+        "Smurfin"
+      ],
+      "correct": "Paulus de boskabouter"
+    },
+    {
+      "id": 69,
+      "character": "Tom Poes",
+      "book": "Bommel en Tom Poes",
+      "author": "Marten Toonder",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een kat.",
+        "Ik ben wit.",
+        "Ik ben heel slim."
+      ],
+      "answers": [
+        "Kuifje",
+        "Rataplan",
+        "Dolfje Weerwolfje",
+        "Tom Poes"
+      ],
+      "correct": "Tom Poes"
+    },
+    {
+      "id": 70,
+      "character": "Olivier B. Bommel",
+      "book": "Bommel en Tom Poes",
+      "author": "Marten Toonder",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een beer.",
+        "Ik woon in een kasteel.",
+        "Mijn vriend is Tom Poes."
+      ],
+      "answers": [
+        "Abeltje",
+        "Olivier B. Bommel",
+        "Kid Paddle",
+        "Pirrewiet"
+      ],
+      "correct": "Olivier B. Bommel"
+    },
+    {
+      "id": 71,
+      "character": "De kleine kapitein",
+      "book": "De kleine kapitein",
+      "author": "Paul Biegel",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben klein.",
+        "Ik heb een boot.",
+        "Ik vaar op zee."
+      ],
+      "answers": [
+        "Jommeke",
+        "Kid Paddle",
+        "Fanny Kiekeboe",
+        "De kleine kapitein"
+      ],
+      "correct": "De kleine kapitein"
+    },
+    {
+      "id": 72,
+      "character": "Boer Boris",
+      "book": "Boer Boris",
+      "author": "Ted van Lieshout",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een boer.",
+        "Ik heb een boerderij.",
+        "Ik heb veel dieren."
+      ],
+      "answers": [
+        "Robbedoes",
+        "Boer Boris",
+        "Samson",
+        "Cedric"
+      ],
+      "correct": "Boer Boris"
+    },
+    {
+      "id": 73,
+      "character": "Polleke",
+      "book": "Polleke",
+      "author": "Guus Kuijer",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een meisje.",
+        "Ik schrijf gedichten.",
+        "Ik ben verliefd op Mimoun."
+      ],
+      "answers": [
+        "Rataplan",
+        "Konstantinopel",
+        "Polleke",
+        "Yoko Tsuno"
+      ],
+      "correct": "Polleke"
+    },
+    {
+      "id": 74,
+      "character": "Yoko Tsuno",
+      "book": "Yoko Tsuno",
+      "author": "Roger Leloup",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een meisje.",
+        "Ik kom uit Japan.",
+        "Ik ben heel slim."
+      ],
+      "answers": [
+        "Jolly Jumper",
+        "Yoko Tsuno",
+        "Joe Dalton",
+        "Rataplan"
+      ],
+      "correct": "Yoko Tsuno"
+    },
+    {
+      "id": 75,
+      "character": "Hielke",
+      "book": "De Kameleon",
+      "author": "Hotze de Roos",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik heb een tweelingbroer.",
+        "Ik woon bij het water.",
+        "Ik vaar met een boot."
+      ],
+      "answers": [
+        "Hielke",
+        "Bollie",
+        "Abeltje",
+        "Jommeke"
+      ],
+      "correct": "Hielke"
+    }
+  ],
+  "11-13": [
+    {
+      "id": 76,
+      "character": "Jommeke",
+      "book": "Jommeke",
+      "author": "Jef Nys",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Mijn avonturen verschijnen al sinds 1955.",
+        "Ik woon in Zonnedorp en heb een sprekende papegaai, Flip.",
+        "Mijn beste vriend Filiberke heeft zwart haar, ik heb blond haar."
+      ],
+      "answers": [
+        "Kruimeltje",
+        "Flip",
+        "Jommeke",
+        "Filiberke"
+      ],
+      "correct": "Jommeke"
+    },
+    {
+      "id": 77,
+      "character": "Filiberke",
+      "book": "Jommeke",
+      "author": "Jef Nys",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben bijna altijd mee op avontuur in Zonnedorp.",
+        "Mijn haar is zwart, dat van mijn beste vriend is blond.",
+        "Ik ben de trouwe vriend van Jommeke."
+      ],
+      "answers": [
+        "Tante Sidonia",
+        "Filiberke",
+        "Johan",
+        "Boma"
+      ],
+      "correct": "Filiberke"
+    },
+    {
+      "id": 78,
+      "character": "Flip",
+      "book": "Jommeke",
+      "author": "Jef Nys",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben eigenwijs en heb vaak een grote mond.",
+        "Ik ben een vogel die kan praten.",
+        "Ik ben de papegaai van Jommeke."
+      ],
+      "answers": [
+        "Flip",
+        "Dikkie Dik",
+        "Rataplan",
+        "Thomas Klopper"
+      ],
+      "correct": "Flip"
+    },
+    {
+      "id": 79,
+      "character": "Suske",
+      "book": "Suske en Wiske",
+      "author": "Willy Vandersteen",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Mijn strip bestaat al sinds 1945.",
+        "Professor Barabas stuurt mij met de teletijdmachine op reis.",
+        "Mijn naam staat samen met die van Wiske op elk album."
+      ],
+      "answers": [
+        "Mega Mindy",
+        "Suske",
+        "Hielke",
+        "Rikki"
+      ],
+      "correct": "Suske"
+    },
+    {
+      "id": 80,
+      "character": "Wiske",
+      "book": "Suske en Wiske",
+      "author": "Willy Vandersteen",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben dapper, maar soms ook wat koppig.",
+        "Ik heb altijd mijn pop Schanulleke bij me.",
+        "Mijn naam staat samen met die van Suske op elk album."
+      ],
+      "answers": [
+        "Wiske",
+        "Azraël",
+        "Paulus de boskabouter",
+        "Jolan"
+      ],
+      "correct": "Wiske"
+    },
+    {
+      "id": 81,
+      "character": "Lambik",
+      "book": "Suske en Wiske",
+      "author": "Willy Vandersteen",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben ijdel en denk dat ik alles beter weet.",
+        "Ik heb maar een paar haren op mijn hoofd.",
+        "Ik ben de grappige vriend van Suske, Wiske en Jerom."
+      ],
+      "answers": [
+        "Paulus de boskabouter",
+        "Kabouter Plop",
+        "Lambik",
+        "Bakelandt"
+      ],
+      "correct": "Lambik"
+    },
+    {
+      "id": 82,
+      "character": "Jerom",
+      "book": "Suske en Wiske",
+      "author": "Willy Vandersteen",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik spreek in korte zinnetjes.",
+        "Ik kom uit de prehistorie en ben de sterkste man ter wereld.",
+        "Ik help Suske en Wiske met mijn spierkracht."
+      ],
+      "answers": [
+        "Gargamel",
+        "Jerom",
+        "Yoko Tsuno",
+        "Guust Flater"
+      ],
+      "correct": "Jerom"
+    },
+    {
+      "id": 83,
+      "character": "Schanulleke",
+      "book": "Suske en Wiske",
+      "author": "Willy Vandersteen",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben klein en van stof gemaakt.",
+        "Ik ben nooit ver weg van mijn eigenaar.",
+        "Ik ben de pop van Wiske."
+      ],
+      "answers": [
+        "Schanulleke",
+        "Jolan",
+        "Joop ter Heul",
+        "Rikki"
+      ],
+      "correct": "Schanulleke"
+    },
+    {
+      "id": 84,
+      "character": "Tante Sidonia",
+      "book": "Suske en Wiske",
+      "author": "Willy Vandersteen",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik schrik snel en val dan flauw.",
+        "Ik ben lang, mager en heb een knotje.",
+        "Suske en Wiske wonen bij mij."
+      ],
+      "answers": [
+        "Professor Barabas",
+        "Tante Sidonia",
+        "Marsupilami",
+        "Michiel van Beusekom"
+      ],
+      "correct": "Tante Sidonia"
+    },
+    {
+      "id": 85,
+      "character": "Professor Barabas",
+      "book": "Suske en Wiske",
+      "author": "Willy Vandersteen",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik heb een baard en draag een bril.",
+        "Ik vond de teletijdmachine uit.",
+        "Ik ben de slimme professor bij Suske en Wiske."
+      ],
+      "answers": [
+        "Nero",
+        "Professor Barabas",
+        "Minoes",
+        "Abeltje"
+      ],
+      "correct": "Professor Barabas"
+    },
+    {
+      "id": 86,
+      "character": "Marcel Kiekeboe",
+      "book": "De Kiekeboes",
+      "author": "Merho",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een gewone man, maar beleef rare avonturen.",
+        "Ik heb een snor en werk op een kantoor.",
+        "Mijn familie heet zoals ik: de Kiekeboes."
+      ],
+      "answers": [
+        "Samson",
+        "Marcel Kiekeboe",
+        "Lucky Luke",
+        "Francis Blake"
+      ],
+      "correct": "Marcel Kiekeboe"
+    },
+    {
+      "id": 87,
+      "character": "Fanny Kiekeboe",
+      "book": "De Kiekeboes",
+      "author": "Merho",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben modern en word snel verliefd.",
+        "Mijn broertje heet Konstantinopel.",
+        "Ik ben de dochter van Marcel en Charlotte Kiekeboe."
+      ],
+      "answers": [
+        "Haas",
+        "Joe Dalton",
+        "Fanny Kiekeboe",
+        "Jommeke"
+      ],
+      "correct": "Fanny Kiekeboe"
+    },
+    {
+      "id": 88,
+      "character": "Konstantinopel",
+      "book": "De Kiekeboes",
+      "author": "Merho",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben klein, maar heel slim.",
+        "Ik heb dezelfde naam als een oude stad in Turkije.",
+        "Ik ben de zoon van Marcel Kiekeboe."
+      ],
+      "answers": [
+        "Abeltje",
+        "Konstantinopel",
+        "Nijntje",
+        "Erik"
+      ],
+      "correct": "Konstantinopel"
+    },
+    {
+      "id": 89,
+      "character": "Charlotte Kiekeboe",
+      "book": "De Kiekeboes",
+      "author": "Merho",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Mijn kinderen heten Fanny en Konstantinopel.",
+        "Ik ben getrouwd met een man met een snor.",
+        "Ik ben de vrouw van Marcel Kiekeboe."
+      ],
+      "answers": [
+        "Charlotte Kiekeboe",
+        "Michiel van Beusekom",
+        "Bobbie",
+        "Pluk"
+      ],
+      "correct": "Charlotte Kiekeboe"
+    },
+    {
+      "id": 90,
+      "character": "Nero",
+      "book": "De avonturen van Nero",
+      "author": "Marc Sleen",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Mijn strip liep heel lang in de krant.",
+        "Ik ben lui, maar beleef toch grote avonturen.",
+        "Mijn zoon Adhemar is een wonderkind."
+      ],
+      "answers": [
+        "Nero",
+        "Konstantinopel",
+        "Lucky Luke",
+        "Pieter Bas"
+      ],
+      "correct": "Nero"
+    },
+    {
+      "id": 91,
+      "character": "Adhemar",
+      "book": "De avonturen van Nero",
+      "author": "Marc Sleen",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben klein, maar slimmer dan de meeste volwassenen.",
+        "Ik vind dingen uit en kan van alles.",
+        "Ik ben de zoon van Nero."
+      ],
+      "answers": [
+        "Superjuffie",
+        "Robbedoes",
+        "Adhemar",
+        "Jolan"
+      ],
+      "correct": "Adhemar"
+    },
+    {
+      "id": 92,
+      "character": "Kuifje",
+      "book": "De avonturen van Kuifje",
+      "author": "Hergé",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben reporter en reisde zelfs naar de maan.",
+        "Mijn beste vriend is kapitein Haddock.",
+        "Ik heb een kuif en een wit hondje, Bobbie."
+      ],
+      "answers": [
+        "Kwabbernoot",
+        "Kuifje",
+        "Professor Barabas",
+        "Abeltje"
+      ],
+      "correct": "Kuifje"
+    },
+    {
+      "id": 93,
+      "character": "Bobbie",
+      "book": "De avonturen van Kuifje",
+      "author": "Hergé",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een foxterriër en hou van botten.",
+        "Ik ga mee op elke reis van een reporter.",
+        "Ik ben het witte hondje van Kuifje."
+      ],
+      "answers": [
+        "Tom Poes",
+        "Polleke",
+        "Bobbie",
+        "Cedric"
+      ],
+      "correct": "Bobbie"
+    },
+    {
+      "id": 94,
+      "character": "Kapitein Haddock",
+      "book": "De avonturen van Kuifje",
+      "author": "Hergé",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik roep vaak: \"Duizend bommen en granaten!\"",
+        "Ik woon in het kasteel Moulinsart.",
+        "Ik ben de kapitein en vriend van Kuifje."
+      ],
+      "answers": [
+        "Jommeke",
+        "Thorgal",
+        "Kapitein Haddock",
+        "Ciske de Rat"
+      ],
+      "correct": "Kapitein Haddock"
+    },
+    {
+      "id": 95,
+      "character": "Professor Zonnebloem",
+      "book": "De avonturen van Kuifje",
+      "author": "Hergé",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik werk met een slinger om dingen te zoeken.",
+        "Ik bouwde een raket naar de maan.",
+        "Ik ben de dove professor bij Kuifje."
+      ],
+      "answers": [
+        "Jip",
+        "Olrik",
+        "Kikker",
+        "Professor Zonnebloem"
+      ],
+      "correct": "Professor Zonnebloem"
+    },
+    {
+      "id": 96,
+      "character": "Jansen en Janssen",
+      "book": "De avonturen van Kuifje",
+      "author": "Hergé",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Wij lijken op elkaar, maar zijn geen tweeling.",
+        "Wij zeggen vaak: \"Ik zou zelfs zeggen...\"",
+        "Wij zijn de twee onhandige detectives bij Kuifje."
+      ],
+      "answers": [
+        "Bianca Castafiore",
+        "Cedric",
+        "Marcel Kiekeboe",
+        "Jansen en Janssen"
+      ],
+      "correct": "Jansen en Janssen"
+    },
+    {
+      "id": 97,
+      "character": "Bianca Castafiore",
+      "book": "De avonturen van Kuifje",
+      "author": "Hergé",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik noem kapitein Haddock nooit bij zijn juiste naam.",
+        "Ik ben een beroemde operazangeres.",
+        "Ik ben de zangeres in de verhalen van Kuifje."
+      ],
+      "answers": [
+        "Tom Poes",
+        "Bianca Castafiore",
+        "Minoes",
+        "Schanulleke"
+      ],
+      "correct": "Bianca Castafiore"
+    },
+    {
+      "id": 98,
+      "character": "Smurfin",
+      "book": "De Smurfen",
+      "author": "Peyo",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Gargamel maakte mij om de Smurfen te bedriegen.",
+        "Grote Smurf maakte van mij een echte Smurf.",
+        "Ik ben lange tijd het enige meisje tussen de Smurfen."
+      ],
+      "answers": [
+        "Smurfin",
+        "Pirrewiet",
+        "Rikki",
+        "Marsupilami"
+      ],
+      "correct": "Smurfin"
+    },
+    {
+      "id": 99,
+      "character": "Grote Smurf",
+      "book": "De Smurfen",
+      "author": "Peyo",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben de oudste en de wijste van het dorp.",
+        "Ik maak toverdrankjes en geef goede raad.",
+        "Ik ben de leider van de Smurfen."
+      ],
+      "answers": [
+        "Grote Smurf",
+        "Kees",
+        "Lampje",
+        "Dolfje Weerwolfje"
+      ],
+      "correct": "Grote Smurf"
+    },
+    {
+      "id": 100,
+      "character": "Gargamel",
+      "book": "De Smurfen",
+      "author": "Peyo",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik woon in een oud huisje in het bos.",
+        "Ik ben gemeen en mijn kat helpt mij.",
+        "Ik ben de grootste vijand van de Smurfen."
+      ],
+      "answers": [
+        "Hielke",
+        "Adhemar",
+        "Gargamel",
+        "Pluk"
+      ],
+      "correct": "Gargamel"
+    },
+    {
+      "id": 101,
+      "character": "Brilsmurf",
+      "book": "De Smurfen",
+      "author": "Peyo",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik geef iedereen ongevraagd advies.",
+        "De andere Smurfen gooien mij vaak het dorp uit.",
+        "Ik ben de Smurf met de bril."
+      ],
+      "answers": [
+        "Boma",
+        "Brilsmurf",
+        "Yoko Tsuno",
+        "Rikki"
+      ],
+      "correct": "Brilsmurf"
+    },
+    {
+      "id": 102,
+      "character": "Azraël",
+      "book": "De Smurfen",
+      "author": "Peyo",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben rood-oranje en heel slim voor een dier.",
+        "Ik help een tovenaar om kleine blauwe wezens te vangen.",
+        "Ik ben de kat van Gargamel."
+      ],
+      "answers": [
+        "Ciske de Rat",
+        "Kid Paddle",
+        "Azraël",
+        "Kuifje"
+      ],
+      "correct": "Azraël"
+    },
+    {
+      "id": 103,
+      "character": "Lucky Luke",
+      "book": "Lucky Luke",
+      "author": "Morris",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik schiet sneller dan mijn schaduw.",
+        "Ik breng de Daltons steeds terug naar de gevangenis.",
+        "Ik ben de eenzame cowboy met het paard Jolly Jumper."
+      ],
+      "answers": [
+        "Olivier B. Bommel",
+        "Lucky Luke",
+        "Professor Zonnebloem",
+        "Vos"
+      ],
+      "correct": "Lucky Luke"
+    },
+    {
+      "id": 104,
+      "character": "Rataplan",
+      "book": "Lucky Luke",
+      "author": "Morris",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben bekend als de domste hond van het Wilde Westen.",
+        "Ik bewaak de Daltons, maar dat lukt nooit.",
+        "Ik ben de hond in de strips van Lucky Luke."
+      ],
+      "answers": [
+        "Joop ter Heul",
+        "Mega Mindy",
+        "Rataplan",
+        "Kinky"
+      ],
+      "correct": "Rataplan"
+    },
+    {
+      "id": 105,
+      "character": "Jolly Jumper",
+      "book": "Lucky Luke",
+      "author": "Morris",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben slimmer dan de meeste mensen in het Westen.",
+        "Ik kan zelfs schaken.",
+        "Ik ben het paard van Lucky Luke."
+      ],
+      "answers": [
+        "Bollie",
+        "Paulus de boskabouter",
+        "Jolly Jumper",
+        "Polleke"
+      ],
+      "correct": "Jolly Jumper"
+    },
+    {
+      "id": 106,
+      "character": "Joe Dalton",
+      "book": "Lucky Luke",
+      "author": "Morris",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ontsnap steeds uit de gevangenis.",
+        "Ik ben de kleinste maar ook de baas van mijn broers.",
+        "Ik ben de boze Dalton bij Lucky Luke."
+      ],
+      "answers": [
+        "Joe Dalton",
+        "Urbanus",
+        "Azraël",
+        "Olivier B. Bommel"
+      ],
+      "correct": "Joe Dalton"
+    },
+    {
+      "id": 107,
+      "character": "Robbedoes",
+      "book": "Robbedoes en Kwabbernoot",
+      "author": "Rob-Vel en André Franquin",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik begon als piccolo in een hotel.",
+        "Mijn eekhoorn heet Spip.",
+        "Ik beleef avonturen met mijn vriend Kwabbernoot."
+      ],
+      "answers": [
+        "Robbedoes",
+        "Lambik",
+        "Bianca Castafiore",
+        "Meester Kees"
+      ],
+      "correct": "Robbedoes"
+    },
+    {
+      "id": 108,
+      "character": "Kwabbernoot",
+      "book": "Robbedoes en Kwabbernoot",
+      "author": "André Franquin",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben zenuwachtig en maak veel lawaai.",
+        "Ik schrijf voor een krant.",
+        "Ik ben de vriend van Robbedoes."
+      ],
+      "answers": [
+        "Azraël",
+        "Kwabbernoot",
+        "Michiel van Beusekom",
+        "Lampje"
+      ],
+      "correct": "Kwabbernoot"
+    },
+    {
+      "id": 109,
+      "character": "Guust Flater",
+      "book": "Guust",
+      "author": "André Franquin",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik vind gekke dingen uit en alles loopt mis.",
+        "Ik werk bij een uitgeverij van stripverhalen.",
+        "Ik ben de luie, onhandige kantoorjongen van Franquin."
+      ],
+      "answers": [
+        "Vos",
+        "Boma",
+        "Aaricia",
+        "Guust Flater"
+      ],
+      "correct": "Guust Flater"
+    },
+    {
+      "id": 110,
+      "character": "Marsupilami",
+      "book": "Marsupilami",
+      "author": "André Franquin",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik woon in de jungle van Zuid-Amerika.",
+        "Mijn staart is zo sterk dat ik er mee kan vechten.",
+        "Ik ben het gele dier dat \"Houba!\" roept."
+      ],
+      "answers": [
+        "Lambik",
+        "Marsupilami",
+        "Superjuffie",
+        "Guust Flater"
+      ],
+      "correct": "Marsupilami"
+    },
+    {
+      "id": 111,
+      "character": "Urbanus",
+      "book": "Urbanus",
+      "author": "Urbanus en Willy Linthout",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben ook een echte komiek uit Vlaanderen.",
+        "In mijn strips gebeuren de gekste dingen in Tollembeek.",
+        "Mijn naam is ook de naam van mijn strip."
+      ],
+      "answers": [
+        "Urbanus",
+        "Jolan",
+        "Mega Mindy",
+        "Pluk"
+      ],
+      "correct": "Urbanus"
+    },
+    {
+      "id": 112,
+      "character": "Nijntje",
+      "book": "Nijntje",
+      "author": "Dick Bruna",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Mijn boekjes zijn vierkant.",
+        "Ik draag vaak een oranje jurkje.",
+        "Ik ben het witte konijntje van Dick Bruna."
+      ],
+      "answers": [
+        "Haas",
+        "Professor Zonnebloem",
+        "Nijntje",
+        "Vos"
+      ],
+      "correct": "Nijntje"
+    },
+    {
+      "id": 113,
+      "character": "Dikkie Dik",
+      "book": "Dikkie Dik",
+      "author": "Jet Boeke",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben nieuwsgierig en beleef kleine avonturen in huis.",
+        "Ik ben een dikke rode kater.",
+        "Mijn naam zegt al dat ik dik ben."
+      ],
+      "answers": [
+        "Nijntje",
+        "Cedric",
+        "Aaricia",
+        "Dikkie Dik"
+      ],
+      "correct": "Dikkie Dik"
+    },
+    {
+      "id": 114,
+      "character": "Kikker",
+      "book": "Kikker",
+      "author": "Max Velthuijs",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Mijn vrienden zijn Eend, Varkentje en Haas.",
+        "In mijn boek \"Kikker is verliefd\" ben ik verliefd op Eend.",
+        "Ik ben een groen dier dat in het water springt."
+      ],
+      "answers": [
+        "Grote Smurf",
+        "Filiberke",
+        "Joe Dalton",
+        "Kikker"
+      ],
+      "correct": "Kikker"
+    },
+    {
+      "id": 115,
+      "character": "Rikki",
+      "book": "Rikki",
+      "author": "Guido Van Genechten",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben anders dan de andere konijnen.",
+        "Ik ben verdrietig om mijn hangend oor, maar dat hoeft niet.",
+        "Ik ben het konijntje met één hangend oor."
+      ],
+      "answers": [
+        "Joe Dalton",
+        "Marsupilami",
+        "Mega Mindy",
+        "Rikki"
+      ],
+      "correct": "Rikki"
+    },
+    {
+      "id": 116,
+      "character": "Mega Mindy",
+      "book": "Mega Mindy",
+      "author": "Studio 100",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Overdag werk ik bij de politie.",
+        "Niemand weet dat ik eigenlijk Mieke ben.",
+        "Ik ben de superheldin van Studio 100."
+      ],
+      "answers": [
+        "Marcel Kiekeboe",
+        "Superjuffie",
+        "Jansen en Janssen",
+        "Mega Mindy"
+      ],
+      "correct": "Mega Mindy"
+    },
+    {
+      "id": 117,
+      "character": "Kabouter Plop",
+      "book": "Kabouter Plop",
+      "author": "Studio 100",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Mijn vrienden heten Kwebbel, Klus en Lui.",
+        "Ik ben de baas van het kabouterdorp.",
+        "Ik ben de bekendste kabouter van Vlaanderen."
+      ],
+      "answers": [
+        "Nijntje",
+        "Kabouter Plop",
+        "Abeltje",
+        "XIII"
+      ],
+      "correct": "Kabouter Plop"
+    },
+    {
+      "id": 118,
+      "character": "Piet Piraat",
+      "book": "Piet Piraat",
+      "author": "Studio 100",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik zoek altijd naar een schat.",
+        "Mijn vrienden zijn Berend Brokkenpiloot en Stien.",
+        "Ik ben de piraat van Studio 100."
+      ],
+      "answers": [
+        "Otje",
+        "Superjuffie",
+        "Azraël",
+        "Piet Piraat"
+      ],
+      "correct": "Piet Piraat"
+    },
+    {
+      "id": 119,
+      "character": "Samson",
+      "book": "Samson en Gert",
+      "author": "Studio 100",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik zeg vaak dingen een beetje fout.",
+        "Ik ben een witte hond met een grote neus.",
+        "Ik ben de sprekende hond van Gert."
+      ],
+      "answers": [
+        "Pieter Bas",
+        "Marsupilami",
+        "Samson",
+        "Jerom"
+      ],
+      "correct": "Samson"
+    },
+    {
+      "id": 120,
+      "character": "Pluk",
+      "book": "Pluk van de Petteflet",
+      "author": "Annie M.G. Schmidt",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Mijn vriendje is de Stampertje, een kakkerlak.",
+        "Ik woon in het torenkamertje van de Petteflet.",
+        "Ik ben het jongetje met het rode kraanwagentje."
+      ],
+      "answers": [
+        "Vos",
+        "De Rode Ridder",
+        "Rataplan",
+        "Pluk"
+      ],
+      "correct": "Pluk"
+    },
+    {
+      "id": 121,
+      "character": "Jip",
+      "book": "Jip en Janneke",
+      "author": "Annie M.G. Schmidt",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Mijn verhaaltjes hebben zwarte tekeningen.",
+        "Ik speel altijd met het meisje van naast de deur.",
+        "Mijn naam staat samen met die van Janneke."
+      ],
+      "answers": [
+        "Jip",
+        "Tante Sidonia",
+        "Professor Barabas",
+        "Nero"
+      ],
+      "correct": "Jip"
+    },
+    {
+      "id": 122,
+      "character": "Otje",
+      "book": "Otje",
+      "author": "Annie M.G. Schmidt",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik kan met dieren praten.",
+        "Mijn vader heet Tos en kookt heel lekker.",
+        "Mijn naam begint met een O."
+      ],
+      "answers": [
+        "Otje",
+        "Filiberke",
+        "Kinky",
+        "Schanulleke"
+      ],
+      "correct": "Otje"
+    },
+    {
+      "id": 123,
+      "character": "Abeltje",
+      "book": "Abeltje",
+      "author": "Annie M.G. Schmidt",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben liftjongen in een groot winkelhuis.",
+        "Ik druk op de groene knop en vlieg de wereld rond.",
+        "Ik ben de jongen met de vliegende lift."
+      ],
+      "answers": [
+        "Abeltje",
+        "Konstantinopel",
+        "Kikker",
+        "Lambik"
+      ],
+      "correct": "Abeltje"
+    },
+    {
+      "id": 124,
+      "character": "Minoes",
+      "book": "Minoes",
+      "author": "Annie M.G. Schmidt",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik help de verlegen journalist Tibbe.",
+        "De katten van de stad vertellen mij al het nieuws.",
+        "Ik ben een kat die een mens werd."
+      ],
+      "answers": [
+        "Billie",
+        "Joop ter Heul",
+        "Minoes",
+        "Azraël"
+      ],
+      "correct": "Minoes"
+    },
+    {
+      "id": 125,
+      "character": "Floddertje",
+      "book": "Floddertje",
+      "author": "Annie M.G. Schmidt",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Waar ik kom, wordt het een grote rommel.",
+        "Mijn mama wordt gek van al mijn vlekken.",
+        "Ik ben het vieze meisje met hond Smeerkees."
+      ],
+      "answers": [
+        "Smurfin",
+        "Bakelandt",
+        "Floddertje",
+        "Flip"
+      ],
+      "correct": "Floddertje"
+    },
+    {
+      "id": 126,
+      "character": "Dolfje Weerwolfje",
+      "book": "Dolfje Weerwolfje",
+      "author": "Paul van Loon",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ontdekte op mijn zevende verjaardag mijn geheim.",
+        "Mijn vriend Timmie weet wat ik word bij volle maan.",
+        "Ik ben een kleine weerwolf."
+      ],
+      "answers": [
+        "Dolfje Weerwolfje",
+        "Jip",
+        "Filiberke",
+        "De Rode Ridder"
+      ],
+      "correct": "Dolfje Weerwolfje"
+    },
+    {
+      "id": 127,
+      "character": "Dummie de mummie",
+      "book": "Dummie de mummie",
+      "author": "Tosca Menten",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik woon bij een jongen, Goos.",
+        "Ik werd na duizenden jaren weer wakker.",
+        "Ik ben een mummie."
+      ],
+      "answers": [
+        "Piet Piraat",
+        "Dummie de mummie",
+        "Jansen en Janssen",
+        "Hielke"
+      ],
+      "correct": "Dummie de mummie"
+    },
+    {
+      "id": 128,
+      "character": "Lampje",
+      "book": "Lampje",
+      "author": "Annet Schaap",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik moet de lamp in de vuurtoren aansteken.",
+        "Ik ontmoet een geheimzinnig monster in een huis.",
+        "Mijn naam lijkt op een klein licht."
+      ],
+      "answers": [
+        "Lampje",
+        "Flip",
+        "Jommeke",
+        "Olivier B. Bommel"
+      ],
+      "correct": "Lampje"
+    },
+    {
+      "id": 129,
+      "character": "Meester Kees",
+      "book": "Mees Kees",
+      "author": "Mirjam Oldenhave",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Mijn klas heeft nooit saai les.",
+        "Ik ben een jonge meester met gekke ideeën.",
+        "Iedereen noemt mij Mees Kees."
+      ],
+      "answers": [
+        "Robbedoes",
+        "Adhemar",
+        "Meester Kees",
+        "Lambik"
+      ],
+      "correct": "Meester Kees"
+    },
+    {
+      "id": 130,
+      "character": "Superjuffie",
+      "book": "Superjuffie",
+      "author": "Janneke Schotveld",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik heb een hond, Sjakie, die mij helpt.",
+        "Als iemand hulp nodig heeft, word ik een superheld.",
+        "Ik ben de juf die een superheld is."
+      ],
+      "answers": [
+        "Lucky Luke",
+        "Johan",
+        "Urbanus",
+        "Superjuffie"
+      ],
+      "correct": "Superjuffie"
+    },
+    {
+      "id": 131,
+      "character": "Vos",
+      "book": "Vos en Haas",
+      "author": "Sylvia Vanden Heede",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik lees graag boeken.",
+        "Ik woon in het bos met mijn vrienden Haas en Uil.",
+        "Mijn naam staat vóór die van Haas."
+      ],
+      "answers": [
+        "Suske",
+        "Billie",
+        "Vos",
+        "Jommeke"
+      ],
+      "correct": "Vos"
+    },
+    {
+      "id": 132,
+      "character": "Haas",
+      "book": "Vos en Haas",
+      "author": "Sylvia Vanden Heede",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een beetje bang en een beetje dom.",
+        "Ik woon in het bos met mijn vrienden Vos en Uil.",
+        "Mijn naam staat na die van Vos."
+      ],
+      "answers": [
+        "Azraël",
+        "Marcel Kiekeboe",
+        "Haas",
+        "Erik"
+      ],
+      "correct": "Haas"
+    },
+    {
+      "id": 133,
+      "character": "Uil",
+      "book": "Vos en Haas",
+      "author": "Sylvia Vanden Heede",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik woon in een boom en weet veel.",
+        "Ik zeg graag \"oehoe\".",
+        "Ik ben de vogel bij Vos en Haas."
+      ],
+      "answers": [
+        "Kikker",
+        "Jolly Jumper",
+        "Uil",
+        "Aaricia"
+      ],
+      "correct": "Uil"
+    },
+    {
+      "id": 134,
+      "character": "Bollie",
+      "book": "Bollie en Billie",
+      "author": "Jean Roba",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik haal samen met mijn hond kattenkwaad uit.",
+        "Mijn hond is een cockerspaniël.",
+        "Ik ben het baasje van Billie."
+      ],
+      "answers": [
+        "Pluk",
+        "Bollie",
+        "Professor Barabas",
+        "Lampje"
+      ],
+      "correct": "Bollie"
+    },
+    {
+      "id": 135,
+      "character": "Billie",
+      "book": "Bollie en Billie",
+      "author": "Jean Roba",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een cockerspaniël en heb een eigen willetje.",
+        "Ik verstop graag botten en haat het bad.",
+        "Ik ben de hond van Bollie."
+      ],
+      "answers": [
+        "Thorgal",
+        "Rikki",
+        "Billie",
+        "Guust Flater"
+      ],
+      "correct": "Billie"
+    },
+    {
+      "id": 136,
+      "character": "Cedric",
+      "book": "Cedric",
+      "author": "Laudec en Raoul Cauvin",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben stapelverliefd op Chen.",
+        "Mijn opa en ik zijn beste maatjes.",
+        "Mijn naam begint met een C."
+      ],
+      "answers": [
+        "Cedric",
+        "Aaricia",
+        "Kees",
+        "Michiel van Beusekom"
+      ],
+      "correct": "Cedric"
+    },
+    {
+      "id": 137,
+      "character": "Kid Paddle",
+      "book": "Kid Paddle",
+      "author": "Midam",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ga het liefst naar de gamehal.",
+        "Ik vind enge monsters fantastisch.",
+        "Ik ben de gamer van Midam."
+      ],
+      "answers": [
+        "Bakelandt",
+        "Piet Piraat",
+        "De kleine kapitein",
+        "Kid Paddle"
+      ],
+      "correct": "Kid Paddle"
+    },
+    {
+      "id": 138,
+      "character": "Johan",
+      "book": "Johan en Pirrewiet",
+      "author": "Peyo",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben de dappere page van de koning.",
+        "In mijn strip kwamen de Smurfen voor het eerst voor.",
+        "Ik beleef avonturen met Pirrewiet."
+      ],
+      "answers": [
+        "Nijntje",
+        "Tante Sidonia",
+        "Johan",
+        "Lucky Luke"
+      ],
+      "correct": "Johan"
+    },
+    {
+      "id": 139,
+      "character": "Pirrewiet",
+      "book": "Johan en Pirrewiet",
+      "author": "Peyo",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik speel vals op mijn muziekinstrument.",
+        "Mijn geit heet Biquette.",
+        "Ik ben de kleine vriend van Johan."
+      ],
+      "answers": [
+        "Pirrewiet",
+        "Lucky Luke",
+        "Jerom",
+        "Kees"
+      ],
+      "correct": "Pirrewiet"
+    },
+    {
+      "id": 140,
+      "character": "Boma",
+      "book": "F.C. De Kampioenen",
+      "author": "Hec Leemans",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik roep vaak tegen de spelers.",
+        "Ik betaal veel voor mijn voetbalploeg.",
+        "Ik ben de voorzitter van de Kampioenen."
+      ],
+      "answers": [
+        "XIII",
+        "Thomas Klopper",
+        "Boma",
+        "Suske"
+      ],
+      "correct": "Boma"
+    },
+    {
+      "id": 141,
+      "character": "Pietje Bell",
+      "book": "Pietje Bell",
+      "author": "Chris van Abkoude",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik woon in Rotterdam, al heel lang geleden.",
+        "Ik heb een club met mijn vrienden: de Zwarte Hand.",
+        "Ik ben de bekendste deugniet uit de boeken."
+      ],
+      "answers": [
+        "Philip Mortimer",
+        "Gargamel",
+        "Nero",
+        "Pietje Bell"
+      ],
+      "correct": "Pietje Bell"
+    },
+    {
+      "id": 142,
+      "character": "Kruimeltje",
+      "book": "Kruimeltje",
+      "author": "Chris van Abkoude",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik woon in Rotterdam, lang geleden.",
+        "Mijn hondje heet Vlekkie.",
+        "Mijn naam is heel klein."
+      ],
+      "answers": [
+        "Flip",
+        "Kruimeltje",
+        "Thorgal",
+        "Polleke"
+      ],
+      "correct": "Kruimeltje"
+    },
+    {
+      "id": 143,
+      "character": "Paulus de boskabouter",
+      "book": "Paulus de boskabouter",
+      "author": "Jean Dulieu",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Mijn vrienden zijn Oehoeboeroe de uil en Salomo de raaf.",
+        "Ik woon in een boom in het bos.",
+        "Ik ben een bekende boskabouter."
+      ],
+      "answers": [
+        "Jolly Jumper",
+        "Francis Blake",
+        "Paulus de boskabouter",
+        "Minoes"
+      ],
+      "correct": "Paulus de boskabouter"
+    },
+    {
+      "id": 144,
+      "character": "Tom Poes",
+      "book": "Bommel en Tom Poes",
+      "author": "Marten Toonder",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Mijn vriend zegt vaak: \"Verzin een list!\"",
+        "Ik help mijn vriend Bommel uit de problemen.",
+        "Ik ben de slimme witte kat van Marten Toonder."
+      ],
+      "answers": [
+        "Haas",
+        "Thorgal",
+        "Johan",
+        "Tom Poes"
+      ],
+      "correct": "Tom Poes"
+    },
+    {
+      "id": 145,
+      "character": "Olivier B. Bommel",
+      "book": "Bommel en Tom Poes",
+      "author": "Marten Toonder",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben rijk en een heer van stand.",
+        "Ik zeg vaak: \"Tom Poes, verzin een list!\"",
+        "Ik ben de beer bij Tom Poes."
+      ],
+      "answers": [
+        "Otje",
+        "Grote Smurf",
+        "Olivier B. Bommel",
+        "De kleine kapitein"
+      ],
+      "correct": "Olivier B. Bommel"
+    },
+    {
+      "id": 146,
+      "character": "De kleine kapitein",
+      "book": "De kleine kapitein",
+      "author": "Paul Biegel",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Mijn schip heet de Groote Walvisch.",
+        "Ik vaar met twee vrienden naar verre eilanden.",
+        "Ik ben een kleine kapitein."
+      ],
+      "answers": [
+        "De kleine kapitein",
+        "Kikker",
+        "Minoes",
+        "Mega Mindy"
+      ],
+      "correct": "De kleine kapitein"
+    },
+    {
+      "id": 147,
+      "character": "Boer Boris",
+      "book": "Boer Boris",
+      "author": "Ted van Lieshout",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik werk hard op de boerderij met mijn dieren.",
+        "Mijn naam begint twee keer met een B.",
+        "Ik ben boer Boris."
+      ],
+      "answers": [
+        "Boer Boris",
+        "Olrik",
+        "Meester Kees",
+        "Haas"
+      ],
+      "correct": "Boer Boris"
+    },
+    {
+      "id": 148,
+      "character": "Polleke",
+      "book": "Polleke",
+      "author": "Guus Kuijer",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Mijn papa Spiek is een beetje een dromer.",
+        "Ik wil later dichter worden.",
+        "Mijn naam begint met een P."
+      ],
+      "answers": [
+        "Polleke",
+        "Samson",
+        "Kuifje",
+        "Jolly Jumper"
+      ],
+      "correct": "Polleke"
+    },
+    {
+      "id": 149,
+      "character": "Yoko Tsuno",
+      "book": "Yoko Tsuno",
+      "author": "Roger Leloup",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben elektronica-ingenieur.",
+        "Ik reis zelfs naar andere planeten.",
+        "Ik ben de Japanse heldin van Roger Leloup."
+      ],
+      "answers": [
+        "Lambik",
+        "Yoko Tsuno",
+        "Pietje Bell",
+        "Dikkie Dik"
+      ],
+      "correct": "Yoko Tsuno"
+    },
+    {
+      "id": 150,
+      "character": "Hielke",
+      "book": "De Kameleon",
+      "author": "Hotze de Roos",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Mijn tweelingbroer heet Sietse.",
+        "Mijn boot heet De Kameleon.",
+        "Ik ben Hielke Klinkhamer."
+      ],
+      "answers": [
+        "Philip Mortimer",
+        "Hielke",
+        "Rikki",
+        "Kwabbernoot"
+      ],
+      "correct": "Hielke"
+    },
+    {
+      "id": 151,
+      "character": "Dolf Wega",
+      "book": "Kruistocht in spijkerbroek",
+      "author": "Thea Beckman",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik reis door de tijd.",
+        "Ik kom terecht in de middeleeuwen.",
+        "Ik loop mee met een kindertocht."
+      ],
+      "answers": [
+        "Dolf Wega",
+        "Nijntje",
+        "Bobbie",
+        "Suske"
+      ],
+      "correct": "Dolf Wega"
+    },
+    {
+      "id": 152,
+      "character": "Michiel van Beusekom",
+      "book": "Oorlogswinter",
+      "author": "Jan Terlouw",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben vijftien jaar.",
+        "Het is oorlog.",
+        "Ik zorg voor een gewonde piloot."
+      ],
+      "answers": [
+        "Michiel van Beusekom",
+        "Adhemar",
+        "Guust Flater",
+        "Kinky"
+      ],
+      "correct": "Michiel van Beusekom"
+    },
+    {
+      "id": 153,
+      "character": "Tiuri",
+      "book": "De brief voor de koning",
+      "author": "Tonke Dragt",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik wil ridder worden.",
+        "Ik moet een brief brengen.",
+        "De brief is voor de koning."
+      ],
+      "answers": [
+        "Flip",
+        "Dikkie Dik",
+        "Tiuri",
+        "Pirrewiet"
+      ],
+      "correct": "Tiuri"
+    },
+    {
+      "id": 154,
+      "character": "Thomas Klopper",
+      "book": "Het boek van alle dingen",
+      "author": "Guus Kuijer",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een jongen.",
+        "Ik zie dingen die anderen niet zien.",
+        "Mijn vader is heel streng."
+      ],
+      "answers": [
+        "Pirrewiet",
+        "Boer Boris",
+        "Thomas Klopper",
+        "Olrik"
+      ],
+      "correct": "Thomas Klopper"
+    },
+    {
+      "id": 155,
+      "character": "Kinky",
+      "book": "Kinky en Cosy",
+      "author": "Nix",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik heb een tweelingzus.",
+        "Ik ben heel brutaal.",
+        "Ik haal streken uit."
+      ],
+      "answers": [
+        "Kinky",
+        "Paulus de boskabouter",
+        "Otje",
+        "Superjuffie"
+      ],
+      "correct": "Kinky"
+    },
+    {
+      "id": 156,
+      "character": "Cosy",
+      "book": "Kinky en Cosy",
+      "author": "Nix",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik heb een tweelingzus.",
+        "Ik ben heel brutaal.",
+        "Ik haal streken uit."
+      ],
+      "answers": [
+        "Cosy",
+        "Marcel Kiekeboe",
+        "Erik",
+        "Filiberke"
+      ],
+      "correct": "Cosy"
+    },
+    {
+      "id": 157,
+      "character": "Bessy",
+      "book": "Bessy",
+      "author": "Willy Vandersteen",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een hond.",
+        "Ik woon in het Wilde Westen.",
+        "Ik ben een collie."
+      ],
+      "answers": [
+        "Bessy",
+        "Adhemar",
+        "Pieter Bas",
+        "Schanulleke"
+      ],
+      "correct": "Bessy"
+    },
+    {
+      "id": 158,
+      "character": "De Rode Ridder",
+      "book": "De Rode Ridder",
+      "author": "Willy Vandersteen",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een ridder.",
+        "Ik draag rood.",
+        "Ik heet Johan."
+      ],
+      "answers": [
+        "Wiske",
+        "Lambik",
+        "De Rode Ridder",
+        "Paulus de boskabouter"
+      ],
+      "correct": "De Rode Ridder"
+    },
+    {
+      "id": 159,
+      "character": "Thorgal",
+      "book": "Thorgal",
+      "author": "Jean Van Hamme en Grzegorz Rosiński",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een viking.",
+        "Ik kom eigenlijk van de sterren.",
+        "Mijn vrouw heet Aaricia."
+      ],
+      "answers": [
+        "Olrik",
+        "Philip Mortimer",
+        "Thorgal",
+        "Lambik"
+      ],
+      "correct": "Thorgal"
+    },
+    {
+      "id": 160,
+      "character": "Aaricia",
+      "book": "Thorgal",
+      "author": "Jean Van Hamme en Grzegorz Rosiński",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik woon bij de vikings.",
+        "Mijn man heet Thorgal.",
+        "Mijn zoon heet Jolan."
+      ],
+      "answers": [
+        "XIII",
+        "Aaricia",
+        "Rataplan",
+        "Dolfje Weerwolfje"
+      ],
+      "correct": "Aaricia"
+    },
+    {
+      "id": 161,
+      "character": "Jolan",
+      "book": "Thorgal",
+      "author": "Jean Van Hamme en Grzegorz Rosiński",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een jongen.",
+        "Ik heb magische krachten.",
+        "Mijn papa heet Thorgal."
+      ],
+      "answers": [
+        "Pluk",
+        "Urbanus",
+        "Dikkie Dik",
+        "Jolan"
+      ],
+      "correct": "Jolan"
+    },
+    {
+      "id": 162,
+      "character": "XIII",
+      "book": "XIII",
+      "author": "Jean Van Hamme en William Vance",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik weet niet wie ik ben.",
+        "Ik heb een tatoeage.",
+        "Mijn naam is een getal."
+      ],
+      "answers": [
+        "Floddertje",
+        "XIII",
+        "Cosy",
+        "Jommeke"
+      ],
+      "correct": "XIII"
+    },
+    {
+      "id": 163,
+      "character": "Francis Blake",
+      "book": "Blake en Mortimer",
+      "author": "Edgar P. Jacobs",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben Brits.",
+        "Ik werk voor de geheime dienst.",
+        "Mijn vriend is professor Mortimer."
+      ],
+      "answers": [
+        "Floddertje",
+        "Suske",
+        "Bobbie",
+        "Francis Blake"
+      ],
+      "correct": "Francis Blake"
+    },
+    {
+      "id": 164,
+      "character": "Philip Mortimer",
+      "book": "Blake en Mortimer",
+      "author": "Edgar P. Jacobs",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben Brits.",
+        "Ik ben een professor.",
+        "Mijn vriend heet Blake."
+      ],
+      "answers": [
+        "Bessy",
+        "Philip Mortimer",
+        "Professor Zonnebloem",
+        "Hielke"
+      ],
+      "correct": "Philip Mortimer"
+    },
+    {
+      "id": 165,
+      "character": "Olrik",
+      "book": "Blake en Mortimer",
+      "author": "Edgar P. Jacobs",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een schurk.",
+        "Ik ben slim.",
+        "Blake en Mortimer zitten mij achterna."
+      ],
+      "answers": [
+        "Meester Kees",
+        "Jip",
+        "Olrik",
+        "Otje"
+      ],
+      "correct": "Olrik"
+    },
+    {
+      "id": 166,
+      "character": "Bakelandt",
+      "book": "Bakelandt",
+      "author": "Hec Leemans",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een rover.",
+        "Ik leef in Vlaanderen.",
+        "Ik leef lang geleden."
+      ],
+      "answers": [
+        "Dummie de mummie",
+        "Thorgal",
+        "Kapitein Haddock",
+        "Bakelandt"
+      ],
+      "correct": "Bakelandt"
+    },
+    {
+      "id": 167,
+      "character": "Kees",
+      "book": "Kees de jongen",
+      "author": "Theo Thijssen",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een jongen.",
+        "Ik woon in Amsterdam.",
+        "Ik droom veel."
+      ],
+      "answers": [
+        "Hielke",
+        "Joe Dalton",
+        "Billie",
+        "Kees"
+      ],
+      "correct": "Kees"
+    },
+    {
+      "id": 168,
+      "character": "Ciske de Rat",
+      "book": "Ciske de Rat",
+      "author": "Piet Bakker",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een jongen.",
+        "Ik woon in Amsterdam.",
+        "Iedereen noemt mij Rat."
+      ],
+      "answers": [
+        "Urbanus",
+        "Paulus de boskabouter",
+        "Superjuffie",
+        "Ciske de Rat"
+      ],
+      "correct": "Ciske de Rat"
+    },
+    {
+      "id": 169,
+      "character": "Joop ter Heul",
+      "book": "Joop ter Heul",
+      "author": "Cissy van Marxveldt",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een meisje.",
+        "Ik schrijf in een dagboek.",
+        "Ik zit op school."
+      ],
+      "answers": [
+        "Tante Sidonia",
+        "Ciske de Rat",
+        "Joop ter Heul",
+        "Kuifje"
+      ],
+      "correct": "Joop ter Heul"
+    },
+    {
+      "id": 170,
+      "character": "Pieter Bas",
+      "book": "De avonturen van Pieter Bas",
+      "author": "Godfried Bomans",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een jongen.",
+        "Ik beleef rare avonturen.",
+        "Ik reis veel."
+      ],
+      "answers": [
+        "Kapitein Haddock",
+        "Pieter Bas",
+        "Meester Kees",
+        "Rikki"
+      ],
+      "correct": "Pieter Bas"
+    },
+    {
+      "id": 171,
+      "character": "Erik",
+      "book": "Erik of het klein insectenboek",
+      "author": "Godfried Bomans",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een jongen.",
+        "Ik word heel klein.",
+        "Ik ontmoet insecten."
+      ],
+      "answers": [
+        "Erik",
+        "Dikkie Dik",
+        "Olivier B. Bommel",
+        "Paulus de boskabouter"
+      ],
+      "correct": "Erik"
+    }
+  ],
+  "14-16": [
+    {
+      "id": 172,
+      "character": "Dolf Wega",
+      "book": "Kruistocht in spijkerbroek",
+      "author": "Thea Beckman",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Een tijdmachine stuurt mij per ongeluk naar het jaar 1212.",
+        "Ik help de kinderen op de kinderkruistocht.",
+        "Ik ben de jongen in spijkerbroek bij Thea Beckman."
+      ],
+      "answers": [
+        "Heer Halewijn",
+        "Vermeulen",
+        "Dolf Wega",
+        "Walewein"
+      ],
+      "correct": "Dolf Wega"
+    },
+    {
+      "id": 173,
+      "character": "Michiel van Beusekom",
+      "book": "Oorlogswinter",
+      "author": "Jan Terlouw",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Mijn verhaal speelt in de laatste winter van de Tweede Wereldoorlog.",
+        "Ik verstop een Engelse piloot in het bos.",
+        "Ik ben de jongen uit Oorlogswinter."
+      ],
+      "answers": [
+        "Heer Halewijn",
+        "Mariken van Nieumeghen",
+        "Michiel van Beusekom",
+        "Hildebrand"
+      ],
+      "correct": "Michiel van Beusekom"
+    },
+    {
+      "id": 174,
+      "character": "Tiuri",
+      "book": "De brief voor de koning",
+      "author": "Tonke Dragt",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik verlaat de kapel tijdens de nacht voor mijn ridderslag.",
+        "Ik reis met een geheime brief naar het koninkrijk Unauwen.",
+        "Ik ben de schildknaap uit De brief voor de koning."
+      ],
+      "answers": [
+        "Mariken van Nieumeghen",
+        "Gijsbrecht van Aemstel",
+        "Jan Breydel",
+        "Tiuri"
+      ],
+      "correct": "Tiuri"
+    },
+    {
+      "id": 175,
+      "character": "Thomas Klopper",
+      "book": "Het boek van alle dingen",
+      "author": "Guus Kuijer",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik zie tropische vissen in de grachten van Amsterdam.",
+        "Ik schrijf alles op in een boek over alle dingen.",
+        "Ik ben Thomas uit Het boek van alle dingen."
+      ],
+      "answers": [
+        "Cosy",
+        "Kees",
+        "Joachim van Babylon",
+        "Thomas Klopper"
+      ],
+      "correct": "Thomas Klopper"
+    },
+    {
+      "id": 176,
+      "character": "Kinky",
+      "book": "Kinky en Cosy",
+      "author": "Nix",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Wij maken onze ouders gek met onze grappen.",
+        "Mijn tweelingzus heet Cosy.",
+        "Mijn naam staat vóór die van Cosy."
+      ],
+      "answers": [
+        "Bessy",
+        "Kinky",
+        "Lamme Goedzak",
+        "Hildebrand"
+      ],
+      "correct": "Kinky"
+    },
+    {
+      "id": 177,
+      "character": "Cosy",
+      "book": "Kinky en Cosy",
+      "author": "Nix",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Wij zijn een stout Vlaams tweelingduo.",
+        "Mijn tweelingzus heet Kinky.",
+        "Mijn naam staat na die van Kinky."
+      ],
+      "answers": [
+        "Kinky",
+        "Cosy",
+        "Louis Seynaeve",
+        "Tijl Uilenspiegel"
+      ],
+      "correct": "Cosy"
+    },
+    {
+      "id": 178,
+      "character": "Bessy",
+      "book": "Bessy",
+      "author": "Willy Vandersteen",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik help mijn baasje Andy in het Westen.",
+        "Ik ben een slimme en trouwe collie.",
+        "Mijn naam is de titel van een strip van Vandersteen."
+      ],
+      "answers": [
+        "Max Delius",
+        "Bessy",
+        "Koning Nobel",
+        "Dolf Wega"
+      ],
+      "correct": "Bessy"
+    },
+    {
+      "id": 179,
+      "character": "De Rode Ridder",
+      "book": "De Rode Ridder",
+      "author": "Willy Vandersteen",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik vecht in de middeleeuwen tegen het kwaad.",
+        "Ik heet Johan en ben een dappere ridder.",
+        "Mijn kleur zit in mijn naam."
+      ],
+      "answers": [
+        "Mariken van Nieumeghen",
+        "Jerolimo",
+        "Frans Laarmans",
+        "De Rode Ridder"
+      ],
+      "correct": "De Rode Ridder"
+    },
+    {
+      "id": 180,
+      "character": "Thorgal",
+      "book": "Thorgal",
+      "author": "Jean Van Hamme en Grzegorz Rosiński",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik werd als baby gevonden door vikings.",
+        "Mijn zoon Jolan heeft bijzondere krachten.",
+        "Ik ben de held uit de strip met mijn naam."
+      ],
+      "answers": [
+        "Govert Miereveld",
+        "Dolf Wega",
+        "Moenen",
+        "Thorgal"
+      ],
+      "correct": "Thorgal"
+    },
+    {
+      "id": 181,
+      "character": "Aaricia",
+      "book": "Thorgal",
+      "author": "Jean Van Hamme en Grzegorz Rosiński",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Mijn vader is het hoofd van een vikingdorp.",
+        "Ik ben getrouwd met een man die van de sterren komt.",
+        "Ik ben de vrouw van Thorgal."
+      ],
+      "answers": [
+        "Paul Lohman",
+        "Hildebrand",
+        "Oeroeg",
+        "Aaricia"
+      ],
+      "correct": "Aaricia"
+    },
+    {
+      "id": 182,
+      "character": "Jolan",
+      "book": "Thorgal",
+      "author": "Jean Van Hamme en Grzegorz Rosiński",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik krijg later mijn eigen stripreeks.",
+        "Mijn moeder heet Aaricia.",
+        "Ik ben de zoon van Thorgal."
+      ],
+      "answers": [
+        "Tiuri",
+        "Jolan",
+        "Thomas Klopper",
+        "Woutertje Pieterse"
+      ],
+      "correct": "Jolan"
+    },
+    {
+      "id": 183,
+      "character": "XIII",
+      "book": "XIII",
+      "author": "Jean Van Hamme en William Vance",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik spoel aan op een strand zonder geheugen.",
+        "Ik heb het Romeinse getal XIII op mijn sleutelbeen.",
+        "Mijn naam is dertien in Romeinse cijfers."
+      ],
+      "answers": [
+        "Pieter de Coninck",
+        "Frans Laarmans",
+        "Aaricia",
+        "XIII"
+      ],
+      "correct": "XIII"
+    },
+    {
+      "id": 184,
+      "character": "Francis Blake",
+      "book": "Blake en Mortimer",
+      "author": "Edgar P. Jacobs",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben kapitein bij de Britse inlichtingendienst.",
+        "Ik heb een snor en blijf altijd kalm.",
+        "Mijn naam staat vóór die van Mortimer."
+      ],
+      "answers": [
+        "Olrik",
+        "Wortel",
+        "Bruun",
+        "Francis Blake"
+      ],
+      "correct": "Francis Blake"
+    },
+    {
+      "id": 185,
+      "character": "Philip Mortimer",
+      "book": "Blake en Mortimer",
+      "author": "Edgar P. Jacobs",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een wetenschapper met een rode baard.",
+        "Ik bouwde de Gulden Pijl, een supervliegtuig.",
+        "Mijn naam staat na die van Blake."
+      ],
+      "answers": [
+        "Philip Mortimer",
+        "Tibeert",
+        "Elegast",
+        "Hildebrand"
+      ],
+      "correct": "Philip Mortimer"
+    },
+    {
+      "id": 186,
+      "character": "Olrik",
+      "book": "Blake en Mortimer",
+      "author": "Edgar P. Jacobs",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben kolonel en meesterspion.",
+        "Ik werk voor wie het meeste betaalt.",
+        "Ik ben de grote vijand van Blake en Mortimer."
+      ],
+      "answers": [
+        "XIII",
+        "Govert Miereveld",
+        "Olrik",
+        "Jan Breydel"
+      ],
+      "correct": "Olrik"
+    },
+    {
+      "id": 187,
+      "character": "Bakelandt",
+      "book": "Bakelandt",
+      "author": "Hec Leemans",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben gebaseerd op een echte bendeleider.",
+        "Ik vecht tegen de Franse bezetters.",
+        "Ik ben de Vlaamse rover uit de strip van Hec Leemans."
+      ],
+      "answers": [
+        "Bessy",
+        "Tijl Uilenspiegel",
+        "Max Havelaar",
+        "Bakelandt"
+      ],
+      "correct": "Bakelandt"
+    },
+    {
+      "id": 188,
+      "character": "Kees",
+      "book": "Kees de jongen",
+      "author": "Theo Thijssen",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Mijn verhaal speelt rond 1900.",
+        "Ik ben verliefd op Rosa Overbeek.",
+        "Ik ben Kees Bakels."
+      ],
+      "answers": [
+        "De Rode Ridder",
+        "Kees",
+        "Frans Laarmans",
+        "Bruun"
+      ],
+      "correct": "Kees"
+    },
+    {
+      "id": 189,
+      "character": "Ciske de Rat",
+      "book": "Ciske de Rat",
+      "author": "Piet Bakker",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Meester Bruis gelooft als enige in mij.",
+        "Ik heb een moeilijke thuis.",
+        "Mijn bijnaam is De Rat."
+      ],
+      "answers": [
+        "Houtekiet",
+        "Thomas Klopper",
+        "Ciske de Rat",
+        "Max Havelaar"
+      ],
+      "correct": "Ciske de Rat"
+    },
+    {
+      "id": 190,
+      "character": "Joop ter Heul",
+      "book": "Joop ter Heul",
+      "author": "Cissy van Marxveldt",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Mijn boeken zijn bijna honderd jaar oud.",
+        "Ik heb een vriendinnenclub.",
+        "Mijn naam klinkt als een jongensnaam."
+      ],
+      "answers": [
+        "Joop ter Heul",
+        "Commissaris Vincke",
+        "Mariken van Nieumeghen",
+        "XIII"
+      ],
+      "correct": "Joop ter Heul"
+    },
+    {
+      "id": 191,
+      "character": "Pieter Bas",
+      "book": "De avonturen van Pieter Bas",
+      "author": "Godfried Bomans",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Mijn verhalen zitten vol gekke humor.",
+        "Een rijke oom stuurt mij op reis.",
+        "Ik ben een held van Godfried Bomans."
+      ],
+      "answers": [
+        "De Rode Ridder",
+        "Bakelandt",
+        "Reinaert",
+        "Pieter Bas"
+      ],
+      "correct": "Pieter Bas"
+    },
+    {
+      "id": 192,
+      "character": "Erik",
+      "book": "Erik of het klein insectenboek",
+      "author": "Godfried Bomans",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik val in een schilderij in de woonkamer.",
+        "Ik leer de wereld van de insecten kennen.",
+        "Mijn naam staat in de titel van Bomans."
+      ],
+      "answers": [
+        "Ciske de Rat",
+        "Erik",
+        "Wortel",
+        "Elegast"
+      ],
+      "correct": "Erik"
+    },
+    {
+      "id": 193,
+      "character": "Reinaert",
+      "book": "Van den vos Reynaerde",
+      "author": "Willem die Madocke maecte",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een vos.",
+        "Ik bedrieg iedereen.",
+        "Ik moet naar het hof van de koning."
+      ],
+      "answers": [
+        "Batavus Droogstoppel",
+        "XIII",
+        "Lamme Goedzak",
+        "Reinaert"
+      ],
+      "correct": "Reinaert"
+    },
+    {
+      "id": 194,
+      "character": "Koning Nobel",
+      "book": "Van den vos Reynaerde",
+      "author": "Willem die Madocke maecte",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een leeuw.",
+        "Ik ben de koning.",
+        "Iedereen klaagt bij mij over een vos."
+      ],
+      "answers": [
+        "De Witte",
+        "Koning Nobel",
+        "Bakelandt",
+        "Commissaris Maigret"
+      ],
+      "correct": "Koning Nobel"
+    },
+    {
+      "id": 195,
+      "character": "Bruun",
+      "book": "Van den vos Reynaerde",
+      "author": "Willem die Madocke maecte",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een beer.",
+        "Ik hou van honing.",
+        "Ik zit vast in een boom."
+      ],
+      "answers": [
+        "Hildebrand",
+        "Dolf Wega",
+        "Erik",
+        "Bruun"
+      ],
+      "correct": "Bruun"
+    },
+    {
+      "id": 196,
+      "character": "Tibeert",
+      "book": "Van den vos Reynaerde",
+      "author": "Willem die Madocke maecte",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een kat.",
+        "Ik hou van muizen.",
+        "Ik zit vast in een strik."
+      ],
+      "answers": [
+        "Tibeert",
+        "Commissaris Maigret",
+        "XIII",
+        "Max Havelaar"
+      ],
+      "correct": "Tibeert"
+    },
+    {
+      "id": 197,
+      "character": "Isengrim",
+      "book": "Van den vos Reynaerde",
+      "author": "Willem die Madocke maecte",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een wolf.",
+        "Ik klaag over de vos.",
+        "Ik ben vaak het slachtoffer."
+      ],
+      "answers": [
+        "Oeroeg",
+        "Cuwaert",
+        "Isengrim",
+        "Erik"
+      ],
+      "correct": "Isengrim"
+    },
+    {
+      "id": 198,
+      "character": "Cuwaert",
+      "book": "Van den vos Reynaerde",
+      "author": "Willem die Madocke maecte",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een haas.",
+        "Ik ben bang.",
+        "De vos is mijn vijand."
+      ],
+      "answers": [
+        "Joachim Stiller",
+        "Reinaert",
+        "Boorman",
+        "Cuwaert"
+      ],
+      "correct": "Cuwaert"
+    },
+    {
+      "id": 199,
+      "character": "Elegast",
+      "book": "Karel ende Elegast",
+      "author": "Anoniem",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een ridder.",
+        "Ik leef in het bos.",
+        "Ik steel van rijke mensen."
+      ],
+      "answers": [
+        "Elegast",
+        "Oeroeg",
+        "Isengrim",
+        "Jan Breydel"
+      ],
+      "correct": "Elegast"
+    },
+    {
+      "id": 200,
+      "character": "Mariken van Nieumeghen",
+      "book": "Mariken van Nieumeghen",
+      "author": "Anoniem",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een jonge vrouw.",
+        "Ik woon zeven jaar bij de duivel.",
+        "Ik kom uit Nijmegen."
+      ],
+      "answers": [
+        "Koning Nobel",
+        "Moenen",
+        "Batavus Droogstoppel",
+        "Mariken van Nieumeghen"
+      ],
+      "correct": "Mariken van Nieumeghen"
+    },
+    {
+      "id": 201,
+      "character": "Moenen",
+      "book": "Mariken van Nieumeghen",
+      "author": "Anoniem",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben de duivel.",
+        "Ik heb maar één oog.",
+        "Ik neem een meisje mee."
+      ],
+      "answers": [
+        "Victor-Denijs de Rijckel",
+        "Ciske de Rat",
+        "Gijsbrecht van Aemstel",
+        "Moenen"
+      ],
+      "correct": "Moenen"
+    },
+    {
+      "id": 202,
+      "character": "Elckerlyc",
+      "book": "Elckerlyc",
+      "author": "Anoniem",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik moet sterven.",
+        "Bijna niemand gaat met mij mee.",
+        "Mijn naam betekent iedereen."
+      ],
+      "answers": [
+        "Elckerlyc",
+        "De Rode Ridder",
+        "Heer Halewijn",
+        "Philip Mortimer"
+      ],
+      "correct": "Elckerlyc"
+    },
+    {
+      "id": 203,
+      "character": "Tijl Uilenspiegel",
+      "book": "De legende van Uilenspiegel",
+      "author": "Charles De Coster",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik haal grappen uit.",
+        "Ik vecht tegen de Spanjaarden.",
+        "Mijn naam heeft een uil en een spiegel."
+      ],
+      "answers": [
+        "Vermeulen",
+        "Heer Halewijn",
+        "Tijl Uilenspiegel",
+        "Urbain Martien"
+      ],
+      "correct": "Tijl Uilenspiegel"
+    },
+    {
+      "id": 204,
+      "character": "Lamme Goedzak",
+      "book": "De legende van Uilenspiegel",
+      "author": "Charles De Coster",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben dik.",
+        "Ik eet heel graag.",
+        "Mijn vriend is Tijl."
+      ],
+      "answers": [
+        "Joachim van Babylon",
+        "Gijsbrecht van Aemstel",
+        "Lamme Goedzak",
+        "Commissaris Vincke"
+      ],
+      "correct": "Lamme Goedzak"
+    },
+    {
+      "id": 205,
+      "character": "Jan Breydel",
+      "book": "De Leeuw van Vlaanderen",
+      "author": "Hendrik Conscience",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een slager.",
+        "Ik woon in Brugge.",
+        "Ik vecht tegen de Fransen."
+      ],
+      "answers": [
+        "Jan Breydel",
+        "Olrik",
+        "XIII",
+        "Nele"
+      ],
+      "correct": "Jan Breydel"
+    },
+    {
+      "id": 206,
+      "character": "Pallieter",
+      "book": "Pallieter",
+      "author": "Felix Timmermans",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik geniet van het leven.",
+        "Ik woon bij de Nete.",
+        "Ik hou van de natuur."
+      ],
+      "answers": [
+        "Thorgal",
+        "De Rode Ridder",
+        "Barbele",
+        "Pallieter"
+      ],
+      "correct": "Pallieter"
+    },
+    {
+      "id": 207,
+      "character": "Wortel",
+      "book": "Boerenpsalm",
+      "author": "Felix Timmermans",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een boer.",
+        "Ik vertel mijn leven.",
+        "Ik ben een oude man."
+      ],
+      "answers": [
+        "Pieter de Coninck",
+        "Wortel",
+        "Vermeulen",
+        "Cuwaert"
+      ],
+      "correct": "Wortel"
+    },
+    {
+      "id": 208,
+      "character": "De Witte",
+      "book": "De Witte",
+      "author": "Ernest Claes",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een jongen.",
+        "Ik heb wit haar.",
+        "Ik woon in Zichem."
+      ],
+      "answers": [
+        "Elegast",
+        "De Witte",
+        "Claes",
+        "Reinaert"
+      ],
+      "correct": "De Witte"
+    },
+    {
+      "id": 209,
+      "character": "Louis Seynaeve",
+      "book": "Het verdriet van België",
+      "author": "Hugo Claus",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik groei op in Vlaanderen.",
+        "Het is oorlog.",
+        "Ik wil schrijver worden."
+      ],
+      "answers": [
+        "Commissaris Maigret",
+        "Bakelandt",
+        "Louis Seynaeve",
+        "Batavus Droogstoppel"
+      ],
+      "correct": "Louis Seynaeve"
+    },
+    {
+      "id": 210,
+      "character": "Frans Laarmans",
+      "book": "Kaas",
+      "author": "Willem Elsschot",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik werk op een kantoor.",
+        "Ik wil iets anders.",
+        "Ik verkoop kaas."
+      ],
+      "answers": [
+        "Elegast",
+        "De Witte",
+        "Frans Laarmans",
+        "Aaricia"
+      ],
+      "correct": "Frans Laarmans"
+    },
+    {
+      "id": 211,
+      "character": "Boorman",
+      "book": "Lijmen",
+      "author": "Willem Elsschot",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben zakenman.",
+        "Ik praat mensen iets aan.",
+        "Ik verkoop advertenties."
+      ],
+      "answers": [
+        "Boorman",
+        "Eva",
+        "Frans Laarmans",
+        "Joachim van Babylon"
+      ],
+      "correct": "Boorman"
+    },
+    {
+      "id": 212,
+      "character": "Max Havelaar",
+      "book": "Max Havelaar",
+      "author": "Multatuli",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik werk in de koloniën.",
+        "Ik kom op voor de Javanen.",
+        "Mijn naam is de titel van mijn boek."
+      ],
+      "answers": [
+        "Pieter Van In",
+        "Houtekiet",
+        "Max Havelaar",
+        "Heer Halewijn"
+      ],
+      "correct": "Max Havelaar"
+    },
+    {
+      "id": 213,
+      "character": "Batavus Droogstoppel",
+      "book": "Max Havelaar",
+      "author": "Multatuli",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik verkoop koffie.",
+        "Ik woon in Amsterdam.",
+        "Ik ben saai."
+      ],
+      "answers": [
+        "De Witte",
+        "Reinaert",
+        "Batavus Droogstoppel",
+        "Moenen"
+      ],
+      "correct": "Batavus Droogstoppel"
+    },
+    {
+      "id": 214,
+      "character": "Saïdjah",
+      "book": "Max Havelaar",
+      "author": "Multatuli",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een jongen.",
+        "Ik woon op Java.",
+        "Ik hou van Adinda."
+      ],
+      "answers": [
+        "Saïdjah",
+        "Tiuri",
+        "Isengrim",
+        "Pallieter"
+      ],
+      "correct": "Saïdjah"
+    },
+    {
+      "id": 215,
+      "character": "Woutertje Pieterse",
+      "book": "Woutertje Pieterse",
+      "author": "Multatuli",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een jongen.",
+        "Ik droom veel.",
+        "Ik woon in Amsterdam."
+      ],
+      "answers": [
+        "Anton Steenwijk",
+        "Wortel",
+        "Woutertje Pieterse",
+        "Eva"
+      ],
+      "correct": "Woutertje Pieterse"
+    },
+    {
+      "id": 216,
+      "character": "Frits van Egters",
+      "book": "De avonden",
+      "author": "Gerard Reve",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben jong.",
+        "Ik verveel me.",
+        "Ik woon in Amsterdam."
+      ],
+      "answers": [
+        "Commissaris Vincke",
+        "Jan Breydel",
+        "Frits van Egters",
+        "Adinda"
+      ],
+      "correct": "Frits van Egters"
+    },
+    {
+      "id": 217,
+      "character": "Urbain Martien",
+      "book": "Oorlog en terpentijn",
+      "author": "Stefan Hertmans",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben soldaat.",
+        "Ik schilder.",
+        "Ik vecht in de Eerste Wereldoorlog."
+      ],
+      "answers": [
+        "Michiel van Beusekom",
+        "Anton Steenwijk",
+        "Pieter Bas",
+        "Urbain Martien"
+      ],
+      "correct": "Urbain Martien"
+    },
+    {
+      "id": 218,
+      "character": "Eva",
+      "book": "Het smelt",
+      "author": "Lize Spit",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een jonge vrouw.",
+        "Ik keer terug naar mijn dorp.",
+        "Ik neem een blok ijs mee."
+      ],
+      "answers": [
+        "Joachim Stiller",
+        "Houtekiet",
+        "Eva",
+        "Elegast"
+      ],
+      "correct": "Eva"
+    },
+    {
+      "id": 219,
+      "character": "Gunther Strobbe",
+      "book": "De helaasheid der dingen",
+      "author": "Dimitri Verhulst",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik groei op in een dorp.",
+        "Mijn familie drinkt veel.",
+        "Ik word schrijver."
+      ],
+      "answers": [
+        "Moenen",
+        "Philip Mortimer",
+        "Claes",
+        "Gunther Strobbe"
+      ],
+      "correct": "Gunther Strobbe"
+    },
+    {
+      "id": 220,
+      "character": "Pieter Van In",
+      "book": "Aspe",
+      "author": "Pieter Aspe",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben speurder.",
+        "Ik werk in Brugge.",
+        "Ik drink graag Duvel."
+      ],
+      "answers": [
+        "Jan Braet",
+        "Pieter Van In",
+        "Tyltyl",
+        "Philip Mortimer"
+      ],
+      "correct": "Pieter Van In"
+    },
+    {
+      "id": 221,
+      "character": "Commissaris Vincke",
+      "book": "De zaak Alzheimer",
+      "author": "Jef Geeraerts",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben speurder.",
+        "Ik werk in Antwerpen.",
+        "Ik werk samen met Verstuyft."
+      ],
+      "answers": [
+        "Commissaris Vincke",
+        "Tijl Uilenspiegel",
+        "Joachim Stiller",
+        "Pallieter"
+      ],
+      "correct": "Commissaris Vincke"
+    },
+    {
+      "id": 222,
+      "character": "Anton Steenwijk",
+      "book": "De aanslag",
+      "author": "Harry Mulisch",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een jongen.",
+        "Het is oorlog.",
+        "Mijn familie wordt gedood."
+      ],
+      "answers": [
+        "Paul Lohman",
+        "Anton Steenwijk",
+        "Philip Mortimer",
+        "Elckerlyc"
+      ],
+      "correct": "Anton Steenwijk"
+    },
+    {
+      "id": 223,
+      "character": "Oeroeg",
+      "book": "Oeroeg",
+      "author": "Hella Haasse",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik woon op Java.",
+        "Ik heb een vriend.",
+        "Mijn vriend is Nederlands."
+      ],
+      "answers": [
+        "Walewein",
+        "De Witte",
+        "Oeroeg",
+        "Jerolimo"
+      ],
+      "correct": "Oeroeg"
+    },
+    {
+      "id": 224,
+      "character": "Houtekiet",
+      "book": "Houtekiet",
+      "author": "Gerard Walschap",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik leef in het bos.",
+        "Ik ben wild.",
+        "Ik sticht een dorp."
+      ],
+      "answers": [
+        "Olrik",
+        "Elckerlyc",
+        "Houtekiet",
+        "Woutertje Pieterse"
+      ],
+      "correct": "Houtekiet"
+    },
+    {
+      "id": 225,
+      "character": "Joachim Stiller",
+      "book": "De komst van Joachim Stiller",
+      "author": "Hubert Lampo",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben geheimzinnig.",
+        "Ik schrijf brieven.",
+        "Ik lijk op een redder."
+      ],
+      "answers": [
+        "Joachim Stiller",
+        "XIII",
+        "Tibeert",
+        "Claes"
+      ],
+      "correct": "Joachim Stiller"
+    },
+    {
+      "id": 226,
+      "character": "Govert Miereveld",
+      "book": "De man die zijn haar kort liet knippen",
+      "author": "Johan Daisne",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben leraar.",
+        "Ik ben verliefd.",
+        "Ik ga naar de kapper."
+      ],
+      "answers": [
+        "Govert Miereveld",
+        "Pieter Bas",
+        "Elegast",
+        "Woutertje Pieterse"
+      ],
+      "correct": "Govert Miereveld"
+    },
+    {
+      "id": 227,
+      "character": "Anton Wachter",
+      "book": "Anton Wachter",
+      "author": "Simon Vestdijk",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik groei op.",
+        "Ik ben gevoelig.",
+        "Ik woon in een kleine stad."
+      ],
+      "answers": [
+        "Gijsbrecht van Aemstel",
+        "Anton Wachter",
+        "Cosy",
+        "Joachim Stiller"
+      ],
+      "correct": "Anton Wachter"
+    },
+    {
+      "id": 228,
+      "character": "Jerolimo",
+      "book": "Spaanschen Brabander",
+      "author": "G.A. Bredero",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben arm.",
+        "Ik doe alsof ik rijk ben.",
+        "Ik kom uit Antwerpen."
+      ],
+      "answers": [
+        "Saïdjah",
+        "Tibeert",
+        "Nele",
+        "Jerolimo"
+      ],
+      "correct": "Jerolimo"
+    },
+    {
+      "id": 229,
+      "character": "Gijsbrecht van Aemstel",
+      "book": "Gijsbrecht van Aemstel",
+      "author": "Joost van den Vondel",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een heer.",
+        "Mijn stad wordt aangevallen.",
+        "Mijn stad is Amsterdam."
+      ],
+      "answers": [
+        "Eva",
+        "Gijsbrecht van Aemstel",
+        "Tijl Uilenspiegel",
+        "Gunther Strobbe"
+      ],
+      "correct": "Gijsbrecht van Aemstel"
+    },
+    {
+      "id": 230,
+      "character": "Max Delius",
+      "book": "De ontdekking van de hemel",
+      "author": "Harry Mulisch",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben sterrenkundige.",
+        "Ik heb een beste vriend.",
+        "Mijn vriend heet Onno."
+      ],
+      "answers": [
+        "Erik",
+        "Olga",
+        "Max Delius",
+        "Gijsbrecht van Aemstel"
+      ],
+      "correct": "Max Delius"
+    },
+    {
+      "id": 231,
+      "character": "Olga",
+      "book": "Turks fruit",
+      "author": "Jan Wolkers",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een jonge vrouw.",
+        "Ik heb rood haar.",
+        "Ik ben verliefd op een beeldhouwer."
+      ],
+      "answers": [
+        "Olga",
+        "Bruun",
+        "Isengrim",
+        "Ciske de Rat"
+      ],
+      "correct": "Olga"
+    },
+    {
+      "id": 232,
+      "character": "Paul Lohman",
+      "book": "Het diner",
+      "author": "Herman Koch",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ga uit eten.",
+        "Ik heb een broer.",
+        "Mijn broer is politicus."
+      ],
+      "answers": [
+        "Pieter Bas",
+        "Olga",
+        "Elckerlyc",
+        "Paul Lohman"
+      ],
+      "correct": "Paul Lohman"
+    },
+    {
+      "id": 233,
+      "character": "Commissaris Maigret",
+      "book": "Maigret",
+      "author": "Georges Simenon",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben speurder.",
+        "Ik rook een pijp.",
+        "Ik werk in Parijs."
+      ],
+      "answers": [
+        "Boorman",
+        "De Witte",
+        "Commissaris Maigret",
+        "Heer Halewijn"
+      ],
+      "correct": "Commissaris Maigret"
+    },
+    {
+      "id": 234,
+      "character": "Tyltyl",
+      "book": "De blauwe vogel",
+      "author": "Maurice Maeterlinck",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een jongen.",
+        "Ik zoek een vogel.",
+        "De vogel is blauw."
+      ],
+      "answers": [
+        "Claes",
+        "Max Delius",
+        "Tibeert",
+        "Tyltyl"
+      ],
+      "correct": "Tyltyl"
+    },
+    {
+      "id": 235,
+      "character": "Victor-Denijs de Rijckel",
+      "book": "De verwondering",
+      "author": "Hugo Claus",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben leraar.",
+        "Ik ben in de war.",
+        "Ik zoek een vrouw."
+      ],
+      "answers": [
+        "Olga",
+        "Joachim van Babylon",
+        "Victor-Denijs de Rijckel",
+        "Koning Nobel"
+      ],
+      "correct": "Victor-Denijs de Rijckel"
+    },
+    {
+      "id": 236,
+      "character": "Barbele",
+      "book": "Het gezin van Paemel",
+      "author": "Cyriel Buysse",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik woon op het platteland.",
+        "Mijn familie is arm.",
+        "Wij moeten pacht betalen."
+      ],
+      "answers": [
+        "Heer Halewijn",
+        "Wortel",
+        "Lamme Goedzak",
+        "Barbele"
+      ],
+      "correct": "Barbele"
+    },
+    {
+      "id": 237,
+      "character": "Vermeulen",
+      "book": "De vlaschaard",
+      "author": "Stijn Streuvels",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een boer.",
+        "Ik ben streng.",
+        "Ik heb ruzie met mijn zoon."
+      ],
+      "answers": [
+        "Olrik",
+        "Vermeulen",
+        "De Rode Ridder",
+        "Adinda"
+      ],
+      "correct": "Vermeulen"
+    },
+    {
+      "id": 238,
+      "character": "Joachim van Babylon",
+      "book": "Het boek van Joachim van Babylon",
+      "author": "Marnix Gijsen",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben rijk.",
+        "Ik ben getrouwd.",
+        "Mijn vrouw heet Suzanna."
+      ],
+      "answers": [
+        "Pieter Van In",
+        "Paul Lohman",
+        "Joachim van Babylon",
+        "Mariken van Nieumeghen"
+      ],
+      "correct": "Joachim van Babylon"
+    },
+    {
+      "id": 239,
+      "character": "Beatrijs",
+      "book": "Beatrijs",
+      "author": "Anoniem",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een non.",
+        "Ik loop weg.",
+        "Maria helpt mij."
+      ],
+      "answers": [
+        "Isengrim",
+        "Elegast",
+        "Dolf Wega",
+        "Beatrijs"
+      ],
+      "correct": "Beatrijs"
+    },
+    {
+      "id": 240,
+      "character": "Walewein",
+      "book": "Roman van Walewein",
+      "author": "Penninc en Pieter Vostaert",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een ridder.",
+        "Ik zoek een schaakbord.",
+        "Ik hoor bij koning Arthur."
+      ],
+      "answers": [
+        "Beatrijs",
+        "Joachim van Babylon",
+        "Walewein",
+        "Jan Braet"
+      ],
+      "correct": "Walewein"
+    },
+    {
+      "id": 241,
+      "character": "Heer Halewijn",
+      "book": "Heer Halewijn",
+      "author": "Anoniem",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik zing een lied.",
+        "Ik lok meisjes.",
+        "Ik ben gevaarlijk."
+      ],
+      "answers": [
+        "Victor-Denijs de Rijckel",
+        "Heer Halewijn",
+        "Cosy",
+        "Govert Miereveld"
+      ],
+      "correct": "Heer Halewijn"
+    },
+    {
+      "id": 242,
+      "character": "Jan Braet",
+      "book": "De loteling",
+      "author": "Hendrik Conscience",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een jongen.",
+        "Ik moet soldaat worden.",
+        "Ik hou van Katrien."
+      ],
+      "answers": [
+        "Koning Nobel",
+        "Jan Braet",
+        "Tyltyl",
+        "Philip Mortimer"
+      ],
+      "correct": "Jan Braet"
+    },
+    {
+      "id": 243,
+      "character": "Nele",
+      "book": "De legende van Uilenspiegel",
+      "author": "Charles De Coster",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een meisje.",
+        "Ik hou van Tijl.",
+        "Ik reis met hem mee."
+      ],
+      "answers": [
+        "Houtekiet",
+        "Woutertje Pieterse",
+        "Thorgal",
+        "Nele"
+      ],
+      "correct": "Nele"
+    },
+    {
+      "id": 244,
+      "character": "Hildebrand",
+      "book": "Camera Obscura",
+      "author": "Nicolaas Beets",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben schrijver.",
+        "Ik beschrijf mensen.",
+        "Mijn boek is grappig."
+      ],
+      "answers": [
+        "Hildebrand",
+        "Jolan",
+        "Pieter de Coninck",
+        "Aaricia"
+      ],
+      "correct": "Hildebrand"
+    },
+    {
+      "id": 245,
+      "character": "Pieter de Coninck",
+      "book": "De Leeuw van Vlaanderen",
+      "author": "Hendrik Conscience",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een wever.",
+        "Ik woon in Brugge.",
+        "Ik spreek goed."
+      ],
+      "answers": [
+        "De Rode Ridder",
+        "Pieter de Coninck",
+        "Paul Lohman",
+        "Wortel"
+      ],
+      "correct": "Pieter de Coninck"
+    },
+    {
+      "id": 246,
+      "character": "Claes",
+      "book": "De legende van Uilenspiegel",
+      "author": "Charles De Coster",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een vader.",
+        "Ik ben kolenbrander.",
+        "Mijn zoon heet Tijl."
+      ],
+      "answers": [
+        "Jan Braet",
+        "Gijsbrecht van Aemstel",
+        "Barbele",
+        "Claes"
+      ],
+      "correct": "Claes"
+    },
+    {
+      "id": 247,
+      "character": "Adinda",
+      "book": "Max Havelaar",
+      "author": "Multatuli",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een meisje.",
+        "Ik woon op Java.",
+        "Ik hou van Saïdjah."
+      ],
+      "answers": [
+        "Joop ter Heul",
+        "XIII",
+        "Adinda",
+        "Louis Seynaeve"
+      ],
+      "correct": "Adinda"
+    }
+  ],
+  "17+": [
+    {
+      "id": 248,
+      "character": "Reinaert",
+      "book": "Van den vos Reynaerde",
+      "author": "Willem die Madocke maecte",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben de held van een Vlaamse tekst uit de dertiende eeuw.",
+        "Ik lok een beer in een boomstam en een kat in een strik.",
+        "Ik ben de sluwe vos."
+      ],
+      "answers": [
+        "Wortel",
+        "Barbele",
+        "Bruun",
+        "Reinaert"
+      ],
+      "correct": "Reinaert"
+    },
+    {
+      "id": 249,
+      "character": "Koning Nobel",
+      "book": "Van den vos Reynaerde",
+      "author": "Willem die Madocke maecte",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik roep mijn hof samen op Pinksteren.",
+        "Ik laat mij door de vos bedriegen met een verhaal over een schat.",
+        "Ik ben de leeuwenkoning uit de Reinaert."
+      ],
+      "answers": [
+        "Victor-Denijs de Rijckel",
+        "Frits van Egters",
+        "Koning Nobel",
+        "Paul Lohman"
+      ],
+      "correct": "Koning Nobel"
+    },
+    {
+      "id": 250,
+      "character": "Bruun",
+      "book": "Van den vos Reynaerde",
+      "author": "Willem die Madocke maecte",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "De koning stuurt mij als eerste bode naar de vos.",
+        "Ik verlies mijn oren en een stuk vel in een eikenstam.",
+        "Ik ben de beer uit de Reinaert."
+      ],
+      "answers": [
+        "Cuwaert",
+        "Tijl Uilenspiegel",
+        "Pieter de Coninck",
+        "Bruun"
+      ],
+      "correct": "Bruun"
+    },
+    {
+      "id": 251,
+      "character": "Tibeert",
+      "book": "Van den vos Reynaerde",
+      "author": "Willem die Madocke maecte",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben de tweede bode die naar de vos gaat.",
+        "Ik word in het huis van een pastoor in een strik gelokt.",
+        "Ik ben de kater uit de Reinaert."
+      ],
+      "answers": [
+        "Anton Steenwijk",
+        "Tibeert",
+        "Pieter Van In",
+        "Boorman"
+      ],
+      "correct": "Tibeert"
+    },
+    {
+      "id": 252,
+      "character": "Isengrim",
+      "book": "Van den vos Reynaerde",
+      "author": "Willem die Madocke maecte",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben de eerste die bij de koning klaagt.",
+        "Aan het einde verlies ik mijn huid voor de pelgrimstas van de vos.",
+        "Ik ben de wolf uit de Reinaert."
+      ],
+      "answers": [
+        "Max Delius",
+        "Isengrim",
+        "Saïdjah",
+        "Moenen"
+      ],
+      "correct": "Isengrim"
+    },
+    {
+      "id": 253,
+      "character": "Cuwaert",
+      "book": "Van den vos Reynaerde",
+      "author": "Willem die Madocke maecte",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "De vos belooft mij het geloof te leren.",
+        "Mijn kop gaat terug naar de koning in een tas.",
+        "Ik ben de haas uit de Reinaert."
+      ],
+      "answers": [
+        "Beatrijs",
+        "Tijl Uilenspiegel",
+        "Walewein",
+        "Cuwaert"
+      ],
+      "correct": "Cuwaert"
+    },
+    {
+      "id": 254,
+      "character": "Elegast",
+      "book": "Karel ende Elegast",
+      "author": "Anoniem",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Karel de Grote verbande mij.",
+        "Ik ga in het geheim samen met de koning stelen.",
+        "Ik ben de rover-ridder uit een middeleeuws verhaal."
+      ],
+      "answers": [
+        "Adinda",
+        "Elegast",
+        "Jan Breydel",
+        "Paul Lohman"
+      ],
+      "correct": "Elegast"
+    },
+    {
+      "id": 255,
+      "character": "Mariken van Nieumeghen",
+      "book": "Mariken van Nieumeghen",
+      "author": "Anoniem",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Een man met één oog leert mij de zeven vrije kunsten.",
+        "Ik moet mijn naam veranderen in Emmeken.",
+        "Mijn naam en stad zitten in de titel van een middeleeuws toneelstuk."
+      ],
+      "answers": [
+        "Mariken van Nieumeghen",
+        "Cuwaert",
+        "Pallieter",
+        "Hildebrand"
+      ],
+      "correct": "Mariken van Nieumeghen"
+    },
+    {
+      "id": 256,
+      "character": "Moenen",
+      "book": "Mariken van Nieumeghen",
+      "author": "Anoniem",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik beloof een meisje kennis in ruil voor haar ziel.",
+        "Ik neem haar mee naar Antwerpen.",
+        "Ik ben de duivel bij Mariken."
+      ],
+      "answers": [
+        "Tibeert",
+        "Lamme Goedzak",
+        "Anton Wachter",
+        "Moenen"
+      ],
+      "correct": "Moenen"
+    },
+    {
+      "id": 257,
+      "character": "Elckerlyc",
+      "book": "Elckerlyc",
+      "author": "Anoniem",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "De Dood roept mij voor God.",
+        "Alleen Deugd blijft bij mij tot het einde.",
+        "Mijn naam betekent \"iedereen\" in het Middelnederlands."
+      ],
+      "answers": [
+        "Walewein",
+        "Commissaris Maigret",
+        "Elckerlyc",
+        "Jan Braet"
+      ],
+      "correct": "Elckerlyc"
+    },
+    {
+      "id": 258,
+      "character": "Tijl Uilenspiegel",
+      "book": "De legende van Uilenspiegel",
+      "author": "Charles De Coster",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "\"De as klopt op mijn hart,\" zeg ik na de dood van mijn vader.",
+        "Ik reis met mijn dikke vriend Lamme Goedzak door Vlaanderen.",
+        "Ik ben de bekendste grappenmaker uit de Vlaamse literatuur."
+      ],
+      "answers": [
+        "Walewein",
+        "Max Delius",
+        "Tijl Uilenspiegel",
+        "Anton Wachter"
+      ],
+      "correct": "Tijl Uilenspiegel"
+    },
+    {
+      "id": 259,
+      "character": "Lamme Goedzak",
+      "book": "De legende van Uilenspiegel",
+      "author": "Charles De Coster",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik zoek mijn verdwenen vrouw.",
+        "Ik reis mee met Tijl Uilenspiegel.",
+        "Mijn naam zegt al dat ik goedzak ben."
+      ],
+      "answers": [
+        "Anton Steenwijk",
+        "Isengrim",
+        "Elegast",
+        "Lamme Goedzak"
+      ],
+      "correct": "Lamme Goedzak"
+    },
+    {
+      "id": 260,
+      "character": "Jan Breydel",
+      "book": "De Leeuw van Vlaanderen",
+      "author": "Hendrik Conscience",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik vecht mee in de Guldensporenslag van 1302.",
+        "Ik ben de leider van de Brugse beenhouwers.",
+        "Mijn standbeeld staat op de Markt van Brugge."
+      ],
+      "answers": [
+        "Jan Breydel",
+        "Pieter Van In",
+        "Reinaert",
+        "Anton Steenwijk"
+      ],
+      "correct": "Jan Breydel"
+    },
+    {
+      "id": 261,
+      "character": "Pallieter",
+      "book": "Pallieter",
+      "author": "Felix Timmermans",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Mijn boek verscheen in 1916.",
+        "Ik leef bij Lier en geniet van eten, drinken en de seizoenen.",
+        "Mijn naam is de titel van het boek van Timmermans."
+      ],
+      "answers": [
+        "Commissaris Vincke",
+        "Nele",
+        "Urbain Martien",
+        "Pallieter"
+      ],
+      "correct": "Pallieter"
+    },
+    {
+      "id": 262,
+      "character": "Wortel",
+      "book": "Boerenpsalm",
+      "author": "Felix Timmermans",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik vertel over mijn hard boerenleven en mijn geloof.",
+        "Mijn verhaal staat in Boerenpsalm.",
+        "Mijn naam is ook een groente."
+      ],
+      "answers": [
+        "Hildebrand",
+        "Wortel",
+        "Commissaris Vincke",
+        "Max Havelaar"
+      ],
+      "correct": "Wortel"
+    },
+    {
+      "id": 263,
+      "character": "De Witte",
+      "book": "De Witte",
+      "author": "Ernest Claes",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik spijbel en haal kattenkwaad uit in de Kempen.",
+        "Mijn echte naam is Louis Verheyden.",
+        "Mijn bijnaam komt van mijn witte haar."
+      ],
+      "answers": [
+        "Koning Nobel",
+        "De Witte",
+        "Mariken van Nieumeghen",
+        "Max Delius"
+      ],
+      "correct": "De Witte"
+    },
+    {
+      "id": 264,
+      "character": "Louis Seynaeve",
+      "book": "Het verdriet van België",
+      "author": "Hugo Claus",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik zit op een nonnenschool in West-Vlaanderen.",
+        "Mijn familie heult met de bezetter in de Tweede Wereldoorlog.",
+        "Ik ben de jongen uit Het verdriet van België."
+      ],
+      "answers": [
+        "Louis Seynaeve",
+        "Eva",
+        "Moenen",
+        "Gunther Strobbe"
+      ],
+      "correct": "Louis Seynaeve"
+    },
+    {
+      "id": 265,
+      "character": "Frans Laarmans",
+      "book": "Kaas",
+      "author": "Willem Elsschot",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben klerk bij een scheepvaartmaatschappij in Antwerpen.",
+        "Ik zit plots met tienduizend Edammer kazen.",
+        "Ik ben de held van Kaas."
+      ],
+      "answers": [
+        "Olga",
+        "Pieter Van In",
+        "Frans Laarmans",
+        "Tibeert"
+      ],
+      "correct": "Frans Laarmans"
+    },
+    {
+      "id": 266,
+      "character": "Boorman",
+      "book": "Lijmen",
+      "author": "Willem Elsschot",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik leer Laarmans hoe hij mensen kan \"lijmen\".",
+        "Ik verkoop dure artikels in een tijdschrift.",
+        "Ik ben de sluwe zakenman uit Lijmen."
+      ],
+      "answers": [
+        "Boorman",
+        "Elegast",
+        "Vermeulen",
+        "Max Delius"
+      ],
+      "correct": "Boorman"
+    },
+    {
+      "id": 267,
+      "character": "Max Havelaar",
+      "book": "Max Havelaar",
+      "author": "Multatuli",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben assistent-resident van Lebak.",
+        "Ik klaag de uitbuiting van de Javanen aan.",
+        "Ik ben de held van het boek van Multatuli."
+      ],
+      "answers": [
+        "Tijl Uilenspiegel",
+        "Commissaris Vincke",
+        "Hildebrand",
+        "Max Havelaar"
+      ],
+      "correct": "Max Havelaar"
+    },
+    {
+      "id": 268,
+      "character": "Batavus Droogstoppel",
+      "book": "Max Havelaar",
+      "author": "Multatuli",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik woon op de Lauriergracht nummer 37.",
+        "Ik hou niet van verzen en leugens.",
+        "Ik ben de koffiemakelaar uit Max Havelaar."
+      ],
+      "answers": [
+        "Commissaris Maigret",
+        "Jan Breydel",
+        "Jan Braet",
+        "Batavus Droogstoppel"
+      ],
+      "correct": "Batavus Droogstoppel"
+    },
+    {
+      "id": 269,
+      "character": "Saïdjah",
+      "book": "Max Havelaar",
+      "author": "Multatuli",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Mijn buffel wordt afgenomen.",
+        "Mijn verhaal staat binnen het boek Max Havelaar.",
+        "Ik ben verliefd op Adinda."
+      ],
+      "answers": [
+        "Anton Wachter",
+        "Commissaris Vincke",
+        "Saïdjah",
+        "De Witte"
+      ],
+      "correct": "Saïdjah"
+    },
+    {
+      "id": 270,
+      "character": "Woutertje Pieterse",
+      "book": "Woutertje Pieterse",
+      "author": "Multatuli",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik droom van ridders en avonturen.",
+        "Mijn schrijver schreef ook Max Havelaar.",
+        "Mijn naam is de titel van mijn boek."
+      ],
+      "answers": [
+        "Woutertje Pieterse",
+        "Claes",
+        "Tyltyl",
+        "Frans Laarmans"
+      ],
+      "correct": "Woutertje Pieterse"
+    },
+    {
+      "id": 271,
+      "character": "Frits van Egters",
+      "book": "De avonden",
+      "author": "Gerard Reve",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Mijn verhaal speelt in de tien dagen voor oud en nieuw van 1946.",
+        "Ik werk op een kantoor en ben bang voor kaalheid.",
+        "Ik ben de hoofdfiguur van De avonden."
+      ],
+      "answers": [
+        "Frits van Egters",
+        "Urbain Martien",
+        "Pieter Van In",
+        "Jan Breydel"
+      ],
+      "correct": "Frits van Egters"
+    },
+    {
+      "id": 272,
+      "character": "Urbain Martien",
+      "book": "Oorlog en terpentijn",
+      "author": "Stefan Hertmans",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Mijn kleinzoon schreef mijn leven op uit mijn schriften.",
+        "Ik groeide op in Gent en vocht aan de IJzer.",
+        "Ik ben de grootvader uit Oorlog en terpentijn."
+      ],
+      "answers": [
+        "Frits van Egters",
+        "Victor-Denijs de Rijckel",
+        "Urbain Martien",
+        "Adinda"
+      ],
+      "correct": "Urbain Martien"
+    },
+    {
+      "id": 273,
+      "character": "Eva",
+      "book": "Het smelt",
+      "author": "Lize Spit",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Mijn dorp heet Bovenmeer.",
+        "Ik kom terug voor iets wat lang geleden gebeurde.",
+        "Ik ben de hoofdfiguur van Het smelt."
+      ],
+      "answers": [
+        "Koning Nobel",
+        "Gijsbrecht van Aemstel",
+        "Pieter de Coninck",
+        "Eva"
+      ],
+      "correct": "Eva"
+    },
+    {
+      "id": 274,
+      "character": "Gunther Strobbe",
+      "book": "De helaasheid der dingen",
+      "author": "Dimitri Verhulst",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik woon met mijn vader en ooms bij mijn grootmoeder.",
+        "Mijn dorp heet Reetveerdegem.",
+        "Ik ben de jongen uit De helaasheid der dingen."
+      ],
+      "answers": [
+        "Gunther Strobbe",
+        "Olga",
+        "Commissaris Maigret",
+        "Hildebrand"
+      ],
+      "correct": "Gunther Strobbe"
+    },
+    {
+      "id": 275,
+      "character": "Pieter Van In",
+      "book": "Aspe",
+      "author": "Pieter Aspe",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Mijn vrouw Hannelore Martens is onderzoeksrechter.",
+        "Ik los moorden op in Brugge.",
+        "Ik ben de commissaris van Pieter Aspe."
+      ],
+      "answers": [
+        "Elegast",
+        "Tijl Uilenspiegel",
+        "Cuwaert",
+        "Pieter Van In"
+      ],
+      "correct": "Pieter Van In"
+    },
+    {
+      "id": 276,
+      "character": "Commissaris Vincke",
+      "book": "De zaak Alzheimer",
+      "author": "Jef Geeraerts",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik zit een huurmoordenaar met alzheimer op de hielen.",
+        "Mijn partner heet Verstuyft.",
+        "Ik ben de commissaris van Jef Geeraerts."
+      ],
+      "answers": [
+        "Urbain Martien",
+        "Paul Lohman",
+        "Joachim van Babylon",
+        "Commissaris Vincke"
+      ],
+      "correct": "Commissaris Vincke"
+    },
+    {
+      "id": 277,
+      "character": "Anton Steenwijk",
+      "book": "De aanslag",
+      "author": "Harry Mulisch",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Na een aanslag voor ons huis in Haarlem verlies ik mijn gezin.",
+        "Ik word later anesthesist.",
+        "Ik ben de hoofdfiguur van De aanslag."
+      ],
+      "answers": [
+        "Pallieter",
+        "Claes",
+        "Anton Steenwijk",
+        "Boorman"
+      ],
+      "correct": "Anton Steenwijk"
+    },
+    {
+      "id": 278,
+      "character": "Oeroeg",
+      "book": "Oeroeg",
+      "author": "Hella Haasse",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik groei op op een plantage in Nederlands-Indië.",
+        "Later kies ik voor de onafhankelijkheid.",
+        "Mijn naam is de titel van het boek van Hella Haasse."
+      ],
+      "answers": [
+        "Lamme Goedzak",
+        "Oeroeg",
+        "Koning Nobel",
+        "Jan Braet"
+      ],
+      "correct": "Oeroeg"
+    },
+    {
+      "id": 279,
+      "character": "Houtekiet",
+      "book": "Houtekiet",
+      "author": "Gerard Walschap",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik leef als een dier in de natuur.",
+        "Rond mij groeit het dorp Deps.",
+        "Mijn naam is de titel van het boek van Walschap."
+      ],
+      "answers": [
+        "De Witte",
+        "Houtekiet",
+        "Joachim van Babylon",
+        "Heer Halewijn"
+      ],
+      "correct": "Houtekiet"
+    },
+    {
+      "id": 280,
+      "character": "Joachim Stiller",
+      "book": "De komst van Joachim Stiller",
+      "author": "Hubert Lampo",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Een journalist in Antwerpen krijgt rare brieven van mij.",
+        "Mijn verhaal is magisch-realistisch.",
+        "Mijn komst zit in de titel van mijn boek."
+      ],
+      "answers": [
+        "Joachim Stiller",
+        "Boorman",
+        "Elckerlyc",
+        "Olga"
+      ],
+      "correct": "Joachim Stiller"
+    },
+    {
+      "id": 281,
+      "character": "Govert Miereveld",
+      "book": "De man die zijn haar kort liet knippen",
+      "author": "Johan Daisne",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben verliefd op mijn leerling Beps.",
+        "Ik zie een lijkschouwing en raak in de war.",
+        "Mijn kapsel zit in de titel van mijn boek."
+      ],
+      "answers": [
+        "Govert Miereveld",
+        "Wortel",
+        "Claes",
+        "Pieter Van In"
+      ],
+      "correct": "Govert Miereveld"
+    },
+    {
+      "id": 282,
+      "character": "Anton Wachter",
+      "book": "Anton Wachter",
+      "author": "Simon Vestdijk",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben het alter ego van mijn schrijver.",
+        "Mijn jeugd wordt in acht boeken verteld.",
+        "Mijn naam is de reeks van Vestdijk."
+      ],
+      "answers": [
+        "Anton Wachter",
+        "Claes",
+        "Joachim van Babylon",
+        "Wortel"
+      ],
+      "correct": "Anton Wachter"
+    },
+    {
+      "id": 283,
+      "character": "Jerolimo",
+      "book": "Spaanschen Brabander",
+      "author": "G.A. Bredero",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben een opschepper in Amsterdam.",
+        "Mijn knecht heet Robbeknol.",
+        "Ik ben de Spaanschen Brabander."
+      ],
+      "answers": [
+        "Jerolimo",
+        "Wortel",
+        "Adinda",
+        "Moenen"
+      ],
+      "correct": "Jerolimo"
+    },
+    {
+      "id": 284,
+      "character": "Gijsbrecht van Aemstel",
+      "book": "Gijsbrecht van Aemstel",
+      "author": "Joost van den Vondel",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Mijn toneelstuk werd jarenlang op nieuwjaarsdag gespeeld.",
+        "Mijn stad wordt op kerstnacht ingenomen.",
+        "Mijn naam is de titel van een stuk van Vondel."
+      ],
+      "answers": [
+        "De Witte",
+        "Jan Breydel",
+        "Gijsbrecht van Aemstel",
+        "Barbele"
+      ],
+      "correct": "Gijsbrecht van Aemstel"
+    },
+    {
+      "id": 285,
+      "character": "Max Delius",
+      "book": "De ontdekking van de hemel",
+      "author": "Harry Mulisch",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Mijn zoon Quinten krijgt een opdracht van de hemel.",
+        "Ik ben astronoom in Westerbork.",
+        "Ik ben de vriend van Onno Quist."
+      ],
+      "answers": [
+        "Max Delius",
+        "Heer Halewijn",
+        "De Witte",
+        "Eva"
+      ],
+      "correct": "Max Delius"
+    },
+    {
+      "id": 286,
+      "character": "Olga",
+      "book": "Turks fruit",
+      "author": "Jan Wolkers",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik word ernstig ziek.",
+        "Mijn verhaal werd verfilmd met Monique van de Ven.",
+        "Ik ben de vrouw uit Turks fruit."
+      ],
+      "answers": [
+        "Heer Halewijn",
+        "Elegast",
+        "Frits van Egters",
+        "Olga"
+      ],
+      "correct": "Olga"
+    },
+    {
+      "id": 287,
+      "character": "Paul Lohman",
+      "book": "Het diner",
+      "author": "Herman Koch",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "We praten aan tafel over wat onze zonen deden.",
+        "Mijn broer Serge wil premier worden.",
+        "Ik vertel het verhaal van Het diner."
+      ],
+      "answers": [
+        "Oeroeg",
+        "Govert Miereveld",
+        "Paul Lohman",
+        "Tijl Uilenspiegel"
+      ],
+      "correct": "Paul Lohman"
+    },
+    {
+      "id": 288,
+      "character": "Commissaris Maigret",
+      "book": "Maigret",
+      "author": "Georges Simenon",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Mijn schrijver is een Belg uit Luik.",
+        "Ik werk aan de Quai des Orfèvres.",
+        "Ik ben de commissaris van Simenon."
+      ],
+      "answers": [
+        "Gunther Strobbe",
+        "Pallieter",
+        "Commissaris Maigret",
+        "Beatrijs"
+      ],
+      "correct": "Commissaris Maigret"
+    },
+    {
+      "id": 289,
+      "character": "Tyltyl",
+      "book": "De blauwe vogel",
+      "author": "Maurice Maeterlinck",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Mijn schrijver won de Nobelprijs.",
+        "Ik zoek met mijn zus Mytyl naar geluk.",
+        "Ik zoek de blauwe vogel."
+      ],
+      "answers": [
+        "Tyltyl",
+        "Jerolimo",
+        "Victor-Denijs de Rijckel",
+        "Louis Seynaeve"
+      ],
+      "correct": "Tyltyl"
+    },
+    {
+      "id": 290,
+      "character": "Victor-Denijs de Rijckel",
+      "book": "De verwondering",
+      "author": "Hugo Claus",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ontmoet op een carnavalsbal een gemaskerde vrouw.",
+        "Ik kom terecht bij oud-collaborateurs.",
+        "Ik ben de leraar uit De verwondering."
+      ],
+      "answers": [
+        "Jan Breydel",
+        "Isengrim",
+        "Koning Nobel",
+        "Victor-Denijs de Rijckel"
+      ],
+      "correct": "Victor-Denijs de Rijckel"
+    },
+    {
+      "id": 291,
+      "character": "Barbele",
+      "book": "Het gezin van Paemel",
+      "author": "Cyriel Buysse",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Mijn toneelstuk gaat over arme boeren en de baron.",
+        "Ik ben de moeder van het gezin.",
+        "Ik hoor bij het gezin van Paemel."
+      ],
+      "answers": [
+        "Tijl Uilenspiegel",
+        "Paul Lohman",
+        "Barbele",
+        "Jan Breydel"
+      ],
+      "correct": "Barbele"
+    },
+    {
+      "id": 292,
+      "character": "Vermeulen",
+      "book": "De vlaschaard",
+      "author": "Stijn Streuvels",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik wil de baas blijven over het vlas.",
+        "Mijn zoon Louis wil het werk overnemen.",
+        "Ik ben de boer uit De vlaschaard."
+      ],
+      "answers": [
+        "Vermeulen",
+        "Max Havelaar",
+        "Victor-Denijs de Rijckel",
+        "Jan Breydel"
+      ],
+      "correct": "Vermeulen"
+    },
+    {
+      "id": 293,
+      "character": "Joachim van Babylon",
+      "book": "Het boek van Joachim van Babylon",
+      "author": "Marnix Gijsen",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Mijn verhaal is gebaseerd op een verhaal uit de Bijbel.",
+        "Ik vertel over mijn huwelijk met de mooie Suzanna.",
+        "Mijn naam zit in de titel van het boek van Gijsen."
+      ],
+      "answers": [
+        "Joachim van Babylon",
+        "Commissaris Maigret",
+        "Hildebrand",
+        "Pieter Van In"
+      ],
+      "correct": "Joachim van Babylon"
+    },
+    {
+      "id": 294,
+      "character": "Beatrijs",
+      "book": "Beatrijs",
+      "author": "Anoniem",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik verlaat het klooster voor mijn geliefde.",
+        "Maria neemt mijn plaats in tijdens mijn afwezigheid.",
+        "Mijn naam is de titel van een middeleeuws gedicht."
+      ],
+      "answers": [
+        "Gunther Strobbe",
+        "Pieter de Coninck",
+        "Pieter Van In",
+        "Beatrijs"
+      ],
+      "correct": "Beatrijs"
+    },
+    {
+      "id": 295,
+      "character": "Walewein",
+      "book": "Roman van Walewein",
+      "author": "Penninc en Pieter Vostaert",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik achtervolg een vliegend schaakbord.",
+        "Ik ben een ridder van de Ronde Tafel.",
+        "Mijn naam staat in de titel van een middeleeuwse roman."
+      ],
+      "answers": [
+        "Walewein",
+        "Nele",
+        "Olga",
+        "Jan Braet"
+      ],
+      "correct": "Walewein"
+    },
+    {
+      "id": 296,
+      "character": "Heer Halewijn",
+      "book": "Heer Halewijn",
+      "author": "Anoniem",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Wie mijn lied hoort, wil bij mij zijn.",
+        "Een koningsdochter hakt mijn hoofd af.",
+        "Ik ben de gevaarlijke heer uit een oude ballade."
+      ],
+      "answers": [
+        "Gunther Strobbe",
+        "Anton Steenwijk",
+        "Beatrijs",
+        "Heer Halewijn"
+      ],
+      "correct": "Heer Halewijn"
+    },
+    {
+      "id": 297,
+      "character": "Jan Braet",
+      "book": "De loteling",
+      "author": "Hendrik Conscience",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik werd uitgeloot om in het leger te dienen.",
+        "Mijn geliefde Katrien wacht op mij.",
+        "Ik ben de loteling van Conscience."
+      ],
+      "answers": [
+        "Jan Braet",
+        "Boorman",
+        "Govert Miereveld",
+        "Commissaris Vincke"
+      ],
+      "correct": "Jan Braet"
+    },
+    {
+      "id": 298,
+      "character": "Nele",
+      "book": "De legende van Uilenspiegel",
+      "author": "Charles De Coster",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben de geliefde van een grappenmaker.",
+        "Mijn moeder is Katheline.",
+        "Ik ben de geliefde van Tijl Uilenspiegel."
+      ],
+      "answers": [
+        "Lamme Goedzak",
+        "Frans Laarmans",
+        "Nele",
+        "Paul Lohman"
+      ],
+      "correct": "Nele"
+    },
+    {
+      "id": 299,
+      "character": "Hildebrand",
+      "book": "Camera Obscura",
+      "author": "Nicolaas Beets",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik beschrijf het Hollandse leven in de negentiende eeuw.",
+        "Mijn echte naam is Nicolaas Beets.",
+        "Ik schrijf Camera Obscura."
+      ],
+      "answers": [
+        "Hildebrand",
+        "Bruun",
+        "Walewein",
+        "Batavus Droogstoppel"
+      ],
+      "correct": "Hildebrand"
+    },
+    {
+      "id": 300,
+      "character": "Pieter de Coninck",
+      "book": "De Leeuw van Vlaanderen",
+      "author": "Hendrik Conscience",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik ben de deken van de Brugse wevers.",
+        "Samen met Jan Breydel leid ik de Vlamingen in 1302.",
+        "Ik ben de wijze leider uit De Leeuw van Vlaanderen."
+      ],
+      "answers": [
+        "Pieter de Coninck",
+        "Anton Wachter",
+        "Olga",
+        "Tibeert"
+      ],
+      "correct": "Pieter de Coninck"
+    },
+    {
+      "id": 301,
+      "character": "Claes",
+      "book": "De legende van Uilenspiegel",
+      "author": "Charles De Coster",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik word als ketter op de brandstapel gezet.",
+        "Mijn as hangt in een zakje rond de hals van mijn zoon.",
+        "Ik ben de vader van Tijl Uilenspiegel."
+      ],
+      "answers": [
+        "Wortel",
+        "Frans Laarmans",
+        "Commissaris Vincke",
+        "Claes"
+      ],
+      "correct": "Claes"
+    },
+    {
+      "id": 302,
+      "character": "Adinda",
+      "book": "Max Havelaar",
+      "author": "Multatuli",
+      "isbn": null,
+      "silhouette": "",
+      "clues": [
+        "Ik wacht onder een ketapanboom op mijn geliefde.",
+        "Mijn verhaal staat binnen het boek Max Havelaar.",
+        "Ik ben de geliefde van Saïdjah."
+      ],
+      "answers": [
+        "Adinda",
+        "Koning Nobel",
+        "Victor-Denijs de Rijckel",
+        "Pallieter"
+      ],
+      "correct": "Adinda"
+    }
+  ]
+}

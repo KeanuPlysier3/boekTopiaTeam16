@@ -1,5 +1,26 @@
 <script setup>
+import Riddles from "../../../shared/riddles.json";
+
+
+
+
 const emit = defineEmits(["castSpell"]);
+const props = defineProps({
+  riddleId: {
+    type: Number,
+    required: true
+  },
+  player1: {
+    type: Boolean,
+    required: true
+  }
+});
+
+
+// all riddles in one list, so any id can be found regardless of age group
+const allRiddles = Object.values(Riddles).flat();
+const riddle = computed(() => allRiddles.find(riddle => riddle.id === props.riddleId));
+
 
 const castSpell = () => {
   emit("castSpell");
