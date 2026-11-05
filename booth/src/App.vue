@@ -13,8 +13,8 @@ import End from "./components/End.vue";
 
 let socket;
 let player1 = ref(false);
-let riddles = Riddles
-let riddle = ref(null);
+
+let riddleId = ref(null);
 
 const booth = ref(null);
 const gameState = ref(GAME_STATE.WAITING);
@@ -27,6 +27,9 @@ const castSpell = (age) => {
   socket.emit(CAST_SPELL);
 };
 
+const answer = (answer) => {
+  socket.emit(RIDDLE_ANSWER, { riddleId: riddleId.value, answer });
+};
 const setVideoState = () => {
   updateGameState(GAME_STATE.VIDEO);
 };
@@ -50,8 +53,8 @@ socket.on(PLAYER1, (player1Booth) => {
   player1.value = true;
 });
 
-socket.on(SEND_RIDDLE, ({ riddleId }) => {
-  riddle.value = riddles.find(r => r.id === riddleId);
+socket.on(SEND_RIDDLE, (data) => {
+  riddleId.value = data.riddleId; // data.riddleId is the number from the server, riddleId is our ref
 });
 
   socket.on("connect", () => {
@@ -78,7 +81,7 @@ const count = ref(0);
     <Waiting v-if="gameState === GAME_STATE.WAITING" :booth="booth" />
     <Age v-else-if="gameState === GAME_STATE.LOBBY" :player1="player1" @video="setVideoState" @ready="(age) => sendReady(age)" />
     <Video v-else-if="gameState === GAME_STATE.VIDEO" :player1="player1" @game="setGameState" />
-    <Game v-else-if="gameState === GAME_STATE.GAME" :riddles="riddles" :player1="player1" @castSpell="castSpell" />
+    <Game v-else-if="gameState === GAME_STATE.GAME" :riddleId="riddleId" :player1="player1" @castSpell="castSpell" @answer="answer" />
     <End v-else-if="gameState === GAME_STATE.END" />
   </main>
 </template>

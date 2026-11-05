@@ -5,10 +5,8 @@ import https from 'https';
 import express from 'express';
 import { Server } from 'socket.io';
 import { SCREEN_JOIN, BOOTH_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYER1, PLAYER_READY, PLAYERS_READY, CAST_SPELL, RIDDLE_ANSWER, SEND_RIDDLE } from '../shared/events.js';
-import { Scene } from 'three/src/Three.Core.js';
 import Riddles from '../shared/riddles.json' with { type: 'json' };
-
-import { send } from 'process';
+import { DRAGON_MAX_HP, SPELL_DAMAGE } from '../shared/game.js';
 
 
 //GLOBALS
@@ -18,7 +16,7 @@ let players = [];//for game logic
 const MAX_BOOTHS = 4;
 let gameState = 0;
 const clients = {};
-let dragonHP = 10000;
+let dragonHP = DRAGON_MAX_HP;
 
 //CERTIFICATES
 const options = {
@@ -63,10 +61,14 @@ const sendPlayersReady = () => {
 };
 
 const castSpell = (boothNumber) => {
-    if (!players.some(player => player.boothNumber === boothNumber)) return; // only booths in this round
-    if (!boothNumber || gameState !== GAME_STATE.GAME) return;
-    dragonHP -= 100; // reduce dragon HP by 100 for each spell cast
-    io.to(screenId).emit(CAST_SPELL, { boothNumber, dragonHP });
+  if (!players.some(player => player.boothNumber === boothNumber)) return; // only booths in this round
+  if (!boothNumber || gameState !== GAME_STATE.GAME) return;
+  dragonHP = Math.max(0, dragonHP - SPELL_DAMAGE); // never below 0
+  io.to(screenId).emit(CAST_SPELL, { boothNumber, dragonHP });
+  if (dragonHP <= 0) {
+  gameState = GAME_STATE.END;
+  io.emit(UPDATE_GAME_STATE, { gameState });
+}
 }
 
 const sendRiddle = (player) => {
@@ -142,7 +144,7 @@ io.on('connection', socket => {
     gameState = state;
     const connectedBooths = getConnectedBooths();
     io.emit(UPDATE_GAME_STATE, { connectedBooths, gameState });
-    
+
     if (gameState === GAME_STATE.GAME) {
       for (const player of players) {
         sendRiddle(player); // send a riddle to each player
@@ -157,7 +159,7 @@ io.on('connection', socket => {
     const boothNumber = Number(Object.keys(booths).find(key => booths[key] === socket.id));
     if (!boothNumber || gameState !== GAME_STATE.LOBBY) return; //no double presses, and only in the lobby
     if (!players.some(player => player.boothNumber === boothNumber)) {
-     players.push({ boothNumber, age, seen: [], current: null, wrongAnswers: [] });
+      players.push({ boothNumber, age, seen: [], current: null, wrongAnswers: [] });
 
     }
     io.to(booths[players[0].boothNumber]).emit(PLAYER1);
@@ -171,34 +173,32 @@ io.on('connection', socket => {
   //CAST SPELL TESTING ONLY
   socket.on(CAST_SPELL, () => {
     const boothNumber = Number(Object.keys(booths).find(key => booths[key] === socket.id));
-
-    if (!players.some(player => player.boothNumber === boothNumber)) return; // only booths in this round
-    if (!boothNumber || gameState !== GAME_STATE.GAME) return;
-    dragonHP -= 100; // reduce dragon HP by 100 for each spell cast
-    io.to(screenId).emit(CAST_SPELL, { boothNumber, dragonHP });
+    castSpell(boothNumber); // same checks, damage and end of game as a correct answer
   });
 
-});
 
-socket.on(RIDDLE_ANSWER, ({ riddleId, answer }) => {
-  const boothNumber = Number(Object.keys(booths).find(key => booths[key] === socket.id));
-  const player = players.find(player => player.boothNumber === boothNumber);
+  socket.on(RIDDLE_ANSWER, ({ riddleId, answer }) => {
+    const boothNumber = Number(Object.keys(booths).find(key => booths[key] === socket.id));
+    const player = players.find(player => player.boothNumber === boothNumber);
 
-  if (!player || riddleId !== player.current) return;
-  if (gameState !== GAME_STATE.GAME) return; // only accept answers during the game
-    
-  const riddleCategories = Riddles[player.age];
-  const riddle = riddleCategories.find(r => r.id === riddleId);
-  
-  if (!riddle) return; // riddle not found for this age category
+    if (!player || riddleId !== player.current) return;
+    if (gameState !== GAME_STATE.GAME) return; // only accept answers during the game
 
-  if (riddle.correct === answer) {
-    castSpell(boothNumber); // correct answer, cast spell
-  }
+    const riddleCategories = Riddles[player.age];
+    const riddle = riddleCategories.find(r => r.id === riddleId);
 
-  else {
-    player.wrongAnswers.push(riddleId); // store wrong answer for this player
-  }  
+    if (!riddle) return; // riddle not found for this age category
 
-  sendRiddle(player); // send a new riddle to the player
+    if (riddle.correct === answer) {
+      castSpell(boothNumber); // correct answer, cast spell
+    }
+
+    else {
+      player.wrongAnswers.push(riddleId); // store wrong answer for this player
+    }
+
+    sendRiddle(player); // send a new riddle to the player
+  });
+
+
 });
