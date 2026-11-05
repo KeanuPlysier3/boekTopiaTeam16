@@ -1,37 +1,105 @@
-import * as THREE from 'three';
+import * as THREE from 'three/webgpu';
 
-export const init = () => {
+//for glow effect
+import { pass } from 'three/tsl';
+import { bloom } from 'three/addons/tsl/display/BloomNode.js';
+
+import { createGround } from './objects/ground';
+import { resizeRendererToDisplaySize } from './helpers/resizeRenderer';
+import { Colors } from './constants/colors';
+import { createWizard } from './objects/wizard';
+import { Wizard } from './constants/wizard';
+import { createDragon } from './objects/dragon';
+import { Dragon } from './constants/dragon';
+import { createSpell } from './objects/spell';
+import { Spell } from './constants/spell';
+import { Camera } from './constants/camera';
+
+
+const wizards = {};
+
+export const init = async () => {
     const canvas = document.querySelector('#c');
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-    renderer.setPixelRatio(window.devicePixelRatio);
 
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 100);
-    camera.position.z = 4;
-
-    // placeholder for the dragon
-    const cube = new THREE.Mesh(
-        new THREE.BoxGeometry(1, 1, 1),
-        new THREE.MeshStandardMaterial({ color: 0x44aa88 })
-    );
-    scene.add(cube);
-
-    const light = new THREE.DirectionalLight(0xffffff, 3);
-    light.position.set(2, 3, 4);
-    scene.add(light);
-
-    const resize = () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight, false);
-    };
-    window.addEventListener('resize', resize);
-    resize();
-
-    renderer.setAnimationLoop(time => {
-        cube.rotation.y = time / 1000;
-        renderer.render(scene, camera);
+    const renderer = new THREE.WebGPURenderer({
+        canvas,
+        alpha: true,
+        antialias: true
     });
 
+    renderer.shadowMap.enabled = true;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(Colors.background);
+
+    // objects
+    scene.add(createGround());
+
+    // dragon
+    const dragon = createDragon();
+    dragon.position.set(Dragon.position.x, Dragon.position.y, Dragon.position.z);
+    scene.add(dragon);
+
+
+    // wizards and spells
+    Wizard.positions.forEach((position, index) => {
+        const booth = index + 1; // positions are in booth order, left to right
+
+        const wizard = createWizard();
+        wizard.position.set(position.x, position.y, position.z);
+        scene.add(wizard);
+
+        const spell = createSpell(position, dragon.position);
+        scene.add(spell);
+
+        wizards[booth] = { wizard, spell };
+    });
+
+    // camera
+    const camera = new THREE.PerspectiveCamera(Camera.fov, 2, Camera.near, Camera.far); // 2 is the canvas default aspect
+    camera.position.set(Camera.position.x, Camera.position.y, Camera.position.z);
+    camera.lookAt(Camera.lookAt.x, Camera.lookAt.y, Camera.lookAt.z);
+
+    // GLOW: instead of drawing straight to the screen, every frame goes through these steps
+    // 1. pass() draws the scene into a hidden texture instead of the canvas. the texture keeps
+    //    brightness above 1, so the spells (brightness 3) stay brighter than everything else (1)
+
+    // 2. bloom() keeps only the pixels brighter than glowThreshold (the spells), blurs them outward
+
+    //    (glowRadius: how far) and scales the result (glowStrength: how bright): an image of only the glow
+    // 3. .add() lays that glow image on top of the normal scene, pixel by pixel
+
+    // 4. renderPipeline.render() (in render) shows the combined image on the canvas,
+    //    converting the colours back to what the screen can show
+
+    const renderPipeline = new THREE.RenderPipeline(renderer);
+    const scenePass = pass(scene, camera);
+    const sceneColor = scenePass.getTextureNode('output');
+    renderPipeline.outputNode = sceneColor.add(bloom(sceneColor, Spell.glowStrength, Spell.glowRadius, Spell.glowThreshold));
+
+    const render = () => {
+        if (resizeRendererToDisplaySize(renderer)) {
+            const canvas = renderer.domElement;
+            camera.aspect = canvas.clientWidth / canvas.clientHeight;
+            camera.updateProjectionMatrix();
+        }
+
+        // fade every spell back towards invisible, a little each frame
+        Object.values(wizards).forEach(({ spell }) => {
+            spell.material.opacity = THREE.MathUtils.lerp(spell.material.opacity, 0, Spell.fadeSpeed);
+        });
+
+        renderPipeline.render(); // renders the scene with the glow
+    };
+
+    await renderer.init();
+    renderer.setAnimationLoop(render);
+
     return { scene, camera, renderer };
+};
+
+export const castSpell = (boothNumber) => {
+    const entry = wizards[boothNumber];
+    if (!entry) return; // the scene isn't ready yet, or there's no wizard for this booth
+    entry.spell.material.opacity = 1;
 };

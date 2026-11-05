@@ -17,5 +17,7 @@ export const PLAYER1 = 'player:1';
 // Server to screen: which booths have pressed Klaar.
 export const PLAYERS_READY = 'players:ready';
 
+export const CAST_SPELL = 'player:castSpell';
+
 // The steps the booths and the screen move through.
-export const GAME_STATE = { WAITING: 0, LOBBY: 1, GAME: 2, VIDEO: 3 };
+export const GAME_STATE = { WAITING: 0, LOBBY: 1, GAME: 2, VIDEO: 3, END: 4};

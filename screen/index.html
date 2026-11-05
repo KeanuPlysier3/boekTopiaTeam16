@@ -9,7 +9,7 @@
         html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
         #c { display: block; width: 100%; height: 100%; }
 
-        #setup, #lobby, #video {
+        #setup, #lobby, #video, #end {
             position: absolute;
             inset: 0;
             display: flex;
@@ -22,8 +22,9 @@
             font-family: sans-serif;
             text-align: center;
         }
-        #setup[hidden], #lobby[hidden], #video[hidden] { display: none; }
-        #setup h1, #lobby h1, #video h1 { margin: 0; font-size: 40px; }
+        #setup[hidden], #lobby[hidden], #video[hidden], #end[hidden] { display: none; }
+        #setup h1, #lobby h1, #video h1, #end h1 { margin: 0; font-size: 40px; }
+        #end p { margin: 0; font-size: 22px; color: #ccc; }
         #lobby { gap: 48px; }
         #lobby h1 { max-width: 760px; }
 
@@ -75,6 +76,36 @@
             cursor: pointer;
         }
         #start:disabled { background: #444; color: #999; cursor: not-allowed; }
+
+        #hp {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            width: min(640px, 80%);
+            color: #fff;
+            font-family: sans-serif;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        #hp[hidden] { display: none; }
+        #hpBar {
+            flex: 1;
+            height: 24px;
+            border: 3px solid #fff;
+            border-radius: 8px;
+            background: #23262f;
+            overflow: hidden;
+        }
+        #hpFill {
+            width: 100%;
+            height: 100%;
+            background: #e04b4f;
+            transition: width 0.3s;
+        }
     </style>
 </head>
 
@@ -101,6 +132,18 @@
         <h1>Kijk naar de video op jullie schermen</h1>
     </section>
 
+    <div id="hp" hidden>
+        <span>HP</span>
+        <div id="hpBar">
+            <div id="hpFill"></div>
+        </div>
+        <span id="hpText">100</span>
+    </div>
+
+    <div id="end" hidden>
+        <h1>Het spel is afgelopen!</h1>
+        <p>Bedankt voor het spelen.</p>
+    </div>
     <script type="module" src="/js/host.js"></script>
 </body>
 
