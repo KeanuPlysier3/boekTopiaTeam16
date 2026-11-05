@@ -1,9 +1,11 @@
 import { io } from 'socket.io-client';
 import QRCode from 'qrcode';
 import { init as initThree } from './three.js';
-import { SCREEN_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYERS_READY} from '../../shared/events.js';
+import { castSpell } from './three.js'; 
+import { SCREEN_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYERS_READY, CAST_SPELL} from '../../shared/events.js';
 
 const MAX_BOOTHS = 4;
+const DRAGON_MAX_HP = 10000;
 
 let socket;
 let three;
@@ -23,6 +25,12 @@ const initSocket = () => {
     });
 
     socket.on(UPDATE_GAME_STATE, ({ gameState }) => showState(gameState));
+
+
+    socket.on(CAST_SPELL, ({ boothNumber, dragonHP }) => {
+        castSpell(boothNumber);
+        showHp(dragonHP, DRAGON_MAX_HP);
+    });
 
     socket.on(PLAYERS_READY, boothNumbers => {
         document.querySelectorAll('.player').forEach(card => {
@@ -52,9 +60,22 @@ const showState = (state) => {
     document.querySelector('#setup').hidden = state !== GAME_STATE.WAITING;
     document.querySelector('#lobby').hidden = state !== GAME_STATE.LOBBY;
     document.querySelector('#video').hidden = state !== GAME_STATE.VIDEO;
+    document.querySelector('#hp').hidden = state !== GAME_STATE.GAME;
+    document.querySelector('#end').hidden = state !== GAME_STATE.END;
 
     if (state === GAME_STATE.GAME && !three) {
         three = initThree();
+    }
+};
+
+//HP bar
+const showHp = (hp, maxHp = DRAGON_MAX_HP) => {
+    const clamped = Math.max(0, Math.min(hp, maxHp));
+    document.querySelector('#hpFill').style.width = `${(clamped / maxHp) * 100}%`;
+    document.querySelector('#hpText').textContent = clamped;
+
+    if (clamped === 0) {
+        updateGameState(GAME_STATE.END);
     }
 };
 
@@ -79,6 +100,7 @@ const init = () => {
     eventListeners();
     showBoothLink();
     showPlayers();
+    showHp(DRAGON_MAX_HP);
     initSocket();
 }
 

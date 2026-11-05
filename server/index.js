@@ -5,7 +5,8 @@ import https from 'https';
 import express from 'express';
 import { Server } from 'socket.io';
 import { SCREEN_JOIN } from '../shared/events.js';
-import { BOOTH_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYER1, PLAYER_READY, PLAYERS_READY, } from '../shared/events.js';
+import { BOOTH_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYER1, PLAYER_READY, PLAYERS_READY, CAST_SPELL } from '../shared/events.js';
+import { Scene } from 'three/src/Three.Core.js';
 
 
 //GLOBALS
@@ -15,6 +16,7 @@ let players = [];//for game logic
 const MAX_BOOTHS = 4;
 let gameState = 0;
 const clients = {};
+let dragonHP = 10000;
 
 //CERTIFICATES
 const options = {
@@ -94,7 +96,7 @@ io.on('connection', socket => {
     }
     booths[number] = socket.id;
     reply({ number, gameState, player1: players[0]?.boothNumber === number });
-    
+
     console.log(`Booth ${number} joined: ${socket.id}`);
 
     sendBoothsConnected();
@@ -115,6 +117,7 @@ io.on('connection', socket => {
       const boothNumber = Number(Object.keys(booths).find(key => booths[key] === socket.id));
       if (gameState !== GAME_STATE.VIDEO || players[0]?.boothNumber !== boothNumber) return; // only player 1, from the video
     }
+
     gameState = state;
     const connectedBooths = getConnectedBooths();
     io.emit(UPDATE_GAME_STATE, { connectedBooths, gameState });
@@ -135,7 +138,13 @@ io.on('connection', socket => {
     sendPlayersReady();
   });
 
+  socket.on(CAST_SPELL, () => {
+    const boothNumber = Number(Object.keys(booths).find(key => booths[key] === socket.id));
 
-
+    if (!players.some(player => player.boothNumber === boothNumber)) return; // only booths in this round
+    if (!boothNumber || gameState !== GAME_STATE.GAME) return;
+    dragonHP -= 100; // reduce dragon HP by 100 for each spell cast
+    io.to(screenId).emit(CAST_SPELL, { boothNumber, dragonHP });
+  });
 
 });

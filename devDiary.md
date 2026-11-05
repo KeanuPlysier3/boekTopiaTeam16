@@ -80,3 +80,23 @@
 **Why:** After the explanation, player 1 starts the actual game on every booth and on the big screen.
 
 **How:** The same pattern as the video step: `Video.vue` emits `game`, `App.vue` sends `UPDATE_GAME_STATE` with `GAME`, and the server only accepts it from player 1 while in the `VIDEO` step. The screen needed no change, since `showState` already hides every page and starts three.js on `GAME`. `Game.vue` only holds a Spreuk button for now.
+
+## 2026-11-04: three.js file structure
+
+**AI usage:** Claude Code recreated the file structure of our earlier project heatCheck in `screen/js/`: `constants/` (colors, ground, camera), `objects/ground.js` and `helpers/resizeRenderer.js`, and rewrote `screen/js/three.js` to use them.
+
+**Prompt:** "Go to this repo and recreate the file structure for the three project. I want a color object aswell. You can even just copy the small plain ground layer. No other object should be made or should even exist. The constants will use the european metric system so 1 => represents 1m." (repo: https://github.com/KeanuPlysier3/heatCheck)
+
+**Why:** The scene will grow (dragon, wizards, spells), so sizes, colours and objects each get their own place from the start, the same way we worked in heatCheck.
+
+**How:** Every size is in metres (1 unit = 1 m). Colours live in one `Colors` object. The ground is the plain plane from heatCheck's court, and the placeholder cube is gone, so the ground is the only object. The ground lights itself with an emissive colour, so no lights are needed yet. The renderer is the same `WebGPURenderer` from `three/webgpu` that heatCheck uses.
+
+## 2026-11-04: Glowing spell beams
+
+**AI usage:** Claude Code added a bloom effect to `screen/js/three.js` and made the beam in `screen/js/objects/spell.js` extra bright, with the settings in `screen/js/constants/spell.js`.
+
+**Prompts:** "can we make the beams really glow?" and, after a first version with a fake glow tube, "yes switch" (to bloom).
+
+**Why:** A spell has to stand out on the big screen, also from far away at the fair.
+
+**How:** A material can only colour its own pixels, so a real glow needs post-processing: three.js renders the scene to a texture, and `bloom` adds light around its brightest parts. Bloom works on brightness, not on objects, so the beam's colour is multiplied by 3 and the threshold sits at 1. Everything else is self-lit at 1, so only the beams glow. We use `RenderPipeline`, because `PostProcessing` was renamed in our three.js version (r186).

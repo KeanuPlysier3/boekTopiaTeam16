@@ -1,9 +1,16 @@
 <script setup>
+const emit = defineEmits(["castSpell"]);
+
+const castSpell = () => {
+  emit("castSpell");
+};
+
+
 </script>
 
 <template>
   <section class="game-screen">
-    <button class="action">Spreuk</button>
+    <button class="action" @click="castSpell">Spreuk</button>
   </section>
 </template>
 
