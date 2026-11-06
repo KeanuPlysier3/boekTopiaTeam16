@@ -3,9 +3,9 @@ import QRCode from 'qrcode';
 import { init as initThree } from './three.js';
 import { castSpell } from './three.js'; 
 import { SCREEN_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYERS_READY, CAST_SPELL} from '../../shared/events.js';
+import { DRAGON_MAX_HP } from '../../shared/game.js';
 
 const MAX_BOOTHS = 4;
-const DRAGON_MAX_HP = 10000;
 
 let socket;
 let three;
@@ -73,10 +73,6 @@ const showHp = (hp, maxHp = DRAGON_MAX_HP) => {
     const clamped = Math.max(0, Math.min(hp, maxHp));
     document.querySelector('#hpFill').style.width = `${(clamped / maxHp) * 100}%`;
     document.querySelector('#hpText').textContent = clamped;
-
-    if (clamped === 0) {
-        updateGameState(GAME_STATE.END);
-    }
 };
 
 const showPlayers = () => {

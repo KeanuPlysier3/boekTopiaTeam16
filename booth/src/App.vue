@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from "vue";
 import { io } from "socket.io-client";
-import { BOOTH_JOIN, UPDATE_GAME_STATE, GAME_STATE, PLAYER_READY, PLAYER1, CAST_SPELL } from "../../shared/events.js";
+import { BOOTH_JOIN, UPDATE_GAME_STATE, GAME_STATE, PLAYER_READY, PLAYER1, CAST_SPELL, SEND_RIDDLE, RIDDLE_ANSWER } from "../../shared/events.js";
 import Waiting from "./components/waiting.vue";
 import Age from "./components/Age.vue";
 import Video from "./components/Video.vue";
@@ -9,8 +9,19 @@ import Game from "./components/Game.vue";
 import End from "./components/End.vue";
 
 
+// io.to(booths[player.boothNumber]).emit(SEND_RIDDLE, { riddleId: riddle.id });
+
 let socket;
 let player1 = ref(false);
+
+// a refreshed booth picks up its riddle again, until the server sends a new one
+let riddleId = ref(Number(localStorage.getItem("riddleId")) || null);
+
+// the round is over (or never started): forget the riddle, so it can't leak into the next game
+const forgetRiddle = () => {
+  localStorage.removeItem("riddleId");
+  riddleId.value = null;
+};
 
 const booth = ref(null);
 const gameState = ref(GAME_STATE.WAITING);
@@ -23,6 +34,9 @@ const castSpell = (age) => {
   socket.emit(CAST_SPELL);
 };
 
+const answer = (answer) => {
+  socket.emit(RIDDLE_ANSWER, { riddleId: riddleId.value, answer });
+};
 const setVideoState = () => {
   updateGameState(GAME_STATE.VIDEO);
 };
@@ -40,10 +54,16 @@ onMounted(() => {
 
   socket.on(UPDATE_GAME_STATE, (update) => {
     gameState.value = update.gameState;
+    if (update.gameState !== GAME_STATE.GAME) forgetRiddle();
   });
 
 socket.on(PLAYER1, (player1Booth) => {
   player1.value = true;
+});
+
+socket.on(SEND_RIDDLE, (data) => {
+  riddleId.value = data.riddleId; // data.riddleId is the number from the server, riddleId is our ref
+  localStorage.setItem("riddleId", data.riddleId); // the new one replaces the old one
 });
 
   socket.on("connect", () => {
@@ -54,6 +74,7 @@ socket.on(PLAYER1, (player1Booth) => {
       if (!reply.number) return; // all booths taken
       booth.value = reply.number;
       gameState.value = reply.gameState;
+      if (reply.gameState !== GAME_STATE.GAME) forgetRiddle(); // e.g. after a server restart: no old riddle from a past game
       localStorage.setItem("booth", reply.number);
       player1.value = reply.player1;
     });
@@ -70,7 +91,7 @@ const count = ref(0);
     <Waiting v-if="gameState === GAME_STATE.WAITING" :booth="booth" />
     <Age v-else-if="gameState === GAME_STATE.LOBBY" :player1="player1" @video="setVideoState" @ready="(age) => sendReady(age)" />
     <Video v-else-if="gameState === GAME_STATE.VIDEO" :player1="player1" @game="setGameState" />
-    <Game v-else-if="gameState === GAME_STATE.GAME" :player1="player1" @castSpell="castSpell" />
+    <Game v-else-if="gameState === GAME_STATE.GAME" :riddleId="riddleId" :player1="player1" @castSpell="castSpell" @answer="answer" />
     <End v-else-if="gameState === GAME_STATE.END" />
   </main>
 </template>

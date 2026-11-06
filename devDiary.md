@@ -100,3 +100,13 @@
 **Why:** A spell has to stand out on the big screen, also from far away at the fair.
 
 **How:** A material can only colour its own pixels, so a real glow needs post-processing: three.js renders the scene to a texture, and `bloom` adds light around its brightest parts. Bloom works on brightness, not on objects, so the beam's colour is multiplied by 3 and the threshold sits at 1. Everything else is self-lit at 1, so only the beams glow. We use `RenderPipeline`, because `PostProcessing` was renamed in our three.js version (r186).
+
+## 2026-11-05: Riddle file
+
+**AI usage:** Claude Code wrote `shared/riddles.json`: 302 "Wie ben ik?" riddles about characters from Flemish and Dutch-language books and comics.
+
+**Prompt:** "Can you build a very extensive json file for this pls? Im talking about a lot of riddles like 300 or more. These should be about know characters from flemish/ belgian literature. The questions for children should be more about modern characters know for kids and the question/riddles should be constructed shorter and simpler thn for the adults and adults. They all have and empty silhoute right now tho." and "ok for now i want you to build the json and but that number in there aswell. If you can find it keep a place reserved for this idea on each riddle."
+
+**Why:** The riddle logic needs real content, split by age group, before it can be built.
+
+**How:** One file in `shared/`, so the server and the booth use the same riddles and they can't drift apart. Riddles are grouped by the age values the booth sends ("8-10", "11-13", "14-16", "17+"). Each has a unique id, the character, book, author, an empty `silhouette`, three clues from hard to easy, four answers and the correct one. `isbn` is reserved as `null` for every riddle, because ISBNs written from memory could send families to the wrong book. Kids get comic and picture-book characters with short sentences, adults get classic and modern literature. Most characters appear in two neighbouring age groups, with simpler clues for the younger group.
