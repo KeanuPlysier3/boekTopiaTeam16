@@ -14,7 +14,14 @@ import End from "./components/End.vue";
 let socket;
 let player1 = ref(false);
 
-let riddleId = ref(null);
+// a refreshed booth picks up its riddle again, until the server sends a new one
+let riddleId = ref(Number(localStorage.getItem("riddleId")) || null);
+
+// the round is over (or never started): forget the riddle, so it can't leak into the next game
+const forgetRiddle = () => {
+  localStorage.removeItem("riddleId");
+  riddleId.value = null;
+};
 
 const booth = ref(null);
 const gameState = ref(GAME_STATE.WAITING);
@@ -47,6 +54,7 @@ onMounted(() => {
 
   socket.on(UPDATE_GAME_STATE, (update) => {
     gameState.value = update.gameState;
+    if (update.gameState !== GAME_STATE.GAME) forgetRiddle();
   });
 
 socket.on(PLAYER1, (player1Booth) => {
@@ -55,6 +63,7 @@ socket.on(PLAYER1, (player1Booth) => {
 
 socket.on(SEND_RIDDLE, (data) => {
   riddleId.value = data.riddleId; // data.riddleId is the number from the server, riddleId is our ref
+  localStorage.setItem("riddleId", data.riddleId); // the new one replaces the old one
 });
 
   socket.on("connect", () => {
@@ -65,6 +74,7 @@ socket.on(SEND_RIDDLE, (data) => {
       if (!reply.number) return; // all booths taken
       booth.value = reply.number;
       gameState.value = reply.gameState;
+      if (reply.gameState !== GAME_STATE.GAME) forgetRiddle(); // e.g. after a server restart: no old riddle from a past game
       localStorage.setItem("booth", reply.number);
       player1.value = reply.player1;
     });

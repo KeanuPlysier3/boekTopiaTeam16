@@ -1,6 +1,7 @@
 <script setup>
-import { ref, computed, watch } from "vue";
+import { ref, computed, watch, onMounted, onUnmounted } from "vue";
 import Riddles from "../../../shared/riddles.json";
+import { motionDetection, stopSpellDetection } from "../js/motionDetection.js";
 
 const emit = defineEmits(["castSpell", "answer"]);
 
@@ -50,6 +51,14 @@ const castSpell = () => {
 const setAnswer = (answer) => {
   selectedAnswer.value = answer;
 };
+
+//SPELL DETECTION: a cast spell confirms the selected answer, just like the button
+const onSpell = () => {
+  if (selectedAnswer.value) answerRiddle(selectedAnswer.value);
+};
+
+onMounted(() => motionDetection(onSpell));
+onUnmounted(() => stopSpellDetection()); // camera off and loop stopped when the game screen goes away
 
 
 </script>
@@ -103,6 +112,17 @@ const setAnswer = (answer) => {
   <section v-else class="game-screen">
     <h2>Oeps, er ging iets mis.</h2>
   </section>
+
+
+  <section v-show="selectedAnswer" id="overlay">
+    <h2>Zwaai je arm vooruit, en doe de spreuk!</h2>
+    <div class="overlay__stage">
+      <video playsinline muted></video>
+      <canvas id="overlay__canvas"></canvas>
+      <button class="cancel" aria-label="Annuleer" @click="setAnswer(null)">✕</button>
+    </div>
+  </section>
+  
 </template>
 
 <style scoped>
@@ -286,5 +306,68 @@ p {
   background: #444;
   color: #999;
   cursor: not-allowed;
+}
+
+/* OVERLAY: the camera on top of everything once an answer is picked */
+#overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 32px;
+  background: rgba(20, 22, 28, 0.95); /* the game background, almost solid */
+  color: #fff;
+  font-family: sans-serif;
+  text-align: center;
+}
+
+#overlay h2 {
+  margin: 0;
+  font-size: 32px;
+}
+
+/* the video and the canvas lie exactly on top of each other */
+.overlay__stage {
+  position: relative;
+  width: min(100%, 900px);
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+}
+
+.overlay__stage video,
+#overlay__canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1); /* mirrored, so moving your right arm moves the right side, like a mirror */
+}
+
+.cancel {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: #14161c;
+  font-size: 26px;
+  font-weight: bold;
+  line-height: 1;
+  cursor: pointer;
 }
 </style>
