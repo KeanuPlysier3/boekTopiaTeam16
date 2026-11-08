@@ -1,5 +1,6 @@
 // Every socket event name, imported by server, booth and screen.
 
+
 // Booth to server: "I am booth X". Sent on every (re)connect.
 export const BOOTH_JOIN = 'booth:join';
 export const SCREEN_JOIN = 'screen:join';
@@ -26,3 +27,5 @@ export const GAME_STATE = { WAITING: 0, LOBBY: 1, GAME: 2, VIDEO: 3, END: 4};
 export const SEND_RIDDLE = 'riddle:send';
 
 export const RIDDLE_ANSWER = 'riddle:answer'; // Booth to server: the answer to the riddle
+
+export const TIMER_COUNT = 'timer:count'; // Server to screen: the current timer count
