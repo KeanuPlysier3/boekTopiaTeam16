@@ -2,7 +2,7 @@ import { io } from 'socket.io-client';
 import QRCode from 'qrcode';
 import { init as initThree } from './three.js';
 import { castSpell } from './three.js'; 
-import { SCREEN_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYERS_READY, CAST_SPELL} from '../../shared/events.js';
+import { SCREEN_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYERS_READY, CAST_SPELL, TIMER_COUNT} from '../../shared/events.js';
 import { DRAGON_MAX_HP } from '../../shared/game.js';
 
 const MAX_BOOTHS = 4;
@@ -26,6 +26,13 @@ const initSocket = () => {
 
     socket.on(UPDATE_GAME_STATE, ({ gameState }) => showState(gameState));
 
+    socket.on(TIMER_COUNT, ({ timerCount }) => {
+        // seconds left as a clock, e.g. 179 becomes 2:59
+        const minutes = Math.floor(timerCount / 60);
+        const seconds = String(timerCount % 60).padStart(2, '0'); // always two digits: 2:05, not 2:5
+        document.querySelector('#timer').textContent = `${minutes}:${seconds}`;
+    });
+
 
     socket.on(CAST_SPELL, ({ boothNumber, dragonHP }) => {
         castSpell(boothNumber);
@@ -47,7 +54,7 @@ const updateGameState = (state) => {
 //setup logic
 const showBoothLink = () => {
     const url = import.meta.env.DEV
-        ? `http://${window.location.hostname}:5173/booth/`
+        ? `https://${window.location.hostname}:5173/booth/` // the booth runs over HTTPS, Safari only allows the camera then
         : `${new URL('/booth/', window.location)}`;
 
     link.textContent = url;
@@ -61,6 +68,7 @@ const showState = (state) => {
     document.querySelector('#lobby').hidden = state !== GAME_STATE.LOBBY;
     document.querySelector('#video').hidden = state !== GAME_STATE.VIDEO;
     document.querySelector('#hp').hidden = state !== GAME_STATE.GAME;
+    document.querySelector('#timer').hidden = state !== GAME_STATE.GAME;
     document.querySelector('#end').hidden = state !== GAME_STATE.END;
 
     if (state === GAME_STATE.GAME && !three) {

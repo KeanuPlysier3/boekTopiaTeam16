@@ -4,7 +4,7 @@ import fs from 'fs';
 import https from 'https';
 import express from 'express';
 import { Server } from 'socket.io';
-import { SCREEN_JOIN, BOOTH_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYER1, PLAYER_READY, PLAYERS_READY, CAST_SPELL, RIDDLE_ANSWER, SEND_RIDDLE } from '../shared/events.js';
+import { SCREEN_JOIN, BOOTH_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYER1, PLAYER_READY, PLAYERS_READY, CAST_SPELL, RIDDLE_ANSWER, SEND_RIDDLE,TIMER_COUNT } from '../shared/events.js';
 import Riddles from '../shared/riddles.json' with { type: 'json' };
 import { DRAGON_MAX_HP, SPELL_DAMAGE } from '../shared/game.js';
 
@@ -14,6 +14,9 @@ let screenId = null;
 let booths = {};//for setup and connection 
 let players = [];//for game logic
 const MAX_BOOTHS = 4;
+let timer = null;
+let MAX_TIME = 180;
+let timerCount = null;
 let gameState = 0;
 const clients = {};
 let dragonHP = DRAGON_MAX_HP;
@@ -60,15 +63,18 @@ const sendPlayersReady = () => {
   io.to(screenId).emit(PLAYERS_READY, players.map(player => player.boothNumber));
 };
 
+// the server's own way to change the game state: save it and tell every booth and the screen
+const setGameState = (state) => {
+  gameState = state;
+  io.emit(UPDATE_GAME_STATE, { gameState });
+};
+
 const castSpell = (boothNumber) => {
   if (!players.some(player => player.boothNumber === boothNumber)) return; // only booths in this round
   if (!boothNumber || gameState !== GAME_STATE.GAME) return;
   dragonHP = Math.max(0, dragonHP - SPELL_DAMAGE); // never below 0
   io.to(screenId).emit(CAST_SPELL, { boothNumber, dragonHP });
-  if (dragonHP <= 0) {
-  gameState = GAME_STATE.END;
-  io.emit(UPDATE_GAME_STATE, { gameState });
-}
+  if (dragonHP <= 0) setGameState(GAME_STATE.END);
 }
 
 const sendRiddle = (player) => {
@@ -137,13 +143,22 @@ io.on('connection', socket => {
 
 
     if (state === GAME_STATE.GAME) {
+        if (timer) clearInterval(timer);
+        timerCount = MAX_TIME;
+        timer = setInterval(() => {
+          if (timerCount > 0) {
+            timerCount--;
+            io.to(screenId).emit(TIMER_COUNT, { timerCount });
+          } else {
+            clearInterval(timer);
+            setGameState(GAME_STATE.END);
+          }
+        }, 1000);
       const boothNumber = Number(Object.keys(booths).find(key => booths[key] === socket.id));
       if (gameState !== GAME_STATE.VIDEO || players[0]?.boothNumber !== boothNumber) return; // only player 1, from the video
     }
 
-    gameState = state;
-    const connectedBooths = getConnectedBooths();
-    io.emit(UPDATE_GAME_STATE, { connectedBooths, gameState });
+    setGameState(state);
 
     if (gameState === GAME_STATE.GAME) {
       for (const player of players) {
