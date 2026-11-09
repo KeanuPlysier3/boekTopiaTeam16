@@ -18,7 +18,7 @@ import { Camera } from './constants/camera';
 
 const wizards = {};
 
-export const init = async () => {
+export const init = async (playingBooths=[]) => {
     const canvas = document.querySelector('#c');
 
     const renderer = new THREE.WebGPURenderer({
@@ -42,9 +42,9 @@ export const init = async () => {
 
 
     // wizards and spells
-    Wizard.positions.forEach((position, index) => {
-        const booth = index + 1; // positions are in booth order, left to right
-
+    playingBooths.forEach((boothNumber, index) => {
+        const position = Wizard.positions[boothNumber - 1]; // booth numbers start at 1, positions array starts at 0
+        if (!position) return; // more booths than positions, ignore extras
         const wizard = createWizard();
         wizard.position.set(position.x, position.y, position.z);
         scene.add(wizard);
@@ -52,8 +52,22 @@ export const init = async () => {
         const spell = createSpell(position, dragon.position);
         scene.add(spell);
 
-        wizards[booth] = { wizard, spell };
+        wizards[boothNumber] = { wizard, spell };
     });
+
+
+    // Wizard.positions.forEach((position, index) => {
+    //     const booth = index + 1; // positions are in booth order, left to right
+
+    //     const wizard = createWizard();
+    //     wizard.position.set(position.x, position.y, position.z);
+    //     scene.add(wizard);
+
+    //     const spell = createSpell(position, dragon.position);
+    //     scene.add(spell);
+
+    //     wizards[booth] = { wizard, spell };
+    // });
 
     // camera
     const camera = new THREE.PerspectiveCamera(Camera.fov, 2, Camera.near, Camera.far); // 2 is the canvas default aspect
