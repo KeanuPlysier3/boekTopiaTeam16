@@ -29,3 +29,7 @@ export const SEND_RIDDLE = 'riddle:send';
 export const RIDDLE_ANSWER = 'riddle:answer'; // Booth to server: the answer to the riddle
 
 export const TIMER_COUNT = 'timer:count'; // Server to screen: the current timer count
+
+export const ANSWER_FEEDBACK = 'answer:feedback'; // Server to booth: whether the answer was correct or not
+
+export const LEADERBOARD = 'leaderboard'; // Server to screen: the sorted leaderboard of the day

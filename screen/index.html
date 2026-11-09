@@ -25,6 +25,63 @@
         #setup[hidden], #lobby[hidden], #video[hidden], #end[hidden] { display: none; }
         #setup h1, #lobby h1, #video h1, #end h1 { margin: 0; font-size: 40px; }
         #end p { margin: 0; font-size: 22px; color: #ccc; }
+
+        /* LEADERBOARD: one row per group, columns line up like a table */
+        .leaderboard {
+            width: min(900px, 90vw);
+            margin: 12px 0 0;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .leaderboard li {
+            display: grid;
+            grid-template-columns: 64px 1fr 120px 200px 120px; /* # | groep | tijd | boeken gered | spelers */
+            align-items: center;
+            padding: 16px 24px;
+            border-radius: 12px;
+            background: #23262f;
+            font-size: 26px;
+            text-align: left;
+        }
+        .leaderboard .position { font-size: 32px; font-weight: bold; color: #f5d33f; }
+        .leaderboard .group { font-weight: bold; }
+        .leaderboard .percent,
+        .leaderboard .time,
+        .leaderboard .players { text-align: right; color: #ccc; }
+        .leaderboard .percent { color: #fff; font-weight: bold; }
+
+        /* the group that just played */
+        .leaderboard li.latest {
+            background: #3fbf7f;
+            color: #000;
+        }
+        .leaderboard li.latest .position,
+        .leaderboard li.latest .percent,
+        .leaderboard li.latest .time,
+        .leaderboard li.latest .players { color: #000; }
+
+        /* HEADER: column names, smaller and without a card */
+        .leaderboard li.header {
+            padding-top: 0;
+            padding-bottom: 0;
+            background: none;
+            color: #999;
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .leaderboard li.header div:nth-child(n + 3) { text-align: right; } /* line up with the numbers below */
+
+        /* BLANK ROWS: a place nobody has taken yet */
+        .leaderboard li.empty {
+            background: none;
+            border: 2px dashed #3a3e4a;
+            color: #555;
+        }
+        .leaderboard li.empty div { color: #555; }
         #lobby { gap: 48px; }
         #lobby h1 { max-width: 760px; }
 
@@ -163,6 +220,8 @@
     <div id="end" hidden>
         <h1>Het spel is afgelopen!</h1>
         <p>Bedankt voor het spelen.</p>
+        <!-- host.js fills this with <ul class="leaderboard"> -->
+        <div id="leaderboard"></div>
     </div>
     <script type="module" src="/js/host.js"></script>
 </body>

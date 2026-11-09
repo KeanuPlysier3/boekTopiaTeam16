@@ -4,7 +4,7 @@ import fs from 'fs';
 import https from 'https';
 import express from 'express';
 import { Server } from 'socket.io';
-import { SCREEN_JOIN, BOOTH_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYER1, PLAYER_READY, PLAYERS_READY, CAST_SPELL, RIDDLE_ANSWER, SEND_RIDDLE,TIMER_COUNT } from '../shared/events.js';
+import { SCREEN_JOIN, BOOTH_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYER1, PLAYER_READY, PLAYERS_READY, CAST_SPELL, RIDDLE_ANSWER, SEND_RIDDLE, TIMER_COUNT, ANSWER_FEEDBACK, LEADERBOARD } from '../shared/events.js';
 import Riddles from '../shared/riddles.json' with { type: 'json' };
 import { DRAGON_MAX_HP, SPELL_DAMAGE } from '../shared/game.js';
 
@@ -20,6 +20,8 @@ let timerCount = null;
 let gameState = 0;
 const clients = {};
 let dragonHP = DRAGON_MAX_HP;
+
+let leaderboard = [];
 
 //CERTIFICATES
 const options = {
@@ -53,6 +55,10 @@ server.listen(port, () => {
 // a booth keeps its number while offline, so only count live sockets
 const getConnectedBooths = () => Object.values(booths).filter(id => io.sockets.sockets.has(id)).length;
 
+const sendAnswerFeedback = (correct, riddleId, socketId) => {
+  io.to(socketId).emit(ANSWER_FEEDBACK, { correct, riddleId })
+}
+
 const sendBoothsConnected = () => {
   if (!screenId) return;
   io.to(screenId).emit(BOOTHS_CONNECTED, getConnectedBooths());
@@ -78,8 +84,33 @@ const castSpell = (boothNumber) => {
   if (!boothNumber || gameState !== GAME_STATE.GAME) return;
   dragonHP = Math.max(0, dragonHP - SPELL_DAMAGE); // never below 0
   io.to(screenId).emit(CAST_SPELL, { boothNumber, dragonHP });
-  if (dragonHP <= 0) setGameState(GAME_STATE.END);
+  if (dragonHP <= 0) endGame(); // dragon defeated
 }
+
+
+//END GAME
+const endGame = () => {
+  if (gameState !== GAME_STATE.GAME) return; 
+  clearInterval(timer); 
+
+  const groupId = leaderboard.length + 1;
+
+  leaderboard.push({
+    groupId: groupId,
+    percent: Math.round((1 - dragonHP / DRAGON_MAX_HP) * 100),
+    time: MAX_TIME - timerCount, 
+    players: players.length,
+  });
+  leaderboard.sort((a, b) => b.percent - a.percent || a.time - b.time); // highest % first, same %: fastest first
+
+  setGameState(GAME_STATE.END);
+  sendLeaderboard(groupId);
+};
+
+const sendLeaderboard = (groupId = null) => {
+  if (!screenId) return;
+  io.to(screenId).emit(LEADERBOARD, { leaderboard, groupId });
+};
 
 const sendRiddle = (player) => {
   const riddles = Riddles[player.age];
@@ -114,6 +145,7 @@ io.on('connection', socket => {
     socket.emit(UPDATE_GAME_STATE, { gameState, playingBooths: players.map(player => player.boothNumber) });
     sendBoothsConnected();
     sendPlayersReady();
+    sendLeaderboard(); // a refreshed screen still has the list
   });
 
 
@@ -148,19 +180,21 @@ io.on('connection', socket => {
 
 
     if (state === GAME_STATE.GAME) {
-        if (timer) clearInterval(timer);
-        timerCount = MAX_TIME;
-        timer = setInterval(() => {
-          if (timerCount > 0) {
-            timerCount--;
-            io.to(screenId).emit(TIMER_COUNT, { timerCount });
-          } else {
-            clearInterval(timer);
-            setGameState(GAME_STATE.END);
-          }
-        }, 1000);
       const boothNumber = Number(Object.keys(booths).find(key => booths[key] === socket.id));
       if (gameState !== GAME_STATE.VIDEO || players[0]?.boothNumber !== boothNumber) return; // only player 1, from the video
+
+      // only start the timer once the request is allowed
+      if (timer) clearInterval(timer);
+      timerCount = MAX_TIME;
+      timer = setInterval(() => {
+        if (timerCount > 0) {
+          timerCount--;
+          io.to(screenId).emit(TIMER_COUNT, { timerCount });
+        } else {
+          clearInterval(timer);
+          endGame(); // time is up
+        }
+      }, 1000);
     }
 
     setGameState(state);
@@ -177,7 +211,7 @@ io.on('connection', socket => {
   //PLAYER1
   socket.on(PLAYER_READY, ({ age }) => {
     const boothNumber = Number(Object.keys(booths).find(key => booths[key] === socket.id));
-    if (!boothNumber || gameState !== GAME_STATE.LOBBY) return; //no double presses, and only in the lobby
+    if (!boothNumber || gameState !== GAME_STATE.LOBBY) return; 
     if (!players.some(player => player.boothNumber === boothNumber)) {
       players.push({ boothNumber, age, seen: [], current: null, wrongAnswers: [] });
 
@@ -193,7 +227,7 @@ io.on('connection', socket => {
   //CAST SPELL TESTING ONLY
   socket.on(CAST_SPELL, () => {
     const boothNumber = Number(Object.keys(booths).find(key => booths[key] === socket.id));
-    castSpell(boothNumber); // same checks, damage and end of game as a correct answer
+    castSpell(boothNumber); 
   });
 
 
@@ -211,10 +245,12 @@ io.on('connection', socket => {
 
     if (riddle.correct === answer) {
       castSpell(boothNumber); // correct answer, cast spell
+      sendAnswerFeedback(true, riddleId, socket.id)
     }
 
     else {
       player.wrongAnswers.push(riddleId); // store wrong answer for this player
+      sendAnswerFeedback(false, riddleId, socket.id)
     }
 
     sendRiddle(player); // send a new riddle to the player
