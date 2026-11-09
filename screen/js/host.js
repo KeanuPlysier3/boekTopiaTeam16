@@ -24,7 +24,7 @@ const initSocket = () => {
         button.disabled = connected === 0;
     });
 
-    socket.on(UPDATE_GAME_STATE, ({ gameState }) => showState(gameState));
+    socket.on(UPDATE_GAME_STATE, ({ gameState, playingBooths }) => showState(gameState, playingBooths));
 
     socket.on(TIMER_COUNT, ({ timerCount }) => {
         // seconds left as a clock, e.g. 179 becomes 2:59
@@ -63,7 +63,7 @@ const showBoothLink = () => {
 };
 
 //the server owns the state: the screen only shows what it receives
-const showState = (state) => {
+const showState = (state, playingBooths) => {
     document.querySelector('#setup').hidden = state !== GAME_STATE.WAITING;
     document.querySelector('#lobby').hidden = state !== GAME_STATE.LOBBY;
     document.querySelector('#video').hidden = state !== GAME_STATE.VIDEO;
@@ -72,7 +72,7 @@ const showState = (state) => {
     document.querySelector('#end').hidden = state !== GAME_STATE.END;
 
     if (state === GAME_STATE.GAME && !three) {
-        three = initThree();
+        three = initThree(playingBooths);
     }
 };
 

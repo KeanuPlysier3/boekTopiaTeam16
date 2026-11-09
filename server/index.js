@@ -66,8 +66,12 @@ const sendPlayersReady = () => {
 // the server's own way to change the game state: save it and tell every booth and the screen
 const setGameState = (state) => {
   gameState = state;
-  io.emit(UPDATE_GAME_STATE, { gameState });
+  io.emit(UPDATE_GAME_STATE, {
+    gameState,
+    playingBooths: players.map(player => player.boothNumber), // which booths are in this round
+  });
 };
+
 
 const castSpell = (boothNumber) => {
   if (!players.some(player => player.boothNumber === boothNumber)) return; // only booths in this round
@@ -107,7 +111,7 @@ io.on('connection', socket => {
   socket.on(SCREEN_JOIN, () => {
     screenId = socket.id; //server knows the screen's socket id
     console.log(`Screen joined: ${screenId}`);
-    socket.emit(UPDATE_GAME_STATE, { gameState }); // catch up after a refresh
+    socket.emit(UPDATE_GAME_STATE, { gameState, playingBooths: players.map(player => player.boothNumber) });
     sendBoothsConnected();
     sendPlayersReady();
   });
@@ -124,7 +128,8 @@ io.on('connection', socket => {
       while (booths[number]) number++;
     }
     booths[number] = socket.id;
-    reply({ number, gameState, player1: players[0]?.boothNumber === number });
+    reply({ number, gameState, player1: players[0]?.boothNumber === number, playingBooths: players.map(player => player.boothNumber) });
+
 
     console.log(`Booth ${number} joined: ${socket.id}`);
 
