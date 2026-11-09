@@ -1,19 +1,21 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from "vue";
 import { io } from "socket.io-client";
-import { BOOTH_JOIN, UPDATE_GAME_STATE, GAME_STATE, PLAYER_READY, PLAYER1, CAST_SPELL, SEND_RIDDLE, RIDDLE_ANSWER } from "../../shared/events.js";
+import { BOOTH_JOIN, UPDATE_GAME_STATE, GAME_STATE, PLAYER_READY, PLAYER1, CAST_SPELL, SEND_RIDDLE, RIDDLE_ANSWER, ANSWER_FEEDBACK} from "../../shared/events.js";
 import Waiting from "./components/waiting.vue";
 import Age from "./components/Age.vue";
 import Video from "./components/Video.vue";
 import Game from "./components/Game.vue";
 import End from "./components/End.vue";
 import NotPlaying from "./components/NotPlaying.vue";
+import FeedbackPill from "./components/FeedbackToast.vue";
 
 // io.to(booths[player.boothNumber]).emit(SEND_RIDDLE, { riddleId: riddle.id });
 
 let socket;
 let player1 = ref(false);
-
+let feedback = ref(null);
+let feedbackTimeout = null;
 // a refreshed booth picks up its riddle again, until the server sends a new one
 let riddleId = ref(Number(localStorage.getItem("riddleId")) || null);
 
@@ -73,6 +75,14 @@ onMounted(() => {
     localStorage.setItem("riddleId", data.riddleId); // the new one replaces the old one
   });
 
+
+socket.on(ANSWER_FEEDBACK, (data) => {
+  clearTimeout(feedbackTimeout); // stop the old timer, if there is one
+  feedback.value = data;
+  feedbackTimeout = setTimeout(() => feedback.value = null, 3000);
+});
+
+
   socket.on("connect", () => {
     console.log(`Connected booth: ${socket.id}`);
     const saved = Number(localStorage.getItem("booth")) || null; // number from an earlier visit
@@ -110,6 +120,11 @@ const count = ref(0);
     <Game v-else-if="gameState === GAME_STATE.GAME" :riddleId="riddleId" :player1="player1" @castSpell="castSpell"
       @answer="answer" />
     <End v-else-if="gameState === GAME_STATE.END" />
+
+    
+    <Transition name="toast">
+      <FeedbackPill v-if="feedback" :key="feedback.riddleId" :riddleId="feedback.riddleId" :correct="feedback.correct" />
+    </Transition>
   </main>
 </template>
 
@@ -117,6 +132,20 @@ const count = ref(0);
 main {
   font-family: sans-serif;
   text-align: center;
+}
+
+/* TOAST TRANSITION: Vue adds these classes while the pill appears and disappears */
+.toast-enter-active,
+.toast-leave-active {
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+/* start (enter) and end (leave) state: invisible and a bit higher.
+   translateX(-50%) stays, because the pill uses it to stay centred */
+.toast-enter-from,
+.toast-leave-to {
+  opacity: 0;
+  transform: translate(-50%, -20px);
 }
 
 button {

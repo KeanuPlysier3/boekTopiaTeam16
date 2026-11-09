@@ -121,6 +121,10 @@ onUnmounted(() => stopSpellDetection()); // camera off and loop stopped when the
       <canvas id="overlay__canvas"></canvas>
       <button class="cancel" aria-label="Annuleer" @click="setAnswer(null)">✕</button>
     </div>
+    <!-- DEV ONLY: skip the spell and confirm straight away -->
+    <button v-if="isDev" class="action" @click="answerRiddle(selectedAnswer)">
+      Bevestig antwoord
+    </button>
   </section>
   
 </template>

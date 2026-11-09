@@ -1,19 +1,20 @@
 import { io } from 'socket.io-client';
 import QRCode from 'qrcode';
 import { init as initThree } from './three.js';
-import { castSpell } from './three.js'; 
-import { SCREEN_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYERS_READY, CAST_SPELL, TIMER_COUNT} from '../../shared/events.js';
+import { castSpell } from './three.js';
+import { SCREEN_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYERS_READY, CAST_SPELL, TIMER_COUNT, LEADERBOARD } from '../../shared/events.js';
 import { DRAGON_MAX_HP } from '../../shared/game.js';
 
 const MAX_BOOTHS = 4;
+const ROWS = 5; // leaderboard rows, filled with blank rows when fewer groups have played
 
 let socket;
 let three;
 
 
-//socket Logic
+//SOCKET LOGIC
 const initSocket = () => {
-    socket = io();//connect to server.
+    socket = io();
     socket.on('connect', () => {
         console.log(`Connected: ${socket.id}`);
         socket.emit(SCREEN_JOIN);//defines screen on the server
@@ -24,10 +25,45 @@ const initSocket = () => {
         button.disabled = connected === 0;
     });
 
+    socket.on(LEADERBOARD, ({ leaderboard, groupId }) => {
+        const leaderboardElement = document.querySelector('#leaderboard');
+        leaderboardElement.innerHTML = '<ul class="leaderboard"></ul>'; // reset leaderboard
+
+        const list = leaderboardElement.querySelector('.leaderboard');
+
+        // HEADER
+        list.innerHTML = `<li class="header"><div>#</div> <div>Groep</div> <div>Tijd</div> <div>Boeken gered</div> <div>Spelers</div></li>`;
+
+        
+        const rows = leaderboard.slice(0, ROWS);
+        if (groupId !== null && !rows.some(entry => entry.groupId === groupId)) {
+            const groupStats = leaderboard.find(entry => entry.groupId === groupId);
+            if (groupStats) rows[ROWS - 1] = groupStats;
+        }
+
+        rows.forEach(entry => {
+            const li = document.createElement('li');
+            li.classList.toggle('latest', entry.groupId === groupId);
+            const position = leaderboard.findIndex(e => e.groupId === entry.groupId) + 1;
+            li.innerHTML = `<div class="position">${position}</div> <div class="group">${entry.groupId}</div> <div class="time">${entry.time}s</div> <div class="percent">${entry.percent}%</div> <div class="players">${entry.players}</div>`;
+            list.appendChild(li);
+        });
+
+        // BLANK ROWS
+        for (let position = rows.length + 1; position <= ROWS; position++) {
+            const li = document.createElement('li');
+            li.classList.add('empty');
+            li.innerHTML = `<div class="position">${position}</div> <div class="group">-</div> <div class="time">-</div> <div class="percent">-</div> <div class="players">-</div>`;
+            list.appendChild(li);
+        }
+
+
+    });
+
     socket.on(UPDATE_GAME_STATE, ({ gameState, playingBooths }) => showState(gameState, playingBooths));
 
     socket.on(TIMER_COUNT, ({ timerCount }) => {
-        // seconds left as a clock, e.g. 179 becomes 2:59
+        //REFACTOR
         const minutes = Math.floor(timerCount / 60);
         const seconds = String(timerCount % 60).padStart(2, '0'); // always two digits: 2:05, not 2:5
         document.querySelector('#timer').textContent = `${minutes}:${seconds}`;
