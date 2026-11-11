@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from "vue";
 import { io } from "socket.io-client";
-import { BOOTH_JOIN, UPDATE_GAME_STATE, GAME_STATE, PLAYER_READY, PLAYER1, CAST_SPELL, SEND_RIDDLE, RIDDLE_ANSWER, ANSWER_FEEDBACK} from "../../shared/events.js";
+import { BOOTH_JOIN, UPDATE_GAME_STATE, GAME_STATE, PLAYER_READY, PLAYER1, CAST_SPELL, SEND_RIDDLE, RIDDLE_ANSWER, ANSWER_FEEDBACK, SEND_QR_DATA} from "../../shared/events.js";
 import Waiting from "./components/waiting.vue";
 import Age from "./components/Age.vue";
 import Video from "./components/Video.vue";
@@ -16,6 +16,8 @@ let socket;
 let player1 = ref(false);
 let feedback = ref(null);
 let feedbackTimeout = null;
+
+let QRCodeData = ref(null);
 // a refreshed booth picks up its riddle again, until the server sends a new one
 let riddleId = ref(Number(localStorage.getItem("riddleId")) || null);
 
@@ -64,6 +66,10 @@ onMounted(() => {
 
     if (!update.playingBooths) return
     playing.value = update.playingBooths;
+  });
+
+  socket.on(SEND_QR_DATA, (data) => {
+    QRCodeData.value = data;
   });
 
   socket.on(PLAYER1, (player1Booth) => {
@@ -119,7 +125,8 @@ const count = ref(0);
 
     <Game v-else-if="gameState === GAME_STATE.GAME" :riddleId="riddleId" :player1="player1" @castSpell="castSpell"
       @answer="answer" />
-    <End v-else-if="gameState === GAME_STATE.END" />
+
+    <End v-else-if="gameState === GAME_STATE.END" :qrData="QRCodeData" />
 
     
     <Transition name="toast">

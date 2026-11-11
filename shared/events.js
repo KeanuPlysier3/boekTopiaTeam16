@@ -33,3 +33,5 @@ export const TIMER_COUNT = 'timer:count'; // Server to screen: the current timer
 export const ANSWER_FEEDBACK = 'answer:feedback'; // Server to booth: whether the answer was correct or not
 
 export const LEADERBOARD = 'leaderboard'; // Server to screen: the sorted leaderboard of the day
+
+export const SEND_QR_DATA = 'qr:data'; // Server to screen: the QR code data for the end screen

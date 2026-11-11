@@ -90,7 +90,7 @@ onUnmounted(() => stopSpellDetection()); // camera off and loop stopped when the
     </div>
 
     <div class="question">
-      <h2>Wie ben ik?</h2>
+      <h1>Wie ben ik?</h1>
       <p>{{ cluesLeft }} hints over</p>
     </div>
 
@@ -110,7 +110,7 @@ onUnmounted(() => stopSpellDetection()); // camera off and loop stopped when the
   </section>
 
   <section v-else class="game-screen">
-    <h2>Oeps, er ging iets mis.</h2>
+    <h1>Oeps, er ging iets mis.</h1>
   </section>
 
 
@@ -238,7 +238,7 @@ p {
 }
 
 /* QUESTION */
-.question h2 {
+.question h1 {
   margin: 0;
   font-size: 40px;
 }

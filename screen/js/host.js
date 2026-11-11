@@ -11,7 +11,6 @@ const ROWS = 5; // leaderboard rows, filled with blank rows when fewer groups ha
 let socket;
 let three;
 
-
 //SOCKET LOGIC
 const initSocket = () => {
     socket = io();
@@ -32,9 +31,7 @@ const initSocket = () => {
         const list = leaderboardElement.querySelector('.leaderboard');
 
         // HEADER
-        list.innerHTML = `<li class="header"><div>#</div> <div>Groep</div> <div>Tijd</div> <div>Boeken gered</div> <div>Spelers</div></li>`;
-
-        
+        list.innerHTML = `<li class="header"><div>#</div> <div>Groep</div> <div>Tijd</div> <div>Boeken gered</div> <div>Spelers</div> </li>`;
         const rows = leaderboard.slice(0, ROWS);
         if (groupId !== null && !rows.some(entry => entry.groupId === groupId)) {
             const groupStats = leaderboard.find(entry => entry.groupId === groupId);
