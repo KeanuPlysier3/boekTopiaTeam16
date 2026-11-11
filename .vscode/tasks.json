@@ -3,7 +3,7 @@
   "tasks": [
     {
       "label": "Dev",
-      "dependsOn": ["Server", "Booth", "Screen"],
+      "dependsOn": ["Server", "Booth", "Screen", "Website"],
       "dependsOrder": "parallel",
       "group": { "kind": "build", "isDefault": true },
       "problemMatcher": []
@@ -29,6 +29,14 @@
       "type": "shell",
       "command": "npm run dev -- --host",
       "options": { "cwd": "${workspaceFolder}/screen" },
+      "presentation": { "group": "dev", "panel": "dedicated" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Website",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/website" },
       "presentation": { "group": "dev", "panel": "dedicated" },
       "problemMatcher": []
     }

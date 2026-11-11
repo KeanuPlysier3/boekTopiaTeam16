@@ -22,7 +22,7 @@ onMounted(() => {
 
 <template>
   <div class="waiting-screen">
-    <p class="title">Welkom bij booth {{ booth }}!</p>
+    <h1 class="title">Welkom bij booth {{ booth }}!</h1>
     <p class="waiting">
       Wacht tot alle iPads zijn verbonden <span ref="dots" class="dots">...</span>
     </p>
@@ -54,6 +54,7 @@ p {
 }
 
 .title {
+  margin: 0;
   font-size: 40px;
   font-weight: bold;
 }

@@ -25,7 +25,7 @@ const pressStartVideo = () => {
 
 <template>
   <section v-if="ageState === 0" class="age-screen">
-    <h2>Kies je leeftijdsgroep:</h2>
+    <h1>Kies je leeftijdsgroep:</h1>
     <ul class="age-cards">
       <li v-for="age in ageOptions" :key="age">
         <button
@@ -43,12 +43,12 @@ const pressStartVideo = () => {
 
   <section v-if="ageState === 1" class="age-screen">
     <div v-if="player1==true" class="message">
-      <h2>Jij bent speler 1</h2>
+      <h1>Jij bent speler 1</h1>
       <p>Start het spel</p>
       <button class="action" @click="pressStartVideo">Start</button>
     </div>
     <div v-else class="message">
-      <h2>Wacht op speler 1</h2>
+      <h1>Wacht op speler 1</h1>
       <p>Speler 1 moet het spel starten</p>
     </div>
   </section>
@@ -81,7 +81,7 @@ const pressStartVideo = () => {
   gap: 20px;
 }
 
-h2 {
+h1 {
   margin: 0;
   font-size: 40px;
 }

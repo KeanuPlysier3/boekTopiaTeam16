@@ -3,7 +3,7 @@
 
 <template>
   <section class="not-playing">
-    <h2>Er is een spel bezig</h2>
+    <h1>Er is een spel bezig</h1>
     <p>Wacht tot het volgende spel begint om mee te doen.</p>
   </section>
 </template>
@@ -28,7 +28,7 @@
   text-align: center;
 }
 
-h2 {
+h1 {
   margin: 0;
   font-size: 40px;
 }

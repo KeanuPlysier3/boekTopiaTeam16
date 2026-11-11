@@ -32,12 +32,12 @@ const steps = [
 <template>
   <div class="video-screen">
     <section class="explanation">
-      <h2>Laten we de draak verslaan.</h2>
+      <h1>Laten we de draak verslaan.</h1>
        <p>zo werkt het</p>
       <ul class="steps">
         <li v-for="(step, index) in steps" :key="step.title" class="step">
           <img :src="step.image" alt="" />
-          <h3>{{ index + 1 }}. {{ step.title }}</h3>
+          <h2>{{ index + 1 }}. {{ step.title }}</h2>
           <p>{{ step.text }}</p>
         </li>
       </ul>
@@ -89,7 +89,7 @@ const steps = [
   padding: 16px;
 }
 
-h2 {
+h1 {
   margin: 0;
   font-size: 40px;
 }
@@ -122,7 +122,7 @@ h2 {
   background: #fff;
 }
 
-h3 {
+h2 {
   margin: 0;
   font-size: 22px;
 }

@@ -1,0 +1,2418 @@
+[
+  {
+    "id": 1,
+    "character": "Jommeke",
+    "book": "Jommeke",
+    "author": "Jef Nys",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 2,
+    "character": "Filiberke",
+    "book": "Jommeke",
+    "author": "Jef Nys",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 3,
+    "character": "Flip",
+    "book": "Jommeke",
+    "author": "Jef Nys",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 4,
+    "character": "Suske",
+    "book": "Suske en Wiske",
+    "author": "Willy Vandersteen",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 5,
+    "character": "Wiske",
+    "book": "Suske en Wiske",
+    "author": "Willy Vandersteen",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 6,
+    "character": "Lambik",
+    "book": "Suske en Wiske",
+    "author": "Willy Vandersteen",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 7,
+    "character": "Jerom",
+    "book": "Suske en Wiske",
+    "author": "Willy Vandersteen",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 8,
+    "character": "Schanulleke",
+    "book": "Suske en Wiske",
+    "author": "Willy Vandersteen",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 9,
+    "character": "Tante Sidonia",
+    "book": "Suske en Wiske",
+    "author": "Willy Vandersteen",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 10,
+    "character": "Professor Barabas",
+    "book": "Suske en Wiske",
+    "author": "Willy Vandersteen",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 11,
+    "character": "Marcel Kiekeboe",
+    "book": "De Kiekeboes",
+    "author": "Merho",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 12,
+    "character": "Fanny Kiekeboe",
+    "book": "De Kiekeboes",
+    "author": "Merho",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 13,
+    "character": "Konstantinopel",
+    "book": "De Kiekeboes",
+    "author": "Merho",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 14,
+    "character": "Charlotte Kiekeboe",
+    "book": "De Kiekeboes",
+    "author": "Merho",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 15,
+    "character": "Nero",
+    "book": "De avonturen van Nero",
+    "author": "Marc Sleen",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 16,
+    "character": "Adhemar",
+    "book": "De avonturen van Nero",
+    "author": "Marc Sleen",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 17,
+    "character": "Kuifje",
+    "book": "De avonturen van Kuifje",
+    "author": "Hergé",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 18,
+    "character": "Bobbie",
+    "book": "De avonturen van Kuifje",
+    "author": "Hergé",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 19,
+    "character": "Kapitein Haddock",
+    "book": "De avonturen van Kuifje",
+    "author": "Hergé",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 20,
+    "character": "Professor Zonnebloem",
+    "book": "De avonturen van Kuifje",
+    "author": "Hergé",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 21,
+    "character": "Jansen en Janssen",
+    "book": "De avonturen van Kuifje",
+    "author": "Hergé",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 22,
+    "character": "Bianca Castafiore",
+    "book": "De avonturen van Kuifje",
+    "author": "Hergé",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 23,
+    "character": "Smurfin",
+    "book": "De Smurfen",
+    "author": "Peyo",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 24,
+    "character": "Grote Smurf",
+    "book": "De Smurfen",
+    "author": "Peyo",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 25,
+    "character": "Gargamel",
+    "book": "De Smurfen",
+    "author": "Peyo",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 26,
+    "character": "Brilsmurf",
+    "book": "De Smurfen",
+    "author": "Peyo",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 27,
+    "character": "Azraël",
+    "book": "De Smurfen",
+    "author": "Peyo",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 28,
+    "character": "Lucky Luke",
+    "book": "Lucky Luke",
+    "author": "Morris",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 29,
+    "character": "Rataplan",
+    "book": "Lucky Luke",
+    "author": "Morris",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 30,
+    "character": "Jolly Jumper",
+    "book": "Lucky Luke",
+    "author": "Morris",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 31,
+    "character": "Joe Dalton",
+    "book": "Lucky Luke",
+    "author": "Morris",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 32,
+    "character": "Robbedoes",
+    "book": "Robbedoes en Kwabbernoot",
+    "author": "Rob-Vel en André Franquin",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 33,
+    "character": "Kwabbernoot",
+    "book": "Robbedoes en Kwabbernoot",
+    "author": "André Franquin",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 34,
+    "character": "Guust Flater",
+    "book": "Guust",
+    "author": "André Franquin",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 35,
+    "character": "Marsupilami",
+    "book": "Marsupilami",
+    "author": "André Franquin",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 36,
+    "character": "Urbanus",
+    "book": "Urbanus",
+    "author": "Urbanus en Willy Linthout",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 37,
+    "character": "Nijntje",
+    "book": "Nijntje",
+    "author": "Dick Bruna",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 38,
+    "character": "Dikkie Dik",
+    "book": "Dikkie Dik",
+    "author": "Jet Boeke",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 39,
+    "character": "Kikker",
+    "book": "Kikker",
+    "author": "Max Velthuijs",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 40,
+    "character": "Rikki",
+    "book": "Rikki",
+    "author": "Guido Van Genechten",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 41,
+    "character": "Mega Mindy",
+    "book": "Mega Mindy",
+    "author": "Studio 100",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 42,
+    "character": "Kabouter Plop",
+    "book": "Kabouter Plop",
+    "author": "Studio 100",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 43,
+    "character": "Piet Piraat",
+    "book": "Piet Piraat",
+    "author": "Studio 100",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 44,
+    "character": "Samson",
+    "book": "Samson en Gert",
+    "author": "Studio 100",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 45,
+    "character": "Pluk",
+    "book": "Pluk van de Petteflet",
+    "author": "Annie M.G. Schmidt",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 46,
+    "character": "Jip",
+    "book": "Jip en Janneke",
+    "author": "Annie M.G. Schmidt",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 47,
+    "character": "Otje",
+    "book": "Otje",
+    "author": "Annie M.G. Schmidt",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 48,
+    "character": "Abeltje",
+    "book": "Abeltje",
+    "author": "Annie M.G. Schmidt",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 49,
+    "character": "Minoes",
+    "book": "Minoes",
+    "author": "Annie M.G. Schmidt",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 50,
+    "character": "Floddertje",
+    "book": "Floddertje",
+    "author": "Annie M.G. Schmidt",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 51,
+    "character": "Dolfje Weerwolfje",
+    "book": "Dolfje Weerwolfje",
+    "author": "Paul van Loon",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 52,
+    "character": "Dummie de mummie",
+    "book": "Dummie de mummie",
+    "author": "Tosca Menten",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 53,
+    "character": "Lampje",
+    "book": "Lampje",
+    "author": "Annet Schaap",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 54,
+    "character": "Meester Kees",
+    "book": "Mees Kees",
+    "author": "Mirjam Oldenhave",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 55,
+    "character": "Superjuffie",
+    "book": "Superjuffie",
+    "author": "Janneke Schotveld",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 56,
+    "character": "Vos",
+    "book": "Vos en Haas",
+    "author": "Sylvia Vanden Heede",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 57,
+    "character": "Haas",
+    "book": "Vos en Haas",
+    "author": "Sylvia Vanden Heede",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 58,
+    "character": "Uil",
+    "book": "Vos en Haas",
+    "author": "Sylvia Vanden Heede",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 59,
+    "character": "Bollie",
+    "book": "Bollie en Billie",
+    "author": "Jean Roba",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 60,
+    "character": "Billie",
+    "book": "Bollie en Billie",
+    "author": "Jean Roba",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 61,
+    "character": "Cedric",
+    "book": "Cedric",
+    "author": "Laudec en Raoul Cauvin",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 62,
+    "character": "Kid Paddle",
+    "book": "Kid Paddle",
+    "author": "Midam",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 63,
+    "character": "Johan",
+    "book": "Johan en Pirrewiet",
+    "author": "Peyo",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 64,
+    "character": "Pirrewiet",
+    "book": "Johan en Pirrewiet",
+    "author": "Peyo",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 65,
+    "character": "Boma",
+    "book": "F.C. De Kampioenen",
+    "author": "Hec Leemans",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 66,
+    "character": "Pietje Bell",
+    "book": "Pietje Bell",
+    "author": "Chris van Abkoude",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 67,
+    "character": "Kruimeltje",
+    "book": "Kruimeltje",
+    "author": "Chris van Abkoude",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 68,
+    "character": "Paulus de boskabouter",
+    "book": "Paulus de boskabouter",
+    "author": "Jean Dulieu",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 69,
+    "character": "Tom Poes",
+    "book": "Bommel en Tom Poes",
+    "author": "Marten Toonder",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 70,
+    "character": "Olivier B. Bommel",
+    "book": "Bommel en Tom Poes",
+    "author": "Marten Toonder",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 71,
+    "character": "De kleine kapitein",
+    "book": "De kleine kapitein",
+    "author": "Paul Biegel",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 72,
+    "character": "Boer Boris",
+    "book": "Boer Boris",
+    "author": "Ted van Lieshout",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 73,
+    "character": "Polleke",
+    "book": "Polleke",
+    "author": "Guus Kuijer",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 74,
+    "character": "Yoko Tsuno",
+    "book": "Yoko Tsuno",
+    "author": "Roger Leloup",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 75,
+    "character": "Hielke",
+    "book": "De Kameleon",
+    "author": "Hotze de Roos",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 76,
+    "character": "Jommeke",
+    "book": "Jommeke",
+    "author": "Jef Nys",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 77,
+    "character": "Filiberke",
+    "book": "Jommeke",
+    "author": "Jef Nys",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 78,
+    "character": "Flip",
+    "book": "Jommeke",
+    "author": "Jef Nys",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 79,
+    "character": "Suske",
+    "book": "Suske en Wiske",
+    "author": "Willy Vandersteen",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 80,
+    "character": "Wiske",
+    "book": "Suske en Wiske",
+    "author": "Willy Vandersteen",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 81,
+    "character": "Lambik",
+    "book": "Suske en Wiske",
+    "author": "Willy Vandersteen",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 82,
+    "character": "Jerom",
+    "book": "Suske en Wiske",
+    "author": "Willy Vandersteen",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 83,
+    "character": "Schanulleke",
+    "book": "Suske en Wiske",
+    "author": "Willy Vandersteen",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 84,
+    "character": "Tante Sidonia",
+    "book": "Suske en Wiske",
+    "author": "Willy Vandersteen",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 85,
+    "character": "Professor Barabas",
+    "book": "Suske en Wiske",
+    "author": "Willy Vandersteen",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 86,
+    "character": "Marcel Kiekeboe",
+    "book": "De Kiekeboes",
+    "author": "Merho",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 87,
+    "character": "Fanny Kiekeboe",
+    "book": "De Kiekeboes",
+    "author": "Merho",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 88,
+    "character": "Konstantinopel",
+    "book": "De Kiekeboes",
+    "author": "Merho",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 89,
+    "character": "Charlotte Kiekeboe",
+    "book": "De Kiekeboes",
+    "author": "Merho",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 90,
+    "character": "Nero",
+    "book": "De avonturen van Nero",
+    "author": "Marc Sleen",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 91,
+    "character": "Adhemar",
+    "book": "De avonturen van Nero",
+    "author": "Marc Sleen",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 92,
+    "character": "Kuifje",
+    "book": "De avonturen van Kuifje",
+    "author": "Hergé",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 93,
+    "character": "Bobbie",
+    "book": "De avonturen van Kuifje",
+    "author": "Hergé",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 94,
+    "character": "Kapitein Haddock",
+    "book": "De avonturen van Kuifje",
+    "author": "Hergé",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 95,
+    "character": "Professor Zonnebloem",
+    "book": "De avonturen van Kuifje",
+    "author": "Hergé",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 96,
+    "character": "Jansen en Janssen",
+    "book": "De avonturen van Kuifje",
+    "author": "Hergé",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 97,
+    "character": "Bianca Castafiore",
+    "book": "De avonturen van Kuifje",
+    "author": "Hergé",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 98,
+    "character": "Smurfin",
+    "book": "De Smurfen",
+    "author": "Peyo",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 99,
+    "character": "Grote Smurf",
+    "book": "De Smurfen",
+    "author": "Peyo",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 100,
+    "character": "Gargamel",
+    "book": "De Smurfen",
+    "author": "Peyo",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 101,
+    "character": "Brilsmurf",
+    "book": "De Smurfen",
+    "author": "Peyo",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 102,
+    "character": "Azraël",
+    "book": "De Smurfen",
+    "author": "Peyo",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 103,
+    "character": "Lucky Luke",
+    "book": "Lucky Luke",
+    "author": "Morris",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 104,
+    "character": "Rataplan",
+    "book": "Lucky Luke",
+    "author": "Morris",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 105,
+    "character": "Jolly Jumper",
+    "book": "Lucky Luke",
+    "author": "Morris",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 106,
+    "character": "Joe Dalton",
+    "book": "Lucky Luke",
+    "author": "Morris",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 107,
+    "character": "Robbedoes",
+    "book": "Robbedoes en Kwabbernoot",
+    "author": "Rob-Vel en André Franquin",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 108,
+    "character": "Kwabbernoot",
+    "book": "Robbedoes en Kwabbernoot",
+    "author": "André Franquin",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 109,
+    "character": "Guust Flater",
+    "book": "Guust",
+    "author": "André Franquin",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 110,
+    "character": "Marsupilami",
+    "book": "Marsupilami",
+    "author": "André Franquin",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 111,
+    "character": "Urbanus",
+    "book": "Urbanus",
+    "author": "Urbanus en Willy Linthout",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 112,
+    "character": "Nijntje",
+    "book": "Nijntje",
+    "author": "Dick Bruna",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 113,
+    "character": "Dikkie Dik",
+    "book": "Dikkie Dik",
+    "author": "Jet Boeke",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 114,
+    "character": "Kikker",
+    "book": "Kikker",
+    "author": "Max Velthuijs",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 115,
+    "character": "Rikki",
+    "book": "Rikki",
+    "author": "Guido Van Genechten",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 116,
+    "character": "Mega Mindy",
+    "book": "Mega Mindy",
+    "author": "Studio 100",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 117,
+    "character": "Kabouter Plop",
+    "book": "Kabouter Plop",
+    "author": "Studio 100",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 118,
+    "character": "Piet Piraat",
+    "book": "Piet Piraat",
+    "author": "Studio 100",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 119,
+    "character": "Samson",
+    "book": "Samson en Gert",
+    "author": "Studio 100",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 120,
+    "character": "Pluk",
+    "book": "Pluk van de Petteflet",
+    "author": "Annie M.G. Schmidt",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 121,
+    "character": "Jip",
+    "book": "Jip en Janneke",
+    "author": "Annie M.G. Schmidt",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 122,
+    "character": "Otje",
+    "book": "Otje",
+    "author": "Annie M.G. Schmidt",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 123,
+    "character": "Abeltje",
+    "book": "Abeltje",
+    "author": "Annie M.G. Schmidt",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 124,
+    "character": "Minoes",
+    "book": "Minoes",
+    "author": "Annie M.G. Schmidt",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 125,
+    "character": "Floddertje",
+    "book": "Floddertje",
+    "author": "Annie M.G. Schmidt",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 126,
+    "character": "Dolfje Weerwolfje",
+    "book": "Dolfje Weerwolfje",
+    "author": "Paul van Loon",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 127,
+    "character": "Dummie de mummie",
+    "book": "Dummie de mummie",
+    "author": "Tosca Menten",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 128,
+    "character": "Lampje",
+    "book": "Lampje",
+    "author": "Annet Schaap",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 129,
+    "character": "Meester Kees",
+    "book": "Mees Kees",
+    "author": "Mirjam Oldenhave",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 130,
+    "character": "Superjuffie",
+    "book": "Superjuffie",
+    "author": "Janneke Schotveld",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 131,
+    "character": "Vos",
+    "book": "Vos en Haas",
+    "author": "Sylvia Vanden Heede",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 132,
+    "character": "Haas",
+    "book": "Vos en Haas",
+    "author": "Sylvia Vanden Heede",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 133,
+    "character": "Uil",
+    "book": "Vos en Haas",
+    "author": "Sylvia Vanden Heede",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 134,
+    "character": "Bollie",
+    "book": "Bollie en Billie",
+    "author": "Jean Roba",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 135,
+    "character": "Billie",
+    "book": "Bollie en Billie",
+    "author": "Jean Roba",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 136,
+    "character": "Cedric",
+    "book": "Cedric",
+    "author": "Laudec en Raoul Cauvin",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 137,
+    "character": "Kid Paddle",
+    "book": "Kid Paddle",
+    "author": "Midam",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 138,
+    "character": "Johan",
+    "book": "Johan en Pirrewiet",
+    "author": "Peyo",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 139,
+    "character": "Pirrewiet",
+    "book": "Johan en Pirrewiet",
+    "author": "Peyo",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 140,
+    "character": "Boma",
+    "book": "F.C. De Kampioenen",
+    "author": "Hec Leemans",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 141,
+    "character": "Pietje Bell",
+    "book": "Pietje Bell",
+    "author": "Chris van Abkoude",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 142,
+    "character": "Kruimeltje",
+    "book": "Kruimeltje",
+    "author": "Chris van Abkoude",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 143,
+    "character": "Paulus de boskabouter",
+    "book": "Paulus de boskabouter",
+    "author": "Jean Dulieu",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 144,
+    "character": "Tom Poes",
+    "book": "Bommel en Tom Poes",
+    "author": "Marten Toonder",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 145,
+    "character": "Olivier B. Bommel",
+    "book": "Bommel en Tom Poes",
+    "author": "Marten Toonder",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 146,
+    "character": "De kleine kapitein",
+    "book": "De kleine kapitein",
+    "author": "Paul Biegel",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 147,
+    "character": "Boer Boris",
+    "book": "Boer Boris",
+    "author": "Ted van Lieshout",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 148,
+    "character": "Polleke",
+    "book": "Polleke",
+    "author": "Guus Kuijer",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 149,
+    "character": "Yoko Tsuno",
+    "book": "Yoko Tsuno",
+    "author": "Roger Leloup",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 150,
+    "character": "Hielke",
+    "book": "De Kameleon",
+    "author": "Hotze de Roos",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 151,
+    "character": "Dolf Wega",
+    "book": "Kruistocht in spijkerbroek",
+    "author": "Thea Beckman",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 152,
+    "character": "Michiel van Beusekom",
+    "book": "Oorlogswinter",
+    "author": "Jan Terlouw",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 153,
+    "character": "Tiuri",
+    "book": "De brief voor de koning",
+    "author": "Tonke Dragt",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 154,
+    "character": "Thomas Klopper",
+    "book": "Het boek van alle dingen",
+    "author": "Guus Kuijer",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 155,
+    "character": "Kinky",
+    "book": "Kinky en Cosy",
+    "author": "Nix",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 156,
+    "character": "Cosy",
+    "book": "Kinky en Cosy",
+    "author": "Nix",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 157,
+    "character": "Bessy",
+    "book": "Bessy",
+    "author": "Willy Vandersteen",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 158,
+    "character": "De Rode Ridder",
+    "book": "De Rode Ridder",
+    "author": "Willy Vandersteen",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 159,
+    "character": "Thorgal",
+    "book": "Thorgal",
+    "author": "Jean Van Hamme en Grzegorz Rosiński",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 160,
+    "character": "Aaricia",
+    "book": "Thorgal",
+    "author": "Jean Van Hamme en Grzegorz Rosiński",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 161,
+    "character": "Jolan",
+    "book": "Thorgal",
+    "author": "Jean Van Hamme en Grzegorz Rosiński",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 162,
+    "character": "XIII",
+    "book": "XIII",
+    "author": "Jean Van Hamme en William Vance",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 163,
+    "character": "Francis Blake",
+    "book": "Blake en Mortimer",
+    "author": "Edgar P. Jacobs",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 164,
+    "character": "Philip Mortimer",
+    "book": "Blake en Mortimer",
+    "author": "Edgar P. Jacobs",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 165,
+    "character": "Olrik",
+    "book": "Blake en Mortimer",
+    "author": "Edgar P. Jacobs",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 166,
+    "character": "Bakelandt",
+    "book": "Bakelandt",
+    "author": "Hec Leemans",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 167,
+    "character": "Kees",
+    "book": "Kees de jongen",
+    "author": "Theo Thijssen",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 168,
+    "character": "Ciske de Rat",
+    "book": "Ciske de Rat",
+    "author": "Piet Bakker",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 169,
+    "character": "Joop ter Heul",
+    "book": "Joop ter Heul",
+    "author": "Cissy van Marxveldt",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 170,
+    "character": "Pieter Bas",
+    "book": "De avonturen van Pieter Bas",
+    "author": "Godfried Bomans",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 171,
+    "character": "Erik",
+    "book": "Erik of het klein insectenboek",
+    "author": "Godfried Bomans",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 172,
+    "character": "Dolf Wega",
+    "book": "Kruistocht in spijkerbroek",
+    "author": "Thea Beckman",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 173,
+    "character": "Michiel van Beusekom",
+    "book": "Oorlogswinter",
+    "author": "Jan Terlouw",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 174,
+    "character": "Tiuri",
+    "book": "De brief voor de koning",
+    "author": "Tonke Dragt",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 175,
+    "character": "Thomas Klopper",
+    "book": "Het boek van alle dingen",
+    "author": "Guus Kuijer",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 176,
+    "character": "Kinky",
+    "book": "Kinky en Cosy",
+    "author": "Nix",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 177,
+    "character": "Cosy",
+    "book": "Kinky en Cosy",
+    "author": "Nix",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 178,
+    "character": "Bessy",
+    "book": "Bessy",
+    "author": "Willy Vandersteen",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 179,
+    "character": "De Rode Ridder",
+    "book": "De Rode Ridder",
+    "author": "Willy Vandersteen",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 180,
+    "character": "Thorgal",
+    "book": "Thorgal",
+    "author": "Jean Van Hamme en Grzegorz Rosiński",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 181,
+    "character": "Aaricia",
+    "book": "Thorgal",
+    "author": "Jean Van Hamme en Grzegorz Rosiński",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 182,
+    "character": "Jolan",
+    "book": "Thorgal",
+    "author": "Jean Van Hamme en Grzegorz Rosiński",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 183,
+    "character": "XIII",
+    "book": "XIII",
+    "author": "Jean Van Hamme en William Vance",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 184,
+    "character": "Francis Blake",
+    "book": "Blake en Mortimer",
+    "author": "Edgar P. Jacobs",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 185,
+    "character": "Philip Mortimer",
+    "book": "Blake en Mortimer",
+    "author": "Edgar P. Jacobs",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 186,
+    "character": "Olrik",
+    "book": "Blake en Mortimer",
+    "author": "Edgar P. Jacobs",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 187,
+    "character": "Bakelandt",
+    "book": "Bakelandt",
+    "author": "Hec Leemans",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 188,
+    "character": "Kees",
+    "book": "Kees de jongen",
+    "author": "Theo Thijssen",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 189,
+    "character": "Ciske de Rat",
+    "book": "Ciske de Rat",
+    "author": "Piet Bakker",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 190,
+    "character": "Joop ter Heul",
+    "book": "Joop ter Heul",
+    "author": "Cissy van Marxveldt",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 191,
+    "character": "Pieter Bas",
+    "book": "De avonturen van Pieter Bas",
+    "author": "Godfried Bomans",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 192,
+    "character": "Erik",
+    "book": "Erik of het klein insectenboek",
+    "author": "Godfried Bomans",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 193,
+    "character": "Reinaert",
+    "book": "Van den vos Reynaerde",
+    "author": "Willem die Madocke maecte",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 194,
+    "character": "Koning Nobel",
+    "book": "Van den vos Reynaerde",
+    "author": "Willem die Madocke maecte",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 195,
+    "character": "Bruun",
+    "book": "Van den vos Reynaerde",
+    "author": "Willem die Madocke maecte",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 196,
+    "character": "Tibeert",
+    "book": "Van den vos Reynaerde",
+    "author": "Willem die Madocke maecte",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 197,
+    "character": "Isengrim",
+    "book": "Van den vos Reynaerde",
+    "author": "Willem die Madocke maecte",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 198,
+    "character": "Cuwaert",
+    "book": "Van den vos Reynaerde",
+    "author": "Willem die Madocke maecte",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 199,
+    "character": "Elegast",
+    "book": "Karel ende Elegast",
+    "author": "Anoniem",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 200,
+    "character": "Mariken van Nieumeghen",
+    "book": "Mariken van Nieumeghen",
+    "author": "Anoniem",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 201,
+    "character": "Moenen",
+    "book": "Mariken van Nieumeghen",
+    "author": "Anoniem",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 202,
+    "character": "Elckerlyc",
+    "book": "Elckerlyc",
+    "author": "Anoniem",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 203,
+    "character": "Tijl Uilenspiegel",
+    "book": "De legende van Uilenspiegel",
+    "author": "Charles De Coster",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 204,
+    "character": "Lamme Goedzak",
+    "book": "De legende van Uilenspiegel",
+    "author": "Charles De Coster",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 205,
+    "character": "Jan Breydel",
+    "book": "De Leeuw van Vlaanderen",
+    "author": "Hendrik Conscience",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 206,
+    "character": "Pallieter",
+    "book": "Pallieter",
+    "author": "Felix Timmermans",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 207,
+    "character": "Wortel",
+    "book": "Boerenpsalm",
+    "author": "Felix Timmermans",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 208,
+    "character": "De Witte",
+    "book": "De Witte",
+    "author": "Ernest Claes",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 209,
+    "character": "Louis Seynaeve",
+    "book": "Het verdriet van België",
+    "author": "Hugo Claus",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 210,
+    "character": "Frans Laarmans",
+    "book": "Kaas",
+    "author": "Willem Elsschot",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 211,
+    "character": "Boorman",
+    "book": "Lijmen",
+    "author": "Willem Elsschot",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 212,
+    "character": "Max Havelaar",
+    "book": "Max Havelaar",
+    "author": "Multatuli",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 213,
+    "character": "Batavus Droogstoppel",
+    "book": "Max Havelaar",
+    "author": "Multatuli",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 214,
+    "character": "Saïdjah",
+    "book": "Max Havelaar",
+    "author": "Multatuli",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 215,
+    "character": "Woutertje Pieterse",
+    "book": "Woutertje Pieterse",
+    "author": "Multatuli",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 216,
+    "character": "Frits van Egters",
+    "book": "De avonden",
+    "author": "Gerard Reve",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 217,
+    "character": "Urbain Martien",
+    "book": "Oorlog en terpentijn",
+    "author": "Stefan Hertmans",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 218,
+    "character": "Eva",
+    "book": "Het smelt",
+    "author": "Lize Spit",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 219,
+    "character": "Gunther Strobbe",
+    "book": "De helaasheid der dingen",
+    "author": "Dimitri Verhulst",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 220,
+    "character": "Pieter Van In",
+    "book": "Aspe",
+    "author": "Pieter Aspe",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 221,
+    "character": "Commissaris Vincke",
+    "book": "De zaak Alzheimer",
+    "author": "Jef Geeraerts",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 222,
+    "character": "Anton Steenwijk",
+    "book": "De aanslag",
+    "author": "Harry Mulisch",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 223,
+    "character": "Oeroeg",
+    "book": "Oeroeg",
+    "author": "Hella Haasse",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 224,
+    "character": "Houtekiet",
+    "book": "Houtekiet",
+    "author": "Gerard Walschap",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 225,
+    "character": "Joachim Stiller",
+    "book": "De komst van Joachim Stiller",
+    "author": "Hubert Lampo",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 226,
+    "character": "Govert Miereveld",
+    "book": "De man die zijn haar kort liet knippen",
+    "author": "Johan Daisne",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 227,
+    "character": "Anton Wachter",
+    "book": "Anton Wachter",
+    "author": "Simon Vestdijk",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 228,
+    "character": "Jerolimo",
+    "book": "Spaanschen Brabander",
+    "author": "G.A. Bredero",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 229,
+    "character": "Gijsbrecht van Aemstel",
+    "book": "Gijsbrecht van Aemstel",
+    "author": "Joost van den Vondel",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 230,
+    "character": "Max Delius",
+    "book": "De ontdekking van de hemel",
+    "author": "Harry Mulisch",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 231,
+    "character": "Olga",
+    "book": "Turks fruit",
+    "author": "Jan Wolkers",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 232,
+    "character": "Paul Lohman",
+    "book": "Het diner",
+    "author": "Herman Koch",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 233,
+    "character": "Commissaris Maigret",
+    "book": "Maigret",
+    "author": "Georges Simenon",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 234,
+    "character": "Tyltyl",
+    "book": "De blauwe vogel",
+    "author": "Maurice Maeterlinck",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 235,
+    "character": "Victor-Denijs de Rijckel",
+    "book": "De verwondering",
+    "author": "Hugo Claus",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 236,
+    "character": "Barbele",
+    "book": "Het gezin van Paemel",
+    "author": "Cyriel Buysse",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 237,
+    "character": "Vermeulen",
+    "book": "De vlaschaard",
+    "author": "Stijn Streuvels",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 238,
+    "character": "Joachim van Babylon",
+    "book": "Het boek van Joachim van Babylon",
+    "author": "Marnix Gijsen",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 239,
+    "character": "Beatrijs",
+    "book": "Beatrijs",
+    "author": "Anoniem",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 240,
+    "character": "Walewein",
+    "book": "Roman van Walewein",
+    "author": "Penninc en Pieter Vostaert",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 241,
+    "character": "Heer Halewijn",
+    "book": "Heer Halewijn",
+    "author": "Anoniem",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 242,
+    "character": "Jan Braet",
+    "book": "De loteling",
+    "author": "Hendrik Conscience",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 243,
+    "character": "Nele",
+    "book": "De legende van Uilenspiegel",
+    "author": "Charles De Coster",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 244,
+    "character": "Hildebrand",
+    "book": "Camera Obscura",
+    "author": "Nicolaas Beets",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 245,
+    "character": "Pieter de Coninck",
+    "book": "De Leeuw van Vlaanderen",
+    "author": "Hendrik Conscience",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 246,
+    "character": "Claes",
+    "book": "De legende van Uilenspiegel",
+    "author": "Charles De Coster",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 247,
+    "character": "Adinda",
+    "book": "Max Havelaar",
+    "author": "Multatuli",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 248,
+    "character": "Reinaert",
+    "book": "Van den vos Reynaerde",
+    "author": "Willem die Madocke maecte",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 249,
+    "character": "Koning Nobel",
+    "book": "Van den vos Reynaerde",
+    "author": "Willem die Madocke maecte",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 250,
+    "character": "Bruun",
+    "book": "Van den vos Reynaerde",
+    "author": "Willem die Madocke maecte",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 251,
+    "character": "Tibeert",
+    "book": "Van den vos Reynaerde",
+    "author": "Willem die Madocke maecte",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 252,
+    "character": "Isengrim",
+    "book": "Van den vos Reynaerde",
+    "author": "Willem die Madocke maecte",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 253,
+    "character": "Cuwaert",
+    "book": "Van den vos Reynaerde",
+    "author": "Willem die Madocke maecte",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 254,
+    "character": "Elegast",
+    "book": "Karel ende Elegast",
+    "author": "Anoniem",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 255,
+    "character": "Mariken van Nieumeghen",
+    "book": "Mariken van Nieumeghen",
+    "author": "Anoniem",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 256,
+    "character": "Moenen",
+    "book": "Mariken van Nieumeghen",
+    "author": "Anoniem",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 257,
+    "character": "Elckerlyc",
+    "book": "Elckerlyc",
+    "author": "Anoniem",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 258,
+    "character": "Tijl Uilenspiegel",
+    "book": "De legende van Uilenspiegel",
+    "author": "Charles De Coster",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 259,
+    "character": "Lamme Goedzak",
+    "book": "De legende van Uilenspiegel",
+    "author": "Charles De Coster",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 260,
+    "character": "Jan Breydel",
+    "book": "De Leeuw van Vlaanderen",
+    "author": "Hendrik Conscience",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 261,
+    "character": "Pallieter",
+    "book": "Pallieter",
+    "author": "Felix Timmermans",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 262,
+    "character": "Wortel",
+    "book": "Boerenpsalm",
+    "author": "Felix Timmermans",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 263,
+    "character": "De Witte",
+    "book": "De Witte",
+    "author": "Ernest Claes",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 264,
+    "character": "Louis Seynaeve",
+    "book": "Het verdriet van België",
+    "author": "Hugo Claus",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 265,
+    "character": "Frans Laarmans",
+    "book": "Kaas",
+    "author": "Willem Elsschot",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 266,
+    "character": "Boorman",
+    "book": "Lijmen",
+    "author": "Willem Elsschot",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 267,
+    "character": "Max Havelaar",
+    "book": "Max Havelaar",
+    "author": "Multatuli",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 268,
+    "character": "Batavus Droogstoppel",
+    "book": "Max Havelaar",
+    "author": "Multatuli",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 269,
+    "character": "Saïdjah",
+    "book": "Max Havelaar",
+    "author": "Multatuli",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 270,
+    "character": "Woutertje Pieterse",
+    "book": "Woutertje Pieterse",
+    "author": "Multatuli",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 271,
+    "character": "Frits van Egters",
+    "book": "De avonden",
+    "author": "Gerard Reve",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 272,
+    "character": "Urbain Martien",
+    "book": "Oorlog en terpentijn",
+    "author": "Stefan Hertmans",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 273,
+    "character": "Eva",
+    "book": "Het smelt",
+    "author": "Lize Spit",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 274,
+    "character": "Gunther Strobbe",
+    "book": "De helaasheid der dingen",
+    "author": "Dimitri Verhulst",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 275,
+    "character": "Pieter Van In",
+    "book": "Aspe",
+    "author": "Pieter Aspe",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 276,
+    "character": "Commissaris Vincke",
+    "book": "De zaak Alzheimer",
+    "author": "Jef Geeraerts",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 277,
+    "character": "Anton Steenwijk",
+    "book": "De aanslag",
+    "author": "Harry Mulisch",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 278,
+    "character": "Oeroeg",
+    "book": "Oeroeg",
+    "author": "Hella Haasse",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 279,
+    "character": "Houtekiet",
+    "book": "Houtekiet",
+    "author": "Gerard Walschap",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 280,
+    "character": "Joachim Stiller",
+    "book": "De komst van Joachim Stiller",
+    "author": "Hubert Lampo",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 281,
+    "character": "Govert Miereveld",
+    "book": "De man die zijn haar kort liet knippen",
+    "author": "Johan Daisne",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 282,
+    "character": "Anton Wachter",
+    "book": "Anton Wachter",
+    "author": "Simon Vestdijk",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 283,
+    "character": "Jerolimo",
+    "book": "Spaanschen Brabander",
+    "author": "G.A. Bredero",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 284,
+    "character": "Gijsbrecht van Aemstel",
+    "book": "Gijsbrecht van Aemstel",
+    "author": "Joost van den Vondel",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 285,
+    "character": "Max Delius",
+    "book": "De ontdekking van de hemel",
+    "author": "Harry Mulisch",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 286,
+    "character": "Olga",
+    "book": "Turks fruit",
+    "author": "Jan Wolkers",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 287,
+    "character": "Paul Lohman",
+    "book": "Het diner",
+    "author": "Herman Koch",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 288,
+    "character": "Commissaris Maigret",
+    "book": "Maigret",
+    "author": "Georges Simenon",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 289,
+    "character": "Tyltyl",
+    "book": "De blauwe vogel",
+    "author": "Maurice Maeterlinck",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 290,
+    "character": "Victor-Denijs de Rijckel",
+    "book": "De verwondering",
+    "author": "Hugo Claus",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 291,
+    "character": "Barbele",
+    "book": "Het gezin van Paemel",
+    "author": "Cyriel Buysse",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 292,
+    "character": "Vermeulen",
+    "book": "De vlaschaard",
+    "author": "Stijn Streuvels",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 293,
+    "character": "Joachim van Babylon",
+    "book": "Het boek van Joachim van Babylon",
+    "author": "Marnix Gijsen",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 294,
+    "character": "Beatrijs",
+    "book": "Beatrijs",
+    "author": "Anoniem",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 295,
+    "character": "Walewein",
+    "book": "Roman van Walewein",
+    "author": "Penninc en Pieter Vostaert",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 296,
+    "character": "Heer Halewijn",
+    "book": "Heer Halewijn",
+    "author": "Anoniem",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 297,
+    "character": "Jan Braet",
+    "book": "De loteling",
+    "author": "Hendrik Conscience",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 298,
+    "character": "Nele",
+    "book": "De legende van Uilenspiegel",
+    "author": "Charles De Coster",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 299,
+    "character": "Hildebrand",
+    "book": "Camera Obscura",
+    "author": "Nicolaas Beets",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 300,
+    "character": "Pieter de Coninck",
+    "book": "De Leeuw van Vlaanderen",
+    "author": "Hendrik Conscience",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 301,
+    "character": "Claes",
+    "book": "De legende van Uilenspiegel",
+    "author": "Charles De Coster",
+    "isbn": null,
+    "silhouette": ""
+  },
+  {
+    "id": 302,
+    "character": "Adinda",
+    "book": "Max Havelaar",
+    "author": "Multatuli",
+    "isbn": null,
+    "silhouette": ""
+  }
+]
