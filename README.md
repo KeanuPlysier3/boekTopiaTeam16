@@ -2,24 +2,328 @@
 
 An interactive installation for the Boektopia book fair. Families team up as wizards and defeat a dragon on a big screen by answering "Wie ben ik?" riddles about characters from Flemish and Dutch-language books and comics.
 
-Each player has their own booth with an iPad and a button. A correct answer casts a spell: an LED strip lights up from the booth to the screen and the dragon takes damage. If the family wins within 3 minutes, their time goes on the scoreboard of the day. At the end, the iPad shows the characters the player met and a QR code to a website with their books.
+Each player has their own booth with an iPad and a button. A correct answer casts a spell and the dragon takes damage. After 3 minutes (or when the dragon is beaten) the big screen shows the leaderboard of the day, and every booth shows a QR code. A parent scans it and sees the books their kids met.
 
-**Status:** in development. The booth connection, lobby and player join flow are in place. The riddles, the dragon fight, the LED strips and the scoreboard are still to come.
+This README is written for the people setting up and running the game at the fair. The developer notes are at the bottom.
 
-## Project structure
+---
 
-- `server/`: Express and Socket.io, the single source of truth for the game
-- `booth/`: Vue 3 app that runs on each iPad
-- `screen/`: three.js app for the big screen
-- `shared/`: socket event names used by all three
+## Contents
 
-The game runs on a local network, with no internet needed.
+1. [What is what](#1-what-is-what)
+2. [The golden rule: one network](#2-the-golden-rule-one-network)
+3. [Setting up at the fair](#3-setting-up-at-the-fair)
+4. [The booth hardware (ESP32 + button)](#4-the-booth-hardware-esp32--button)
+5. [Troubleshooting](#5-troubleshooting)
+6. [Developer notes](#6-developer-notes)
 
-## Generating HTTPS certificates
+---
 
-Run the command for your system from the folder that should hold `localhost.crt` and `localhost.key`.
+## 1. What is what
 
-### macOS / Linux (bash)
+| Part | What it is | Where it runs |
+|---|---|---|
+| **Laptop** | Runs the server. The server decides everything: the timer, the dragon's health, right and wrong answers, the leaderboard. | Next to the big screen |
+| **Big screen** | Shows the dragon, the wizards, the timer and the leaderboard. It's a browser window on the laptop, sent to the screen over HDMI. | Laptop → HDMI |
+| **Booth iPad** (1 to 4) | Shows the riddles to one player. | On each booth |
+| **Booth ESP32** (1 to 4) | A small board inside each booth with the start button (and later the LED strip). | Inside each booth |
+| **Router** | Our own Wi-Fi network. **No internet is needed.** | Anywhere near the booths |
+| **Results website** | The page behind the QR code. It's hosted online, because the parent's phone uses mobile data, not our Wi-Fi. | Online |
+
+```
+                    ┌─────────────────────────┐
+                    │  Router  (2.4 GHz Wi-Fi) │
+                    └────────────┬────────────┘
+         ┌───────────────┬───────┴───────┬────────────────┐
+         │               │               │                │
+   ┌─────┴─────┐   ┌─────┴─────┐   ┌─────┴─────┐    ┌─────┴──────┐
+   │  Laptop   │   │ iPad      │   │ ESP32     │    │ ... booth  │
+   │  server   │   │ booth 1   │   │ booth 1   │    │ 2, 3 and 4 │
+   │ 192.168.  │   └───────────┘   └───────────┘    └────────────┘
+   │   0.10    │
+   └─────┬─────┘
+         │ HDMI
+   ┌─────┴─────┐
+   │ Big screen│
+   └───────────┘
+```
+
+**How the parts talk to each other**
+
+- The **iPads and the big screen** connect to the laptop on port **3000** (HTTPS, Socket.io).
+- The **ESP32s** connect to the laptop on port **3001** (a plain WebSocket).
+- Nothing talks to anything else directly: **everything goes through the laptop.**
+
+---
+
+## 2. The golden rule: one network
+
+> **The laptop, every iPad and every ESP32 must be on the same Wi-Fi network: our own router.**
+
+If one device is on a different network, it can't find the laptop, even though its own Wi-Fi works fine. This is the most common cause of "it doesn't connect".
+
+Things that look like the same network, but aren't:
+
+- **The fair's public Wi-Fi.** Public and guest networks almost always use *client isolation*: devices can reach the internet, but not each other. **Never use them.**
+- **A phone hotspot** for one device and the router for another. Two different networks.
+- **A "Guest" network** on our own router. Usually isolated too.
+
+### Why the router must broadcast 2.4 GHz
+
+The ESP32 boards **can only use 2.4 GHz Wi-Fi**. They can't see 5 GHz networks at all. Most routers send both; make sure 2.4 GHz is switched on. Ideally give the 2.4 GHz network its own name (for example `boektopia`), and connect *everything* to that one. iPads and laptops work fine on 2.4 GHz.
+
+### The laptop's fixed address
+
+The ESP32s have the laptop's address written in their code: **`192.168.0.10`**. So the laptop must always get that address. Set this once in the router (look for *DHCP reservation* or *static lease*, and link the laptop's MAC address to `192.168.0.10`).
+
+---
+
+## 3. Setting up at the fair
+
+Follow this in order. Tick each step off.
+
+### Step 1: Router
+
+1. Plug in the router and wait until the Wi-Fi light is on.
+2. Check that the **2.4 GHz** network is on.
+3. Don't connect it to the fair's internet. It's not needed.
+
+### Step 2: Laptop and server
+
+1. Connect the laptop to **our router's Wi-Fi**.
+2. Check its address: open a terminal and run `ipconfig` (Windows). Under *Wireless LAN adapter Wi-Fi*, the **IPv4 Address** must be `192.168.0.10`. If it isn't, see [Troubleshooting](#the-laptop-doesnt-get-1921680010).
+3. Start the server:
+   ```bash
+   cd server
+   npm start
+   ```
+   The terminal prints the address, for example `https://192.168.0.10:3000`.
+4. When Windows asks whether **Node.js** may communicate on networks, choose **Allow** for **Private networks**. (If you clicked it away, see [Troubleshooting](#the-windows-firewall-blocks-connections).)
+5. Leave this terminal open for the whole day. Closing it stops the game.
+
+### Step 3: Big screen
+
+1. Connect the big screen to the laptop with HDMI.
+2. Open **Brave or Chrome** on the laptop and go to **`https://192.168.0.10:3000`**.
+3. The browser warns that the connection is not private. That's expected (we use our own certificate). Click **Advanced → Continue to 192.168.0.10**.
+4. Drag the window to the big screen and press **F11** for full screen.
+5. The setup screen shows a QR code and how many booths are connected.
+
+### Step 4: Booth iPads
+
+Do this for every iPad:
+
+1. Connect the iPad to **our router's Wi-Fi**.
+2. Scan the QR code on the big screen, or type **`https://192.168.0.10:3000/booth/`** in Safari.
+3. Safari warns that the connection is not private. Tap **Show Details → visit this website → Visit Website**.
+4. The iPad shows *"Welkom bij booth X!"*. Each iPad gets its own number automatically and remembers it.
+5. Settings → Display & Brightness → **Auto-Lock: Never**.
+6. Turn on **Guided Access** (Settings → Accessibility → Guided Access), open Safari on the booth page, and triple-click the side button to start it. This stops kids from leaving the game.
+
+### Step 5: Booth ESP32s
+
+1. Power each ESP32 (USB power adapter or power bank).
+2. It connects to the Wi-Fi and the server by itself, within about 10 seconds.
+3. Check the server terminal: it prints **`ESP32 for booth X connected`** for every board.
+4. Press each booth's button once. The terminal prints **`button pressed on booth X`**.
+
+> **Check that the booth numbers match.** ESP32 *booth 2* must stand next to the iPad that says *booth 2*. The ESP32's number is fixed in its code (see [section 4](#4-the-booth-hardware-esp32--button)); the iPad's number is shown on its welcome screen.
+
+### Step 6: Play
+
+On the big screen, press **Volgende** once all booths are connected. The players choose their age on their iPad; player 1 starts the game.
+
+---
+
+## 4. The booth hardware (ESP32 + button)
+
+### The board
+
+We use an **ESP32-S3** development board. It has **two USB-C ports**:
+
+```
+        ┌──────────────────────────────┐
+        │          ESP32-S3            │
+        │                              │
+        │  [RST]                [BOOT] │
+        │                              │
+        └───┬──────────────────────┬───┘
+         USB-C                  USB-C
+        "UART"                  "USB"
+     ▲ use this one        (don't use this one)
+```
+
+- Use the port marked **UART** (or **COM**) for power, uploading and the Serial Monitor.
+- **RST** restarts the board. **BOOT** is only needed if an upload gets stuck at *Connecting...*.
+
+### Wiring the button
+
+The button sits between **GPIO 4** and **GND**. No resistor needed: the board uses its own internal pull-up.
+
+```
+   ESP32-S3                     Button
+  ┌─────────┐                ┌─────────┐
+  │  GPIO 4 ├────────────────┤ ○       │
+  │         │                │    ═══  │  (press = connect)
+  │     GND ├────────────────┤ ○       │
+  └─────────┘                └─────────┘
+```
+
+| Board pin | Goes to |
+|---|---|
+| **GPIO 4** | one leg of the button |
+| **GND** | the other leg of the button |
+
+> **The LED strip is not connected yet.** When it is: it needs its **own 5 V power supply**. A USB port can't deliver enough current for an LED strip, and the board will reset randomly. Connect the strip's GND to the ESP32's GND.
+
+### Power
+
+- A **USB-C cable** from a phone charger, power bank or laptop is enough for the board and the button.
+- For uploading code, the cable must be a **data cable**. Many cheap cables only charge; with those the board lights up but the computer doesn't see it.
+
+### Uploading the code (only when something changes)
+
+You only need this when a board is new, or the code or Wi-Fi details changed.
+
+1. Install the **Arduino IDE**.
+2. File → Preferences → *Additional boards manager URLs*, add:
+   `https://espressif.github.io/arduino-esp32/package_esp32_index.json`
+3. Tools → Board → Boards Manager → install **esp32 by Espressif**.
+4. Tools → Manage Libraries → install **WebSockets by Markus Sattler**.
+5. Open `esp32/websocket/websocket.ino`.
+6. **Wi-Fi details:** copy `secrets.example.h` to **`secrets.h`** (same folder) and fill in the router's Wi-Fi name and password. `secrets.h` is never put on GitHub.
+7. In `websocket.ino`, check the settings at the top:
+   ```cpp
+   const int BOOTH = 1;                    // a different number (1-4) for every board!
+   const char* SERVER_IP = "192.168.0.10"; // the laptop
+   const int SERVER_PORT = 3001;
+   const int BUTTON_PIN = 4;
+   ```
+8. Tools → Board → **ESP32S3 Dev Module**.
+9. Plug the board in (UART port). Tools → Port → choose the **new** COM port that appears.
+10. Click **Upload** (→).
+11. Tools → Serial Monitor, set to **115200 baud**, press **RST** on the board. You should see the board's IP and `connected to server`.
+
+### What the Serial Monitor tells you
+
+| You see | Meaning |
+|---|---|
+| A list of networks at startup | The networks the board can see. **Only 2.4 GHz ones appear.** |
+| Repeating `6`, then `rejected, reason: 201` | The Wi-Fi network name wasn't found. See [below](#the-esp32-cant-find-the-wi-fi-network). |
+| `rejected, reason: 15` or `204` | Wrong Wi-Fi password. |
+| `Wi-Fi ok, my IP: 192.168.0.x` | Wi-Fi works. |
+| `disconnected, retrying...` (every 2 s) | Wi-Fi works, but the board can't reach the server. See [below](#the-esp32-has-wi-fi-but-keeps-saying-disconnected-retrying). |
+| `connected to server` | Everything works. |
+| `button pressed` | The button works. |
+
+---
+
+## 5. Troubleshooting
+
+### Nothing connects at all
+
+Almost always the [golden rule](#2-the-golden-rule-one-network). Check that **every** device is on **our router's** network, not the fair's Wi-Fi or a phone hotspot.
+
+### The ESP32 can't find the Wi-Fi network
+
+Serial Monitor shows `rejected, reason: 201`, and the network isn't in the list at startup.
+
+- **The network is 5 GHz only.** The ESP32 can't see 5 GHz. Turn on 2.4 GHz in the router.
+- **The name doesn't match exactly.** Capitals, spaces and special characters count. Watch out for apostrophes: an iPhone hotspot called *Keanu's iPhone* uses a curly `’`, not the keyboard `'`. Easiest fix: give the network a plain name like `boektopia`.
+- **The board is too far from the router.** In the list at startup, the signal should be better than about `-75`.
+- **It's an enterprise network** (school, eduroam: you log in with a username). The ESP32 can't join those.
+
+### The ESP32 has Wi-Fi but keeps saying "disconnected, retrying..."
+
+- **The server isn't running.** Check the laptop's terminal.
+- **The laptop isn't at `192.168.0.10`.** Run `ipconfig` on the laptop. If the address is different, either fix the router reservation (best) or change `SERVER_IP` in the code and upload again.
+- **The ESP32 and the laptop are on different networks.** Compare the board's IP (Serial Monitor) with the laptop's: the first three numbers must match, e.g. `192.168.0.x`.
+- **The Windows firewall blocks it.** See below.
+
+### The Windows firewall blocks connections
+
+Symptoms: everything works on the laptop itself, but iPads and ESP32s can't connect.
+
+1. Settings → Network & internet → Wi-Fi → our network → set **Network profile type** to **Private**.
+2. Or: Windows Security → Firewall & network protection → *Allow an app through firewall* → find **Node.js** and tick **Private** (and **Public** if needed).
+
+### The laptop doesn't get 192.168.0.10
+
+- Check the router's DHCP reservation for the laptop.
+- Or set it by hand on the laptop: Settings → Network & internet → Wi-Fi → our network → IP assignment → **Manual**: IP `192.168.0.10`, subnet mask `255.255.255.0`, gateway = the router's address (usually `192.168.0.1`).
+
+### The ESP32 isn't recognised by the computer (no COM port)
+
+- Try another USB cable: many only charge.
+- Use the **UART** port on the board, not the **USB** port.
+- Install the driver for the chip next to the USB port: **CH340** or **CP210x** (search for the name + "driver Windows").
+- Upload fails with *"Could not open COM3"*: the wrong port is selected. Unplug the board, look at Tools → Port, plug it back in, and choose the port that appeared.
+
+### An iPad shows "Er is een spel bezig"
+
+That booth didn't join the current round (the player didn't choose an age before player 1 started). It can join the next round.
+
+### An iPad or the big screen lost its connection
+
+Refresh the page. The server remembers the game, so the booth or screen picks up where it was. iPads remember their booth number.
+
+### The server was closed or the laptop restarted
+
+Start the server again (`cd server` → `npm start`). The iPads, screen and ESP32s reconnect by themselves within a few seconds. **The leaderboard of the day is lost**: it only lives in the server's memory.
+
+---
+
+## 6. Developer notes
+
+### Project structure
+
+- `server/`: Express + Socket.io (port 3000) and the ESP32 WebSocket server (port 3001). The single source of truth.
+- `booth/`: Vue 3 app for the iPads.
+- `screen/`: three.js app for the big screen.
+- `shared/`: socket event names, game constants and `riddles.json`, used by all three.
+- `esp32/`: the Arduino code for the booth boards.
+- `website/`: the results website behind the QR code (Vue 3, hosted separately).
+
+### Development
+
+Press **Ctrl+Shift+B** in VS Code. It starts everything at once:
+
+| Part | Address |
+|---|---|
+| Server | `https://<laptop-ip>:3000` |
+| Booth | `https://<laptop-ip>:5173/booth/` |
+| Screen | `http://<laptop-ip>:5174` |
+| Results website | `http://<laptop-ip>:5175` |
+
+For testing at home, everything (laptop, iPad, ESP32, phone) must be on the same **2.4 GHz** network, and `SERVER_IP` in the ESP32 code must be the laptop's IP on that network.
+
+### Building for the fair
+
+The server serves the built booth and screen apps itself:
+
+```bash
+cd booth && npm run build
+cd ../screen && npm run build
+cd ../server && npm start
+```
+
+The booth is then at `https://<laptop-ip>:3000/booth/` and the screen at `https://<laptop-ip>:3000/`.
+
+### The results website
+
+The website is hosted online, separately from the game. It has its own copy of the book data. After changing `shared/riddles.json`, update it:
+
+```bash
+cd website && npm run books
+```
+
+Commit the updated `website/src/data/books.json`: the host only gets the `website/` folder.
+
+### Generating HTTPS certificates
+
+The server needs `localhost.crt` and `localhost.key` in `server/`. Run the command for your system from that folder.
+
+#### macOS / Linux (bash)
 
 ```bash
 openssl req -x509 -out localhost.crt -keyout localhost.key \
@@ -28,10 +332,12 @@ openssl req -x509 -out localhost.crt -keyout localhost.key \
   printf "[dn]\nCN=localhost\n[req]\ndistinguished_name = dn\n[EXT]\nsubjectAltName=DNS:localhost\nkeyUsage=digitalSignature\nextendedKeyUsage=serverAuth")
 ```
 
-### Windows (PowerShell)
+#### Windows (PowerShell)
 
 ```powershell
 openssl req -x509 -out localhost.crt -keyout localhost.key -newkey rsa:2048 -nodes -sha256 -days 365 -subj "/CN=localhost" -addext "subjectAltName=DNS:localhost" -addext "keyUsage=digitalSignature" -addext "extendedKeyUsage=serverAuth"
 ```
 
 If `openssl` isn't recognized, replace it with `& "C:\Program Files\Git\usr\bin\openssl.exe"`.
+
+The certificate is valid for 365 days. Generate a new one before the fair if it might expire.

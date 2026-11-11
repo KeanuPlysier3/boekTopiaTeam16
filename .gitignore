@@ -6,3 +6,6 @@ cert.pem
 .env
 otherProjects
 dist/
+
+# ESP32 Wi-Fi details (secrets.example.h shows the format)
+secrets.h
