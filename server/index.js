@@ -3,6 +3,7 @@ import os from 'os';
 import fs from 'fs';
 import https from 'https';
 import express from 'express';
+import { WebSocketServer } from 'ws';
 import { Server } from 'socket.io';
 import { SCREEN_JOIN, BOOTH_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYER1, PLAYER_READY, PLAYERS_READY, CAST_SPELL, RIDDLE_ANSWER, SEND_RIDDLE, TIMER_COUNT, ANSWER_FEEDBACK, LEADERBOARD, SEND_QR_DATA } from '../shared/events.js';
 import Riddles from '../shared/riddles.json' with { type: 'json' };
@@ -21,6 +22,10 @@ let gameState = 0;
 const clients = {};
 let dragonHP = DRAGON_MAX_HP;
 
+const ESP_PORT = 3001;  
+const esps = {};       
+
+
 let leaderboard = [];
 
 
@@ -29,6 +34,8 @@ const options = {
   key: fs.readFileSync('./localhost.key'),
   cert: fs.readFileSync('./localhost.crt')
 };
+
+//EXPRESS
 
 let app = express();
 const server = https.createServer(options, app);
@@ -39,8 +46,10 @@ app.use('/', express.static('../screen/dist'));
 
 app.use('/vendor', express.static('node_modules')); // three and rapier for the import map in index.html
 
-const io = new Server(server);
 
+
+//SOCKET.IO (Ipads)
+const io = new Server(server);
 server.listen(port, () => {
   const networkInterfaces = os.networkInterfaces();
   for (const interfaceName in networkInterfaces) {
@@ -52,6 +61,8 @@ server.listen(port, () => {
     }
   }
 });
+
+
 
 //BOOTHS CONNECTED
 const getConnectedBooths = () => Object.values(booths).filter(id => io.sockets.sockets.has(id)).length;
@@ -274,3 +285,36 @@ io.on('connection', socket => {
   });
 
 });
+
+
+
+//WEBSOCKET (ESP32)
+const espServer = new WebSocketServer({ port: ESP_PORT });
+
+espServer.on('connection', esp => {
+  let boothNumber = null; 
+
+  esp.on('message', data => {
+    const [type, value] = data.toString().split(' ');
+
+    if (type === 'hello') {
+      boothNumber = Number(value);
+      esps[boothNumber] = esp; // store the ESP connection for this booth
+      
+      console.log(`ESP32 for booth ${boothNumber} connected`);
+    }
+
+    if (type === 'pressed' && boothNumber) {
+      console.log(`button pressed on booth ${boothNumber}`);
+    }
+  });
+
+  esp.on('close', () => {
+    if (esps[boothNumber] === esp) delete esps[boothNumber];
+    console.log(`ESP32 for booth ${boothNumber} disconnected`);
+  });
+});
+
+
+
+
