@@ -4,17 +4,17 @@ import allRiddles from '../data/books.json'; // the website's own copy, made wit
 import BookCard from './BookCard.vue';
 
 const props = defineProps({
-  // { booth, correct: [riddle ids], wrong: [riddle ids] }, built from the URL in App.vue
   wizard: { type: Object, required: true },
 });
 
-// ids from the URL to full riddles; unknown ids (old or broken link) are skipped
+
 const findRiddles = (ids) => ids
   .map(id => allRiddles.find(riddle => riddle.id === id))
   .filter(Boolean);
 
 const savedBooks = computed(() => findRiddles(props.wizard.correct));
 const notSavedBooks = computed(() => findRiddles(props.wizard.wrong));
+
 </script>
 
 <template>
