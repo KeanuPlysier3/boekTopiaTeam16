@@ -1,19 +1,22 @@
 <script setup>
 import { computed } from 'vue';
+import { RouterLink, useRoute } from 'vue-router';
 
 const props = defineProps({
-  riddle: { type: Object, required: true }, // one riddle from books.json
+  riddle: { type: Object, required: true },
   saved: { type: Boolean, default: false }, // answered correctly in the game
 });
 
-// no cover yet: a coloured "book" with the first letter of the title. The id picks the colour, so a book always gets the same one
+const route = useRoute();
+
+
 const spineColors = ['#8c3b2f', '#2f5d62', '#a7772b', '#4a4e7a', '#5f7a3a'];
 const spineColor = computed(() => spineColors[props.riddle.id % spineColors.length]);
 </script>
 
 <template>
-  <!-- later: the detail page of this book -->
-  <a class="book" :href="`#boek-${riddle.id}`">
+<RouterLink :to="{ name: 'BookDetails', params: { bookId: riddle.id }, query: { ...route.query, saved: saved ? 1 : 0 } }" class="book">
+
     <img v-if="riddle.silhouette" class="book__cover" :src="riddle.silhouette" alt="" />
     <span v-else class="book__cover book__cover--empty" :style="{ background: spineColor }" aria-hidden="true">
       {{ riddle.book.charAt(0) }}
@@ -26,16 +29,16 @@ const spineColor = computed(() => spineColors[props.riddle.id % spineColors.leng
     </span>
 
     <span class="book__chevron" aria-hidden="true"></span>
-  </a>
+  </RouterLink>
 </template>
 
 <style scoped>
-/* the whole row is one big button: a surface, a chevron, and feedback on press and hover */
+
 .book {
   display: flex;
   align-items: center;
   gap: 1rem;
-  min-height: 4.5rem; /* a big, easy target for a thumb */
+  min-height: 4.5rem; 
   padding: 0.75rem 1rem 0.75rem 0.75rem;
   border: 0.125rem solid #3a3e4a;
   border-radius: 0.75rem;
@@ -46,13 +49,11 @@ const spineColor = computed(() => spineColors[props.riddle.id % spineColors.leng
   transition: background 0.15s, border-color 0.15s, transform 0.1s;
 }
 
-/* phone: pressing pushes the row in, like a button */
 .book:active {
   transform: scale(0.98);
   background: #2c2f3a;
 }
 
-/* keyboard users see where they are */
 .book:focus-visible {
   outline: 0.1875rem solid #f5d33f;
   outline-offset: 0.125rem;
@@ -60,7 +61,7 @@ const spineColor = computed(() => spineColors[props.riddle.id % spineColors.leng
 
 .book__cover {
   width: 3rem;
-  aspect-ratio: 2 / 3; /* the shape of a book */
+  aspect-ratio: 2 / 3; 
   flex-shrink: 0;
   border-radius: 0.125rem 0.375rem 0.375rem 0.125rem;
   object-fit: cover;
@@ -97,7 +98,6 @@ const spineColor = computed(() => spineColors[props.riddle.id % spineColors.leng
   color: #999;
 }
 
-/* a chevron drawn with two borders, no icon or character needed */
 .book__chevron {
   flex-shrink: 0;
   width: 0.625rem;
@@ -109,7 +109,6 @@ const spineColor = computed(() => spineColors[props.riddle.id % spineColors.leng
   transition: border-color 0.15s, transform 0.15s;
 }
 
-/* PC: hover only exists with a mouse */
 @media (hover: hover) {
   .book:hover {
     border-color: #f5d33f;
