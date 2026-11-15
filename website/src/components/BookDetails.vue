@@ -19,7 +19,7 @@ const spineColor = computed(() => spineColors[bookId.value % spineColors.length]
 
 <template>
   <main>
-    <RouterLink class="back" :to="{ name: 'Results', query: { ...route.query, saved: undefined, player: undefined } }">
+    <RouterLink class="back" :to="{ name: 'results', query: { ...route.query, saved: undefined, player: undefined } }">
       <span aria-hidden="true">‹</span> Jouw boeken
     </RouterLink>
 
@@ -117,6 +117,7 @@ main {
 }
 
 .empty {
+  font-family: 'Nunito', system-ui, sans-serif;
   margin: 3rem 0;
   text-align: center;
   font-style: italic;
@@ -165,11 +166,13 @@ main {
 }
 
 .hero__meta {
+  font-family: 'Nunito', system-ui, sans-serif;
   margin: 0;
   color: #7a6a84;
 }
 
 .hero__character {
+  font-family: 'Nunito', system-ui, sans-serif;
   margin: 0;
   font-size: 0.875rem;
   font-style: italic;
@@ -284,7 +287,15 @@ main {
   color: #3b2a47;
 }
 
+.clue {
+  margin: 0;
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: clamp(1.0625rem, 3.5vw, 1.25rem);
+  line-height: 1.4;
+}
+
 .clues {
+  font-family: 'Nunito', system-ui, sans-serif;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -336,12 +347,14 @@ main {
 }
 
 .answer__value {
+  font-family: 'Nunito', system-ui, sans-serif;
   font-size: 1.5rem;
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
 
 .answer__label {
+  font-family: 'Nunito', system-ui, sans-serif;
   font-size: 0.8125rem;
   font-weight: 600;
   opacity: 0.8;

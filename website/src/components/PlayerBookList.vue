@@ -93,6 +93,7 @@ ul {
 }
 
 .empty {
+  font-family: 'Nunito', system-ui, sans-serif;
   margin: 0;
   font-style: italic;
   color: #7a6a84;
@@ -188,6 +189,7 @@ ul {
 }
 
 .done__text {
+  font-family: 'Nunito', system-ui, sans-serif;
   margin: 0;
   color: #7a6a84;
 }

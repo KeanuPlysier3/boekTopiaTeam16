@@ -254,6 +254,7 @@ const setActiveWizard = (wizard) => {
 }
 
 .empty {
+  font-family: 'Nunito', system-ui, sans-serif;
   margin: 3rem 0;
   text-align: center;
   font-style: italic;

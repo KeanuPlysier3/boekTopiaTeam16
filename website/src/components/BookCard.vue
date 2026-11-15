@@ -17,7 +17,7 @@ const spineColor = computed(() => spineColors[props.riddle.id % spineColors.leng
 </script>
 
 <template>
-<RouterLink :to="{ name: 'BookDetails', params: { bookId: riddle.id }, query: { ...route.query, saved: saved ? 1 : 0, player: booth ?? undefined } }" class="book">
+<RouterLink :to="{ name: 'bookDetails', params: { bookId: riddle.id }, query: { ...route.query, saved: saved ? 1 : 0, player: booth ?? undefined } }" class="book">
 
     <img v-if="riddle.silhouette" class="book__cover" :src="riddle.silhouette" alt="" />
     <span v-else class="book__cover book__cover--empty" :style="{ background: spineColor }" aria-hidden="true">
@@ -97,6 +97,7 @@ const spineColor = computed(() => spineColors[props.riddle.id % spineColors.leng
 }
 
 .book__author {
+  font-family: 'Nunito', system-ui, sans-serif;
   font-size: 0.9375rem;
   color: #7a6a84;
 }

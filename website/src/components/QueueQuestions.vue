@@ -214,12 +214,14 @@ const revealAnswer = () => {
 }
 
 .quiz__counter {
+  font-family: 'Nunito', system-ui, sans-serif;
   margin: 0 0 0.375rem;
   font-size: 0.8125rem;
   color: #7a6a84;
 }
 
 .quiz__question {
+  font-family: 'Nunito', system-ui, sans-serif;
   margin: 0;
   font-size: clamp(0.9375rem, 4vw, 1.0625rem);
   font-weight: 600;
@@ -242,8 +244,8 @@ const revealAnswer = () => {
   align-items: center;
   gap: 0.75rem;
   min-height: 2.75rem;
-  padding: 0.5rem 0.875rem;
-  border: 0.0625rem solid #d9cde0;
+  padding: 0.7rem 0.875rem;
+  border: 0.1425rem solid #d9cde0;
   border-radius: 0.75rem;
   background: #f3edf6;
   color: #3b2a47;
@@ -253,6 +255,7 @@ const revealAnswer = () => {
 }
 
 .option p {
+  font-family: 'Nunito', system-ui, sans-serif;
   flex: 1;
   margin: 0;
   font-size: 0.9375rem;

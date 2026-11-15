@@ -42,12 +42,22 @@ main {
 
 /* HERO */
 .header {
+  position: relative;
   min-height: 16rem;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   padding: 1.5rem 1.5rem 3.5rem;
   background: #1a1020 url('/images/Background1.jpg') center / cover no-repeat;
+}
+
+.header__book {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.25rem;
+  width: 6rem;
+  aspect-ratio: 1;
+  object-fit: contain;
 }
 
 .header p {

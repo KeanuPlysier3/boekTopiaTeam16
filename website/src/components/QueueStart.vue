@@ -124,6 +124,7 @@ const update = () => {
 }
 
 .start__intro {
+  font-family: 'Nunito', system-ui, sans-serif;
   max-width: 28ch;
   margin: 0;
   font-size: clamp(0.9375rem, 3.8vw, 1.0625rem);

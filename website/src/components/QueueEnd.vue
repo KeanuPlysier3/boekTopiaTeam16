@@ -75,6 +75,7 @@ const badge = computed(() => badges[props.state.score] ?? badges[0]);
 }
 
 .end__intro {
+  font-family: 'Nunito', system-ui, sans-serif;
   margin: 0.5rem 0 0;
   font-size: clamp(1rem, 4vw, 1.125rem);
   color: #e8dfc8;
@@ -147,6 +148,7 @@ const badge = computed(() => badges[props.state.score] ?? badges[0]);
 
 /* TEXT */
 .end__label {
+  font-family: 'Nunito', system-ui, sans-serif;
   color: #7a6a84;
 }
 
@@ -157,6 +159,7 @@ const badge = computed(() => badges[props.state.score] ?? badges[0]);
 }
 
 .end__badge-text {
+  font-family: 'Nunito', system-ui, sans-serif;
   color: #3b2a47;
 }
 
@@ -170,6 +173,7 @@ const badge = computed(() => badges[props.state.score] ?? badges[0]);
 
 /* NEXT */
 .end__card .end__next {
+  font-family: 'Nunito', system-ui, sans-serif;
   max-width: 100%;
   margin-top: 0.75rem;
   padding: 0.875rem 1rem;
