@@ -1,12 +1,18 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import Results from './components/Results.vue';
 import QueueQuestions from './components/QueueQuestionsFrame.vue';
+import BookDetails from './components/BookDetails.vue';
 
 const routes = [
     {
         path: '/',
-        name: 'Results',
+        name: 'results',
         component: Results,
+    },
+    {
+        path: '/bookDetails/:bookId',
+        name: 'bookDetails',
+        component: BookDetails,
     },
     {
         path: '/questions',

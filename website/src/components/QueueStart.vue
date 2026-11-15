@@ -13,9 +13,7 @@ const update = () => {
       <h1 class="start__title">Welkom in de Boektovenaarschool!</h1>
       <p class="start__intro">Krijg een voorsprong voor het gevecht met enkele opwarmvragen.</p>
       
-      <span class="book" aria-hidden="true">
-        <span class="book__moon"></span>
-      </span>
+      <img class="book" src="/images/Flatbook.png" alt="" />
 
       <span class="start__hint">Tik om verder te gaan</span>
     </button>
@@ -23,80 +21,123 @@ const update = () => {
 </template>
 
 <style scoped>
-
+/* SCREEN */
 .start {
+  position: relative;
   display: flex;
   justify-content: center;
+  align-items: flex-start;
   min-height: 100svh;
-  padding: clamp(1rem, 4vw, 2rem);
+  padding: clamp(6rem, 24svh, 12rem) 1.25rem 2rem;
+  background: #1a1020 url('/images/background2.png') center top / cover no-repeat;
 }
 
+/* CARD */
 .start__card {
+  position: relative;
   width: min(100%, 32rem);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(1rem, 4vw, 1.5rem);
-  padding: clamp(2rem, 8vw, 3rem) clamp(1.25rem, 6vw, 2.5rem) clamp(1.5rem, 6vw, 2rem);
-  border: 0.125rem solid #3a3e4a;
+  gap: 1rem;
+  padding: 2rem 1.5rem 1.75rem;
+  border: 0.125rem solid #f0dcb0;
   border-radius: 1.5rem;
-  background: radial-gradient(circle at 50% 55%, #2c2f3a 0%, #1c1f27 70%);
-  color: #fff;
+  background: #faf6fb;
+  color: #3b2a47;
   font: inherit;
   text-align: center;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: border-color 0.15s, transform 0.1s;
+  transition: background 0.1s;
 }
 
+
 .start__card:active {
-  transform: scale(0.99);
+  background: #f1e9f4;
 }
 
 .start__card:focus-visible {
-  outline: 0.1875rem solid #f5d33f;
+  outline: 0.1875rem solid #e2b865;
   outline-offset: 0.25rem;
 }
 
+/* TAP AREA */
+.start__card::before {
+  content: "";
+  position: fixed; /* the whole screen counts as a tap on the card */
+  inset: 0;
+}
+
+/* CORNERS: one rounded box per corner, only its corner is shown */
+.start__title::before,
+.start__title::after,
+.start__intro::before,
+.start__intro::after {
+  content: "";
+  position: absolute;
+  width: 3.5rem;
+  aspect-ratio: 1;
+  border: 0.1875rem solid #c9a45a;
+  border-radius: 1rem;
+  /* the thin bracket: a gap in the card's colour, then a thin gold line */
+  box-shadow: inset 0 0 0 0.25rem #faf6fb, inset 0 0 0 0.375rem #e8c97e;
+  background-origin: border-box;
+}
+
+.start__title::before {
+  top: 0.5rem;
+  left: 0.5rem;
+  clip-path: inset(0 50% 50% 0);
+  background: radial-gradient(circle at 1rem 1rem, #e8c97e 0.15625rem, transparent 0.1875rem);
+}
+
+.start__title::after {
+  top: 0.5rem;
+  right: 0.5rem;
+  clip-path: inset(0 0 50% 50%);
+  background: radial-gradient(circle at calc(100% - 1rem) 1rem, #e8c97e 0.15625rem, transparent 0.1875rem);
+}
+
+.start__intro::before {
+  bottom: 0.5rem;
+  left: 0.5rem;
+  clip-path: inset(50% 50% 0 0);
+  background: radial-gradient(circle at 1rem calc(100% - 1rem), #e8c97e 0.15625rem, transparent 0.1875rem);
+}
+
+.start__intro::after {
+  bottom: 0.5rem;
+  right: 0.5rem;
+  clip-path: inset(50% 0 0 50%);
+  background: radial-gradient(circle at calc(100% - 1rem) calc(100% - 1rem), #e8c97e 0.15625rem, transparent 0.1875rem);
+}
+
+/* TEXT */
 .start__title {
   margin: 0;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(1.75rem, 8vw, 2.5rem);
-  line-height: 1.15;
-  color: #f5d33f;
+  font-family: 'Cinzel Decorative', Georgia, serif;
+  font-size: clamp(1.25rem, 6vw, 1.625rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #86608a;
 }
 
 .start__intro {
+  font-family: 'Nunito', system-ui, sans-serif;
   max-width: 28ch;
   margin: 0;
-  font-size: clamp(1rem, 4vw, 1.125rem);
-  color: #ccc;
+  font-size: clamp(0.9375rem, 3.8vw, 1.0625rem);
+  color: #3b2a47;
 }
 
-/* BOOK: a closed book with a crescent moon on the cover */
+/* BOOK */
 .book {
-  position: relative;
-  margin-block: auto; /* sits in the middle of the free space */
-  width: clamp(7rem, 35vw, 10rem);
-  aspect-ratio: 3 / 4;
-  border-radius: 0.375rem 0.75rem 0.75rem 0.375rem;
-  background: #8c3b2f;
-  box-shadow:
-    inset 0.75rem 0 0 #6e2e25,        /* the spine */
-    0 1rem 2rem rgba(0, 0, 0, 0.5);
-  animation: float 4s ease-in-out infinite;
-}
-
-.book__moon {
-  position: absolute;
-  top: 50%;
-  left: 55%;
-  width: 34%;
+  order: -1; /* picture above the title */
+  width: clamp(4.5rem, 24vw, 6rem);
   aspect-ratio: 1;
-  translate: -50% -50%;
-  border-radius: 50%;
-  box-shadow: inset -0.6rem 0.2rem 0 0 #f5d33f; /* a crescent: the shadow of a circle */
-  rotate: -20deg;
+  object-fit: contain;
+  animation: float 4s ease-in-out infinite;
 }
 
 @keyframes float {
@@ -108,28 +149,14 @@ const update = () => {
   .book { animation: none; }
 }
 
+/* HINT */
 .start__hint {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-style: italic;
-  font-size: clamp(1rem, 4vw, 1.125rem);
-  color: #ccc;
-}
-
-/* PC: hover only exists with a mouse */
-@media (hover: hover) {
-  .start__card:hover {
-    border-color: #f5d33f;
-  }
-}
-
-/* TABLET AND PC: a card in the middle instead of a full screen */
-@media (min-width: 48em) {
-  .start {
-    align-items: center;
-  }
-
-  .start__card {
-    min-height: 36rem;
-  }
+  position: fixed; /* stays at the bottom of the screen, outside the card */
+  bottom: 2rem;
+  left: 0;
+  right: 0;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  color: #fff;
 }
 </style>

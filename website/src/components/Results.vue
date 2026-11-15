@@ -22,37 +22,67 @@ for (let booth = 1; booth <= 4; booth++) {
 <template>
   <main>
     <header class="header">
-      <h1>Boektopia</h1>
-      <p>Dit zijn de boeken die jullie tovenaars tegenkwamen.</p>
+      <p>Boektopia's Boekverslinder</p>
+      <h1>Jouw boeken</h1>
     </header>
-    <BookList :wizards="wizards" />
+    <section class="sheet">
+      <BookList :wizards="wizards" />
+    </section>
   </main>
 </template>
 
 <style scoped>
-/* clamp(min, preferred, max): grows with the screen width (vw), but never below min or above max */
+/* PAGE */
 main {
-  width: min(100%, 64rem);
+  width: min(100%, 40rem);
+  min-height: 100svh;
   margin: 0 auto;
-  padding: clamp(2rem, 6vw, 4rem) clamp(1rem, 5vw, 2.5rem) clamp(3rem, 8vw, 5rem);
+  background: #faf5fa;
 }
 
+/* HERO */
 .header {
-  margin-bottom: clamp(2rem, 7vw, 3.5rem);
+  position: relative;
+  min-height: 16rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.5rem 1.5rem 3.5rem;
+  background: #1a1020 url('/images/Background1.jpg') center / cover no-repeat;
+}
+
+.header__book {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.25rem;
+  width: 6rem;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.header p {
+  margin: 0;
+  font-size: 1.125rem;
+  font-style: italic;
+  color: #e8dfc8;
 }
 
 .header h1 {
   margin: 0;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(2.25rem, 9vw, 3.5rem);
+  font-family: 'Cinzel Decorative', Georgia, serif;
+  font-size: clamp(2rem, 9vw, 2.75rem);
+  font-weight: 700;
   line-height: 1.1;
-  color: #f5d33f; /* the yellow of the game */
+  color: #e2b865;
 }
 
-.header p {
-  max-width: 36ch;
-  margin: 0.75rem 0 0;
-  font-size: clamp(1.0625rem, 3vw, 1.25rem);
-  color: #ccc;
+/* SHEET */
+.sheet {
+  position: relative;
+  margin-top: -2rem;
+  padding: 1.25rem 1.25rem 3rem;
+  border-radius: 2rem 2rem 0 0;
+  background: #faf5fa;
+  color: #3b2a47;
 }
 </style>

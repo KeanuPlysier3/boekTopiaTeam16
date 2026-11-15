@@ -5,6 +5,7 @@
       "character": "Jommeke",
       "book": "Jommeke",
       "author": "Jef Nys",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -25,6 +26,7 @@
       "character": "Filiberke",
       "book": "Jommeke",
       "author": "Jef Nys",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -45,6 +47,7 @@
       "character": "Flip",
       "book": "Jommeke",
       "author": "Jef Nys",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -65,6 +68,7 @@
       "character": "Suske",
       "book": "Suske en Wiske",
       "author": "Willy Vandersteen",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -85,6 +89,7 @@
       "character": "Wiske",
       "book": "Suske en Wiske",
       "author": "Willy Vandersteen",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -105,6 +110,7 @@
       "character": "Lambik",
       "book": "Suske en Wiske",
       "author": "Willy Vandersteen",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -125,6 +131,7 @@
       "character": "Jerom",
       "book": "Suske en Wiske",
       "author": "Willy Vandersteen",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -145,6 +152,7 @@
       "character": "Schanulleke",
       "book": "Suske en Wiske",
       "author": "Willy Vandersteen",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -165,6 +173,7 @@
       "character": "Tante Sidonia",
       "book": "Suske en Wiske",
       "author": "Willy Vandersteen",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -185,6 +194,7 @@
       "character": "Professor Barabas",
       "book": "Suske en Wiske",
       "author": "Willy Vandersteen",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -205,6 +215,7 @@
       "character": "Marcel Kiekeboe",
       "book": "De Kiekeboes",
       "author": "Merho",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -225,6 +236,7 @@
       "character": "Fanny Kiekeboe",
       "book": "De Kiekeboes",
       "author": "Merho",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -245,6 +257,7 @@
       "character": "Konstantinopel",
       "book": "De Kiekeboes",
       "author": "Merho",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -265,6 +278,7 @@
       "character": "Charlotte Kiekeboe",
       "book": "De Kiekeboes",
       "author": "Merho",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -285,6 +299,7 @@
       "character": "Nero",
       "book": "De avonturen van Nero",
       "author": "Marc Sleen",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -305,6 +320,7 @@
       "character": "Adhemar",
       "book": "De avonturen van Nero",
       "author": "Marc Sleen",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -325,6 +341,7 @@
       "character": "Kuifje",
       "book": "De avonturen van Kuifje",
       "author": "Hergé",
+      "publisher": "Casterman",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -345,6 +362,7 @@
       "character": "Bobbie",
       "book": "De avonturen van Kuifje",
       "author": "Hergé",
+      "publisher": "Casterman",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -365,6 +383,7 @@
       "character": "Kapitein Haddock",
       "book": "De avonturen van Kuifje",
       "author": "Hergé",
+      "publisher": "Casterman",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -385,6 +404,7 @@
       "character": "Professor Zonnebloem",
       "book": "De avonturen van Kuifje",
       "author": "Hergé",
+      "publisher": "Casterman",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -405,6 +425,7 @@
       "character": "Jansen en Janssen",
       "book": "De avonturen van Kuifje",
       "author": "Hergé",
+      "publisher": "Casterman",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -425,6 +446,7 @@
       "character": "Bianca Castafiore",
       "book": "De avonturen van Kuifje",
       "author": "Hergé",
+      "publisher": "Casterman",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -445,6 +467,7 @@
       "character": "Smurfin",
       "book": "De Smurfen",
       "author": "Peyo",
+      "publisher": "Dupuis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -465,6 +488,7 @@
       "character": "Grote Smurf",
       "book": "De Smurfen",
       "author": "Peyo",
+      "publisher": "Dupuis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -485,6 +509,7 @@
       "character": "Gargamel",
       "book": "De Smurfen",
       "author": "Peyo",
+      "publisher": "Dupuis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -505,6 +530,7 @@
       "character": "Brilsmurf",
       "book": "De Smurfen",
       "author": "Peyo",
+      "publisher": "Dupuis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -525,6 +551,7 @@
       "character": "Azraël",
       "book": "De Smurfen",
       "author": "Peyo",
+      "publisher": "Dupuis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -545,6 +572,7 @@
       "character": "Lucky Luke",
       "book": "Lucky Luke",
       "author": "Morris",
+      "publisher": "Lucky Comics",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -565,6 +593,7 @@
       "character": "Rataplan",
       "book": "Lucky Luke",
       "author": "Morris",
+      "publisher": "Lucky Comics",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -585,6 +614,7 @@
       "character": "Jolly Jumper",
       "book": "Lucky Luke",
       "author": "Morris",
+      "publisher": "Lucky Comics",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -605,6 +635,7 @@
       "character": "Joe Dalton",
       "book": "Lucky Luke",
       "author": "Morris",
+      "publisher": "Lucky Comics",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -625,6 +656,7 @@
       "character": "Robbedoes",
       "book": "Robbedoes en Kwabbernoot",
       "author": "Rob-Vel en André Franquin",
+      "publisher": "Dupuis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -645,6 +677,7 @@
       "character": "Kwabbernoot",
       "book": "Robbedoes en Kwabbernoot",
       "author": "André Franquin",
+      "publisher": "Dupuis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -665,6 +698,7 @@
       "character": "Guust Flater",
       "book": "Guust",
       "author": "André Franquin",
+      "publisher": "Dupuis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -685,6 +719,7 @@
       "character": "Marsupilami",
       "book": "Marsupilami",
       "author": "André Franquin",
+      "publisher": "Dupuis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -705,6 +740,7 @@
       "character": "Urbanus",
       "book": "Urbanus",
       "author": "Urbanus en Willy Linthout",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -725,6 +761,7 @@
       "character": "Nijntje",
       "book": "Nijntje",
       "author": "Dick Bruna",
+      "publisher": "Mercis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -745,6 +782,7 @@
       "character": "Dikkie Dik",
       "book": "Dikkie Dik",
       "author": "Jet Boeke",
+      "publisher": "Gottmer",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -765,6 +803,7 @@
       "character": "Kikker",
       "book": "Kikker",
       "author": "Max Velthuijs",
+      "publisher": "Leopold",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -785,6 +824,7 @@
       "character": "Rikki",
       "book": "Rikki",
       "author": "Guido Van Genechten",
+      "publisher": "Clavis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -805,6 +845,7 @@
       "character": "Mega Mindy",
       "book": "Mega Mindy",
       "author": "Studio 100",
+      "publisher": "Studio 100",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -825,6 +866,7 @@
       "character": "Kabouter Plop",
       "book": "Kabouter Plop",
       "author": "Studio 100",
+      "publisher": "Studio 100",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -845,6 +887,7 @@
       "character": "Piet Piraat",
       "book": "Piet Piraat",
       "author": "Studio 100",
+      "publisher": "Studio 100",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -865,6 +908,7 @@
       "character": "Samson",
       "book": "Samson en Gert",
       "author": "Studio 100",
+      "publisher": "Studio 100",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -885,6 +929,7 @@
       "character": "Pluk",
       "book": "Pluk van de Petteflet",
       "author": "Annie M.G. Schmidt",
+      "publisher": "Querido",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -905,6 +950,7 @@
       "character": "Jip",
       "book": "Jip en Janneke",
       "author": "Annie M.G. Schmidt",
+      "publisher": "Querido",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -925,6 +971,7 @@
       "character": "Otje",
       "book": "Otje",
       "author": "Annie M.G. Schmidt",
+      "publisher": "Querido",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -945,6 +992,7 @@
       "character": "Abeltje",
       "book": "Abeltje",
       "author": "Annie M.G. Schmidt",
+      "publisher": "Querido",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -965,6 +1013,7 @@
       "character": "Minoes",
       "book": "Minoes",
       "author": "Annie M.G. Schmidt",
+      "publisher": "Querido",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -985,6 +1034,7 @@
       "character": "Floddertje",
       "book": "Floddertje",
       "author": "Annie M.G. Schmidt",
+      "publisher": "Querido",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1005,6 +1055,7 @@
       "character": "Dolfje Weerwolfje",
       "book": "Dolfje Weerwolfje",
       "author": "Paul van Loon",
+      "publisher": "Leopold",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1025,6 +1076,7 @@
       "character": "Dummie de mummie",
       "book": "Dummie de mummie",
       "author": "Tosca Menten",
+      "publisher": "Van Goor",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1045,6 +1097,7 @@
       "character": "Lampje",
       "book": "Lampje",
       "author": "Annet Schaap",
+      "publisher": "Querido",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1065,6 +1118,7 @@
       "character": "Meester Kees",
       "book": "Mees Kees",
       "author": "Mirjam Oldenhave",
+      "publisher": "Ploegsma",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1085,6 +1139,7 @@
       "character": "Superjuffie",
       "book": "Superjuffie",
       "author": "Janneke Schotveld",
+      "publisher": "Unieboek | Het Spectrum",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1105,6 +1160,7 @@
       "character": "Vos",
       "book": "Vos en Haas",
       "author": "Sylvia Vanden Heede",
+      "publisher": "Lannoo",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1125,6 +1181,7 @@
       "character": "Haas",
       "book": "Vos en Haas",
       "author": "Sylvia Vanden Heede",
+      "publisher": "Lannoo",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1145,6 +1202,7 @@
       "character": "Uil",
       "book": "Vos en Haas",
       "author": "Sylvia Vanden Heede",
+      "publisher": "Lannoo",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1165,6 +1223,7 @@
       "character": "Bollie",
       "book": "Bollie en Billie",
       "author": "Jean Roba",
+      "publisher": "Dupuis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1185,6 +1244,7 @@
       "character": "Billie",
       "book": "Bollie en Billie",
       "author": "Jean Roba",
+      "publisher": "Dupuis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1205,6 +1265,7 @@
       "character": "Cedric",
       "book": "Cedric",
       "author": "Laudec en Raoul Cauvin",
+      "publisher": "Dupuis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1225,6 +1286,7 @@
       "character": "Kid Paddle",
       "book": "Kid Paddle",
       "author": "Midam",
+      "publisher": "Dupuis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1245,6 +1307,7 @@
       "character": "Johan",
       "book": "Johan en Pirrewiet",
       "author": "Peyo",
+      "publisher": "Dupuis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1265,6 +1328,7 @@
       "character": "Pirrewiet",
       "book": "Johan en Pirrewiet",
       "author": "Peyo",
+      "publisher": "Dupuis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1285,6 +1349,7 @@
       "character": "Boma",
       "book": "F.C. De Kampioenen",
       "author": "Hec Leemans",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1305,6 +1370,7 @@
       "character": "Pietje Bell",
       "book": "Pietje Bell",
       "author": "Chris van Abkoude",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1325,6 +1391,7 @@
       "character": "Kruimeltje",
       "book": "Kruimeltje",
       "author": "Chris van Abkoude",
+      "publisher": "Kluitman",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1345,6 +1412,7 @@
       "character": "Paulus de boskabouter",
       "book": "Paulus de boskabouter",
       "author": "Jean Dulieu",
+      "publisher": "De Meulder",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1365,6 +1433,7 @@
       "character": "Tom Poes",
       "book": "Bommel en Tom Poes",
       "author": "Marten Toonder",
+      "publisher": "De Bezige Bij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1385,6 +1454,7 @@
       "character": "Olivier B. Bommel",
       "book": "Bommel en Tom Poes",
       "author": "Marten Toonder",
+      "publisher": "De Bezige Bij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1405,6 +1475,7 @@
       "character": "De kleine kapitein",
       "book": "De kleine kapitein",
       "author": "Paul Biegel",
+      "publisher": "Gottmer",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1425,6 +1496,7 @@
       "character": "Boer Boris",
       "book": "Boer Boris",
       "author": "Ted van Lieshout",
+      "publisher": "Gottmer",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1445,6 +1517,7 @@
       "character": "Polleke",
       "book": "Polleke",
       "author": "Guus Kuijer",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1465,6 +1538,7 @@
       "character": "Yoko Tsuno",
       "book": "Yoko Tsuno",
       "author": "Roger Leloup",
+      "publisher": "Dupuis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1485,6 +1559,7 @@
       "character": "Hielke",
       "book": "De Kameleon",
       "author": "Hotze de Roos",
+      "publisher": "Kluitman",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1507,6 +1582,7 @@
       "character": "Jommeke",
       "book": "Jommeke",
       "author": "Jef Nys",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1527,6 +1603,7 @@
       "character": "Filiberke",
       "book": "Jommeke",
       "author": "Jef Nys",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1547,6 +1624,7 @@
       "character": "Flip",
       "book": "Jommeke",
       "author": "Jef Nys",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1567,6 +1645,7 @@
       "character": "Suske",
       "book": "Suske en Wiske",
       "author": "Willy Vandersteen",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1587,6 +1666,7 @@
       "character": "Wiske",
       "book": "Suske en Wiske",
       "author": "Willy Vandersteen",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1607,6 +1687,7 @@
       "character": "Lambik",
       "book": "Suske en Wiske",
       "author": "Willy Vandersteen",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1627,6 +1708,7 @@
       "character": "Jerom",
       "book": "Suske en Wiske",
       "author": "Willy Vandersteen",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1647,6 +1729,7 @@
       "character": "Schanulleke",
       "book": "Suske en Wiske",
       "author": "Willy Vandersteen",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1667,6 +1750,7 @@
       "character": "Tante Sidonia",
       "book": "Suske en Wiske",
       "author": "Willy Vandersteen",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1687,6 +1771,7 @@
       "character": "Professor Barabas",
       "book": "Suske en Wiske",
       "author": "Willy Vandersteen",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1707,6 +1792,7 @@
       "character": "Marcel Kiekeboe",
       "book": "De Kiekeboes",
       "author": "Merho",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1727,6 +1813,7 @@
       "character": "Fanny Kiekeboe",
       "book": "De Kiekeboes",
       "author": "Merho",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1747,6 +1834,7 @@
       "character": "Konstantinopel",
       "book": "De Kiekeboes",
       "author": "Merho",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1767,6 +1855,7 @@
       "character": "Charlotte Kiekeboe",
       "book": "De Kiekeboes",
       "author": "Merho",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1787,6 +1876,7 @@
       "character": "Nero",
       "book": "De avonturen van Nero",
       "author": "Marc Sleen",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1807,6 +1897,7 @@
       "character": "Adhemar",
       "book": "De avonturen van Nero",
       "author": "Marc Sleen",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1827,6 +1918,7 @@
       "character": "Kuifje",
       "book": "De avonturen van Kuifje",
       "author": "Hergé",
+      "publisher": "Casterman",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1847,6 +1939,7 @@
       "character": "Bobbie",
       "book": "De avonturen van Kuifje",
       "author": "Hergé",
+      "publisher": "Casterman",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1867,6 +1960,7 @@
       "character": "Kapitein Haddock",
       "book": "De avonturen van Kuifje",
       "author": "Hergé",
+      "publisher": "Casterman",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1887,6 +1981,7 @@
       "character": "Professor Zonnebloem",
       "book": "De avonturen van Kuifje",
       "author": "Hergé",
+      "publisher": "Casterman",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1907,6 +2002,7 @@
       "character": "Jansen en Janssen",
       "book": "De avonturen van Kuifje",
       "author": "Hergé",
+      "publisher": "Casterman",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1927,6 +2023,7 @@
       "character": "Bianca Castafiore",
       "book": "De avonturen van Kuifje",
       "author": "Hergé",
+      "publisher": "Casterman",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1947,6 +2044,7 @@
       "character": "Smurfin",
       "book": "De Smurfen",
       "author": "Peyo",
+      "publisher": "Dupuis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1967,6 +2065,7 @@
       "character": "Grote Smurf",
       "book": "De Smurfen",
       "author": "Peyo",
+      "publisher": "Dupuis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -1987,6 +2086,7 @@
       "character": "Gargamel",
       "book": "De Smurfen",
       "author": "Peyo",
+      "publisher": "Dupuis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2007,6 +2107,7 @@
       "character": "Brilsmurf",
       "book": "De Smurfen",
       "author": "Peyo",
+      "publisher": "Dupuis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2027,6 +2128,7 @@
       "character": "Azraël",
       "book": "De Smurfen",
       "author": "Peyo",
+      "publisher": "Dupuis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2047,6 +2149,7 @@
       "character": "Lucky Luke",
       "book": "Lucky Luke",
       "author": "Morris",
+      "publisher": "Lucky Comics",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2067,6 +2170,7 @@
       "character": "Rataplan",
       "book": "Lucky Luke",
       "author": "Morris",
+      "publisher": "Lucky Comics",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2087,6 +2191,7 @@
       "character": "Jolly Jumper",
       "book": "Lucky Luke",
       "author": "Morris",
+      "publisher": "Lucky Comics",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2107,6 +2212,7 @@
       "character": "Joe Dalton",
       "book": "Lucky Luke",
       "author": "Morris",
+      "publisher": "Lucky Comics",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2127,6 +2233,7 @@
       "character": "Robbedoes",
       "book": "Robbedoes en Kwabbernoot",
       "author": "Rob-Vel en André Franquin",
+      "publisher": "Dupuis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2147,6 +2254,7 @@
       "character": "Kwabbernoot",
       "book": "Robbedoes en Kwabbernoot",
       "author": "André Franquin",
+      "publisher": "Dupuis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2167,6 +2275,7 @@
       "character": "Guust Flater",
       "book": "Guust",
       "author": "André Franquin",
+      "publisher": "Dupuis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2187,6 +2296,7 @@
       "character": "Marsupilami",
       "book": "Marsupilami",
       "author": "André Franquin",
+      "publisher": "Dupuis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2207,6 +2317,7 @@
       "character": "Urbanus",
       "book": "Urbanus",
       "author": "Urbanus en Willy Linthout",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2227,6 +2338,7 @@
       "character": "Nijntje",
       "book": "Nijntje",
       "author": "Dick Bruna",
+      "publisher": "Mercis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2247,6 +2359,7 @@
       "character": "Dikkie Dik",
       "book": "Dikkie Dik",
       "author": "Jet Boeke",
+      "publisher": "Gottmer",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2267,6 +2380,7 @@
       "character": "Kikker",
       "book": "Kikker",
       "author": "Max Velthuijs",
+      "publisher": "Leopold",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2287,6 +2401,7 @@
       "character": "Rikki",
       "book": "Rikki",
       "author": "Guido Van Genechten",
+      "publisher": "Clavis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2307,6 +2422,7 @@
       "character": "Mega Mindy",
       "book": "Mega Mindy",
       "author": "Studio 100",
+      "publisher": "Studio 100",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2327,6 +2443,7 @@
       "character": "Kabouter Plop",
       "book": "Kabouter Plop",
       "author": "Studio 100",
+      "publisher": "Studio 100",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2347,6 +2464,7 @@
       "character": "Piet Piraat",
       "book": "Piet Piraat",
       "author": "Studio 100",
+      "publisher": "Studio 100",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2367,6 +2485,7 @@
       "character": "Samson",
       "book": "Samson en Gert",
       "author": "Studio 100",
+      "publisher": "Studio 100",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2387,6 +2506,7 @@
       "character": "Pluk",
       "book": "Pluk van de Petteflet",
       "author": "Annie M.G. Schmidt",
+      "publisher": "Querido",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2407,6 +2527,7 @@
       "character": "Jip",
       "book": "Jip en Janneke",
       "author": "Annie M.G. Schmidt",
+      "publisher": "Querido",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2427,6 +2548,7 @@
       "character": "Otje",
       "book": "Otje",
       "author": "Annie M.G. Schmidt",
+      "publisher": "Querido",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2447,6 +2569,7 @@
       "character": "Abeltje",
       "book": "Abeltje",
       "author": "Annie M.G. Schmidt",
+      "publisher": "Querido",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2467,6 +2590,7 @@
       "character": "Minoes",
       "book": "Minoes",
       "author": "Annie M.G. Schmidt",
+      "publisher": "Querido",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2487,6 +2611,7 @@
       "character": "Floddertje",
       "book": "Floddertje",
       "author": "Annie M.G. Schmidt",
+      "publisher": "Querido",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2507,6 +2632,7 @@
       "character": "Dolfje Weerwolfje",
       "book": "Dolfje Weerwolfje",
       "author": "Paul van Loon",
+      "publisher": "Leopold",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2527,6 +2653,7 @@
       "character": "Dummie de mummie",
       "book": "Dummie de mummie",
       "author": "Tosca Menten",
+      "publisher": "Van Goor",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2547,6 +2674,7 @@
       "character": "Lampje",
       "book": "Lampje",
       "author": "Annet Schaap",
+      "publisher": "Querido",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2567,6 +2695,7 @@
       "character": "Meester Kees",
       "book": "Mees Kees",
       "author": "Mirjam Oldenhave",
+      "publisher": "Ploegsma",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2587,6 +2716,7 @@
       "character": "Superjuffie",
       "book": "Superjuffie",
       "author": "Janneke Schotveld",
+      "publisher": "Unieboek | Het Spectrum",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2607,6 +2737,7 @@
       "character": "Vos",
       "book": "Vos en Haas",
       "author": "Sylvia Vanden Heede",
+      "publisher": "Lannoo",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2627,6 +2758,7 @@
       "character": "Haas",
       "book": "Vos en Haas",
       "author": "Sylvia Vanden Heede",
+      "publisher": "Lannoo",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2647,6 +2779,7 @@
       "character": "Uil",
       "book": "Vos en Haas",
       "author": "Sylvia Vanden Heede",
+      "publisher": "Lannoo",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2667,6 +2800,7 @@
       "character": "Bollie",
       "book": "Bollie en Billie",
       "author": "Jean Roba",
+      "publisher": "Dupuis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2687,6 +2821,7 @@
       "character": "Billie",
       "book": "Bollie en Billie",
       "author": "Jean Roba",
+      "publisher": "Dupuis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2707,6 +2842,7 @@
       "character": "Cedric",
       "book": "Cedric",
       "author": "Laudec en Raoul Cauvin",
+      "publisher": "Dupuis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2727,6 +2863,7 @@
       "character": "Kid Paddle",
       "book": "Kid Paddle",
       "author": "Midam",
+      "publisher": "Dupuis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2747,6 +2884,7 @@
       "character": "Johan",
       "book": "Johan en Pirrewiet",
       "author": "Peyo",
+      "publisher": "Dupuis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2767,6 +2905,7 @@
       "character": "Pirrewiet",
       "book": "Johan en Pirrewiet",
       "author": "Peyo",
+      "publisher": "Dupuis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2787,6 +2926,7 @@
       "character": "Boma",
       "book": "F.C. De Kampioenen",
       "author": "Hec Leemans",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2807,6 +2947,7 @@
       "character": "Pietje Bell",
       "book": "Pietje Bell",
       "author": "Chris van Abkoude",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2827,6 +2968,7 @@
       "character": "Kruimeltje",
       "book": "Kruimeltje",
       "author": "Chris van Abkoude",
+      "publisher": "Kluitman",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2847,6 +2989,7 @@
       "character": "Paulus de boskabouter",
       "book": "Paulus de boskabouter",
       "author": "Jean Dulieu",
+      "publisher": "De Meulder",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2867,6 +3010,7 @@
       "character": "Tom Poes",
       "book": "Bommel en Tom Poes",
       "author": "Marten Toonder",
+      "publisher": "De Bezige Bij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2887,6 +3031,7 @@
       "character": "Olivier B. Bommel",
       "book": "Bommel en Tom Poes",
       "author": "Marten Toonder",
+      "publisher": "De Bezige Bij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2907,6 +3052,7 @@
       "character": "De kleine kapitein",
       "book": "De kleine kapitein",
       "author": "Paul Biegel",
+      "publisher": "Gottmer",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2927,6 +3073,7 @@
       "character": "Boer Boris",
       "book": "Boer Boris",
       "author": "Ted van Lieshout",
+      "publisher": "Gottmer",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2947,6 +3094,7 @@
       "character": "Polleke",
       "book": "Polleke",
       "author": "Guus Kuijer",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2967,6 +3115,7 @@
       "character": "Yoko Tsuno",
       "book": "Yoko Tsuno",
       "author": "Roger Leloup",
+      "publisher": "Dupuis",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -2987,6 +3136,7 @@
       "character": "Hielke",
       "book": "De Kameleon",
       "author": "Hotze de Roos",
+      "publisher": "Kluitman",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3007,6 +3157,7 @@
       "character": "Dolf Wega",
       "book": "Kruistocht in spijkerbroek",
       "author": "Thea Beckman",
+      "publisher": "Lemniscaat",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3027,6 +3178,7 @@
       "character": "Michiel van Beusekom",
       "book": "Oorlogswinter",
       "author": "Jan Terlouw",
+      "publisher": "Lemniscaat",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3047,6 +3199,7 @@
       "character": "Tiuri",
       "book": "De brief voor de koning",
       "author": "Tonke Dragt",
+      "publisher": "Leopold",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3067,6 +3220,7 @@
       "character": "Thomas Klopper",
       "book": "Het boek van alle dingen",
       "author": "Guus Kuijer",
+      "publisher": "Querido",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3087,6 +3241,7 @@
       "character": "Kinky",
       "book": "Kinky en Cosy",
       "author": "Nix",
+      "publisher": "Ballon Media",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3107,6 +3262,7 @@
       "character": "Cosy",
       "book": "Kinky en Cosy",
       "author": "Nix",
+      "publisher": "Ballon Media",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3127,6 +3283,7 @@
       "character": "Bessy",
       "book": "Bessy",
       "author": "Willy Vandersteen",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3147,6 +3304,7 @@
       "character": "De Rode Ridder",
       "book": "De Rode Ridder",
       "author": "Willy Vandersteen",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3167,6 +3325,7 @@
       "character": "Thorgal",
       "book": "Thorgal",
       "author": "Jean Van Hamme en Grzegorz Rosiński",
+      "publisher": "Le Lombard",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3187,6 +3346,7 @@
       "character": "Aaricia",
       "book": "Thorgal",
       "author": "Jean Van Hamme en Grzegorz Rosiński",
+      "publisher": "Le Lombard",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3207,6 +3367,7 @@
       "character": "Jolan",
       "book": "Thorgal",
       "author": "Jean Van Hamme en Grzegorz Rosiński",
+      "publisher": "Le Lombard",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3227,6 +3388,7 @@
       "character": "XIII",
       "book": "XIII",
       "author": "Jean Van Hamme en William Vance",
+      "publisher": "Dargaud",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3247,6 +3409,7 @@
       "character": "Francis Blake",
       "book": "Blake en Mortimer",
       "author": "Edgar P. Jacobs",
+      "publisher": "Uitgeverij Blake en Mortimer",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3267,6 +3430,7 @@
       "character": "Philip Mortimer",
       "book": "Blake en Mortimer",
       "author": "Edgar P. Jacobs",
+      "publisher": "Uitgeverij Blake en Mortimer",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3287,6 +3451,7 @@
       "character": "Olrik",
       "book": "Blake en Mortimer",
       "author": "Edgar P. Jacobs",
+      "publisher": "Uitgeverij Blake en Mortimer",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3307,6 +3472,7 @@
       "character": "Bakelandt",
       "book": "Bakelandt",
       "author": "Hec Leemans",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3327,6 +3493,7 @@
       "character": "Kees",
       "book": "Kees de jongen",
       "author": "Theo Thijssen",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3347,6 +3514,7 @@
       "character": "Ciske de Rat",
       "book": "Ciske de Rat",
       "author": "Piet Bakker",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3367,6 +3535,7 @@
       "character": "Joop ter Heul",
       "book": "Joop ter Heul",
       "author": "Cissy van Marxveldt",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3387,6 +3556,7 @@
       "character": "Pieter Bas",
       "book": "De avonturen van Pieter Bas",
       "author": "Godfried Bomans",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3407,6 +3577,7 @@
       "character": "Erik",
       "book": "Erik of het klein insectenboek",
       "author": "Godfried Bomans",
+      "publisher": "Het Spectrum",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3429,6 +3600,7 @@
       "character": "Dolf Wega",
       "book": "Kruistocht in spijkerbroek",
       "author": "Thea Beckman",
+      "publisher": "Lemniscaat",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3449,6 +3621,7 @@
       "character": "Michiel van Beusekom",
       "book": "Oorlogswinter",
       "author": "Jan Terlouw",
+      "publisher": "Lemniscaat",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3469,6 +3642,7 @@
       "character": "Tiuri",
       "book": "De brief voor de koning",
       "author": "Tonke Dragt",
+      "publisher": "Leopold",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3489,6 +3663,7 @@
       "character": "Thomas Klopper",
       "book": "Het boek van alle dingen",
       "author": "Guus Kuijer",
+      "publisher": "Querido",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3509,6 +3684,7 @@
       "character": "Kinky",
       "book": "Kinky en Cosy",
       "author": "Nix",
+      "publisher": "Ballon Media",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3529,6 +3705,7 @@
       "character": "Cosy",
       "book": "Kinky en Cosy",
       "author": "Nix",
+      "publisher": "Ballon Media",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3549,6 +3726,7 @@
       "character": "Bessy",
       "book": "Bessy",
       "author": "Willy Vandersteen",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3569,6 +3747,7 @@
       "character": "De Rode Ridder",
       "book": "De Rode Ridder",
       "author": "Willy Vandersteen",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3589,6 +3768,7 @@
       "character": "Thorgal",
       "book": "Thorgal",
       "author": "Jean Van Hamme en Grzegorz Rosiński",
+      "publisher": "Le Lombard",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3609,6 +3789,7 @@
       "character": "Aaricia",
       "book": "Thorgal",
       "author": "Jean Van Hamme en Grzegorz Rosiński",
+      "publisher": "Le Lombard",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3629,6 +3810,7 @@
       "character": "Jolan",
       "book": "Thorgal",
       "author": "Jean Van Hamme en Grzegorz Rosiński",
+      "publisher": "Le Lombard",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3649,6 +3831,7 @@
       "character": "XIII",
       "book": "XIII",
       "author": "Jean Van Hamme en William Vance",
+      "publisher": "Dargaud",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3669,6 +3852,7 @@
       "character": "Francis Blake",
       "book": "Blake en Mortimer",
       "author": "Edgar P. Jacobs",
+      "publisher": "Uitgeverij Blake en Mortimer",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3689,6 +3873,7 @@
       "character": "Philip Mortimer",
       "book": "Blake en Mortimer",
       "author": "Edgar P. Jacobs",
+      "publisher": "Uitgeverij Blake en Mortimer",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3709,6 +3894,7 @@
       "character": "Olrik",
       "book": "Blake en Mortimer",
       "author": "Edgar P. Jacobs",
+      "publisher": "Uitgeverij Blake en Mortimer",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3729,6 +3915,7 @@
       "character": "Bakelandt",
       "book": "Bakelandt",
       "author": "Hec Leemans",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3749,6 +3936,7 @@
       "character": "Kees",
       "book": "Kees de jongen",
       "author": "Theo Thijssen",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3769,6 +3957,7 @@
       "character": "Ciske de Rat",
       "book": "Ciske de Rat",
       "author": "Piet Bakker",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3789,6 +3978,7 @@
       "character": "Joop ter Heul",
       "book": "Joop ter Heul",
       "author": "Cissy van Marxveldt",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3809,6 +3999,7 @@
       "character": "Pieter Bas",
       "book": "De avonturen van Pieter Bas",
       "author": "Godfried Bomans",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3829,6 +4020,7 @@
       "character": "Erik",
       "book": "Erik of het klein insectenboek",
       "author": "Godfried Bomans",
+      "publisher": "Het Spectrum",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3849,6 +4041,7 @@
       "character": "Reinaert",
       "book": "Van den vos Reynaerde",
       "author": "Willem die Madocke maecte",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3869,6 +4062,7 @@
       "character": "Koning Nobel",
       "book": "Van den vos Reynaerde",
       "author": "Willem die Madocke maecte",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3889,6 +4083,7 @@
       "character": "Bruun",
       "book": "Van den vos Reynaerde",
       "author": "Willem die Madocke maecte",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3909,6 +4104,7 @@
       "character": "Tibeert",
       "book": "Van den vos Reynaerde",
       "author": "Willem die Madocke maecte",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3929,6 +4125,7 @@
       "character": "Isengrim",
       "book": "Van den vos Reynaerde",
       "author": "Willem die Madocke maecte",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3949,6 +4146,7 @@
       "character": "Cuwaert",
       "book": "Van den vos Reynaerde",
       "author": "Willem die Madocke maecte",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3969,6 +4167,7 @@
       "character": "Elegast",
       "book": "Karel ende Elegast",
       "author": "Anoniem",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -3989,6 +4188,7 @@
       "character": "Mariken van Nieumeghen",
       "book": "Mariken van Nieumeghen",
       "author": "Anoniem",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4009,6 +4209,7 @@
       "character": "Moenen",
       "book": "Mariken van Nieumeghen",
       "author": "Anoniem",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4029,6 +4230,7 @@
       "character": "Elckerlyc",
       "book": "Elckerlyc",
       "author": "Anoniem",
+      "publisher": "Taal & Teken",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4049,6 +4251,7 @@
       "character": "Tijl Uilenspiegel",
       "book": "De legende van Uilenspiegel",
       "author": "Charles De Coster",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4069,6 +4272,7 @@
       "character": "Lamme Goedzak",
       "book": "De legende van Uilenspiegel",
       "author": "Charles De Coster",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4089,6 +4293,7 @@
       "character": "Jan Breydel",
       "book": "De Leeuw van Vlaanderen",
       "author": "Hendrik Conscience",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4109,6 +4314,7 @@
       "character": "Pallieter",
       "book": "Pallieter",
       "author": "Felix Timmermans",
+      "publisher": "Davidsfonds",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4129,6 +4335,7 @@
       "character": "Wortel",
       "book": "Boerenpsalm",
       "author": "Felix Timmermans",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4149,6 +4356,7 @@
       "character": "De Witte",
       "book": "De Witte",
       "author": "Ernest Claes",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4169,6 +4377,7 @@
       "character": "Louis Seynaeve",
       "book": "Het verdriet van België",
       "author": "Hugo Claus",
+      "publisher": "De Bezige Bij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4189,6 +4398,7 @@
       "character": "Frans Laarmans",
       "book": "Kaas",
       "author": "Willem Elsschot",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4209,6 +4419,7 @@
       "character": "Boorman",
       "book": "Lijmen",
       "author": "Willem Elsschot",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4229,6 +4440,7 @@
       "character": "Max Havelaar",
       "book": "Max Havelaar",
       "author": "Multatuli",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4249,6 +4461,7 @@
       "character": "Batavus Droogstoppel",
       "book": "Max Havelaar",
       "author": "Multatuli",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4269,6 +4482,7 @@
       "character": "Saïdjah",
       "book": "Max Havelaar",
       "author": "Multatuli",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4289,6 +4503,7 @@
       "character": "Woutertje Pieterse",
       "book": "Woutertje Pieterse",
       "author": "Multatuli",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4309,6 +4524,7 @@
       "character": "Frits van Egters",
       "book": "De avonden",
       "author": "Gerard Reve",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4329,6 +4545,7 @@
       "character": "Urbain Martien",
       "book": "Oorlog en terpentijn",
       "author": "Stefan Hertmans",
+      "publisher": "De Bezige Bij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4349,6 +4566,7 @@
       "character": "Eva",
       "book": "Het smelt",
       "author": "Lize Spit",
+      "publisher": "Das Mag",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4369,6 +4587,7 @@
       "character": "Gunther Strobbe",
       "book": "De helaasheid der dingen",
       "author": "Dimitri Verhulst",
+      "publisher": "Atlas Contact",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4389,6 +4608,7 @@
       "character": "Pieter Van In",
       "book": "Aspe",
       "author": "Pieter Aspe",
+      "publisher": "Manteau",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4409,6 +4629,7 @@
       "character": "Commissaris Vincke",
       "book": "De zaak Alzheimer",
       "author": "Jef Geeraerts",
+      "publisher": "Manteau",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4429,6 +4650,7 @@
       "character": "Anton Steenwijk",
       "book": "De aanslag",
       "author": "Harry Mulisch",
+      "publisher": "De Bezige Bij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4449,6 +4671,7 @@
       "character": "Oeroeg",
       "book": "Oeroeg",
       "author": "Hella Haasse",
+      "publisher": "Querido",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4469,6 +4692,7 @@
       "character": "Houtekiet",
       "book": "Houtekiet",
       "author": "Gerard Walschap",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4489,6 +4713,7 @@
       "character": "Joachim Stiller",
       "book": "De komst van Joachim Stiller",
       "author": "Hubert Lampo",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4509,6 +4734,7 @@
       "character": "Govert Miereveld",
       "book": "De man die zijn haar kort liet knippen",
       "author": "Johan Daisne",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4529,6 +4755,7 @@
       "character": "Anton Wachter",
       "book": "Anton Wachter",
       "author": "Simon Vestdijk",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4549,6 +4776,7 @@
       "character": "Jerolimo",
       "book": "Spaanschen Brabander",
       "author": "G.A. Bredero",
+      "publisher": "Taal & Teken",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4569,6 +4797,7 @@
       "character": "Gijsbrecht van Aemstel",
       "book": "Gijsbrecht van Aemstel",
       "author": "Joost van den Vondel",
+      "publisher": "Taal & Teken",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4589,6 +4818,7 @@
       "character": "Max Delius",
       "book": "De ontdekking van de hemel",
       "author": "Harry Mulisch",
+      "publisher": "De Bezige Bij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4609,6 +4839,7 @@
       "character": "Olga",
       "book": "Turks fruit",
       "author": "Jan Wolkers",
+      "publisher": "Meulenhoff",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4629,6 +4860,7 @@
       "character": "Paul Lohman",
       "book": "Het diner",
       "author": "Herman Koch",
+      "publisher": "Ambo Anthos",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4649,6 +4881,7 @@
       "character": "Commissaris Maigret",
       "book": "Maigret",
       "author": "Georges Simenon",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4669,6 +4902,7 @@
       "character": "Tyltyl",
       "book": "De blauwe vogel",
       "author": "Maurice Maeterlinck",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4689,6 +4923,7 @@
       "character": "Victor-Denijs de Rijckel",
       "book": "De verwondering",
       "author": "Hugo Claus",
+      "publisher": "De Bezige Bij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4709,6 +4944,7 @@
       "character": "Barbele",
       "book": "Het gezin van Paemel",
       "author": "Cyriel Buysse",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4729,6 +4965,7 @@
       "character": "Vermeulen",
       "book": "De vlaschaard",
       "author": "Stijn Streuvels",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4749,6 +4986,7 @@
       "character": "Joachim van Babylon",
       "book": "Het boek van Joachim van Babylon",
       "author": "Marnix Gijsen",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4769,6 +5007,7 @@
       "character": "Beatrijs",
       "book": "Beatrijs",
       "author": "Anoniem",
+      "publisher": "Taal & Teken",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4789,6 +5028,7 @@
       "character": "Walewein",
       "book": "Roman van Walewein",
       "author": "Penninc en Pieter Vostaert",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4809,6 +5049,7 @@
       "character": "Heer Halewijn",
       "book": "Heer Halewijn",
       "author": "Anoniem",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4829,6 +5070,7 @@
       "character": "Jan Braet",
       "book": "De loteling",
       "author": "Hendrik Conscience",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4849,6 +5091,7 @@
       "character": "Nele",
       "book": "De legende van Uilenspiegel",
       "author": "Charles De Coster",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4869,6 +5112,7 @@
       "character": "Hildebrand",
       "book": "Camera Obscura",
       "author": "Nicolaas Beets",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4889,6 +5133,7 @@
       "character": "Pieter de Coninck",
       "book": "De Leeuw van Vlaanderen",
       "author": "Hendrik Conscience",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4909,6 +5154,7 @@
       "character": "Claes",
       "book": "De legende van Uilenspiegel",
       "author": "Charles De Coster",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4929,6 +5175,7 @@
       "character": "Adinda",
       "book": "Max Havelaar",
       "author": "Multatuli",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4951,6 +5198,7 @@
       "character": "Reinaert",
       "book": "Van den vos Reynaerde",
       "author": "Willem die Madocke maecte",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4971,6 +5219,7 @@
       "character": "Koning Nobel",
       "book": "Van den vos Reynaerde",
       "author": "Willem die Madocke maecte",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -4991,6 +5240,7 @@
       "character": "Bruun",
       "book": "Van den vos Reynaerde",
       "author": "Willem die Madocke maecte",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5011,6 +5261,7 @@
       "character": "Tibeert",
       "book": "Van den vos Reynaerde",
       "author": "Willem die Madocke maecte",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5031,6 +5282,7 @@
       "character": "Isengrim",
       "book": "Van den vos Reynaerde",
       "author": "Willem die Madocke maecte",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5051,6 +5303,7 @@
       "character": "Cuwaert",
       "book": "Van den vos Reynaerde",
       "author": "Willem die Madocke maecte",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5071,6 +5324,7 @@
       "character": "Elegast",
       "book": "Karel ende Elegast",
       "author": "Anoniem",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5091,6 +5345,7 @@
       "character": "Mariken van Nieumeghen",
       "book": "Mariken van Nieumeghen",
       "author": "Anoniem",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5111,6 +5366,7 @@
       "character": "Moenen",
       "book": "Mariken van Nieumeghen",
       "author": "Anoniem",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5131,6 +5387,7 @@
       "character": "Elckerlyc",
       "book": "Elckerlyc",
       "author": "Anoniem",
+      "publisher": "Taal & Teken",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5151,6 +5408,7 @@
       "character": "Tijl Uilenspiegel",
       "book": "De legende van Uilenspiegel",
       "author": "Charles De Coster",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5171,6 +5429,7 @@
       "character": "Lamme Goedzak",
       "book": "De legende van Uilenspiegel",
       "author": "Charles De Coster",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5191,6 +5450,7 @@
       "character": "Jan Breydel",
       "book": "De Leeuw van Vlaanderen",
       "author": "Hendrik Conscience",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5211,6 +5471,7 @@
       "character": "Pallieter",
       "book": "Pallieter",
       "author": "Felix Timmermans",
+      "publisher": "Davidsfonds",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5231,6 +5492,7 @@
       "character": "Wortel",
       "book": "Boerenpsalm",
       "author": "Felix Timmermans",
+      "publisher": "Standaard Uitgeverij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5251,6 +5513,7 @@
       "character": "De Witte",
       "book": "De Witte",
       "author": "Ernest Claes",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5271,6 +5534,7 @@
       "character": "Louis Seynaeve",
       "book": "Het verdriet van België",
       "author": "Hugo Claus",
+      "publisher": "De Bezige Bij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5291,6 +5555,7 @@
       "character": "Frans Laarmans",
       "book": "Kaas",
       "author": "Willem Elsschot",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5311,6 +5576,7 @@
       "character": "Boorman",
       "book": "Lijmen",
       "author": "Willem Elsschot",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5331,6 +5597,7 @@
       "character": "Max Havelaar",
       "book": "Max Havelaar",
       "author": "Multatuli",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5351,6 +5618,7 @@
       "character": "Batavus Droogstoppel",
       "book": "Max Havelaar",
       "author": "Multatuli",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5371,6 +5639,7 @@
       "character": "Saïdjah",
       "book": "Max Havelaar",
       "author": "Multatuli",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5391,6 +5660,7 @@
       "character": "Woutertje Pieterse",
       "book": "Woutertje Pieterse",
       "author": "Multatuli",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5411,6 +5681,7 @@
       "character": "Frits van Egters",
       "book": "De avonden",
       "author": "Gerard Reve",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5431,6 +5702,7 @@
       "character": "Urbain Martien",
       "book": "Oorlog en terpentijn",
       "author": "Stefan Hertmans",
+      "publisher": "De Bezige Bij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5451,6 +5723,7 @@
       "character": "Eva",
       "book": "Het smelt",
       "author": "Lize Spit",
+      "publisher": "Das Mag",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5471,6 +5744,7 @@
       "character": "Gunther Strobbe",
       "book": "De helaasheid der dingen",
       "author": "Dimitri Verhulst",
+      "publisher": "Atlas Contact",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5491,6 +5765,7 @@
       "character": "Pieter Van In",
       "book": "Aspe",
       "author": "Pieter Aspe",
+      "publisher": "Manteau",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5511,6 +5786,7 @@
       "character": "Commissaris Vincke",
       "book": "De zaak Alzheimer",
       "author": "Jef Geeraerts",
+      "publisher": "Manteau",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5531,6 +5807,7 @@
       "character": "Anton Steenwijk",
       "book": "De aanslag",
       "author": "Harry Mulisch",
+      "publisher": "De Bezige Bij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5551,6 +5828,7 @@
       "character": "Oeroeg",
       "book": "Oeroeg",
       "author": "Hella Haasse",
+      "publisher": "Querido",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5571,6 +5849,7 @@
       "character": "Houtekiet",
       "book": "Houtekiet",
       "author": "Gerard Walschap",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5591,6 +5870,7 @@
       "character": "Joachim Stiller",
       "book": "De komst van Joachim Stiller",
       "author": "Hubert Lampo",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5611,6 +5891,7 @@
       "character": "Govert Miereveld",
       "book": "De man die zijn haar kort liet knippen",
       "author": "Johan Daisne",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5631,6 +5912,7 @@
       "character": "Anton Wachter",
       "book": "Anton Wachter",
       "author": "Simon Vestdijk",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5651,6 +5933,7 @@
       "character": "Jerolimo",
       "book": "Spaanschen Brabander",
       "author": "G.A. Bredero",
+      "publisher": "Taal & Teken",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5671,6 +5954,7 @@
       "character": "Gijsbrecht van Aemstel",
       "book": "Gijsbrecht van Aemstel",
       "author": "Joost van den Vondel",
+      "publisher": "Taal & Teken",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5691,6 +5975,7 @@
       "character": "Max Delius",
       "book": "De ontdekking van de hemel",
       "author": "Harry Mulisch",
+      "publisher": "De Bezige Bij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5711,6 +5996,7 @@
       "character": "Olga",
       "book": "Turks fruit",
       "author": "Jan Wolkers",
+      "publisher": "Meulenhoff",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5731,6 +6017,7 @@
       "character": "Paul Lohman",
       "book": "Het diner",
       "author": "Herman Koch",
+      "publisher": "Ambo Anthos",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5751,6 +6038,7 @@
       "character": "Commissaris Maigret",
       "book": "Maigret",
       "author": "Georges Simenon",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5771,6 +6059,7 @@
       "character": "Tyltyl",
       "book": "De blauwe vogel",
       "author": "Maurice Maeterlinck",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5791,6 +6080,7 @@
       "character": "Victor-Denijs de Rijckel",
       "book": "De verwondering",
       "author": "Hugo Claus",
+      "publisher": "De Bezige Bij",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5811,6 +6101,7 @@
       "character": "Barbele",
       "book": "Het gezin van Paemel",
       "author": "Cyriel Buysse",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5831,6 +6122,7 @@
       "character": "Vermeulen",
       "book": "De vlaschaard",
       "author": "Stijn Streuvels",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5851,6 +6143,7 @@
       "character": "Joachim van Babylon",
       "book": "Het boek van Joachim van Babylon",
       "author": "Marnix Gijsen",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5871,6 +6164,7 @@
       "character": "Beatrijs",
       "book": "Beatrijs",
       "author": "Anoniem",
+      "publisher": "Taal & Teken",
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5891,6 +6185,7 @@
       "character": "Walewein",
       "book": "Roman van Walewein",
       "author": "Penninc en Pieter Vostaert",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5911,6 +6206,7 @@
       "character": "Heer Halewijn",
       "book": "Heer Halewijn",
       "author": "Anoniem",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5931,6 +6227,7 @@
       "character": "Jan Braet",
       "book": "De loteling",
       "author": "Hendrik Conscience",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5951,6 +6248,7 @@
       "character": "Nele",
       "book": "De legende van Uilenspiegel",
       "author": "Charles De Coster",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5971,6 +6269,7 @@
       "character": "Hildebrand",
       "book": "Camera Obscura",
       "author": "Nicolaas Beets",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -5991,6 +6290,7 @@
       "character": "Pieter de Coninck",
       "book": "De Leeuw van Vlaanderen",
       "author": "Hendrik Conscience",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -6011,6 +6311,7 @@
       "character": "Claes",
       "book": "De legende van Uilenspiegel",
       "author": "Charles De Coster",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [
@@ -6031,6 +6332,7 @@
       "character": "Adinda",
       "book": "Max Havelaar",
       "author": "Multatuli",
+      "publisher": null,
       "isbn": null,
       "silhouette": "",
       "clues": [

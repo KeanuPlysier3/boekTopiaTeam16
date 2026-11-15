@@ -10,10 +10,10 @@ const props = defineProps({
 
 
 const badges = {
-  0: { name: 'nieuwelingenbadge', color: '#8a8f9c' },
-  1: { name: 'beginnersbadge', color: '#b87333' },
-  2: { name: 'leerlingenbadge', color: '#c0c6d0' },
-  3: { name: 'meesterbadge', color: '#f5d33f' },
+  0: { name: 'nieuwelingenbadge', image: '/images/goldBadge-1.png' }, // bronze
+  1: { name: 'beginnersbadge', image: '/images/goldBadge-1.png' }, // bronze
+  2: { name: 'leerlingenbadge', image: '/images/silverBadge.png' }, // silver
+  3: { name: 'meesterbadge', image: '/images/goldBadge.png' }, // gold
 };
 
 const badge = computed(() => badges[props.state.score] ?? badges[0]);
@@ -33,9 +33,7 @@ const badge = computed(() => badges[props.state.score] ?? badges[0]);
       <p class="end__badge-text">Je verdiende de {{ badge.name }}</p>
 
   
-      <div class="medal" :style="{ '--medal': badge.color }" aria-hidden="true">
-        <span class="medal__score">{{ state.score }}</span>
-      </div>
+      <img class="medal" :src="badge.image" alt="" />
 
       <p class="end__next">Is het jullie beurt? Ga naar een vrij podium en druk op de rode knop.</p>
     </div>
@@ -43,45 +41,59 @@ const badge = computed(() => badges[props.state.score] ?? badges[0]);
 </template>
 
 <style scoped>
-
+/* SCREEN */
 .end {
-  width: min(100%, 32rem);
-  margin: 0 auto;
+  width: 100%;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
-  gap: clamp(1.25rem, 5vw, 2rem);
-  padding: clamp(1.5rem, 6vw, 3rem) clamp(1rem, 4vw, 2rem);
+  align-items: center;
+  gap: 1.5rem;
+  padding: 4.5rem 1.25rem 2rem;
+  background: #1a1020 url('/images/background2.png') center top / cover no-repeat;
+}
+
+/* HEADER */
+.end__header {
+  width: min(100%, 32rem);
 }
 
 .end__eyebrow {
-  margin: 0 0 0.25rem;
-  font-size: 0.875rem;
-  color: #999;
+  margin: 0;
+  font-size: 1.125rem;
+  font-style: italic;
+  color: #e8dfc8;
 }
 
 .end__title {
   margin: 0;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Cinzel Decorative', Georgia, serif;
   font-size: clamp(1.75rem, 8vw, 2.5rem);
+  font-weight: 700;
   line-height: 1.15;
-  color: #f5d33f;
+  color: #e2b865;
 }
 
 .end__intro {
+  font-family: 'Nunito', system-ui, sans-serif;
   margin: 0.5rem 0 0;
   font-size: clamp(1rem, 4vw, 1.125rem);
-  color: #ccc;
+  color: #e8dfc8;
 }
 
+/* CARD */
 .end__card {
+  position: relative;
+  width: min(100%, 32rem);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
-  padding: clamp(1.5rem, 6vw, 2.5rem) clamp(1rem, 5vw, 2rem);
-  border: 0.125rem solid #3a3e4a;
+  gap: 0.5rem;
+  padding: 2rem 1.5rem 2rem;
+  border: 0.125rem solid #f0dcb0;
   border-radius: 1.5rem;
-  background: #1c1f27;
+  background: #faf6fb;
+  color: #3b2a47;
   text-align: center;
 }
 
@@ -89,69 +101,86 @@ const badge = computed(() => badges[props.state.score] ?? badges[0]);
   margin: 0;
 }
 
+/* CORNERS: one rounded box per corner, only its corner is shown */
+.end__card::before,
+.end__card::after,
+.end__card .end__next::before,
+.end__card .end__next::after {
+  content: "";
+  position: absolute;
+  width: 3.5rem;
+  aspect-ratio: 1;
+  border: 0.1875rem solid #c9a45a;
+  border-radius: 1rem;
+  /* the thin bracket: a gap in the card's colour, then a thin gold line */
+  box-shadow: inset 0 0 0 0.25rem #faf6fb, inset 0 0 0 0.375rem #e8c97e;
+  background-origin: border-box;
+  pointer-events: none;
+}
+
+.end__card::before {
+  top: 0.5rem;
+  left: 0.5rem;
+  clip-path: inset(0 50% 50% 0);
+  background: radial-gradient(circle at 1rem 1rem, #e8c97e 0.15625rem, transparent 0.1875rem);
+}
+
+.end__card::after {
+  top: 0.5rem;
+  right: 0.5rem;
+  clip-path: inset(0 0 50% 50%);
+  background: radial-gradient(circle at calc(100% - 1rem) 1rem, #e8c97e 0.15625rem, transparent 0.1875rem);
+}
+
+.end__card .end__next::before {
+  bottom: 0.5rem;
+  left: 0.5rem;
+  clip-path: inset(50% 50% 0 0);
+  background: radial-gradient(circle at 1rem calc(100% - 1rem), #e8c97e 0.15625rem, transparent 0.1875rem);
+}
+
+.end__card .end__next::after {
+  bottom: 0.5rem;
+  right: 0.5rem;
+  clip-path: inset(50% 0 0 50%);
+  background: radial-gradient(circle at calc(100% - 1rem) calc(100% - 1rem), #e8c97e 0.15625rem, transparent 0.1875rem);
+}
+
+/* TEXT */
 .end__label {
-  color: #999;
+  font-family: 'Nunito', system-ui, sans-serif;
+  color: #7a6a84;
 }
 
 .end__score {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(1.75rem, 8vw, 2.25rem);
-  font-weight: bold;
-  color: #fff;
+  font-size: clamp(1.5rem, 7vw, 2rem);
+  font-weight: 700;
+  color: #4a3a63;
 }
 
 .end__badge-text {
-  color: #ccc;
+  font-family: 'Nunito', system-ui, sans-serif;
+  color: #3b2a47;
 }
 
-/* MEDAL: a round badge in the badge's colour, with a ribbon */
+/* MEDAL */
 .medal {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: clamp(6rem, 30vw, 8rem);
+  width: clamp(5.5rem, 28vw, 7rem);
   aspect-ratio: 1;
-  margin: 1rem 0 1.5rem;
-  border-radius: 50%;
-  background: var(--medal);
-  box-shadow:
-    inset 0 0 0 0.5rem rgba(255, 255, 255, 0.25),
-    0 0.75rem 1.5rem rgba(0, 0, 0, 0.5);
+  margin: 0.75rem 0;
+  object-fit: contain;
 }
 
-/* the ribbon: two strips under the medal */
-.medal::before,
-.medal::after {
-  content: '';
-  position: absolute;
-  bottom: -1.25rem;
-  width: 1.25rem;
-  height: 2.5rem;
-  background: #8c3b2f;
-  z-index: -1;
-}
-
-.medal::before { left: 30%; rotate: 15deg; }
-.medal::after { right: 30%; rotate: -15deg; }
-
-.medal__score {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(2.5rem, 12vw, 3.5rem);
-  font-weight: bold;
-  color: #14161c;
-}
-
-.end__next {
-  max-width: 26ch;
-  font-size: clamp(1rem, 4vw, 1.125rem);
-  color: #fff;
-}
-
-/* TABLET AND PC: centred on the screen */
-@media (min-width: 48em) {
-  .end {
-    min-height: 100svh;
-    justify-content: center;
-  }
+/* NEXT */
+.end__card .end__next {
+  font-family: 'Nunito', system-ui, sans-serif;
+  max-width: 100%;
+  margin-top: 0.75rem;
+  padding: 0.875rem 1rem;
+  border: 0.0625rem solid #dccfe0;
+  border-radius: 0.875rem;
+  background: #f3edf6;
+  font-size: 0.9375rem;
+  color: #3b2a47;
 }
 </style>
