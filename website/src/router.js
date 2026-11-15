@@ -6,12 +6,12 @@ import BookDetails from './components/BookDetails.vue';
 const routes = [
     {
         path: '/',
-        name: 'Results',
+        name: 'results',
         component: Results,
     },
     {
         path: '/bookDetails/:bookId',
-        name: 'BookDetails',
+        name: 'bookDetails',
         component: BookDetails,
     },
     {
