@@ -27,7 +27,7 @@ const ESP_PORT = 3001;
 const esps = {};       
 
 const serverSettings = {
-  espUsed: true, // set to true if u want physical buttons
+  espUsed: false, // set to true if u want physical buttons
 };
 
 
@@ -71,14 +71,14 @@ server.listen(port, () => {
 //BOOTHS CONNECTED
 const getConnectedBooths = () => Object.values(booths).filter(id => io.sockets.sockets.has(id)).length;
 
-// what a press means depends on the game state: join or start the video in the lobby, start the game in the video step
+//ESP32 BUTTON PRESSED
 const physicalButtonPressed = (boothNumber) => {
   if (!serverSettings.espUsed || !booths[boothNumber]) return; // only with the ESP, only known booths
 
   const alreadyJoined = players.some(player => player.boothNumber === boothNumber);
   const isPlayer1 = players[0]?.boothNumber === boothNumber;
 
-  // LOBBY: the first press joins, player 1's second press starts the video
+  // LOBBY
   if (gameState === GAME_STATE.LOBBY) {
     if (alreadyJoined) {
       if (isPlayer1) setGameState(GAME_STATE.VIDEO);
@@ -90,15 +90,14 @@ const physicalButtonPressed = (boothNumber) => {
     return;
   }
 
-  // VIDEO: player 1 starts the game
+  // VIDEO
   if (gameState === GAME_STATE.VIDEO && isPlayer1) {
     startGame();
   }
 
-  // any other state, or not player 1: ignore the press
 };
 
-// one way to start a round, for the Start button on the iPad and the physical button
+//ONE WAY TO START THE GAME
 const startGame = () => {
   if (timer) clearInterval(timer);
   timerCount = MAX_TIME;
@@ -117,14 +116,14 @@ const startGame = () => {
 };
 
 
-// one way to join a round, for the Klaar button and the physical button
+//ONE WAY TO ADD A PLAYER
 const addPlayer = (boothNumber, age) => {
-  if (!players.some(player => player.boothNumber === boothNumber)) { // a second press doesn't add a second player
+  if (!players.some(player => player.boothNumber === boothNumber)) { //NO DUPLICATES
     players.push({ boothNumber, age, seen: [], current: null, wrongAnswers: [], correctAnswers: [] });
   }
-  io.to(booths[boothNumber]).emit(PLAYER_READY);       // this booth: you joined
-  io.to(booths[players[0].boothNumber]).emit(PLAYER1); // the first booth: you're player 1
-  sendPlayersReady();                                  // the screen: who joined
+  io.to(booths[boothNumber]).emit(PLAYER_READY);       
+  io.to(booths[players[0].boothNumber]).emit(PLAYER1); 
+  sendPlayersReady();                                 
 };
 
 const sendAnswerFeedback = (correct, riddleId, socketId) => {
