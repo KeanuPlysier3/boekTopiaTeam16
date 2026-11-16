@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from "vue";
 
-defineProps({ player1: Boolean });
+defineProps({ player1: Boolean, espUsed: Boolean });
 const emit = defineEmits(["game"]);
 
 const pressStartGame = () => {
@@ -42,7 +42,8 @@ const steps = [
         </li>
       </ul>
 
-      <button v-if="player1" class="action" @click="pressStartGame">Start</button>
+      <button v-if="player1 && !espUsed" class="action" @click="pressStartGame">Start</button>
+      <p v-else-if="player1 && espUsed">Druk op de fysieke knop om het spel te starten.</p>
       <p v-else class="wait">Wacht tot speler 1 het spel start</p>
     </section>
 
@@ -51,6 +52,7 @@ const steps = [
         <video
           src="/IntroExample.mp4"
           autoplay
+          preload="auto"
           muted
           playsinline
           @ended="showVideo = false"

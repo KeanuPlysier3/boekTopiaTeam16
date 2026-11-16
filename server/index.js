@@ -5,7 +5,7 @@ import https from 'https';
 import express from 'express';
 import { WebSocketServer } from 'ws';
 import { Server } from 'socket.io';
-import { SCREEN_JOIN, BOOTH_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYER1, PLAYER_READY, PLAYERS_READY, CAST_SPELL, RIDDLE_ANSWER, SEND_RIDDLE, TIMER_COUNT, ANSWER_FEEDBACK, LEADERBOARD, SEND_QR_DATA } from '../shared/events.js';
+import { SCREEN_JOIN, BOOTH_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYER1, PLAYER_READY, PLAYERS_READY, CAST_SPELL, RIDDLE_ANSWER, SEND_RIDDLE, TIMER_COUNT, ANSWER_FEEDBACK, LEADERBOARD, SEND_QR_DATA, AGE_SELECTED } from '../shared/events.js';
 import Riddles from '../shared/riddles.json' with { type: 'json' };
 import { DRAGON_MAX_HP, SPELL_DAMAGE } from '../shared/game.js';
 
@@ -14,6 +14,7 @@ import { DRAGON_MAX_HP, SPELL_DAMAGE } from '../shared/game.js';
 let screenId = null;
 let booths = {};//for setup and connection 
 let players = [];//for game logic
+const selectedAges = {}; // booth number → chosen age group, until the physical button is pressed
 const MAX_BOOTHS = 4;
 let timer = null;
 let MAX_TIME = 180;
@@ -24,6 +25,10 @@ let dragonHP = DRAGON_MAX_HP;
 
 const ESP_PORT = 3001;  
 const esps = {};       
+
+const serverSettings = {
+  espUsed: true, // set to true if u want physical buttons
+};
 
 
 let leaderboard = [];
@@ -36,7 +41,6 @@ const options = {
 };
 
 //EXPRESS
-
 let app = express();
 const server = https.createServer(options, app);
 const port = process.env.PORT || 443;
@@ -66,6 +70,62 @@ server.listen(port, () => {
 
 //BOOTHS CONNECTED
 const getConnectedBooths = () => Object.values(booths).filter(id => io.sockets.sockets.has(id)).length;
+
+// what a press means depends on the game state: join or start the video in the lobby, start the game in the video step
+const physicalButtonPressed = (boothNumber) => {
+  if (!serverSettings.espUsed || !booths[boothNumber]) return; // only with the ESP, only known booths
+
+  const alreadyJoined = players.some(player => player.boothNumber === boothNumber);
+  const isPlayer1 = players[0]?.boothNumber === boothNumber;
+
+  // LOBBY: the first press joins, player 1's second press starts the video
+  if (gameState === GAME_STATE.LOBBY) {
+    if (alreadyJoined) {
+      if (isPlayer1) setGameState(GAME_STATE.VIDEO);
+      return;
+    }
+    const age = selectedAges[boothNumber];
+    if (!age) return; // NO AGE -> IGNORE
+    addPlayer(boothNumber, age);
+    return;
+  }
+
+  // VIDEO: player 1 starts the game
+  if (gameState === GAME_STATE.VIDEO && isPlayer1) {
+    startGame();
+  }
+
+  // any other state, or not player 1: ignore the press
+};
+
+// one way to start a round, for the Start button on the iPad and the physical button
+const startGame = () => {
+  if (timer) clearInterval(timer);
+  timerCount = MAX_TIME;
+  timer = setInterval(() => {
+    if (timerCount > 0) {
+      timerCount--;
+      io.to(screenId).emit(TIMER_COUNT, { timerCount });
+    } else {
+      clearInterval(timer);
+      endGame(); // time is up
+    }
+  }, 1000);
+
+  setGameState(GAME_STATE.GAME);
+  for (const player of players) sendRiddle(player); // a riddle for each player
+};
+
+
+// one way to join a round, for the Klaar button and the physical button
+const addPlayer = (boothNumber, age) => {
+  if (!players.some(player => player.boothNumber === boothNumber)) { // a second press doesn't add a second player
+    players.push({ boothNumber, age, seen: [], current: null, wrongAnswers: [], correctAnswers: [] });
+  }
+  io.to(booths[boothNumber]).emit(PLAYER_READY);       // this booth: you joined
+  io.to(booths[players[0].boothNumber]).emit(PLAYER1); // the first booth: you're player 1
+  sendPlayersReady();                                  // the screen: who joined
+};
 
 const sendAnswerFeedback = (correct, riddleId, socketId) => {
   io.to(socketId).emit(ANSWER_FEEDBACK, { correct, riddleId })
@@ -187,7 +247,7 @@ io.on('connection', socket => {
       while (booths[number]) number++;
     }
     booths[number] = socket.id;
-    reply({ number, gameState, player1: players[0]?.boothNumber === number, playingBooths: players.map(player => player.boothNumber) });
+    reply({ number, gameState, player1: players[0]?.boothNumber === number, playingBooths: players.map(player => player.boothNumber), joined: players.some(player => player.boothNumber === number), serverSettings }); // settings on every (re)connect; joined so a refreshed booth stays past the age screen
 
 
     console.log(`Booth ${number} joined: ${socket.id}`);
@@ -209,44 +269,28 @@ io.on('connection', socket => {
     if (state === GAME_STATE.GAME) {
       const boothNumber = Number(Object.keys(booths).find(key => booths[key] === socket.id));
       if (gameState !== GAME_STATE.VIDEO || players[0]?.boothNumber !== boothNumber) return; // only player 1, from the video
-
-      // only start the timer once the request is allowed
-      if (timer) clearInterval(timer);
-      timerCount = MAX_TIME;
-      timer = setInterval(() => {
-        if (timerCount > 0) {
-          timerCount--;
-          io.to(screenId).emit(TIMER_COUNT, { timerCount });
-        } else {
-          clearInterval(timer);
-          endGame(); // time is up
-        }
-      }, 1000);
+      startGame();
+      return; // startGame already switched the state and sent the riddles
     }
 
     setGameState(state);
-
-    if (gameState === GAME_STATE.GAME) {
-      for (const player of players) {
-        sendRiddle(player); // send a riddle to each player
-      }
-    }
 
   });
 
 
   //PLAYER1
+  //AGE SELECTED (for the physical button: the ESP32 only says "pressed", not the age)
+  socket.on(AGE_SELECTED, ({ age }) => {
+    const boothNumber = Number(Object.keys(booths).find(key => booths[key] === socket.id));
+    if (!boothNumber || gameState !== GAME_STATE.LOBBY) return; // only while choosing, in the lobby
+    if (!Riddles[age]) return;                                     // only age groups that exist
+    selectedAges[boothNumber] = age;
+  });
+
   socket.on(PLAYER_READY, ({ age }) => {
     const boothNumber = Number(Object.keys(booths).find(key => booths[key] === socket.id));
     if (!boothNumber || gameState !== GAME_STATE.LOBBY) return;
-    if (!players.some(player => player.boothNumber === boothNumber)) {
-      players.push({ boothNumber, age, seen: [], current: null, wrongAnswers: [], correctAnswers: [] });
-
-    }
-    io.to(booths[players[0].boothNumber]).emit(PLAYER1);
-
-    //NOTIFY SCREEN OF PLAYERS READY
-    sendPlayersReady();
+    addPlayer(boothNumber, age);
   });
 
 
@@ -289,6 +333,7 @@ io.on('connection', socket => {
 
 
 //WEBSOCKET (ESP32)
+if (serverSettings.espUsed) {
 const espServer = new WebSocketServer({ port: ESP_PORT });
 
 espServer.on('connection', esp => {
@@ -306,6 +351,7 @@ espServer.on('connection', esp => {
 
     if (type === 'pressed' && boothNumber) {
       console.log(`button pressed on booth ${boothNumber}`);
+      physicalButtonPressed(boothNumber); 
     }
   });
 
@@ -314,7 +360,6 @@ espServer.on('connection', esp => {
     console.log(`ESP32 for booth ${boothNumber} disconnected`);
   });
 });
-
-
+}
 
 

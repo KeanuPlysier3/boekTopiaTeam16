@@ -1,20 +1,23 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from "vue";
-defineProps({ player1: Boolean });
+defineProps({
+  player1: Boolean,
+  espUsed: Boolean,
+  joined: Boolean, 
+});
 
 const ageOptions = ["8-10", "11-13", "14-16", "17+"];
 const selectedAge = ref(null);
-const ageState = ref(0);
 
-const emit = defineEmits(["ready", "video"]); 
+const emit = defineEmits(["ready", "video", "ageSelected"]);
 
 const selectAge = (age) => {
   selectedAge.value = age;
+  emit("ageSelected", age); // the server needs the age before the physical button is pressed
 };
 
 const pressReady = () => {
-  ageState.value = 1;
-  emit("ready", selectedAge.value);
+  emit("ready", selectedAge.value); // the screen only changes once the server confirms (joined)
 };
 
 const pressStartVideo = () => {
@@ -24,7 +27,7 @@ const pressStartVideo = () => {
 </script>
 
 <template>
-  <section v-if="ageState === 0" class="age-screen">
+  <section v-if="!joined" class="age-screen">
     <h1>Kies je leeftijdsgroep:</h1>
     <ul class="age-cards">
       <li v-for="age in ageOptions" :key="age">
@@ -38,14 +41,17 @@ const pressStartVideo = () => {
       </li>
     </ul>
 
-    <button class="action" :disabled="!selectedAge" @click="pressReady">Klaar</button>
+    <button v-if="!espUsed" class="action" :disabled="!selectedAge" @click="pressReady">Klaar</button>
+    <p v-else class="message">Druk op de fysieke knop om te bevestigen</p>
   </section>
 
-  <section v-if="ageState === 1" class="age-screen">
+  <section v-else class="age-screen">
     <div v-if="player1==true" class="message">
       <h1>Jij bent speler 1</h1>
       <p>Start het spel</p>
-      <button class="action" @click="pressStartVideo">Start</button>
+      <button v-if="!espUsed" class="action" @click="pressStartVideo">Start</button>
+      <p v-if="espUsed">Druk op de fysieke knop om het spel te starten</p>
+      
     </div>
     <div v-else class="message">
       <h1>Wacht op speler 1</h1>

@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from "vue";
 import { io } from "socket.io-client";
-import { BOOTH_JOIN, UPDATE_GAME_STATE, GAME_STATE, PLAYER_READY, PLAYER1, CAST_SPELL, SEND_RIDDLE, RIDDLE_ANSWER, ANSWER_FEEDBACK, SEND_QR_DATA} from "../../shared/events.js";
+import { BOOTH_JOIN, UPDATE_GAME_STATE, GAME_STATE, PLAYER_READY, PLAYER1, CAST_SPELL, SEND_RIDDLE, RIDDLE_ANSWER, ANSWER_FEEDBACK, SEND_QR_DATA, AGE_SELECTED} from "../../shared/events.js";
 import Waiting from "./components/waiting.vue";
 import Age from "./components/Age.vue";
 import Video from "./components/Video.vue";
@@ -14,8 +14,11 @@ import FeedbackPill from "./components/FeedbackToast.vue";
 
 let socket;
 let player1 = ref(false);
+const joined = ref(false); // true once the server confirms this booth joined the round (Klaar or physical button)
 let feedback = ref(null);
 let feedbackTimeout = null;
+
+let espUsed = ref(false);
 
 let QRCodeData = ref(null);
 // a refreshed booth picks up its riddle again, until the server sends a new one
@@ -63,6 +66,7 @@ onMounted(() => {
   socket.on(UPDATE_GAME_STATE, (update) => {
     gameState.value = update.gameState;
     if (update.gameState !== GAME_STATE.GAME) forgetRiddle();
+    if (update.gameState === GAME_STATE.WAITING) joined.value = false; // a new round starts from the age screen
 
     if (!update.playingBooths) return
     playing.value = update.playingBooths;
@@ -74,6 +78,11 @@ onMounted(() => {
 
   socket.on(PLAYER1, (player1Booth) => {
     player1.value = true;
+  });
+
+  // the server confirms this booth joined, also after a physical button press
+  socket.on(PLAYER_READY, () => {
+    joined.value = true;
   });
 
   socket.on(SEND_RIDDLE, (data) => {
@@ -100,6 +109,8 @@ socket.on(ANSWER_FEEDBACK, (data) => {
       if (reply.gameState !== GAME_STATE.GAME) forgetRiddle(); // e.g. after a server restart: no old riddle from a past game
       localStorage.setItem("booth", reply.number);
       player1.value = reply.player1;
+      joined.value = reply.joined ?? false; // a refreshed booth that already joined skips the age screen
+      espUsed.value = reply.serverSettings?.espUsed ?? false; // physical button or the Klaar button
 
       if (!reply.playingBooths) return
       playing.value = reply.playingBooths;
@@ -116,12 +127,11 @@ const count = ref(0);
 <template>
   <main>
     <Waiting v-if="gameState === GAME_STATE.WAITING" :booth="booth" />
-    <Age v-else-if="gameState === GAME_STATE.LOBBY" :player1="player1" @video="setVideoState"
-      @ready="(age) => sendReady(age)" />
-
+    <Age v-else-if="gameState === GAME_STATE.LOBBY" :player1="player1" :joined="joined" :espUsed="espUsed" @video="setVideoState" @ready="(age) => sendReady(age)"
+      @ageSelected="(age) => espUsed && socket.emit(AGE_SELECTED, { age })" />
     <NotPlaying v-else-if="!isPlaying" />
 
-    <Video v-else-if="gameState === GAME_STATE.VIDEO" :player1="player1" @game="setGameState" />
+    <Video v-else-if="gameState === GAME_STATE.VIDEO" :player1="player1" :espUsed="espUsed" @game="setGameState"/>
 
     <Game v-else-if="gameState === GAME_STATE.GAME" :riddleId="riddleId" :player1="player1" @castSpell="castSpell"
       @answer="answer" />

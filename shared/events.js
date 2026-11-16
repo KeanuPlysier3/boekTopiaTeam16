@@ -35,3 +35,4 @@ export const ANSWER_FEEDBACK = 'answer:feedback'; // Server to booth: whether th
 export const LEADERBOARD = 'leaderboard'; // Server to screen: the sorted leaderboard of the day
 
 export const SEND_QR_DATA = 'qr:data'; // Server to screen: the QR code data for the end screen
+export const AGE_SELECTED = 'age:selected'; // Booth to server: the age group this player picked (needed for the physical button)

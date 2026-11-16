@@ -4,7 +4,7 @@
 #include "secrets.h" 
 
 // SETTINGS PER BOOTH
-const int BOOTH = 1;                 // this ESP32 belongs to booth 1
+const int BOOTH = 2;                 // this ESP32 belongs to booth 1
 const char* SERVER_IP = "172.20.10.3"; 
 const int SERVER_PORT = 3001;           
 const int BUTTON_PIN = 4;               
@@ -50,6 +50,7 @@ void setup() {
   });
 
   WiFi.mode(WIFI_STA);   // act as a normal Wi-Fi client
+  WiFi.setSleep(false);  // radio always on: no wake-up delay on a button press (the booth is on mains power anyway)
   WiFi.disconnect(true); // forget any old connection attempt
   delay(100);
 
