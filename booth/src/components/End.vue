@@ -1,7 +1,7 @@
 <script setup>
 import QRCode from 'qrcode';
 import { onMounted, ref } from 'vue';
-const emit = defineEmits(["castSpell"]);
+const emit = defineEmits(["castSpell", "reset"]);
 
 const props = defineProps({
   // from the server: { data: [{ boothNumber, correctAnswers, wrongAnswers }, ...] }, one entry per player
@@ -50,6 +50,7 @@ const showBoothLink = () => {
       <canvas ref="qr"></canvas>
     </div>
 
+   <button @click="emit('reset')">terug naar startScherm</button>
   </section>
 </template>
 

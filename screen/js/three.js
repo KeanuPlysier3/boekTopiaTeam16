@@ -17,6 +17,34 @@ import { Camera } from './constants/camera';
 
 
 const wizards = {};
+let scene = null;  // kept here, so a new round can swap the wizards without rebuilding everything
+let dragon = null;
+
+// removes the previous round's wizards and spells, and adds one per playing booth
+export const setWizards = (playingBooths = []) => {
+    if (!scene) return; // the scene isn't built yet: init() calls this itself
+
+    for (const booth of Object.keys(wizards)) {
+        const { wizard, spell } = wizards[booth];
+        scene.remove(wizard, spell);
+        spell.geometry.dispose(); // free the GPU memory of the old beam
+        spell.material.dispose();
+        delete wizards[booth];
+    }
+
+    playingBooths.forEach((boothNumber) => {
+        const position = Wizard.positions[boothNumber - 1]; // booth numbers start at 1, positions array starts at 0
+        if (!position) return; // more booths than positions, ignore extras
+        const wizard = createWizard();
+        wizard.position.set(position.x, position.y, position.z);
+        scene.add(wizard);
+
+        const spell = createSpell(position, dragon.position);
+        scene.add(spell);
+
+        wizards[boothNumber] = { wizard, spell };
+    });
+};
 
 export const init = async (playingBooths=[]) => {
     const canvas = document.querySelector('#c');
@@ -29,31 +57,19 @@ export const init = async (playingBooths=[]) => {
 
     renderer.shadowMap.enabled = true;
 
-    const scene = new THREE.Scene();
+    scene = new THREE.Scene();
     scene.background = new THREE.Color(Colors.background);
 
     // objects
     scene.add(createGround());
 
     // dragon
-    const dragon = createDragon();
+    dragon = createDragon();
     dragon.position.set(Dragon.position.x, Dragon.position.y, Dragon.position.z);
     scene.add(dragon);
 
-
     // wizards and spells
-    playingBooths.forEach((boothNumber, index) => {
-        const position = Wizard.positions[boothNumber - 1]; // booth numbers start at 1, positions array starts at 0
-        if (!position) return; // more booths than positions, ignore extras
-        const wizard = createWizard();
-        wizard.position.set(position.x, position.y, position.z);
-        scene.add(wizard);
-
-        const spell = createSpell(position, dragon.position);
-        scene.add(spell);
-
-        wizards[boothNumber] = { wizard, spell };
-    });
+    setWizards(playingBooths);
 
 
     // Wizard.positions.forEach((position, index) => {

@@ -36,3 +36,4 @@ export const LEADERBOARD = 'leaderboard'; // Server to screen: the sorted leader
 
 export const SEND_QR_DATA = 'qr:data'; // Server to screen: the QR code data for the end screen
 export const AGE_SELECTED = 'age:selected'; // Booth to server: the age group this player picked (needed for the physical button)
+export const RESET_GAME = 'game:reset';

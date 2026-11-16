@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from "vue";
 import { io } from "socket.io-client";
-import { BOOTH_JOIN, UPDATE_GAME_STATE, GAME_STATE, PLAYER_READY, PLAYER1, CAST_SPELL, SEND_RIDDLE, RIDDLE_ANSWER, ANSWER_FEEDBACK, SEND_QR_DATA, AGE_SELECTED} from "../../shared/events.js";
+import { BOOTH_JOIN, UPDATE_GAME_STATE, GAME_STATE, PLAYER_READY, PLAYER1, CAST_SPELL, SEND_RIDDLE, RIDDLE_ANSWER, ANSWER_FEEDBACK, SEND_QR_DATA, AGE_SELECTED, RESET_GAME } from "../../shared/events.js";
 import Waiting from "./components/waiting.vue";
 import Age from "./components/Age.vue";
 import Video from "./components/Video.vue";
@@ -27,8 +27,6 @@ let riddleId = ref(Number(localStorage.getItem("riddleId")) || null);
 const playing = ref([]);
 const isPlaying = computed(() => playing.value.includes(booth.value));
 
-
-// the round is over (or never started): forget the riddle, so it can't leak into the next game
 const forgetRiddle = () => {
   localStorage.removeItem("riddleId");
   riddleId.value = null;
@@ -50,6 +48,10 @@ const answer = (answer) => {
 };
 const setVideoState = () => {
   updateGameState(GAME_STATE.VIDEO);
+};
+
+const resetGame = () => {
+ socket.emit(RESET_GAME);
 };
 
 const setGameState = () => {
@@ -74,6 +76,17 @@ onMounted(() => {
 
   socket.on(SEND_QR_DATA, (data) => {
     QRCodeData.value = data;
+  });
+
+  // a new round: forget everything from the previous family, so nothing leaks into the next one
+  socket.on(RESET_GAME, () => {
+    player1.value = false;     // the server sends PLAYER1 again to whoever joins first
+    joined.value = false;      // back to the age screen
+    QRCodeData.value = null;   // no old QR code
+    clearTimeout(feedbackTimeout);
+    feedback.value = null;     // no old feedback pill
+    playing.value = [];        // nobody plays until they join
+    forgetRiddle();            // no old riddle
   });
 
   socket.on(PLAYER1, (player1Booth) => {
@@ -136,7 +149,7 @@ const count = ref(0);
     <Game v-else-if="gameState === GAME_STATE.GAME" :riddleId="riddleId" :player1="player1" @castSpell="castSpell"
       @answer="answer" />
 
-    <End v-else-if="gameState === GAME_STATE.END" :qrData="QRCodeData" />
+    <End v-else-if="gameState === GAME_STATE.END" :qrData="QRCodeData" @reset="resetGame" />
 
     
     <Transition name="toast">

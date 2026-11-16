@@ -5,7 +5,7 @@ import https from 'https';
 import express from 'express';
 import { WebSocketServer } from 'ws';
 import { Server } from 'socket.io';
-import { SCREEN_JOIN, BOOTH_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYER1, PLAYER_READY, PLAYERS_READY, CAST_SPELL, RIDDLE_ANSWER, SEND_RIDDLE, TIMER_COUNT, ANSWER_FEEDBACK, LEADERBOARD, SEND_QR_DATA, AGE_SELECTED } from '../shared/events.js';
+import { SCREEN_JOIN, BOOTH_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYER1, PLAYER_READY, PLAYERS_READY, CAST_SPELL, RIDDLE_ANSWER, SEND_RIDDLE, TIMER_COUNT, ANSWER_FEEDBACK, LEADERBOARD, SEND_QR_DATA, AGE_SELECTED, RESET_GAME} from '../shared/events.js';
 import Riddles from '../shared/riddles.json' with { type: 'json' };
 import { DRAGON_MAX_HP, SPELL_DAMAGE } from '../shared/game.js';
 
@@ -14,7 +14,7 @@ import { DRAGON_MAX_HP, SPELL_DAMAGE } from '../shared/game.js';
 let screenId = null;
 let booths = {};//for setup and connection 
 let players = [];//for game logic
-const selectedAges = {}; // booth number → chosen age group, until the physical button is pressed
+let selectedAges = {}; // booth number → chosen age group, until the physical button is pressed
 const MAX_BOOTHS = 4;
 let timer = null;
 let MAX_TIME = 180;
@@ -284,6 +284,18 @@ io.on('connection', socket => {
     if (!boothNumber || gameState !== GAME_STATE.LOBBY) return; // only while choosing, in the lobby
     if (!Riddles[age]) return;                                     // only age groups that exist
     selectedAges[boothNumber] = age;
+  });
+
+  socket.on(RESET_GAME, () => {
+    if (gameState !== GAME_STATE.END) return;
+    
+    io.emit(RESET_GAME); // notify all clients to reset
+    dragonHP = DRAGON_MAX_HP;
+    players = [];
+    sendPlayersReady();
+    selectedAges = {};
+
+    setGameState(GAME_STATE.LOBBY);
   });
 
   socket.on(PLAYER_READY, ({ age }) => {
