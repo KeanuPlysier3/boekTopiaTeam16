@@ -21,7 +21,7 @@ export const PLAYERS_READY = 'players:ready';
 export const CAST_SPELL = 'player:castSpell';
 
 // The steps the booths and the screen move through.
-export const GAME_STATE = { WAITING: 0, LOBBY: 1, GAME: 2, VIDEO: 3, END: 4};
+export const GAME_STATE = { WAITING: 0, LOBBY: 1, VIDEO: 2, EXPLANATION: 3, GAME: 4, END: 5 }; // in the order they happen
 
 // Server to booth: the id of the riddle to show.
 export const SEND_RIDDLE = 'riddle:send';
@@ -37,3 +37,5 @@ export const LEADERBOARD = 'leaderboard'; // Server to screen: the sorted leader
 export const SEND_QR_DATA = 'qr:data'; // Server to screen: the QR code data for the end screen
 export const AGE_SELECTED = 'age:selected'; // Booth to server: the age group this player picked (needed for the physical button)
 export const RESET_GAME = 'game:reset';
+
+export const VIDEO_ENDED = 'video:ended'; // Screen to server: the intro video on the big screen has finished

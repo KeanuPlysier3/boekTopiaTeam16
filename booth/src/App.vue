@@ -1,7 +1,21 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from "vue";
 import { io } from "socket.io-client";
-import { BOOTH_JOIN, UPDATE_GAME_STATE, GAME_STATE, PLAYER_READY, PLAYER1, CAST_SPELL, SEND_RIDDLE, RIDDLE_ANSWER, ANSWER_FEEDBACK, SEND_QR_DATA, AGE_SELECTED, RESET_GAME } from "../../shared/events.js";
+import {
+  BOOTH_JOIN,
+  UPDATE_GAME_STATE,
+  GAME_STATE,
+  PLAYER_READY,
+  PLAYER1,
+  CAST_SPELL,
+  SEND_RIDDLE,
+  RIDDLE_ANSWER,
+  ANSWER_FEEDBACK,
+  SEND_QR_DATA,
+  AGE_SELECTED,
+  RESET_GAME,
+  TIMER_COUNT,
+} from "../../shared/events.js";
 import Waiting from "./components/waiting.vue";
 import Age from "./components/Age.vue";
 import Video from "./components/Video.vue";
@@ -9,6 +23,7 @@ import Game from "./components/Game.vue";
 import End from "./components/End.vue";
 import NotPlaying from "./components/NotPlaying.vue";
 import FeedbackPill from "./components/FeedbackToast.vue";
+import { time } from "@tensorflow/tfjs-core";
 
 // io.to(booths[player.boothNumber]).emit(SEND_RIDDLE, { riddleId: riddle.id });
 
@@ -17,7 +32,7 @@ let player1 = ref(false);
 const joined = ref(false); // true once the server confirms this booth joined the round (Klaar or physical button)
 let feedback = ref(null);
 let feedbackTimeout = null;
-
+let timerCount = ref(null);
 let espUsed = ref(false);
 
 let QRCodeData = ref(null);
@@ -51,7 +66,7 @@ const setVideoState = () => {
 };
 
 const resetGame = () => {
- socket.emit(RESET_GAME);
+  socket.emit(RESET_GAME);
 };
 
 const setGameState = () => {
@@ -60,7 +75,7 @@ const setGameState = () => {
 
 const updateGameState = (state) => {
   socket.emit(UPDATE_GAME_STATE, state);
-}
+};
 
 onMounted(() => {
   socket = io();
@@ -70,7 +85,7 @@ onMounted(() => {
     if (update.gameState !== GAME_STATE.GAME) forgetRiddle();
     if (update.gameState === GAME_STATE.WAITING) joined.value = false; // a new round starts from the age screen
 
-    if (!update.playingBooths) return
+    if (!update.playingBooths) return;
     playing.value = update.playingBooths;
   });
 
@@ -78,15 +93,22 @@ onMounted(() => {
     QRCodeData.value = data;
   });
 
-  // a new round: forget everything from the previous family, so nothing leaks into the next one
+  socket.on(TIMER_COUNT, (data) => {
+    const minutes = Math.floor(data.timerCount / 60);
+    const seconds = String(data.timerCount % 60).padStart(2, "0"); 
+    timerCount.value = `${minutes}:${seconds}`;
+  });
+
+  //RESET LOGIC
   socket.on(RESET_GAME, () => {
-    player1.value = false;     // the server sends PLAYER1 again to whoever joins first
-    joined.value = false;      // back to the age screen
-    QRCodeData.value = null;   // no old QR code
+    timerCount.value = null; // no old timer
+    player1.value = false; // the server sends PLAYER1 again to whoever joins first
+    joined.value = false; // back to the age screen
+    QRCodeData.value = null; // no old QR code
     clearTimeout(feedbackTimeout);
-    feedback.value = null;     // no old feedback pill
-    playing.value = [];        // nobody plays until they join
-    forgetRiddle();            // no old riddle
+    feedback.value = null; // no old feedback pill
+    playing.value = []; // nobody plays until they join
+    forgetRiddle(); // no old riddle
   });
 
   socket.on(PLAYER1, (player1Booth) => {
@@ -103,13 +125,11 @@ onMounted(() => {
     localStorage.setItem("riddleId", data.riddleId); // the new one replaces the old one
   });
 
-
-socket.on(ANSWER_FEEDBACK, (data) => {
-  clearTimeout(feedbackTimeout); // stop the old timer, if there is one
-  feedback.value = data;
-  feedbackTimeout = setTimeout(() => feedback.value = null, 3000);
-});
-
+  socket.on(ANSWER_FEEDBACK, (data) => {
+    clearTimeout(feedbackTimeout); // stop the old timer, if there is one
+    feedback.value = data;
+    feedbackTimeout = setTimeout(() => (feedback.value = null), 3000);
+  });
 
   socket.on("connect", () => {
     console.log(`Connected booth: ${socket.id}`);
@@ -125,13 +145,11 @@ socket.on(ANSWER_FEEDBACK, (data) => {
       joined.value = reply.joined ?? false; // a refreshed booth that already joined skips the age screen
       espUsed.value = reply.serverSettings?.espUsed ?? false; // physical button or the Klaar button
 
-      if (!reply.playingBooths) return
+      if (!reply.playingBooths) return;
       playing.value = reply.playingBooths;
-
     });
   });
 });
-
 
 onUnmounted(() => socket.disconnect());
 const count = ref(0);
@@ -140,20 +158,51 @@ const count = ref(0);
 <template>
   <main>
     <Waiting v-if="gameState === GAME_STATE.WAITING" :booth="booth" />
-    <Age v-else-if="gameState === GAME_STATE.LOBBY" :player1="player1" :joined="joined" :espUsed="espUsed" @video="setVideoState" @ready="(age) => sendReady(age)"
-      @ageSelected="(age) => espUsed && socket.emit(AGE_SELECTED, { age })" />
+
+    <Age
+      v-else-if="gameState === GAME_STATE.LOBBY"
+      :player1="player1"
+      :joined="joined"
+      :booth="booth"
+      :espUsed="espUsed"
+      @video="setVideoState"
+      @ready="(age) => sendReady(age)"
+      @ageSelected="(age) => espUsed && socket.emit(AGE_SELECTED, { age })"
+    />
     <NotPlaying v-else-if="!isPlaying" />
 
-    <Video v-else-if="gameState === GAME_STATE.VIDEO" :player1="player1" :espUsed="espUsed" @game="setGameState"/>
+    <Video
+      v-else-if="gameState === GAME_STATE.VIDEO || gameState === GAME_STATE.EXPLANATION"
+      :explanation="gameState === GAME_STATE.EXPLANATION"
+      :player1="player1"
+      :espUsed="espUsed"
+      @game="setGameState"
+    />
 
-    <Game v-else-if="gameState === GAME_STATE.GAME" :riddleId="riddleId" :player1="player1" @castSpell="castSpell"
-      @answer="answer" />
+    <Game
+      v-else-if="gameState === GAME_STATE.GAME"
+      :riddleId="riddleId"
+      :player1="player1"
+      :booth="booth"
+      :timerCount="timerCount"
+      @castSpell="castSpell"
+      @answer="answer"
+    />
 
-    <End v-else-if="gameState === GAME_STATE.END" :qrData="QRCodeData" @reset="resetGame" />
+    <End
+      v-else-if="gameState === GAME_STATE.END"
+      :qrData="QRCodeData"
+      :booth="booth"
+      @reset="resetGame"
+    />
 
-    
     <Transition name="toast">
-      <FeedbackPill v-if="feedback" :key="feedback.riddleId" :riddleId="feedback.riddleId" :correct="feedback.correct" />
+      <FeedbackPill
+        v-if="feedback"
+        :key="feedback.riddleId"
+        :riddleId="feedback.riddleId"
+        :correct="feedback.correct"
+      />
     </Transition>
   </main>
 </template>

@@ -204,3 +204,13 @@ The real cause turned out to be a known Safari bug: when a `<video>` is handed s
 **Why:** With the physical button, the ESP32 only sends `pressed`: the server didn't know the player's age, and the iPad didn't know the player had joined.
 
 **How:** `serverSettings` goes along with the `BOOTH_JOIN` reply, so every booth knows on every (re)connect whether the physical button is used. The booth sends the age as soon as it's chosen (only when the button is used), and the server checks that the age group exists before storing it. Both ways of joining (Klaar and the button) now go through one `addPlayer()`, which also tells the booth "you joined"; the booth only leaves the age screen once the server confirms, also after a refresh. Debugging the router showed that a 2.4 GHz network can still be invisible to the ESP32 when it is hidden or set to WPA3 only.
+
+## 2026-11-18: Intro video on the big screen
+
+**AI usage:** Claude Code added the `EXPLANATION` state and the `VIDEO_ENDED` event, moved the intro video from the booths to the big screen (`screen/index.html`, `screen/js/host.js`), and split `booth/src/components/Video.vue` into a "look at the big screen" part and the explanation. The idea and the flow were Keanu's.
+
+**Prompts:** "instead of showing the video on the ipads we will switch that logic to it showing on the big screen. This keeps all booths in sync … How would we tackle that logic." and "The order of events should be corrected. You can implement all the rest, don't do the safety net yet tho."
+
+**Why:** Four iPads each played their own copy of a 20 MB video, out of sync and slow on Wi-Fi. One video on the big screen keeps every booth in step, and families watch it together.
+
+**How:** The game states are now numbered in the order they happen: WAITING, LOBBY, VIDEO, EXPLANATION, GAME, END. In VIDEO the screen plays the intro and the booths show "Kijk naar het grote scherm". When the video ends, the screen sends `VIDEO_ENDED`; the server only accepts it from the screen during VIDEO, and switches everyone to EXPLANATION. Starting the game (Start button or physical button) now comes from EXPLANATION. If autoplay with sound is blocked, the screen plays the video muted. Not built yet: a fallback timeout in case the screen never reports the end of the video.

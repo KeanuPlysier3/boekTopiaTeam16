@@ -5,7 +5,7 @@ import https from 'https';
 import express from 'express';
 import { WebSocketServer } from 'ws';
 import { Server } from 'socket.io';
-import { SCREEN_JOIN, BOOTH_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYER1, PLAYER_READY, PLAYERS_READY, CAST_SPELL, RIDDLE_ANSWER, SEND_RIDDLE, TIMER_COUNT, ANSWER_FEEDBACK, LEADERBOARD, SEND_QR_DATA, AGE_SELECTED, RESET_GAME} from '../shared/events.js';
+import { SCREEN_JOIN, BOOTH_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYER1, PLAYER_READY, PLAYERS_READY, CAST_SPELL, RIDDLE_ANSWER, SEND_RIDDLE, TIMER_COUNT, ANSWER_FEEDBACK, LEADERBOARD, SEND_QR_DATA, AGE_SELECTED, RESET_GAME, VIDEO_ENDED } from '../shared/events.js';
 import Riddles from '../shared/riddles.json' with { type: 'json' };
 import { DRAGON_MAX_HP, SPELL_DAMAGE } from '../shared/game.js';
 
@@ -90,8 +90,8 @@ const physicalButtonPressed = (boothNumber) => {
     return;
   }
 
-  // VIDEO
-  if (gameState === GAME_STATE.VIDEO && isPlayer1) {
+  // EXPLANATION
+  if (gameState === GAME_STATE.EXPLANATION && isPlayer1) {
     startGame();
   }
 
@@ -104,7 +104,7 @@ const startGame = () => {
   timer = setInterval(() => {
     if (timerCount > 0) {
       timerCount--;
-      io.to(screenId).emit(TIMER_COUNT, { timerCount });
+      io.emit(TIMER_COUNT, { timerCount });
     } else {
       clearInterval(timer);
       endGame(); // time is up
@@ -267,7 +267,7 @@ io.on('connection', socket => {
 
     if (state === GAME_STATE.GAME) {
       const boothNumber = Number(Object.keys(booths).find(key => booths[key] === socket.id));
-      if (gameState !== GAME_STATE.VIDEO || players[0]?.boothNumber !== boothNumber) return; // only player 1, from the video
+      if (gameState !== GAME_STATE.EXPLANATION || players[0]?.boothNumber !== boothNumber) return; // only player 1, from the explanation
       startGame();
       return; // startGame already switched the state and sent the riddles
     }
@@ -284,6 +284,12 @@ io.on('connection', socket => {
     if (!boothNumber || gameState !== GAME_STATE.LOBBY) return; // only while choosing, in the lobby
     if (!Riddles[age]) return;                                     // only age groups that exist
     selectedAges[boothNumber] = age;
+  });
+
+  //VIDEO ENDED (the intro plays on the big screen; when it ends, every booth shows the explanation)
+  socket.on(VIDEO_ENDED, () => {
+    if (socket.id !== screenId || gameState !== GAME_STATE.VIDEO) return; // only the screen, only during the video
+    setGameState(GAME_STATE.EXPLANATION);
   });
 
   socket.on(RESET_GAME, () => {

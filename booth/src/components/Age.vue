@@ -3,11 +3,37 @@ import { ref, onMounted, onUnmounted } from "vue";
 defineProps({
   player1: Boolean,
   espUsed: Boolean,
-  joined: Boolean, 
+  joined: Boolean,
+  booth: Number
 });
+
+const images = [{
+  src: import.meta.env.BASE_URL + "images/character-triangle.png",
+  alt: "Jouw tovenaar: de driehoek"
+}, 
+{
+  src: import.meta.env.BASE_URL + "images/character-circle.png",
+  alt: "Jouw tovenaar: de cirkel"
+},
+{
+  src: import.meta.env.BASE_URL + "images/character-square.png",
+  alt: "Jouw tovenaar: het vierkant"
+}
+,{
+  src: import.meta.env.BASE_URL + "images/character-diamond.png",
+  alt: "Jouw tovenaar: de ruit"
+}
+];
 
 const ageOptions = ["8-10", "11-13", "14-16", "17+"];
 const selectedAge = ref(null);
+const startScreen = ref(true); // the "tap to continue" screen, before choosing an age
+const moonImage = import.meta.env.BASE_URL + "images/moon.png"; // public/ files are served under the base (/booth/)
+const crownImage = import.meta.env.BASE_URL + "images/crown.png";
+
+const closeStartScreen = () => {
+  startScreen.value = false;
+};
 
 const emit = defineEmits(["ready", "video", "ageSelected"]);
 
@@ -27,8 +53,31 @@ const pressStartVideo = () => {
 </script>
 
 <template>
-  <section v-if="!joined" class="age-screen">
-    <h1>Kies je leeftijdsgroep:</h1>
+
+  <section v-if="!joined && startScreen" class="start-screen">
+    <div class="start-screen-frame" aria-hidden="true">
+      <span class="frame-corner frame-corner--tl"></span>
+      <span class="frame-corner frame-corner--tr"></span>
+      <span class="frame-corner frame-corner--bl"></span>
+      <span class="frame-corner frame-corner--br"></span>
+    </div>
+    <div class="start-screen-content">
+      <img :src="moonImage" alt="">
+      <h1>Boektopia <br> heeft je nodig</h1>
+      <p>Sluit je aan bij de ra-ra-raad van Boektovenaars om de draak te verslaan, en Boektopia’s boeken te redden.</p>
+      <button class="hint" @click="closeStartScreen">Tik op het scherm om verder te gaan</button>
+    </div>
+  </section>
+
+  <section v-else-if="!joined" class="age-screen age-screen--choose">
+    <div class="start-screen-frame" aria-hidden="true">
+      <span class="frame-corner frame-corner--tl"></span>
+      <span class="frame-corner frame-corner--tr"></span>
+      <span class="frame-corner frame-corner--bl"></span>
+      <span class="frame-corner frame-corner--br"></span>
+    </div>
+    <h1>Welkom, <br> Boektovenaar!</h1>
+    <p>Hoe oud ben je?</p>
     <ul class="age-cards">
       <li v-for="age in ageOptions" :key="age">
         <button
@@ -41,30 +90,172 @@ const pressStartVideo = () => {
       </li>
     </ul>
 
-    <button v-if="!espUsed" class="action" :disabled="!selectedAge" @click="pressReady">Klaar</button>
+    <button v-if="!espUsed" class="action" :disabled="!selectedAge" @click="pressReady"><span aria-hidden="true">✦</span> Verder</button>
     <p v-else class="message">Druk op de fysieke knop om te bevestigen</p>
   </section>
 
   <section v-else class="age-screen">
+    <div class="start-screen-frame" aria-hidden="true">
+      <span class="frame-corner frame-corner--tl"></span>
+      <span class="frame-corner frame-corner--tr"></span>
+      <span class="frame-corner frame-corner--bl"></span>
+      <span class="frame-corner frame-corner--br"></span>
+    </div>
     <div v-if="player1==true" class="message">
-      <h1>Jij bent speler 1</h1>
-      <p>Start het spel</p>
-      <button v-if="!espUsed" class="action" @click="pressStartVideo">Start</button>
+      <img class="crown" :src="crownImage" alt="" />
+      <h1>Klaar speler 1?</h1>
+      <img class="character" :src="images[booth - 1].src" :alt="images[booth - 1].alt" />
+      <div class="leader">
+        <p>Jij bent de leider!</p>
+        <button v-if="!espUsed" class="action" @click="pressStartVideo"><span aria-hidden="true">✦</span> Start het spel</button>
+      </div>
       <p v-if="espUsed">Druk op de fysieke knop om het spel te starten</p>
-      
     </div>
     <div v-else class="message">
-      <h1>Wacht op speler 1</h1>
-      <p>Speler 1 moet het spel starten</p>
+      <h1>Ben je er klaar voor?</h1>
+      <img class="character" :src="images[booth - 1].src" :alt="images[booth - 1].alt" />
+      <p class="wait">Wacht tot speler 1 het spel start...</p>
     </div>
   </section>
 </template>
 
 <style scoped>
+/* START SCREEN */
+.start-screen {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  background:
+    radial-gradient(circle at center, rgba(13, 9, 15, 0.35) 0%, rgba(37, 17, 52, 0.85) 100%),
+    url("/images/Dragon.png") right -18% bottom -40% / 55% auto no-repeat,
+    url("/images/background1.png") center / cover no-repeat,
+    #40244a;
+  color: #fff;
+  font-family: "Lora", Georgia, serif;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* FRAME */
+.start-screen-frame {
+  position: absolute;
+  inset: 1.25rem;
+  border: 0.0625rem solid rgba(214, 173, 92, 0.7);
+  border-radius: 1.5rem;
+  pointer-events: none;
+}
+
+/* CORNERS */
+.frame-corner {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  width: 7rem;
+  height: 7rem;
+  border-top: 0.1875rem solid #e8b84a;
+  border-left: 0.1875rem solid #e8b84a;
+  border-top-left-radius: 1rem;
+}
+
+.frame-corner::before {
+  content: "";
+  position: absolute;
+  top: 0.375rem;
+  left: 0.375rem;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-top: 0.0625rem solid #e8b84a;
+  border-left: 0.0625rem solid #e8b84a;
+  border-top-left-radius: 0.625rem;
+}
+
+.frame-corner::after {
+  content: "";
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #f0c86e;
+}
+
+.frame-corner--tr { left: auto; right: 0.5rem; transform: scaleX(-1); }
+.frame-corner--bl { top: auto; bottom: 0.5rem; transform: scaleY(-1); }
+.frame-corner--br { top: auto; left: auto; right: 0.5rem; bottom: 0.5rem; transform: scale(-1, -1); }
+
+.start-screen-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 56rem;
+}
+
+.start-screen img {
+  width: 11.25rem;
+  height: auto;
+}
+
+.start-screen h1 {
+  margin: 0;
+  font-family: "Cinzel Decorative", Georgia, serif;
+  font-weight: 700;
+  font-size: 3.5rem;
+  line-height: 1.15;
+  color: #f0c86e;
+}
+
+.start-screen p {
+  margin: 0;
+  font-size: 1.625rem;
+  line-height: 1.4;
+  color: #f4ecf6;
+}
+
+.start-screen .hint {
+  margin-top: 2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.start-screen .hint::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+}
+
+.start-screen .hint:focus-visible {
+  outline: 0.1875rem solid #f5d33f;
+  outline-offset: 0.375rem;
+}
+
+@keyframes pulse {
+  50% { opacity: 0.4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .start-screen .hint { animation: none; }
+}
+
+/* AGE SCREEN */
 .age-screen {
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
   box-sizing: border-box;
   width: 100%;
   height: 100svh;
@@ -72,54 +263,104 @@ const pressStartVideo = () => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 32px;
-  padding: 16px;
-  background: #14161c;
+  gap: 1.75rem;
+  padding: 3rem;
+  background:
+    radial-gradient(circle at center, rgba(13, 9, 15, 0.35) 0%, rgba(37, 17, 52, 0.85) 100%),
+    url("/images/background1.png") center / cover no-repeat,
+    #40244a;
   color: #fff;
-  font-family: sans-serif;
+  font-family: "Lora", Georgia, serif;
   text-align: center;
+}
+
+/* DRAGON */
+.age-screen--choose {
+  background:
+    radial-gradient(circle at center, rgba(13, 9, 15, 0.35) 0%, rgba(37, 17, 52, 0.85) 100%),
+    url("/images/Dragon.png") right -18% bottom -40% / 55% auto no-repeat,
+    url("/images/background1.png") center / cover no-repeat,
+    #40244a;
+  animation: dragon-flies-away 1.2s ease-in 0.2s forwards;
+}
+
+@keyframes dragon-flies-away {
+  from { background-position: center, right -18% bottom -40%, center; }
+  to   { background-position: center, right -160% bottom -90%, center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .age-screen--choose {
+    animation: none;
+    background-position: center, right -160% bottom -90%, center;
+  }
+}
+
+.age-screen h1 {
+  margin: 0;
+  font-family: "Cinzel Decorative", Georgia, serif;
+  font-weight: 700;
+  font-size: 3.5rem;
+  line-height: 1.15;
+  color: #f0c86e;
+}
+
+.age-screen p {
+  margin: 0;
+  font-size: 1.625rem;
+  line-height: 1.4;
+  color: #f4ecf6;
 }
 
 .message {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  gap: 1.25rem;
 }
 
-h1 {
-  margin: 0;
-  font-size: 40px;
-}
-
-p {
-  margin: 0;
-  font-size: 22px;
-}
-
+/* BUTTON */
 .action {
-  padding: 18px 56px;
-  border: 0;
-  border-radius: 8px;
-  background: #3fbf7f;
-  color: #000;
-  font-size: 24px;
-  font-weight: bold;
+  margin-top: 1.5rem;
+  padding: 1.125rem 3.5rem;
+  border: 0.125rem solid #e8b84a;
+  border-radius: 999rem;
+  background: linear-gradient(#4a2a60, #2a1638);
+  box-shadow: 0 0 1.5rem rgba(240, 200, 110, 0.35);
+  color: #f4ecf6;
+  font-family: inherit;
+  font-size: 1.625rem;
+  font-weight: 700;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.action span {
+  color: #f0c86e;
+}
+
+.action:active {
+  transform: scale(0.98);
 }
 
 .action:disabled {
-  background: #444;
-  color: #999;
+  opacity: 0.45;
+  box-shadow: none;
   cursor: not-allowed;
 }
 
+.action:focus-visible {
+  outline: 0.1875rem solid #f5d33f;
+  outline-offset: 0.375rem;
+}
+
+/* AGE CARDS */
 .age-cards {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  gap: 1.25rem;
   width: 100%;
-  max-width: 640px;
+  max-width: 40rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -127,17 +368,56 @@ p {
 
 .age-card {
   width: 100%;
-  min-height: 140px;
-  border: 4px solid transparent;
-  border-radius: 8px;
-  background: #23262f;
-  color: #fff;
-  font-size: 28px;
-  font-weight: bold;
+  min-height: 6.5rem;
+  border: 0.125rem solid #b996c8;
+  border-radius: 1rem;
+  background: #f6eef8;
+  color: #3b2a47;
+  font-family: inherit;
+  font-size: 1.75rem;
+  font-weight: 700;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .age-card.selected {
-  border-color: #3fbf7f;
+  border-color: #e8b84a;
+  box-shadow: 0 0 0 0.25rem rgba(232, 184, 74, 0.45), 0 0 1.5rem rgba(240, 200, 110, 0.4);
+}
+
+.age-card:focus-visible {
+  outline: 0.1875rem solid #f5d33f;
+  outline-offset: 0.25rem;
+}
+
+/* CHARACTER */
+.character {
+  width: 18rem;
+  height: auto;
+  padding: 1rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 228, 255, 0.35) 0%, rgba(255, 228, 255, 0) 65%);
+}
+
+.crown {
+  width: 4rem;
+  height: auto;
+  margin-bottom: -0.75rem;
+}
+
+.leader {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.leader p,
+.wait {
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.leader .action {
+  margin-top: 0;
 }
 </style>

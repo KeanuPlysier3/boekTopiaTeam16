@@ -55,6 +55,10 @@ boektopia-game/
   - Pinia for booth state.
   - Props down, `defineEmits` up.
   - `<style scoped>`.
+- **CSS units: no pixel values.** Use `rem` or `%` (also `vw`, `svh`, `em` where they fit). This applies to the booth, the screen and the website.
+- **Styling tasks stay styling.** When asked to style something, don't change logic (script, events, state). Only the template structure and CSS needed for the look, and keep the HTML semantically correct (e.g. no headings or paragraphs inside a `<button>`).
+- **CSS comments:** one or two words in capitals, only one per section (e.g. `/* START SCREEN */`, `/* BUTTON */`). No explanations or inline comments in CSS.
+- **Simple CSS over tricks:** prefer plain elements, borders and backgrounds over clip-paths, stacked shadows or other hard-to-read hacks.
 - **three.js on the screen:** one scene, plain JavaScript modules, no framework.
 - **Server:** Node with ES modules (`"type": "module"`), Express and Socket.io. No database; game state lives in memory.
 - **Language:** code, comments and commits in English. Everything the players see is in Dutch, and the riddles are in Dutch.

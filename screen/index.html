@@ -9,7 +9,7 @@
         html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
         #c { display: block; width: 100%; height: 100%; }
 
-        #setup, #lobby, #video, #end {
+        #setup, #lobby, #video, #explanation, #end {
             position: absolute;
             inset: 0;
             display: flex;
@@ -22,9 +22,13 @@
             font-family: sans-serif;
             text-align: center;
         }
-        #setup[hidden], #lobby[hidden], #video[hidden], #end[hidden] { display: none; }
-        #setup h1, #lobby h1, #video h1, #end h1 { margin: 0; font-size: 40px; }
+        #setup[hidden], #lobby[hidden], #video[hidden], #explanation[hidden], #end[hidden] { display: none; }
+        #setup h1, #lobby h1, #video h1, #explanation h1, #end h1 { margin: 0; font-size: 40px; }
         #end p { margin: 0; font-size: 22px; color: #ccc; }
+
+        /* VIDEO */
+        #video { background: #000; }
+        #introVideo { width: 100%; height: 100%; object-fit: contain; }
 
         /* LEADERBOARD: one row per group, columns line up like a table */
         .leaderboard {
@@ -204,7 +208,11 @@
     </section>
 
     <section id="video" hidden>
-        <h1>Kijk naar de video op jullie schermen</h1>
+        <video id="introVideo" src="/IntroExample.mp4" preload="auto" playsinline></video>
+    </section>
+
+    <section id="explanation" hidden>
+        <h1>Kijk naar jullie iPad</h1>
     </section>
 
     <div id="hp" hidden>
