@@ -72,6 +72,42 @@ Things that look like the same network, but aren't:
 
 The ESP32 boards **can only use 2.4 GHz Wi-Fi**. They can't see 5 GHz networks at all. Most routers send both; make sure 2.4 GHz is switched on. Ideally give the 2.4 GHz network its own name (for example `boektopia`), and connect *everything* to that one. iPads and laptops work fine on 2.4 GHz.
 
+### Router settings the ESP32 needs
+
+Check these once in the router's settings page (usually `192.168.0.1`):
+
+| Setting | Must be | Why |
+|---|---|---|
+| **Band** | **2.4 GHz** on | The ESP32 can't see 5 GHz. |
+| **Security** | **WPA2-Personal** or **WPA2/WPA3 mixed**, **not WPA3 only** | The ESP32 often can't join a WPA3-only network. |
+| **Network name (SSID)** | **broadcast**, not hidden | The ESP32 only joins networks it can see. |
+| **Network name** | plain: letters, digits, `-` (e.g. `boektopia`) | Spaces, apostrophes and emoji are easy to get wrong in the code. |
+| **Guest network / client isolation** | **off** for our network | With isolation on, devices can't reach each other, so the ESP32 can't reach the laptop. |
+
+### Checking the network without the router's settings page
+
+You can check the band and security from the laptop, once it's connected to the network:
+
+```bash
+netsh wlan show interfaces
+```
+
+Look at these lines:
+
+| Line | Good | Problem |
+|---|---|---|
+| `Band` | `2.4 GHz` | `5 GHz`: the ESP32 can't see this network |
+| `Channel` | `1` to `13` (2.4 GHz) | `36` or higher (5 GHz) |
+| `Authentication` | `WPA2-Personal` | `WPA3-Personal`: probably WPA3 only, change it to WPA2 or mixed |
+
+To see **every** network around you, with the band of each:
+
+```bash
+netsh wlan show networks mode=bssid
+```
+
+The ESP32 is also a test: at startup it prints every network it can see (see [section 4](#what-the-serial-monitor-tells-you)). If our network isn't in that list, it's 5 GHz only, hidden, or too far away.
+
 ### The laptop's fixed address
 
 The ESP32s have the laptop's address written in their code: **`192.168.0.10`**. So the laptop must always get that address. Set this once in the router (look for *DHCP reservation* or *static lease*, and link the laptop's MAC address to `192.168.0.10`).
@@ -85,7 +121,7 @@ Follow this in order. Tick each step off.
 ### Step 1: Router
 
 1. Plug in the router and wait until the Wi-Fi light is on.
-2. Check that the **2.4 GHz** network is on.
+2. Check that the **2.4 GHz** network is on, uses **WPA2** (not WPA3 only) and is **not hidden**. See [Router settings the ESP32 needs](#router-settings-the-esp32-needs).
 3. Don't connect it to the fair's internet. It's not needed.
 
 ### Step 2: Laptop and server
@@ -228,7 +264,9 @@ Almost always the [golden rule](#2-the-golden-rule-one-network). Check that **ev
 
 Serial Monitor shows `rejected, reason: 201`, and the network isn't in the list at startup.
 
-- **The network is 5 GHz only.** The ESP32 can't see 5 GHz. Turn on 2.4 GHz in the router.
+- **The network is 5 GHz only.** The ESP32 can't see 5 GHz. Turn on 2.4 GHz in the router. Check with `netsh wlan show interfaces` on the laptop (see [Checking the network](#checking-the-network-without-the-routers-settings-page)).
+- **The network is hidden, or set to WPA3 only.** It can be 2.4 GHz and still missing from the ESP32's list. In the router: broadcast the network name, and set security to **WPA2-Personal** or **WPA2/WPA3 mixed**. On the laptop, `Authentication: WPA3-Personal` is a warning sign.
+- **You used the guest network instead.** A `Guest-…` network does show up, but usually isolates devices: the ESP32 then connects to Wi-Fi but never reaches the laptop.
 - **The name doesn't match exactly.** Capitals, spaces and special characters count. Watch out for apostrophes: an iPhone hotspot called *Keanu's iPhone* uses a curly `’`, not the keyboard `'`. Easiest fix: give the network a plain name like `boektopia`.
 - **The board is too far from the router.** In the list at startup, the signal should be better than about `-75`.
 - **It's an enterprise network** (school, eduroam: you log in with a username). The ESP32 can't join those.

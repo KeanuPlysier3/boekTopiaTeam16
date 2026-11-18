@@ -110,3 +110,107 @@
 **Why:** The riddle logic needs real content, split by age group, before it can be built.
 
 **How:** One file in `shared/`, so the server and the booth use the same riddles and they can't drift apart. Riddles are grouped by the age values the booth sends ("8-10", "11-13", "14-16", "17+"). Each has a unique id, the character, book, author, an empty `silhouette`, three clues from hard to easy, four answers and the correct one. `isbn` is reserved as `null` for every riddle, because ISBNs written from memory could send families to the wrong book. Kids get comic and picture-book characters with short sentences, adults get classic and modern literature. Most characters appear in two neighbouring age groups, with simpler clues for the younger group.
+
+## 2026-11-06: Spell detection with the camera
+
+**AI usage:** Claude Code helped port `motionDetection.js` from our earlier project heatCheck into `booth/src/js/`, renamed the basketball names to spells, downloaded the MoveNet model into `booth/public/models/movenet/`, added the `@mediapipe/pose` stand-in, the stop function, the camera overlay in `booth/src/components/Game.vue`.
+
+**Prompts:** among others "in the motion detection file inside of the vue project change all basketball references and names to spell", "We need the modal locally where can i get it?", "implement it." (the stop function), "This should be an overlay once an awnser is selected on top of everything", "the poses are still drawn upside down tho" and "cant you go online and find some info on moveNet on ipads or something this is waisting my time". The AI kept guessing at the upside-down problem for a long time before it searched for the cause; the search is what found the real fix.
+
+**Why:** Players confirm their answer by waving their arm, like casting a spell, instead of pressing a button.
+
+**How:** The heatCheck file is plain JavaScript, so Vue imports it as it is; a cast spell calls one `onSpell` callback, which confirms the selected answer. The model files are served from the laptop, so detection works without internet. `stopSpellDetection` turns the camera off, stops the loop and frees the model when the game screen closes, and a `running` flag stops the loop even mid-frame. The overlay canvas is sized after `loadedmetadata`, so it always matches the camera image.
+
+**The upside-down pose problem:** on the iPad, the camera image looked fine, but MoveNet found people upside down, so the drawn pose was turned and the points flickered with low confidence. We spent a long time guessing: turning the frames 180°, flipping them vertically, an automatic check that compared both ways, and turning the drawing with CSS. None of these held up, because each one fixed a symptom, not the cause, and some of them only worked by accident.
+
+The real cause turned out to be a known Safari bug: when a `<video>` is handed straight to the GPU (WebGL or WebGPU, which TensorFlow.js uses), iOS Safari can upload it upside down (WebKit bugs 163866, 179417 and 180863). The fix is to copy each camera frame onto a normal 2D canvas first, and give MoveNet that canvas instead of the video. A canvas does not go through the buggy video path, so MoveNet always sees people upright, with no flipping or turning needed. All the earlier attempts were removed again.
+
+**Lesson:** when a fix only works sometimes, stop adjusting settings and look for the actual cause. Searching for "MoveNet iPad Safari upside down" found the bug in minutes, after hours of guessing.
+
+## 2026-11-08: Game timer
+
+**AI usage:** Claude Code helped add a 3-minute timer to `server/index.js` and the `TIMER_COUNT` event in `shared/events.js`, and showed it as m:ss in `screen/js/host.js`. We also created `setGameState()` on the server, so every state change goes through one function.
+
+**Why:** A round lasts 3 minutes; when the time is up, the game has to end, even if the dragon is still alive.
+
+**How:** The timer runs on the server (`setInterval`, 180 seconds), because the server decides everything; the screen only shows the number it receives. The screen turns 179 into `2:59` with `padStart`. Later we found the timer started before the server checked whether player 1 was allowed to start the game; that was fixed on 10/11 by checking first.
+
+## 2026-11-09: Only players who joined take part
+
+**AI usage:** Claude Code reviewed our plan and the wizard drawing in `screen/js/three.js`, and wrote `booth/src/components/NotPlaying.vue`. The `playingBooths` flow on the server and booth was written by Keanu.
+
+**Prompts:** "we should now exclude players who did not choose their age … My idea is sending the players array per gamestate update … what do you think?", "fill the simple notplaying component.", "I updated the wizard drawing logic, have look."
+
+**Why:** Booths that didn't press Klaar before player 1 started shouldn't get riddles or a wizard on the big screen.
+
+**How:** The server sends only the booth numbers (`playingBooths`), not the whole players array, with every state update, the booth join and the screen join, so a refreshed booth or screen knows straight away who plays. Each booth checks with a `computed` whether its own number is in the list and shows `NotPlaying` from the video step on. three.js only builds wizards for playing booths. The review found a name mismatch (`playing` vs `playingBooths`), a missing `computed` import and `NotPlaying` placed after the video step.
+
+## 2026-11-09: Feedback after every answer
+
+**AI usage:** Claude Code built `booth/src/components/FeedbackToast.vue` (the feedback pill) and its fade with `<Transition>`; the server side (`ANSWER_FEEDBACK`) and the listener in `booth/src/App.vue` were written by Keanu.
+
+**Prompts:** "I will add an answer feedback screen … What do you think", "a small feedback pill on the top of the screen instead of a full screen … green when correct, red when wrong. The correct answer, bookname, author and the publisher.", "I would simply pass the riddleId and answer in there, the component can hold its own logic inside.", "transition on these pills fading out and in".
+
+**Why:** Players need to know right away whether their answer was right, without the feedback blocking the next riddle.
+
+**How:** The server sends only `{ correct, riddleId }`; the pill looks up the answer, book and author in the riddles itself. It shows for 3 seconds, an old timeout is cleared when a new answer comes in, and taps go through it (`pointer-events: none`). The review found that the pill's `v-if` broke the `v-if/v-else-if` chain in `App.vue`, which made non-players see the game too.
+
+## 2026-11-10: End of the round and the leaderboard
+
+**AI usage:** Claude Code wrote `endGame()` in `server/index.js` and styled the leaderboard in `screen/index.html`; the leaderboard handler in `screen/js/host.js` was written by Keanu and reviewed by the AI.
+
+**Prompts:** "I'm not fully sure what to rank people on. The percentage they were able to defeat, and the time it took them?", "we should make an endGame function that grabs the current hp and the current time … What do you think?", "build me the endGame function and call it in the correct spots", "the leaderboard needs a header … it should show 5 groups".
+
+**Why:** Every round should end in one clean way and put the family on a leaderboard of the day.
+
+**How:** Both endings (dragon dead, time up) call `endGame()`, which stops the timer, saves `{ groupId, percent, time, players }` and sorts by % first and time second. That one sort puts winners first, because winners all have 100% and losers all used the full 3 minutes. The server sorts, the screen only draws: always 5 rows, empty rows when fewer groups played, and the current group highlighted with its real position. Known gap: a family of 4 casts more spells than 1 player, so the dragon's HP should scale with the group size.
+
+## 2026-11-10: QR code and the results website
+
+**AI usage:** Claude Code set up the `website/` Vue project and its VS Code task, wrote `website/scripts/copyBooks.js`, `BookCard.vue` and the styling, and reviewed the QR logic. Keanu wrote the QR data on the server, `buildQuery` in `booth/src/components/End.vue` and reading the query on the website.
+
+**Prompts:** "make a blank vue project in website, it also starts with ctrl+shift+b and runs on a different port", "how do you propose we build the queryString?", "each booth is connected to one original wizard character", "this website will actually be hosted later so it should have its own json file", "dont use pixels, but rems", "make the components feel less AI ish".
+
+**Why:** Families should be able to take the books home. The parent's phone uses mobile data and can't reach our laptop, so the results have to travel inside the QR link.
+
+**How:** The link holds each booth's right and wrong riddle ids: `?c2=12,45&w2=3`. The booth number is in the key, because every booth belongs to one wizard character. The website reads it with `URLSearchParams` (`split`, `filter(Boolean)`, `map(Number)`). It has its own `books.json` (made by `npm run books`), because the host only gets the `website/` folder; the clues and answers are left out, so nobody can look up the answers. The styling took several rounds: the AI's first versions looked generic, then too light for our dark game.
+
+## 2026-11-11: ESP32 button over Wi-Fi
+
+**AI usage:** Claude Code fact-checked Web Bluetooth and Web Serial on iPad, explained WebSockets on the ESP32, added the Wi-Fi debug helpers and `secrets.h`, and rewrote the README for the fair. Keanu wrote the server part and put the sketch together; when the AI started editing the server without being asked, we stopped it.
+
+**Prompts:** "factcheck online if we really won't be able to use bluetooth for ios webkit", "How do i use websockets on an esp?", many debugging questions, "write the README … for people working at the fair".
+
+**Why:** Each booth gets a physical button (and later an LED strip) on an ESP32.
+
+**How:** iPad browsers support no Web Bluetooth or Web Serial, and an HTTPS booth page may not open an unencrypted connection to an ESP32 (mixed content). So the ESP32 connects straight to the server on a plain WebSocket (`ws`, port 3001), next to HTTPS/Socket.io on port 3000. It says `hello <booth>` once and `pressed` on every press. Debugging the Wi-Fi taught us: the ESP32-S3 only sees 2.4 GHz, every device must be on the same network, and our iPhone hotspot name had a curly apostrophe (’).
+
+## 2026-11-13: Vue Router and the warm-up quiz
+
+**AI usage:** Claude Code explained Vue Router (history modes, SPAs, query vs params), compared hosting and counter costs, reviewed the quiz component step by step, and styled the start, question and end screens. Keanu set up the router and wrote the quiz logic and the player filter.
+
+**Prompts:** "should i just add a static page in the vue project, and link to it. Or should I make use of vue router?", "can we avoid using a database here?", "how much would this cost?", "what do you think is best?", "style it make it responsive for phone", "different badges for different scores".
+
+**Why:** The website needs a second page: a short quiz for families waiting in line, and later a detail page per book.
+
+**How:** `createWebHistory` keeps the QR links unchanged; the results stay on `/` and the quiz is on `/questions`. A static website can't collect answers from all visitors, so instead of live percentages we show a check and a cross; live percentages would need a server (about €5 for the fair month on Cloudflare) and add risk. The quiz frame keeps the state and its children only emit updates ("props down, emits up"). The badges are stored per score in one object, like the questions.
+
+## 2026-11-16: Joining with the physical button
+
+**AI usage:** Claude Code passed `serverSettings` to the booths, added `AGE_SELECTED`, `addPlayer()` and the `joined` confirmation, and added the router checks to the README. The `serverSettings` object and `physicalButtonPressed` were written by Keanu.
+
+**Prompts:** "I added a serverSettings object … on connection etc i want you to add where that data should be passed", "yes thats a good idea actually" (sending the age first), "once the physical button is pressed the ipad itself is not aware of the button press", "yes implement it".
+
+**Why:** With the physical button, the ESP32 only sends `pressed`: the server didn't know the player's age, and the iPad didn't know the player had joined.
+
+**How:** `serverSettings` goes along with the `BOOTH_JOIN` reply, so every booth knows on every (re)connect whether the physical button is used. The booth sends the age as soon as it's chosen (only when the button is used), and the server checks that the age group exists before storing it. Both ways of joining (Klaar and the button) now go through one `addPlayer()`, which also tells the booth "you joined"; the booth only leaves the age screen once the server confirms, also after a refresh. Debugging the router showed that a 2.4 GHz network can still be invisible to the ESP32 when it is hidden or set to WPA3 only.
+
+## 2026-11-18: Intro video on the big screen
+
+**AI usage:** Claude Code added the `EXPLANATION` state and the `VIDEO_ENDED` event, moved the intro video from the booths to the big screen (`screen/index.html`, `screen/js/host.js`), and split `booth/src/components/Video.vue` into a "look at the big screen" part and the explanation. The idea and the flow were Keanu's.
+
+**Prompts:** "instead of showing the video on the ipads we will switch that logic to it showing on the big screen. This keeps all booths in sync … How would we tackle that logic." and "The order of events should be corrected. You can implement all the rest, don't do the safety net yet tho."
+
+**Why:** Four iPads each played their own copy of a 20 MB video, out of sync and slow on Wi-Fi. One video on the big screen keeps every booth in step, and families watch it together.
+
+**How:** The game states are now numbered in the order they happen: WAITING, LOBBY, VIDEO, EXPLANATION, GAME, END. In VIDEO the screen plays the intro and the booths show "Kijk naar het grote scherm". When the video ends, the screen sends `VIDEO_ENDED`; the server only accepts it from the screen during VIDEO, and switches everyone to EXPLANATION. Starting the game (Start button or physical button) now comes from EXPLANATION. If autoplay with sound is blocked, the screen plays the video muted. Not built yet: a fallback timeout in case the screen never reports the end of the video.

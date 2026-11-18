@@ -1,8 +1,8 @@
 import { io } from 'socket.io-client';
 import QRCode from 'qrcode';
 import { init as initThree } from './three.js';
-import { castSpell } from './three.js';
-import { SCREEN_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYERS_READY, CAST_SPELL, TIMER_COUNT, LEADERBOARD } from '../../shared/events.js';
+import { castSpell, setWizards } from './three.js';
+import { SCREEN_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYERS_READY, CAST_SPELL, TIMER_COUNT, LEADERBOARD, RESET_GAME, VIDEO_ENDED } from '../../shared/events.js';
 import { DRAGON_MAX_HP } from '../../shared/game.js';
 
 const MAX_BOOTHS = 4;
@@ -72,6 +72,14 @@ const initSocket = () => {
         showHp(dragonHP, DRAGON_MAX_HP);
     });
 
+    // a new round: back to a full dragon, an empty timer and no ready players
+    socket.on(RESET_GAME, () => {
+        showHp(DRAGON_MAX_HP);
+        document.querySelector('#timer').textContent = '';
+        document.querySelectorAll('.player').forEach(card => card.classList.remove('ready'));
+        // the wizards are swapped for the new players when the next round starts (showState, GAME)
+    });
+
     socket.on(PLAYERS_READY, boothNumbers => {
         document.querySelectorAll('.player').forEach(card => {
             card.classList.toggle('ready', boothNumbers.includes(Number(card.dataset.booth)));//toggle's second argument is a boolean, so it will add the class if true, remove if false
@@ -100,13 +108,30 @@ const showState = (state, playingBooths) => {
     document.querySelector('#setup').hidden = state !== GAME_STATE.WAITING;
     document.querySelector('#lobby').hidden = state !== GAME_STATE.LOBBY;
     document.querySelector('#video').hidden = state !== GAME_STATE.VIDEO;
+    document.querySelector('#explanation').hidden = state !== GAME_STATE.EXPLANATION;
+    playIntro(state === GAME_STATE.VIDEO);
     document.querySelector('#hp').hidden = state !== GAME_STATE.GAME;
     document.querySelector('#timer').hidden = state !== GAME_STATE.GAME;
     document.querySelector('#end').hidden = state !== GAME_STATE.END;
 
-    if (state === GAME_STATE.GAME && !three) {
-        three = initThree(playingBooths);
+    if (state === GAME_STATE.GAME) {
+        if (!three) three = initThree(playingBooths); // first round: build the scene
+        else setWizards(playingBooths);               // later rounds: only swap the wizards
     }
+};
+
+//intro video: plays on the big screen, so every booth stays in sync
+const playIntro = (play) => {
+    const video = document.querySelector('#introVideo');
+    if (play && video.paused) {
+        video.currentTime = 0; // a refreshed screen starts the video from the beginning
+        video.play().catch(() => {
+            // the browser blocks autoplay with sound until someone clicked the page: play muted instead
+            video.muted = true;
+            video.play();
+        });
+    }
+    if (!play && !video.paused) video.pause();
 };
 
 //HP bar
@@ -148,6 +173,8 @@ const querySelectors = () => {
 }
 
 const eventListeners = () => {
+    // the server waits for this before every booth shows the explanation
+    document.querySelector('#introVideo').addEventListener('ended', () => socket.emit(VIDEO_ENDED));
     button.addEventListener('click', () => updateGameState(GAME_STATE.LOBBY));
 }
 init();

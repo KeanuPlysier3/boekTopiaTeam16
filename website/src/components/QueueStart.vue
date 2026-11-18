@@ -7,16 +7,17 @@ const update = () => {
 </script>
 
 <template>
+  <!-- the card holds normal text; the hint is the real button, and its ::before covers the whole
+       screen, so a tap anywhere presses it (headings may not sit inside a button in HTML) -->
   <section class="start">
-
-    <button class="start__card" @click="update">
+    <div class="start__card">
       <h1 class="start__title">Welkom in de Boektovenaarschool!</h1>
       <p class="start__intro">Krijg een voorsprong voor het gevecht met enkele opwarmvragen.</p>
-      
-      <img class="book" src="/images/Flatbook.png" alt="" />
 
-      <span class="start__hint">Tik om verder te gaan</span>
-    </button>
+      <img class="book" src="/images/Flatbook.png" alt="" />
+    </div>
+
+    <button class="start__hint" @click="update">Tik om verder te gaan</button>
   </section>
 </template>
 
@@ -45,28 +46,18 @@ const update = () => {
   border-radius: 1.5rem;
   background: #faf6fb;
   color: #3b2a47;
-  font: inherit;
   text-align: center;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
   transition: background 0.1s;
 }
 
-
-.start__card:active {
+/* pressing anywhere (= pressing the hint button) still gives the card its pressed look */
+.start:has(.start__hint:active) .start__card {
   background: #f1e9f4;
 }
 
-.start__card:focus-visible {
+.start:has(.start__hint:focus-visible) .start__card {
   outline: 0.1875rem solid #e2b865;
   outline-offset: 0.25rem;
-}
-
-/* TAP AREA */
-.start__card::before {
-  content: "";
-  position: fixed; /* the whole screen counts as a tap on the card */
-  inset: 0;
 }
 
 /* CORNERS: one rounded box per corner, only its corner is shown */
@@ -155,8 +146,25 @@ const update = () => {
   bottom: 2rem;
   left: 0;
   right: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
   font-weight: 700;
   font-size: 1.0625rem;
   color: #fff;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* TAP AREA: the button's hit area stretches over the whole screen */
+.start__hint::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+}
+
+.start__hint:focus-visible {
+  outline: none; /* the focus ring is shown on the card instead */
 }
 </style>
