@@ -124,7 +124,7 @@ const revealAnswer = () => {
   align-items: center;
   gap: 1rem;
   padding: calc(var(--top) + 1.5rem) 1.25rem 0;
-  background: #1a1020 url('/images/background2.png') center top / cover no-repeat;
+  background: #1a1020 url('/images/background2.avif') center top / cover no-repeat;
 }
 
 /* SHEET */

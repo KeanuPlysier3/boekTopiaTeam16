@@ -5,7 +5,7 @@ defineProps({
   explanation: Boolean, // false: the intro plays on the big screen, true: show how the game works
 });
 const emit = defineEmits(["game"]);
-const videoImage = import.meta.env.BASE_URL + "images/video.png";
+const videoImage = import.meta.env.BASE_URL + "images/video.avif";
 
 const pressStartGame = () => {
   emit("game");
@@ -13,17 +13,17 @@ const pressStartGame = () => {
 
 const steps = [
   {
-    image: import.meta.env.BASE_URL + "explanation/answer.png",
+    image: import.meta.env.BASE_URL + "explanation/answer.avif",
     title: "Raad het personage",
     text: "Lees het raadsel en tik op je antwoord.",
   },
   {
-    image: import.meta.env.BASE_URL + "explanation/wand.png",
+    image: import.meta.env.BASE_URL + "explanation/wand.avif",
     title: "Zwaai met je toverstaf",
     text: "Een goed antwoord wordt een spreuk.",
   },
   {
-    image: import.meta.env.BASE_URL + "explanation/damage.png",
+    image: import.meta.env.BASE_URL + "explanation/damage.avif",
     title: "Kijk naar het scherm",
     text: "Zie hoeveel schade je de draak doet.",
   },
@@ -32,6 +32,7 @@ const steps = [
 
 <template>
   <div class="video-screen">
+    <Transition name="fade" mode="out-in">
     <section v-if="!explanation" class="look-up">
       <div class="frame" aria-hidden="true">
         <span class="frame-corner frame-corner--tl"></span>
@@ -65,6 +66,7 @@ const steps = [
       <p v-else-if="player1 && espUsed">Druk op de fysieke knop om het spel te starten.</p>
       <p v-else class="wait">Wacht tot speler 1 het spel start</p>
     </section>
+    </Transition>
   </div>
 </template>
 
@@ -95,7 +97,7 @@ const steps = [
   padding: 3rem;
   background:
     radial-gradient(circle at center, rgba(13, 9, 15, 0.35) 0%, rgba(37, 17, 52, 0.85) 100%),
-    url("/images/background1.png") center / cover no-repeat,
+    url("/images/background1.avif") center / cover no-repeat,
     #40244a;
 }
 
@@ -245,4 +247,15 @@ h2 {
 .frame-corner--tr { left: auto; right: 0.5rem; transform: scaleX(-1); }
 .frame-corner--bl { top: auto; bottom: 0.5rem; transform: scaleY(-1); }
 .frame-corner--br { top: auto; left: auto; right: 0.5rem; bottom: 0.5rem; transform: scale(-1, -1); }
+
+/* FADE */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.4s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
 </style>

@@ -14,7 +14,7 @@ const update = () => {
       <h1 class="start__title">Welkom in de Boektovenaarschool!</h1>
       <p class="start__intro">Krijg een voorsprong voor het gevecht met enkele opwarmvragen.</p>
 
-      <img class="book" src="/images/Flatbook.png" alt="" />
+      <img class="book" src="/images/Flatbook.avif" alt="" />
     </div>
 
     <button class="start__hint" @click="update">Tik om verder te gaan</button>
@@ -30,7 +30,7 @@ const update = () => {
   align-items: flex-start;
   min-height: 100svh;
   padding: clamp(6rem, 24svh, 12rem) 1.25rem 2rem;
-  background: #1a1020 url('/images/background2.png') center top / cover no-repeat;
+  background: #1a1020 url('/images/background2.avif') center top / cover no-repeat;
 }
 
 /* CARD */

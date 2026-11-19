@@ -5,7 +5,7 @@ import https from 'https';
 import express from 'express';
 import { WebSocketServer } from 'ws';
 import { Server } from 'socket.io';
-import { SCREEN_JOIN, BOOTH_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYER1, PLAYER_READY, PLAYERS_READY, CAST_SPELL, RIDDLE_ANSWER, SEND_RIDDLE, TIMER_COUNT, ANSWER_FEEDBACK, LEADERBOARD, SEND_QR_DATA, AGE_SELECTED, RESET_GAME, VIDEO_ENDED } from '../shared/events.js';
+import { SCREEN_JOIN, BOOTH_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYER1, PLAYER_READY, PLAYERS_READY, CAST_SPELL, RIDDLE_ANSWER, SEND_RIDDLE, TIMER_COUNT, ANSWER_FEEDBACK, LEADERBOARD, SEND_QR_DATA, AGE_SELECTED, RESET_GAME, VIDEO_ENDED, PLAYERS_NUMBER } from '../shared/events.js';
 import Riddles from '../shared/riddles.json' with { type: 'json' };
 import { DRAGON_MAX_HP, SPELL_DAMAGE } from '../shared/game.js';
 
@@ -122,7 +122,8 @@ const addPlayer = (boothNumber, age) => {
     players.push({ boothNumber, age, seen: [], current: null, wrongAnswers: [], correctAnswers: [] });
   }
   io.to(booths[boothNumber]).emit(PLAYER_READY);       
-  io.to(booths[players[0].boothNumber]).emit(PLAYER1); 
+  io.to(booths[players[0].boothNumber]).emit(PLAYER1);
+  sendPlayersNumber();
   sendPlayersReady();                                 
 };
 
@@ -133,6 +134,10 @@ const sendAnswerFeedback = (correct, riddleId, socketId) => {
 const sendBoothsConnected = () => {
   if (!screenId) return;
   io.to(screenId).emit(BOOTHS_CONNECTED, getConnectedBooths());
+};
+
+const sendPlayersNumber = () => {
+  io.emit(PLAYERS_NUMBER, players.map(player => player.boothNumber));
 };
 
 const sendPlayersReady = () => {
@@ -246,11 +251,11 @@ io.on('connection', socket => {
       while (booths[number]) number++;
     }
     booths[number] = socket.id;
-    reply({ number, gameState, player1: players[0]?.boothNumber === number, playingBooths: players.map(player => player.boothNumber), joined: players.some(player => player.boothNumber === number), serverSettings }); // settings on every (re)connect; joined so a refreshed booth stays past the age screen
+    reply({ number, gameState, player1: players[0]?.boothNumber === number, playingBooths: players.map(player => player.boothNumber), joined: players.some(player => player.boothNumber === number), playerNumber: players.findIndex(player => player.boothNumber === number) + 1 || null, serverSettings }); // settings on every (re)connect; joined so a refreshed booth stays past the age screen
 
 
     console.log(`Booth ${number} joined: ${socket.id}`);
-
+    sendPlayersNumber();
     sendBoothsConnected();
   });
 
