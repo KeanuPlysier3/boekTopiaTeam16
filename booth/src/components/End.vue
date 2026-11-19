@@ -9,6 +9,10 @@ const props = defineProps({
     type: Object,
     default: null, // null if the data hasn't arrived, e.g. after a refresh
   },
+  playerNumber: {
+    type: Number,
+    default: null, // null until the server sends this booth's number
+  },
   booth: {
     type: Number,
     default: null, // which booth this iPad is: decides the character
@@ -17,14 +21,14 @@ const props = defineProps({
 
 // one character per booth, the same order as in Age.vue
 const characters = [
-  { src: import.meta.env.BASE_URL + "images/character-triangle.png", alt: "Jouw tovenaar: de driehoek" },
-  { src: import.meta.env.BASE_URL + "images/character-circle.png", alt: "Jouw tovenaar: de cirkel" },
-  { src: import.meta.env.BASE_URL + "images/character-square.png", alt: "Jouw tovenaar: het vierkant" },
-  { src: import.meta.env.BASE_URL + "images/character-diamond.png", alt: "Jouw tovenaar: de ruit" },
+  { src: import.meta.env.BASE_URL + "images/TriangleEnd.png", alt: "Jouw tovenaar: de driehoek" },
+  { src: import.meta.env.BASE_URL + "images/CircleEnd.png", alt: "Jouw tovenaar: de cirkel" },
+  { src: import.meta.env.BASE_URL + "images/SquareEnd.png", alt: "Jouw tovenaar: het vierkant" },
+  { src: import.meta.env.BASE_URL + "images/DiamondEnd.png", alt: "Jouw tovenaar: de ruit" },
 ];
 
-let url = ref('');
-let qr = ref(null);
+const url = ref('');
+const qr = ref(null);
 
 onMounted(() => {
     showBoothLink();
@@ -64,14 +68,14 @@ const showBoothLink = () => {
 
     <!-- PLAYER CARD: player number and title are placeholders until the data reaches the booth -->
     <article class="player-card">
-      <h2 class="player-card__name">Speler</h2>
+      <h2 class="player-card__name">Speler {{ playerNumber }}</h2>
       <div class="player-card__art">
         <span class="sparkle sparkle--1" aria-hidden="true">✦</span>
         <span class="sparkle sparkle--2" aria-hidden="true">✦</span>
         <span class="sparkle sparkle--3" aria-hidden="true">✦</span>
         <img v-if="booth" :src="characters[booth - 1].src" :alt="characters[booth - 1].alt" />
       </div>
-      <p class="player-card__title"><span aria-hidden="true">✦</span> Personage-expert <span aria-hidden="true">✦</span></p>
+      <p :class="['player-card__title', `player-card__title--${booth}`]"><span aria-hidden="true">✦</span> Personage-expert <span aria-hidden="true">✦</span></p>
     </article>
 
     <div class="result">
@@ -106,7 +110,7 @@ const showBoothLink = () => {
   padding: 3rem 5rem;
   background:
     radial-gradient(circle at center, rgba(13, 9, 15, 0.35) 0%, rgba(37, 17, 52, 0.85) 100%),
-    url("/images/background1.png") center / cover no-repeat,
+    url("/images/background1.avif") center / cover no-repeat,
     #40244a;
   color: #fff;
   font-family: "Lora", Georgia, serif;
@@ -176,6 +180,11 @@ const showBoothLink = () => {
   color: #c9a45a;
 }
 
+.player-card__title--1 { background: #f6dedd; color: #7a2323; }
+.player-card__title--2 { background: #f3e6cf; color: #6b4a14; }
+.player-card__title--3 { background: #e6defa; color: #3d2c6e; }
+.player-card__title--4 { background: #dbe8f5; color: #1f4468; }
+
 /* RESULT */
 .result {
   max-width: 34rem;
@@ -199,6 +208,7 @@ const showBoothLink = () => {
   font-size: 2.5rem;
   line-height: 1.2;
   color: #f0c86e;
+  text-align: left;
 }
 
 /* QR CARD */
@@ -207,6 +217,7 @@ const showBoothLink = () => {
   box-sizing: border-box;
   display: flex;
   align-items: center;
+  text-align: left;
   gap: 1.5rem;
   padding: 1.25rem;
   border-radius: 1.25rem;
@@ -216,19 +227,19 @@ const showBoothLink = () => {
 
 .qr-card canvas {
   display: block;
-  width: 8rem !important;
-  height: 8rem !important;
+  width: 12rem !important;
+  height: 12rem !important;
   border-radius: 0.5rem;
 }
 
 .qr-card__text p {
   margin: 0;
-  font-size: 1rem;
+  font-size: 1.3rem;
   color: #6b5478;
 }
 
 .qr-card__text .qr-card__title {
-  font-size: 1.375rem;
+  font-size: 1.675rem;
   font-weight: 700;
   color: #3b2a47;
 }

@@ -4,23 +4,24 @@ defineProps({
   player1: Boolean,
   espUsed: Boolean,
   joined: Boolean,
-  booth: Number
+  booth: Number,
+  playerNumber: Number,
 });
 
 const images = [{
-  src: import.meta.env.BASE_URL + "images/character-triangle.png",
+  src: import.meta.env.BASE_URL + "images/character-triangle.avif",
   alt: "Jouw tovenaar: de driehoek"
 }, 
 {
-  src: import.meta.env.BASE_URL + "images/character-circle.png",
+  src: import.meta.env.BASE_URL + "images/character-circle.avif",
   alt: "Jouw tovenaar: de cirkel"
 },
 {
-  src: import.meta.env.BASE_URL + "images/character-square.png",
+  src: import.meta.env.BASE_URL + "images/character-square.avif",
   alt: "Jouw tovenaar: het vierkant"
 }
 ,{
-  src: import.meta.env.BASE_URL + "images/character-diamond.png",
+  src: import.meta.env.BASE_URL + "images/character-diamond.avif",
   alt: "Jouw tovenaar: de ruit"
 }
 ];
@@ -28,8 +29,8 @@ const images = [{
 const ageOptions = ["8-10", "11-13", "14-16", "17+"];
 const selectedAge = ref(null);
 const startScreen = ref(true); // the "tap to continue" screen, before choosing an age
-const moonImage = import.meta.env.BASE_URL + "images/moon.png"; // public/ files are served under the base (/booth/)
-const crownImage = import.meta.env.BASE_URL + "images/crown.png";
+const moonImage = import.meta.env.BASE_URL + "images/moon.avif"; // public/ files are served under the base (/booth/)
+const crownImage = import.meta.env.BASE_URL + "images/crown.avif";
 
 const closeStartScreen = () => {
   startScreen.value = false;
@@ -54,6 +55,8 @@ const pressStartVideo = () => {
 
 <template>
 
+<div>
+  <Transition name="fade" mode="out-in">
   <section v-if="!joined && startScreen" class="start-screen">
     <div class="start-screen-frame" aria-hidden="true">
       <span class="frame-corner frame-corner--tl"></span>
@@ -117,6 +120,8 @@ const pressStartVideo = () => {
       <p class="wait">Wacht tot speler 1 het spel start...</p>
     </div>
   </section>
+  </Transition>
+</div>
 </template>
 
 <style scoped>
@@ -133,8 +138,8 @@ const pressStartVideo = () => {
   padding: 3rem;
   background:
     radial-gradient(circle at center, rgba(13, 9, 15, 0.35) 0%, rgba(37, 17, 52, 0.85) 100%),
-    url("/images/Dragon.png") right -18% bottom -40% / 55% auto no-repeat,
-    url("/images/background1.png") center / cover no-repeat,
+    url("/images/Dragon.avif") right -18% bottom -40% / 55% auto no-repeat,
+    url("/images/background1.avif") center / cover no-repeat,
     #40244a;
   color: #fff;
   font-family: "Lora", Georgia, serif;
@@ -267,7 +272,7 @@ const pressStartVideo = () => {
   padding: 3rem;
   background:
     radial-gradient(circle at center, rgba(13, 9, 15, 0.35) 0%, rgba(37, 17, 52, 0.85) 100%),
-    url("/images/background1.png") center / cover no-repeat,
+    url("/images/background1.avif") center / cover no-repeat,
     #40244a;
   color: #fff;
   font-family: "Lora", Georgia, serif;
@@ -278,8 +283,8 @@ const pressStartVideo = () => {
 .age-screen--choose {
   background:
     radial-gradient(circle at center, rgba(13, 9, 15, 0.35) 0%, rgba(37, 17, 52, 0.85) 100%),
-    url("/images/Dragon.png") right -18% bottom -40% / 55% auto no-repeat,
-    url("/images/background1.png") center / cover no-repeat,
+    url("/images/Dragon.avif") right -18% bottom -40% / 55% auto no-repeat,
+    url("/images/background1.avif") center / cover no-repeat,
     #40244a;
   animation: dragon-flies-away 1.2s ease-in 0.2s forwards;
 }
@@ -419,5 +424,16 @@ const pressStartVideo = () => {
 
 .leader .action {
   margin-top: 0;
+}
+
+/* FADE */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.4s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
 }
 </style>

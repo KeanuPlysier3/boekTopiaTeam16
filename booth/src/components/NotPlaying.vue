@@ -1,5 +1,5 @@
 <script setup>
-const moonImage = import.meta.env.BASE_URL + "images/moon.png";
+const moonImage = import.meta.env.BASE_URL + "images/moon.avif";
 </script>
 
 <template>
@@ -32,7 +32,7 @@ const moonImage = import.meta.env.BASE_URL + "images/moon.png";
   padding: 3rem;
   background:
     radial-gradient(circle at center, rgba(13, 9, 15, 0.35) 0%, rgba(37, 17, 52, 0.85) 100%),
-    url("/images/background1.png") center / cover no-repeat,
+    url("/images/background1.avif") center / cover no-repeat,
     #40244a;
   color: #fff;
   font-family: "Lora", Georgia, serif;

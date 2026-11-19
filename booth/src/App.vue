@@ -15,6 +15,7 @@ import {
   AGE_SELECTED,
   RESET_GAME,
   TIMER_COUNT,
+  PLAYERS_NUMBER
 } from "../../shared/events.js";
 import Waiting from "./components/waiting.vue";
 import Age from "./components/Age.vue";
@@ -28,16 +29,18 @@ import { time } from "@tensorflow/tfjs-core";
 // io.to(booths[player.boothNumber]).emit(SEND_RIDDLE, { riddleId: riddle.id });
 
 let socket;
-let player1 = ref(false);
+const player1 = ref(false);
 const joined = ref(false); // true once the server confirms this booth joined the round (Klaar or physical button)
-let feedback = ref(null);
+const feedback = ref(null);
 let feedbackTimeout = null;
-let timerCount = ref(null);
-let espUsed = ref(false);
-
-let QRCodeData = ref(null);
+const timerCount = ref(null);
+const espUsed = ref(false);
+const booth = ref(null);
+const gameState = ref(GAME_STATE.WAITING);
+const playerNumber = ref(null); // the number of this booth in the current game, e.g. 1 for the first booth that joined
+const QRCodeData = ref(null);
 // a refreshed booth picks up its riddle again, until the server sends a new one
-let riddleId = ref(Number(localStorage.getItem("riddleId")) || null);
+const riddleId = ref(Number(localStorage.getItem("riddleId")) || null);
 
 const playing = ref([]);
 const isPlaying = computed(() => playing.value.includes(booth.value));
@@ -47,8 +50,7 @@ const forgetRiddle = () => {
   riddleId.value = null;
 };
 
-const booth = ref(null);
-const gameState = ref(GAME_STATE.WAITING);
+
 
 const sendReady = (age) => {
   socket.emit(PLAYER_READY, { age });
@@ -99,10 +101,16 @@ onMounted(() => {
     timerCount.value = `${minutes}:${seconds}`;
   });
 
+  socket.on(PLAYERS_NUMBER, (boothNumbers) => {
+    const index = boothNumbers.indexOf(booth.value); // -1 if this booth isn't playing
+    playerNumber.value = index === -1 ? null : index + 1;
+  });
+
   //RESET LOGIC
   socket.on(RESET_GAME, () => {
     timerCount.value = null; // no old timer
     player1.value = false; // the server sends PLAYER1 again to whoever joins first
+    playerNumber.value = null; // no old player number
     joined.value = false; // back to the age screen
     QRCodeData.value = null; // no old QR code
     clearTimeout(feedbackTimeout);
@@ -142,6 +150,7 @@ onMounted(() => {
       if (reply.gameState !== GAME_STATE.GAME) forgetRiddle(); // e.g. after a server restart: no old riddle from a past game
       localStorage.setItem("booth", reply.number);
       player1.value = reply.player1;
+      playerNumber.value = reply.playerNumber ?? null; // a refreshed booth gets its number back
       joined.value = reply.joined ?? false; // a refreshed booth that already joined skips the age screen
       espUsed.value = reply.serverSettings?.espUsed ?? false; // physical button or the Klaar button
 
@@ -157,6 +166,8 @@ const count = ref(0);
 
 <template>
   <main>
+    <!-- out-in: the old screen fades out first, then the new one fades in -->
+    <Transition name="fade" mode="out-in">
     <Waiting v-if="gameState === GAME_STATE.WAITING" :booth="booth" />
 
     <Age
@@ -165,6 +176,7 @@ const count = ref(0);
       :joined="joined"
       :booth="booth"
       :espUsed="espUsed"
+      :playerNumber="playerNumber"
       @video="setVideoState"
       @ready="(age) => sendReady(age)"
       @ageSelected="(age) => espUsed && socket.emit(AGE_SELECTED, { age })"
@@ -183,6 +195,7 @@ const count = ref(0);
       v-else-if="gameState === GAME_STATE.GAME"
       :riddleId="riddleId"
       :player1="player1"
+      :playerNumber="playerNumber"
       :booth="booth"
       :timerCount="timerCount"
       @castSpell="castSpell"
@@ -193,8 +206,10 @@ const count = ref(0);
       v-else-if="gameState === GAME_STATE.END"
       :qrData="QRCodeData"
       :booth="booth"
+      :playerNumber="playerNumber"
       @reset="resetGame"
     />
+    </Transition>
 
     <Transition name="toast">
       <FeedbackPill
@@ -225,6 +240,17 @@ main {
 .toast-leave-to {
   opacity: 0;
   transform: translate(-50%, -20px);
+}
+
+/* FADE */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.4s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
 }
 
 button {

@@ -39,3 +39,5 @@ export const AGE_SELECTED = 'age:selected'; // Booth to server: the age group th
 export const RESET_GAME = 'game:reset';
 
 export const VIDEO_ENDED = 'video:ended'; // Screen to server: the intro video on the big screen has finished
+
+export const PLAYERS_NUMBER = 'players:number'; // Server to booths: booth numbers in join order, index + 1 = player number

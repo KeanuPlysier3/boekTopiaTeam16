@@ -14,6 +14,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.10",
+    "respimagen": "^2.1.0",
     "vite": "^8.3.5"
   }
 }

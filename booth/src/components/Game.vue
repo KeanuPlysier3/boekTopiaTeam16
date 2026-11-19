@@ -7,17 +7,21 @@ const emit = defineEmits(["castSpell", "answer"]);
 
 const isDev = import.meta.env.DEV;
 const hourGlassImage = import.meta.env.BASE_URL + "images/HourGlass.svg";
-const characterPlaceholder = import.meta.env.BASE_URL + "images/characterPlaceholder.png";
+const characterPlaceholder = import.meta.env.BASE_URL + "images/characterPlaceholder.avif";
 
 const characterIcons = [
-  { src: import.meta.env.BASE_URL + "images/TRIANGLE.png", alt: "Jouw tovenaar: de driehoek" },
-  { src: import.meta.env.BASE_URL + "images/CIRCLE.png", alt: "Jouw tovenaar: de cirkel" },
-  { src: import.meta.env.BASE_URL + "images/SQUARE.png", alt: "Jouw tovenaar: het vierkant" },
-  { src: import.meta.env.BASE_URL + "images/DIAMOND.png", alt: "Jouw tovenaar: de ruit" },
+  { src: import.meta.env.BASE_URL + "images/TRIANGLE.avif", alt: "Jouw tovenaar: de driehoek" },
+  { src: import.meta.env.BASE_URL + "images/CIRCLE.avif", alt: "Jouw tovenaar: de cirkel" },
+  { src: import.meta.env.BASE_URL + "images/SQUARE.avif", alt: "Jouw tovenaar: het vierkant" },
+  { src: import.meta.env.BASE_URL + "images/DIAMOND.avif", alt: "Jouw tovenaar: de ruit" },
 ]; 
 
 
 const props = defineProps({
+  playerNumber: {
+    type: Number,
+    default: null // null until the server sends this booth's number
+  },
   riddleId: {
     type: Number,
     default: null // null until the server sends the first riddle
@@ -96,12 +100,12 @@ onUnmounted(() => stopSpellDetection()); // camera off and loop stopped when the
 </script>
 
 <template>
-
+<div>
   <section v-if="riddle" class="game-screen">
     <header class="top-bar">
       <div class="player">
         <img v-if="booth" class="player__icon" :src="characterIcons[booth - 1].src" :alt="characterIcons[booth - 1].alt" />
-        <span class="player__name">Speler</span>
+        <span class="player__name">Speler {{ playerNumber }}</span>
       </div>
       <div class="timer">
         <img class="timer__icon" :src="hourGlassImage" alt="" />
@@ -204,7 +208,7 @@ onUnmounted(() => stopSpellDetection()); // camera off and loop stopped when the
 
     <p class="overlay__note">Je kunt je antwoord nog wijzigen tot je zwaait.</p>
   </section>
-
+</div>
 </template>
 
 <style scoped>
@@ -219,7 +223,7 @@ onUnmounted(() => stopSpellDetection()); // camera off and loop stopped when the
   flex-direction: column;
   background:
     radial-gradient(circle at center, rgba(13, 9, 15, 0.35) 0%, rgba(37, 17, 52, 0.85) 100%),
-    url("/images/background1.png") center top / cover no-repeat,
+    url("/images/background1.avif") center top / cover no-repeat,
     #40244a;
   color: #3b2a47;
   font-family: "Lora", Georgia, serif;
@@ -500,7 +504,7 @@ p {
   padding: 1.5rem 2rem;
   background:
     radial-gradient(circle at center, rgba(13, 9, 15, 0.35) 0%, rgba(37, 17, 52, 0.85) 100%),
-    url("/images/background1.png") center / cover no-repeat,
+    url("/images/background1.avif") center / cover no-repeat,
     #40244a;
   color: #fff;
   font-family: "Lora", Georgia, serif;

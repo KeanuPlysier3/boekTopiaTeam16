@@ -10,10 +10,10 @@ const props = defineProps({
 
 
 const badges = {
-  0: { name: 'nieuwelingenbadge', image: '/images/goldBadge-1.png' }, // bronze
-  1: { name: 'beginnersbadge', image: '/images/goldBadge-1.png' }, // bronze
-  2: { name: 'leerlingenbadge', image: '/images/silverBadge.png' }, // silver
-  3: { name: 'meesterbadge', image: '/images/goldBadge.png' }, // gold
+  0: { name: 'nieuwelingenbadge', image: '/images/goldBadge-1.avif' }, // bronze
+  1: { name: 'beginnersbadge', image: '/images/goldBadge-1.avif' }, // bronze
+  2: { name: 'leerlingenbadge', image: '/images/silverBadge.avif' }, // silver
+  3: { name: 'meesterbadge', image: '/images/goldBadge.avif' }, // gold
 };
 
 const badge = computed(() => badges[props.state.score] ?? badges[0]);
@@ -50,7 +50,7 @@ const badge = computed(() => badges[props.state.score] ?? badges[0]);
   align-items: center;
   gap: 1.5rem;
   padding: 4.5rem 1.25rem 2rem;
-  background: #1a1020 url('/images/background2.png') center top / cover no-repeat;
+  background: #1a1020 url('/images/background2.avif') center top / cover no-repeat;
 }
 
 /* HEADER */
