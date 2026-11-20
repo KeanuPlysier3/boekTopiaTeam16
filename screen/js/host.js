@@ -8,6 +8,8 @@ import { DRAGON_MAX_HP } from '../../shared/game.js';
 const MAX_BOOTHS = 4;
 const ROWS = 5; // leaderboard rows, filled with blank rows when fewer groups have played
 
+let player1 = null; // booth number of player 1, the first booth in PLAYERS_READY
+
 let socket;
 let three;
 
@@ -57,7 +59,10 @@ const initSocket = () => {
 
     });
 
-    socket.on(UPDATE_GAME_STATE, ({ gameState, playingBooths }) => showState(gameState, playingBooths));
+    socket.on(UPDATE_GAME_STATE, ({ gameState, playingBooths, serverSettings }) => {
+        if (serverSettings) showInstructions(serverSettings.espUsed); // only sent when the screen joins
+        showState(gameState, playingBooths);
+    });
 
     socket.on(TIMER_COUNT, ({ timerCount }) => {
         //REFACTOR
@@ -72,18 +77,24 @@ const initSocket = () => {
         showHp(dragonHP, DRAGON_MAX_HP);
     });
 
-    // a new round: back to a full dragon, an empty timer and no ready players
+    //RESET GAME 
     socket.on(RESET_GAME, () => {
         showHp(DRAGON_MAX_HP);
+        player1 = null;
         document.querySelector('#timer').textContent = '';
-        document.querySelectorAll('.player').forEach(card => card.classList.remove('ready'));
-        // the wizards are swapped for the new players when the next round starts (showState, GAME)
+        document.querySelectorAll('.player').forEach(card => card.classList.remove('ready', 'player1'));
+        showLeader();
+        
     });
 
     socket.on(PLAYERS_READY, boothNumbers => {
+        if (!boothNumbers.length) return;
+        player1 = boothNumbers[0];
         document.querySelectorAll('.player').forEach(card => {
+            card.classList.toggle('player1', Number(card.dataset.booth) === player1);
             card.classList.toggle('ready', boothNumbers.includes(Number(card.dataset.booth)));//toggle's second argument is a boolean, so it will add the class if true, remove if false
         });
+        showLeader();
     });
 };
 
@@ -141,14 +152,49 @@ const showHp = (hp, maxHp = DRAGON_MAX_HP) => {
     document.querySelector('#hpText').textContent = clamped;
 };
 
+// one character per booth, the same order as on the iPads (booth 1 = triangle)
+const characters = [
+    { image: '/images/TriangleEnd.avif', alt: 'De driehoek', shape: '<polygon points="50,12 90,86 10,86" />' },
+    { image: '/images/CircleEnd.avif', alt: 'De cirkel', shape: '<circle cx="50" cy="50" r="38" />' },
+    { image: '/images/SquareEnd.avif', alt: 'Het vierkant', shape: '<rect x="14" y="14" width="72" height="72" />' },
+    { image: '/images/DiamondEnd.avif', alt: 'De ruit', shape: '<polygon points="50,8 92,50 50,92 8,50" />' },
+];
+
+// the lobby instructions: physical button (ESP32) or the buttons on the iPad
+const instructions = {
+    esp: { join: 'Druk op de rode knop', leader: 'Speler 1: druk op de rode knop om te starten' },
+    iPad: { join: 'Tik op Verder', leader: 'Speler 1: tik op "Start het spel" op je iPad' },
+};
+
+const showInstructions = (espUsed) => {
+    const text = espUsed ? instructions.esp : instructions.iPad;
+    document.querySelector('#stepJoin').textContent = text.join;
+    document.querySelectorAll('.leader-text').forEach(element => element.textContent = text.leader); // lobby and explanation
+};
+
+// "Wachten op spelers" until there is a player 1, then the instruction for player 1
+const showLeader = () => {
+    document.querySelector('#lobby .waiting').hidden = player1 !== null;
+    document.querySelector('#lobby .leader').hidden = player1 === null;
+};
+
 const showPlayers = () => {
     const players = document.querySelector('#players');
     for (let number = 1; number <= MAX_BOOTHS; number++) {
+        const character = characters[number - 1];
         players.innerHTML += `
             <div class="player" data-booth="${number}">
-                <div class="hat"></div>
-                <div class="head"></div>
-                <div class="body"></div>
+                <svg class="player__shape" viewBox="0 0 100 100" aria-hidden="true">
+                    <g fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="8 6">${character.shape}</g>
+                </svg>
+                <img class="player__crown" src="/images/crown.avif" alt="Speler 1" />
+                <div class="player__art">
+                    <span class="sparkle sparkle--1" aria-hidden="true">✦</span>
+                    <span class="sparkle sparkle--2" aria-hidden="true">✦</span>
+                    <img class="player__image" src="${character.image}" alt="${character.alt}" />
+                </div>
+                <p class="player__name">Speler ${number}</p>
+                <p class="player__hint"><span class="player__waiting">Stap op een podium</span><span class="player__ready"><span class="player__check" aria-hidden="true">✓</span>Klaar!</span></p>
             </div>`;
     }
 };

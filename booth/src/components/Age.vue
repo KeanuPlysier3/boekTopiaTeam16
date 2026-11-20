@@ -55,15 +55,16 @@ const pressStartVideo = () => {
 
 <template>
 
-<div>
+<div class="age" :class="{ 'age--away': !startScreen || joined }">
+  <div class="start-screen-frame" aria-hidden="true">
+    <span class="frame-corner frame-corner--tl"></span>
+    <span class="frame-corner frame-corner--tr"></span>
+    <span class="frame-corner frame-corner--bl"></span>
+    <span class="frame-corner frame-corner--br"></span>
+  </div>
+
   <Transition name="fade" mode="out-in">
   <section v-if="!joined && startScreen" class="start-screen">
-    <div class="start-screen-frame" aria-hidden="true">
-      <span class="frame-corner frame-corner--tl"></span>
-      <span class="frame-corner frame-corner--tr"></span>
-      <span class="frame-corner frame-corner--bl"></span>
-      <span class="frame-corner frame-corner--br"></span>
-    </div>
     <div class="start-screen-content">
       <img :src="moonImage" alt="">
       <h1>Boektopia <br> heeft je nodig</h1>
@@ -72,13 +73,7 @@ const pressStartVideo = () => {
     </div>
   </section>
 
-  <section v-else-if="!joined" class="age-screen age-screen--choose">
-    <div class="start-screen-frame" aria-hidden="true">
-      <span class="frame-corner frame-corner--tl"></span>
-      <span class="frame-corner frame-corner--tr"></span>
-      <span class="frame-corner frame-corner--bl"></span>
-      <span class="frame-corner frame-corner--br"></span>
-    </div>
+  <section v-else-if="!joined" class="age-screen">
     <h1>Welkom, <br> Boektovenaar!</h1>
     <p>Hoe oud ben je?</p>
     <ul class="age-cards">
@@ -98,12 +93,6 @@ const pressStartVideo = () => {
   </section>
 
   <section v-else class="age-screen">
-    <div class="start-screen-frame" aria-hidden="true">
-      <span class="frame-corner frame-corner--tl"></span>
-      <span class="frame-corner frame-corner--tr"></span>
-      <span class="frame-corner frame-corner--bl"></span>
-      <span class="frame-corner frame-corner--br"></span>
-    </div>
     <div v-if="player1==true" class="message">
       <img class="crown" :src="crownImage" alt="" />
       <h1>Klaar speler 1?</h1>
@@ -125,6 +114,17 @@ const pressStartVideo = () => {
 </template>
 
 <style scoped>
+/* BACKGROUND */
+.age {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at center, rgba(13, 9, 15, 0.35) 0%, rgba(37, 17, 52, 0.85) 100%),
+    url("/images/Dragon.avif") right -18% bottom -40% / 55% auto no-repeat,
+    url("/images/background1.avif") center / cover no-repeat,
+    #40244a;
+}
+
 /* START SCREEN */
 .start-screen {
   position: fixed;
@@ -136,11 +136,6 @@ const pressStartVideo = () => {
   align-items: center;
   justify-content: center;
   padding: 3rem;
-  background:
-    radial-gradient(circle at center, rgba(13, 9, 15, 0.35) 0%, rgba(37, 17, 52, 0.85) 100%),
-    url("/images/Dragon.avif") right -18% bottom -40% / 55% auto no-repeat,
-    url("/images/background1.avif") center / cover no-repeat,
-    #40244a;
   color: #fff;
   font-family: "Lora", Georgia, serif;
   text-align: center;
@@ -270,22 +265,13 @@ const pressStartVideo = () => {
   justify-content: center;
   gap: 1.75rem;
   padding: 3rem;
-  background:
-    radial-gradient(circle at center, rgba(13, 9, 15, 0.35) 0%, rgba(37, 17, 52, 0.85) 100%),
-    url("/images/background1.avif") center / cover no-repeat,
-    #40244a;
   color: #fff;
   font-family: "Lora", Georgia, serif;
   text-align: center;
 }
 
 /* DRAGON */
-.age-screen--choose {
-  background:
-    radial-gradient(circle at center, rgba(13, 9, 15, 0.35) 0%, rgba(37, 17, 52, 0.85) 100%),
-    url("/images/Dragon.avif") right -18% bottom -40% / 55% auto no-repeat,
-    url("/images/background1.avif") center / cover no-repeat,
-    #40244a;
+.age--away {
   animation: dragon-flies-away 1.2s ease-in 0.2s forwards;
 }
 
@@ -295,7 +281,7 @@ const pressStartVideo = () => {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .age-screen--choose {
+  .age--away {
     animation: none;
     background-position: center, right -160% bottom -90%, center;
   }
