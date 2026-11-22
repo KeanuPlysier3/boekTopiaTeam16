@@ -66,7 +66,14 @@ server.listen(port, () => {
   }
 });
 
-
+//GRAB AGE CATEGORY
+const getAgeCategory = (age) => {
+  if (typeof age !== 'number' || Number.isNaN(age) || age < 0) return null; // not a real age
+  if (age <= 10) return '8-10';
+  if (age <= 13) return '11-13';
+  if (age <= 16) return '14-16';
+  return '17+';
+};
 
 //BOOTHS CONNECTED
 const getConnectedBooths = () => Object.values(booths).filter(id => io.sockets.sockets.has(id)).length;
@@ -287,8 +294,9 @@ io.on('connection', socket => {
   socket.on(AGE_SELECTED, ({ age }) => {
     const boothNumber = Number(Object.keys(booths).find(key => booths[key] === socket.id));
     if (!boothNumber || gameState !== GAME_STATE.LOBBY) return; // only while choosing, in the lobby
-    if (!Riddles[age]) return;                                     // only age groups that exist
-    selectedAges[boothNumber] = age;
+    const ageCategory = getAgeCategory(age);
+    if (!ageCategory) return;                                      // only real ages
+    selectedAges[boothNumber] = ageCategory;
   });
 
   //VIDEO ENDED (the intro plays on the big screen; when it ends, every booth shows the explanation)
@@ -310,9 +318,11 @@ io.on('connection', socket => {
   });
 
   socket.on(PLAYER_READY, ({ age }) => {
+    let ageCategory = getAgeCategory(age);
+    console.log(` selected age ${age} (${ageCategory})`);
     const boothNumber = Number(Object.keys(booths).find(key => booths[key] === socket.id));
-    if (!boothNumber || gameState !== GAME_STATE.LOBBY) return;
-    addPlayer(boothNumber, age);
+    if (!ageCategory || !boothNumber || gameState !== GAME_STATE.LOBBY) return;
+    addPlayer(boothNumber, ageCategory);
   });
 
 

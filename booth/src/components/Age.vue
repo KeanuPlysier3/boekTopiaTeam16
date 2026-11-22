@@ -54,6 +54,7 @@ const pressKey = (key) => {
 
 
 const pressReady = () => {
+  showKeyboard.value = false;
   emit("ready", Number(typedAge.value)); // the screen only changes once the server confirms (joined)
 };
 
