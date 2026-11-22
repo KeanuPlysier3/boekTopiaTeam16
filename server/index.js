@@ -233,7 +233,7 @@ io.on('connection', socket => {
   //SCREEN CONNECTIONS
   socket.on(SCREEN_JOIN, () => {
     screenId = socket.id; //server knows the screen's socket id
-    socket.emit(UPDATE_GAME_STATE, { gameState, playingBooths: players.map(player => player.boothNumber) });
+    socket.emit(UPDATE_GAME_STATE, { gameState, playingBooths: players.map(player => player.boothNumber), serverSettings }); // settings once, so the lobby shows the right instructions
     sendBoothsConnected();
     sendPlayersReady();
     sendLeaderboard(); // a refreshed screen still has the list

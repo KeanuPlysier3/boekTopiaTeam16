@@ -166,7 +166,7 @@ const count = ref(0);
 
 <template>
   <main>
-    <!-- out-in: the old screen fades out first, then the new one fades in -->
+
     <Transition name="fade" mode="out-in">
     <Waiting v-if="gameState === GAME_STATE.WAITING" :booth="booth" />
 

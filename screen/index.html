@@ -6,6 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Screen</title>
     <style>
+        @font-face { font-family: 'Cinzel Decorative'; src: url('/fonts/Cinzel_Decorative/CinzelDecorative-Bold.ttf'); font-weight: 700; }
+        @font-face { font-family: 'Lora'; src: url('/fonts/Lora/Lora-VariableFont_wght.ttf'); font-weight: 400 700; font-style: normal; }
+        @font-face { font-family: 'Lora'; src: url('/fonts/Lora/Lora-Italic-VariableFont_wght.ttf'); font-weight: 400 700; font-style: italic; }
+        @font-face { font-family: 'Nunito'; src: url('/fonts/Nunito/Nunito-VariableFont_wght.ttf'); font-weight: 200 1000; }
+
         html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
         #c { display: block; width: 100%; height: 100%; }
 
@@ -16,15 +21,15 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 20px;
+            gap: 1.25rem;
             background: #14161c;
             color: #fff;
             font-family: sans-serif;
             text-align: center;
         }
         #setup[hidden], #lobby[hidden], #video[hidden], #explanation[hidden], #end[hidden] { display: none; }
-        #setup h1, #lobby h1, #video h1, #explanation h1, #end h1 { margin: 0; font-size: 40px; }
-        #end p { margin: 0; font-size: 22px; color: #ccc; }
+        #setup h1, #lobby h1, #video h1, #explanation h1, #end h1 { margin: 0; font-size: 2.5rem; }
+        #end p { margin: 0; font-size: 1.375rem; color: #ccc; }
 
         /* VIDEO */
         #video { background: #000; }
@@ -32,25 +37,25 @@
 
         /* LEADERBOARD: one row per group, columns line up like a table */
         .leaderboard {
-            width: min(900px, 90vw);
-            margin: 12px 0 0;
+            width: min(56.25rem, 90%);
+            margin: 0.75rem 0 0;
             padding: 0;
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 0.625rem;
         }
         .leaderboard li {
             display: grid;
-            grid-template-columns: 64px 1fr 120px 200px 120px; /* # | groep | tijd | boeken gered | spelers */
+            grid-template-columns: 4rem 1fr 7.5rem 12.5rem 7.5rem; /* # | groep | tijd | boeken gered | spelers */
             align-items: center;
-            padding: 16px 24px;
-            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            border-radius: 0.75rem;
             background: #23262f;
-            font-size: 26px;
+            font-size: 1.625rem;
             text-align: left;
         }
-        .leaderboard .position { font-size: 32px; font-weight: bold; color: #f5d33f; }
+        .leaderboard .position { font-size: 2rem; font-weight: bold; color: #f5d33f; }
         .leaderboard .group { font-weight: bold; }
         .leaderboard .percent,
         .leaderboard .time,
@@ -73,66 +78,384 @@
             padding-bottom: 0;
             background: none;
             color: #999;
-            font-size: 18px;
+            font-size: 1.125rem;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.0625rem;
         }
         .leaderboard li.header div:nth-child(n + 3) { text-align: right; } /* line up with the numbers below */
 
         /* BLANK ROWS: a place nobody has taken yet */
         .leaderboard li.empty {
             background: none;
-            border: 2px dashed #3a3e4a;
+            border: 0.125rem dashed #3a3e4a;
             color: #555;
         }
         .leaderboard li.empty div { color: #555; }
-        #lobby { gap: 48px; }
-        #lobby h1 { max-width: 760px; }
-
-        #activate {
-            width: 96px;
-            height: 96px;
-            border-radius: 50%;
-            background: #e04b4f;
+        /* LOBBY */
+        #lobby {
+            gap: 2.5rem;
+            padding: 3rem;
+            box-sizing: border-box;
+            background:
+                radial-gradient(circle at center, rgba(13, 9, 15, 0.2) 0%, rgba(37, 17, 52, 0.75) 100%),
+                url('/images/Dragon.avif') right -8% bottom -30% / 35% auto no-repeat,
+                url('/images/background1.avif') center / cover no-repeat,
+                #40244a;
+            font-family: 'Lora', Georgia, serif;
         }
 
-        #players { display: flex; gap: 24px; }
+        #lobby h1 {
+            font-family: 'Cinzel Decorative', Georgia, serif;
+            font-weight: 700;
+            font-size: 4.5rem;
+            color: #f0c86e;
+        }
+
+        /* STEPS */
+        .steps {
+            display: flex;
+            gap: 1.5rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .steps li {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            padding: 0.75rem 1.75rem 0.75rem 0.75rem;
+            border-radius: 999rem;
+            background: #faf4fc;
+            color: #3b2a47;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .steps__number {
+            width: 2.5rem;
+            height: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #3b2a47;
+            color: #fff;
+            font-size: 1.125rem;
+        }
+
+        /* PLAYERS */
+        #players {
+            display: flex;
+            gap: 2rem;
+            padding-top: 2.5rem;
+        }
+
         .player {
+            position: relative;
+            width: 18rem;
+            height: 24rem;
+            box-sizing: border-box;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 8px;
-            width: 150px;
-            padding: 24px 0 16px;
-            border-radius: 8px;
-            background: #23262f;
-            color: #999;
-            font-size: 18px;
+            justify-content: flex-end;
+            gap: 0.5rem;
+            padding-bottom: 2rem;
+            border: 0.1875rem dashed rgba(255, 255, 255, 0.7);
+            border-radius: 1.5rem;
+            background: #2a1838;
+            transition: border-color 0.4s ease, background-color 0.4s ease;
         }
-        .hat {
-            width: 0;
-            border-left: 28px solid transparent;
-            border-right: 28px solid transparent;
-            border-bottom: 40px solid #555;
-        }
-        .head { width: 48px; height: 48px; border-radius: 50%; background: #555; }
-        .body { width: 72px; height: 48px; border-radius: 8px; background: #555; }
-        .player.ready { background: #3fbf7f; }
-        .player.ready .head, .player.ready .body { background: #fff; }
-        .player.ready .hat { border-bottom-color: #fff; }
-        #setup p { margin: 0; font-size: 22px; }
 
-        #qr { border-radius: 8px; }
-        #link { color: #9ec5ff; font-size: 18px; }
+        .player__crown {
+            display: none;
+            position: absolute;
+            top: -3.25rem;
+            left: 50%;
+            width: 4.5rem;
+            transform: translateX(-50%);
+        }
+
+        .player__shape {
+            width: 6rem;
+            height: 6rem;
+            margin: auto 0 3rem;
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+        .player__art {
+            display: none;
+            position: relative;
+            width: 100%;
+            margin: auto 0 0.5rem;
+        }
+
+        .player__image {
+            display: block;
+            width: 13rem;
+            height: 14rem;
+            margin: 0 auto;
+            object-fit: contain;
+        }
+
+        .sparkle {
+            position: absolute;
+            color: #f0c86e;
+            font-size: 1.125rem;
+        }
+
+        .sparkle--1 { top: 8%; left: 10%; }
+        .sparkle--2 { top: 20%; right: 10%; }
+
+        .player__name {
+            margin: 0;
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .player__hint {
+            margin: 0;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .player__ready {
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.25rem 1rem 0.25rem 0.375rem;
+            border-radius: 999rem;
+            background: #f6eef8;
+            color: #3b2a47;
+            font-weight: 700;
+        }
+
+        .player__check {
+            width: 1.5rem;
+            height: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #5fae75;
+            color: #fff;
+            font-size: 0.875rem;
+        }
+
+        .player.ready {
+            border: 0.1875rem solid #e5d6ec;
+            background: #3a2050;
+        }
+
+        .player.ready .player__shape,
+        .player.ready .player__waiting {
+            display: none;
+        }
+
+        .player.ready .player__art {
+            display: block;
+        }
+
+        .player.ready .player__ready {
+            display: inline-flex;
+        }
+
+        .player.ready .player__name {
+            color: #f0c86e;
+        }
+
+        .player.player1 {
+            border: 0.25rem solid #e8b84a;
+        }
+
+        .player.player1 .player__crown {
+            display: block;
+        }
+
+        /* LEADER */
+        .leader {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 0;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #f4ecf6;
+        }
+
+        .leader__crown {
+            width: 3rem;
+        }
+
+        .leader[hidden],
+        .waiting[hidden] {
+            display: none;
+        }
+
+        /* WAITING */
+        .waiting {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 0;
+            font-size: 2rem;
+            font-style: italic;
+            color: #f4ecf6;
+        }
+
+        .waiting__dots {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .waiting__dots span {
+            width: 0.625rem;
+            height: 0.625rem;
+            border-radius: 50%;
+            background: #f4ecf6;
+            animation: waiting-dot 1.2s ease-in-out infinite;
+        }
+
+        .waiting__dots span:nth-child(2) { animation-delay: 0.2s; }
+        .waiting__dots span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes waiting-dot {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* EXPLANATION */
+        #explanation {
+            gap: 3rem;
+            padding: 3rem;
+            box-sizing: border-box;
+            background:
+                radial-gradient(circle at center, rgba(13, 9, 15, 0.45) 0%, rgba(25, 12, 36, 0.9) 100%),
+                url('/images/background1.avif') center / cover no-repeat,
+                #2a1838;
+            font-family: 'Lora', Georgia, serif;
+        }
+
+        #explanation h1 {
+            font-family: 'Cinzel Decorative', Georgia, serif;
+            font-weight: 700;
+            font-size: 4.5rem;
+            color: #f0c86e;
+        }
+
+        .explain-steps {
+            display: flex;
+            align-items: flex-start;
+            gap: 2rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .explain-step {
+            width: 26rem;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 1rem 2rem;
+            border-radius: 1.25rem;
+            background: #faf4fc;
+            color: #3b2a47;
+        }
+
+        .explain-step__image {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            margin-bottom: 0.75rem;
+            border-radius: 0.75rem;
+            background: #f1e6f3;
+            object-fit: cover;
+        }
+
+        .explain-step h2 {
+            margin: 0;
+            padding: 0 1rem;
+            font-size: 1.5rem;
+            line-height: 1.25;
+        }
+
+        .explain-step p {
+            margin: 0;
+            padding: 0 1.5rem;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.375rem;
+            line-height: 1.4;
+            color: #6b5478;
+        }
+
+        #explanation .leader {
+            color: #f0c86e;
+        }
+
+        /* FRAME */
+        .frame {
+            position: absolute;
+            inset: 1.5rem;
+            border: 0.0625rem solid rgba(214, 173, 92, 0.7);
+            border-radius: 1.5rem;
+            pointer-events: none;
+        }
+
+        .frame-corner {
+            position: absolute;
+            top: 0.5rem;
+            left: 0.5rem;
+            width: 9rem;
+            height: 9rem;
+            border-top: 0.1875rem solid #e8b84a;
+            border-left: 0.1875rem solid #e8b84a;
+            border-top-left-radius: 1rem;
+        }
+
+        .frame-corner::before {
+            content: "";
+            position: absolute;
+            top: 0.375rem;
+            left: 0.375rem;
+            width: 6rem;
+            height: 6rem;
+            border-top: 0.0625rem solid #e8b84a;
+            border-left: 0.0625rem solid #e8b84a;
+            border-top-left-radius: 0.625rem;
+        }
+
+        .frame-corner::after {
+            content: "";
+            position: absolute;
+            top: 1.25rem;
+            left: 1.25rem;
+            width: 0.5rem;
+            height: 0.5rem;
+            border-radius: 50%;
+            background: #f0c86e;
+        }
+
+        .frame-corner--tr { left: auto; right: 0.5rem; transform: scaleX(-1); }
+        .frame-corner--bl { top: auto; bottom: 0.5rem; transform: scaleY(-1); }
+        .frame-corner--br { top: auto; left: auto; right: 0.5rem; bottom: 0.5rem; transform: scale(-1, -1); }
+        #setup p { margin: 0; font-size: 1.375rem; }
+
+        #qr { border-radius: 0.5rem; }
+        #link { color: #9ec5ff; font-size: 1.125rem; }
         #status { font-weight: bold; }
 
         #start {
-            padding: 18px 56px;
+            padding: 1.125rem 3.5rem;
             border: 0;
-            border-radius: 8px;
+            border-radius: 0.5rem;
             background: #3fbf7f;
             color: #000;
-            font-size: 24px;
+            font-size: 1.5rem;
             font-weight: bold;
             cursor: pointer;
         }
@@ -140,24 +463,24 @@
 
         #hp {
             position: absolute;
-            bottom: 32px;
+            bottom: 2rem;
             left: 50%;
             transform: translateX(-50%);
             display: flex;
             align-items: center;
-            gap: 16px;
-            width: min(640px, 80%);
+            gap: 1rem;
+            width: min(40rem, 80%);
             color: #fff;
             font-family: sans-serif;
-            font-size: 24px;
+            font-size: 1.5rem;
             font-weight: bold;
         }
         #hp[hidden] { display: none; }
         #hpBar {
             flex: 1;
-            height: 24px;
-            border: 3px solid #fff;
-            border-radius: 8px;
+            height: 1.5rem;
+            border: 0.1875rem solid #fff;
+            border-radius: 0.5rem;
             background: #23262f;
             overflow: hidden;
         }
@@ -170,16 +493,16 @@
 
         #timer {
             position: absolute;
-            top: 32px;
-            right: 32px;
-            min-width: 120px;
-            padding: 12px 24px;
-            border: 3px solid #fff;
-            border-radius: 8px;
+            top: 2rem;
+            right: 2rem;
+            min-width: 7.5rem;
+            padding: 0.75rem 1.5rem;
+            border: 0.1875rem solid #fff;
+            border-radius: 0.5rem;
             background: #23262f;
             color: #fff;
             font-family: sans-serif;
-            font-size: 40px;
+            font-size: 2.5rem;
             font-weight: bold;
             text-align: center;
             font-variant-numeric: tabular-nums; /* every digit the same width, so the box doesn't jitter as it counts down */
@@ -202,9 +525,21 @@
     </section>
 
     <section id="lobby" hidden>
-        <h1>Vul je leeftijd in en activeer je spreukenboek met de knop</h1>
-        <div id="activate"></div>
+        <div class="frame" aria-hidden="true">
+            <span class="frame-corner frame-corner--tl"></span>
+            <span class="frame-corner frame-corner--tr"></span>
+            <span class="frame-corner frame-corner--bl"></span>
+            <span class="frame-corner frame-corner--br"></span>
+        </div>
+        <h1>De raad zoekt boektovenaars!</h1>
+        <ol class="steps">
+            <li><span class="steps__number">1</span> Vul je leeftijd in</li>
+            <li><span class="steps__number">2</span> <span id="stepJoin">Druk op de rode knop</span></li>
+            <li><span class="steps__number">3</span> Speler 1 start het spel</li>
+        </ol>
         <div id="players"></div>
+        <p class="waiting">Wachten op spelers <span class="waiting__dots" aria-hidden="true"><span></span><span></span><span></span></span></p>
+        <p class="leader" hidden><img class="leader__crown" src="/images/crown.avif" alt="" /> <span class="leader-text">Speler 1: druk op de rode knop om te starten</span></p>
     </section>
 
     <section id="video" hidden>
@@ -212,7 +547,25 @@
     </section>
 
     <section id="explanation" hidden>
-        <h1>Kijk naar jullie iPad</h1>
+        <h1>Laten we de draak verslaan!</h1>
+        <ol class="explain-steps">
+            <li class="explain-step">
+                <img class="explain-step__image" src="/explanation/answer.avif" alt="" />
+                <h2>1. Raad het personage</h2>
+                <p>Lees het raadsel en tik op je antwoord op de iPad.</p>
+            </li>
+            <li class="explain-step">
+                <img class="explain-step__image" src="/explanation/wand.avif" alt="" />
+                <h2>2. Zwaai met je toverstaf</h2>
+                <p>Een goed antwoord wordt een spreuk.</p>
+            </li>
+            <li class="explain-step">
+                <img class="explain-step__image" src="/explanation/damage.avif" alt="" />
+                <h2>3. Kijk naar het scherm</h2>
+                <p>Zie hoeveel schade je de draak doet.</p>
+            </li>
+        </ol>
+        <p class="leader"><img class="leader__crown" src="/images/crown.avif" alt="" /> <span class="leader-text">Speler 1: druk op de rode knop om te starten</span></p>
     </section>
 
     <div id="hp" hidden>
@@ -228,7 +581,6 @@
     <div id="end" hidden>
         <h1>Het spel is afgelopen!</h1>
         <p>Bedankt voor het spelen.</p>
-        <!-- host.js fills this with <ul class="leaderboard"> -->
         <div id="leaderboard"></div>
     </div>
     <script type="module" src="/js/host.js"></script>
