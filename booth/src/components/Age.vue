@@ -11,7 +11,7 @@ defineProps({
 const images = [{
   src: import.meta.env.BASE_URL + "images/character-triangle.avif",
   alt: "Jouw tovenaar: de driehoek"
-}, 
+},
 {
   src: import.meta.env.BASE_URL + "images/character-circle.avif",
   alt: "Jouw tovenaar: de cirkel"
@@ -20,12 +20,14 @@ const images = [{
   src: import.meta.env.BASE_URL + "images/character-square.avif",
   alt: "Jouw tovenaar: het vierkant"
 }
-,{
+  , {
   src: import.meta.env.BASE_URL + "images/character-diamond.avif",
   alt: "Jouw tovenaar: de ruit"
 }
 ];
 
+const typedAge = ref("");
+const showKeyboard = ref(false); 
 const ageOptions = ["8-10", "11-13", "14-16", "17+"];
 const selectedAge = ref(null);
 const startScreen = ref(true); // the "tap to continue" screen, before choosing an age
@@ -38,13 +40,21 @@ const closeStartScreen = () => {
 
 const emit = defineEmits(["ready", "video", "ageSelected"]);
 
-const selectAge = (age) => {
-  selectedAge.value = age;
-  emit("ageSelected", age); // the server needs the age before the physical button is pressed
+const toggleKeyboard = () => {
+  showKeyboard.value = !showKeyboard.value;
+};  
+const pressKey = (key) => {
+  if (key === "backspace") {
+    typedAge.value = typedAge.value.slice(0, -1); // remove the last digit
+  } else if (typedAge.value.length < 2) {
+    typedAge.value += key;                         // add a digit, at most 2
+  }
+  if (typedAge.value) emit("ageSelected", Number(typedAge.value));
 };
 
+
 const pressReady = () => {
-  emit("ready", selectedAge.value); // the screen only changes once the server confirms (joined)
+  emit("ready", Number(typedAge.value)); // the screen only changes once the server confirms (joined)
 };
 
 const pressStartVideo = () => {
@@ -55,63 +65,82 @@ const pressStartVideo = () => {
 
 <template>
 
-<div class="age" :class="{ 'age--away': !startScreen || joined }">
-  <div class="start-screen-frame" aria-hidden="true">
-    <span class="frame-corner frame-corner--tl"></span>
-    <span class="frame-corner frame-corner--tr"></span>
-    <span class="frame-corner frame-corner--bl"></span>
-    <span class="frame-corner frame-corner--br"></span>
+  <div class="age" :class="{ 'age--away': !startScreen || joined }">
+    <div class="start-screen-frame" aria-hidden="true">
+      <span class="frame-corner frame-corner--tl"></span>
+      <span class="frame-corner frame-corner--tr"></span>
+      <span class="frame-corner frame-corner--bl"></span>
+      <span class="frame-corner frame-corner--br"></span>
+    </div>
+
+    <Transition name="fade" mode="out-in">
+      <section v-if="!joined && startScreen" class="start-screen">
+        <div class="start-screen-content">
+          <img :src="moonImage" alt="">
+          <h1>Boektopia <br> heeft je nodig</h1>
+          <p>Sluit je aan bij de ra-ra-raad van Boektovenaars om de draak te verslaan, en Boektopia’s boeken te redden.
+          </p>
+          <button class="hint" @click="closeStartScreen">Tik op het scherm om verder te gaan</button>
+        </div>
+      </section>
+
+      <section v-else-if="!joined" class="age-screen" :class="{ 'age-screen--typing': showKeyboard }">
+        <h1>Welkom, <br> Boektovenaar!</h1>
+        <p>Hoe oud ben je?</p>
+        <button class="age-display" :aria-expanded="showKeyboard" @click="toggleKeyboard">Leeftijd: {{ typedAge }}<span class="age-display__caret" aria-hidden="true"></span></button>
+        <!-- <ul class="age-cards">
+          <li v-for="age in ageOptions" :key="age">
+            <button class="age-card" :class="{ selected: selectedAge === age }" @click="selectAge(age)">
+              {{ age }} jaar
+            </button>
+          </li>
+        </ul> -->
+
+        <!-- <button v-if="!espUsed" class="action" :disabled="!selectedAge" @click="pressReady"><span
+            aria-hidden="true">✦</span> Verder</button> -->
+
+        <p v-if="espUsed" class="message">Druk op de fysieke knop om te bevestigen</p>
+
+      </section>
+
+      <section v-else class="age-screen">
+        <div v-if="player1 == true" class="message">
+          <img class="crown" :src="crownImage" alt="" />
+          <h1>Klaar speler 1?</h1>
+          <img class="character" :src="images[booth - 1].src" :alt="images[booth - 1].alt" />
+          <div class="leader">
+            <p>Jij bent de leider!</p>
+            <button v-if="!espUsed" class="action" @click="pressStartVideo"><span aria-hidden="true">✦</span> Start het
+              spel</button>
+          </div>
+          <p v-if="espUsed">Druk op de fysieke knop om het spel te starten</p>
+        </div>
+        <div v-else class="message">
+          <h1>Ben je er klaar voor?</h1>
+          <img class="character" :src="images[booth - 1].src" :alt="images[booth - 1].alt" />
+          <p class="wait">Wacht tot speler 1 het spel start...</p>
+        </div>
+      </section>
+    </Transition>
+
+    <Transition name="keyboard">
+      <section v-if="showKeyboard" class="keyboard">
+        <button class="keyboard__close" aria-label="Sluit het toetsenbord" @click="toggleKeyboard"></button>
+        <div class="keyboard__panel">
+        <h2 class="visually-hidden">Toetsenbord</h2>
+        <div class="keyboard__keys">
+          <button v-for="digit in 9" :key="digit" class="key" @click="pressKey(digit)">{{ digit }}</button>
+          <button class="key key--done" :disabled="!typedAge" @click="pressReady">Klaar</button>
+          <button class="key" @click="pressKey(0)">0</button>
+          <button class="key key--backspace" aria-label="Wis" @click="pressKey('backspace')">⌫</button>
+        </div>
+        </div>
+      </section>
+    </Transition>
   </div>
-
-  <Transition name="fade" mode="out-in">
-  <section v-if="!joined && startScreen" class="start-screen">
-    <div class="start-screen-content">
-      <img :src="moonImage" alt="">
-      <h1>Boektopia <br> heeft je nodig</h1>
-      <p>Sluit je aan bij de ra-ra-raad van Boektovenaars om de draak te verslaan, en Boektopia’s boeken te redden.</p>
-      <button class="hint" @click="closeStartScreen">Tik op het scherm om verder te gaan</button>
-    </div>
-  </section>
-
-  <section v-else-if="!joined" class="age-screen">
-    <h1>Welkom, <br> Boektovenaar!</h1>
-    <p>Hoe oud ben je?</p>
-    <ul class="age-cards">
-      <li v-for="age in ageOptions" :key="age">
-        <button
-          class="age-card"
-          :class="{ selected: selectedAge === age }"
-          @click="selectAge(age)"
-        >
-          {{ age }} jaar
-        </button>
-      </li>
-    </ul>
-
-    <button v-if="!espUsed" class="action" :disabled="!selectedAge" @click="pressReady"><span aria-hidden="true">✦</span> Verder</button>
-    <p v-else class="message">Druk op de fysieke knop om te bevestigen</p>
-  </section>
-
-  <section v-else class="age-screen">
-    <div v-if="player1==true" class="message">
-      <img class="crown" :src="crownImage" alt="" />
-      <h1>Klaar speler 1?</h1>
-      <img class="character" :src="images[booth - 1].src" :alt="images[booth - 1].alt" />
-      <div class="leader">
-        <p>Jij bent de leider!</p>
-        <button v-if="!espUsed" class="action" @click="pressStartVideo"><span aria-hidden="true">✦</span> Start het spel</button>
-      </div>
-      <p v-if="espUsed">Druk op de fysieke knop om het spel te starten</p>
-    </div>
-    <div v-else class="message">
-      <h1>Ben je er klaar voor?</h1>
-      <img class="character" :src="images[booth - 1].src" :alt="images[booth - 1].alt" />
-      <p class="wait">Wacht tot speler 1 het spel start...</p>
-    </div>
-  </section>
-  </Transition>
-</div>
 </template>
+
+
 
 <style scoped>
 /* BACKGROUND */
@@ -186,9 +215,25 @@ const pressStartVideo = () => {
   background: #f0c86e;
 }
 
-.frame-corner--tr { left: auto; right: 0.5rem; transform: scaleX(-1); }
-.frame-corner--bl { top: auto; bottom: 0.5rem; transform: scaleY(-1); }
-.frame-corner--br { top: auto; left: auto; right: 0.5rem; bottom: 0.5rem; transform: scale(-1, -1); }
+.frame-corner--tr {
+  left: auto;
+  right: 0.5rem;
+  transform: scaleX(-1);
+}
+
+.frame-corner--bl {
+  top: auto;
+  bottom: 0.5rem;
+  transform: scaleY(-1);
+}
+
+.frame-corner--br {
+  top: auto;
+  left: auto;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  transform: scale(-1, -1);
+}
 
 .start-screen-content {
   display: flex;
@@ -245,11 +290,15 @@ const pressStartVideo = () => {
 }
 
 @keyframes pulse {
-  50% { opacity: 0.4; }
+  50% {
+    opacity: 0.4;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .start-screen .hint { animation: none; }
+  .start-screen .hint {
+    animation: none;
+  }
 }
 
 /* AGE SCREEN */
@@ -276,8 +325,13 @@ const pressStartVideo = () => {
 }
 
 @keyframes dragon-flies-away {
-  from { background-position: center, right -18% bottom -40%, center; }
-  to   { background-position: center, right -160% bottom -90%, center; }
+  from {
+    background-position: center, right -18% bottom -40%, center;
+  }
+
+  to {
+    background-position: center, right -160% bottom -90%, center;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -343,6 +397,144 @@ const pressStartVideo = () => {
 .action:focus-visible {
   outline: 0.1875rem solid #f5d33f;
   outline-offset: 0.375rem;
+}
+
+/* AGE DISPLAY */
+.age-display {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 1rem 2.5rem;
+  border: 0.125rem solid #b996c8;
+  border-radius: 1rem;
+  background: #f6eef8;
+  color: #3b2a47;
+  font-family: inherit;
+  font-size: 2.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.age-display__caret {
+  width: 0.1875rem;
+  height: 1.1em;
+  background: #3b2a47;
+  animation: caret-blink 1s step-end infinite;
+}
+
+@keyframes caret-blink {
+  50% { opacity: 0; }
+}
+
+.age-display:focus-visible {
+  outline: 0.1875rem solid #f5d33f;
+  outline-offset: 0.25rem;
+}
+
+.age-screen {
+  transition: padding-bottom 0.4s ease;
+}
+
+.age-screen--typing {
+  padding-bottom: 25rem;
+}
+
+/* KEYBOARD */
+.keyboard {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+}
+
+.keyboard__close {
+  flex: 1;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.keyboard__panel {
+  box-sizing: border-box;
+  padding: 2rem 2rem 2.5rem;
+  border-radius: 1.5rem 1.5rem 0 0;
+  background: #faf4fc;
+}
+
+.keyboard__keys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem 1rem;
+  max-width: 50rem;
+  margin: 0 auto;
+}
+
+.key {
+  min-height: 4rem;
+  border: 0.0625rem solid #8a6a9a;
+  border-radius: 0.75rem;
+  background: #f3e8f6;
+  color: #3b2a47;
+  font-family: "Lora", Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.key:active {
+  background: #e6d6ec;
+}
+
+.key:focus-visible {
+  outline: 0.1875rem solid #e8b84a;
+  outline-offset: 0.125rem;
+}
+
+.key--backspace {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.key--done {
+  border-color: #3b2a47;
+  background: #3b2a47;
+  color: #fff;
+  font-size: 1.375rem;
+}
+
+.key--done:disabled {
+  border-color: transparent;
+  background: #b0a4b8;
+  cursor: not-allowed;
+}
+
+.keyboard-enter-active,
+.keyboard-leave-active {
+  transition: transform 0.4s ease;
+}
+
+.keyboard-enter-from,
+.keyboard-leave-to {
+  transform: translateY(100%);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 0.0625rem;
+  height: 0.0625rem;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .age-display__caret { animation: none; }
+  .age-screen { transition: none; }
 }
 
 /* AGE CARDS */
