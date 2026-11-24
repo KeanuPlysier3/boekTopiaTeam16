@@ -27,7 +27,7 @@ const ESP_PORT = 3001;
 const esps = {};       
 
 const serverSettings = {
-  espUsed: false, // set to true if u want physical buttons
+  espUsed: true, // set to true if u want physical buttons
 };
 
 
@@ -162,10 +162,17 @@ const setGameState = (state) => {
 };
 
 
+//SEND TO ESP
+const sendToEsp = (boothNumber, message) => {
+  const esp = esps[boothNumber];
+  if (esp && esp.readyState === 1) esp.send(message); // 1 = open; nothing happens if the ESP is not connected
+};
+
 const castSpell = (boothNumber) => {
   if (!players.some(player => player.boothNumber === boothNumber)) return; // only booths in this round
   if (!boothNumber || gameState !== GAME_STATE.GAME) return;
   dragonHP = Math.max(0, dragonHP - SPELL_DAMAGE); // never below 0
+  sendToEsp(boothNumber, 'castSpell'); // the LED strip of this booth lights up
   io.to(screenId).emit(CAST_SPELL, { boothNumber, dragonHP });
   if (dragonHP <= 0) endGame(); // dragon defeated
 }
