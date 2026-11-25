@@ -16,6 +16,7 @@ import { Spell } from './constants/spell';
 import { Camera } from './constants/camera';
 
 
+
 const wizards = {};
 let scene = null;  // kept here, so a new round can swap the wizards without rebuilding everything
 let dragon = null;
@@ -35,7 +36,7 @@ export const setWizards = (playingBooths = []) => {
     playingBooths.forEach((boothNumber) => {
         const position = Wizard.positions[boothNumber - 1]; // booth numbers start at 1, positions array starts at 0
         if (!position) return; // more booths than positions, ignore extras
-        const wizard = createWizard();
+        const wizard = createWizard(boothNumber);
         wizard.position.set(position.x, position.y, position.z);
         scene.add(wizard);
 
@@ -59,6 +60,15 @@ export const init = async (playingBooths=[]) => {
 
     scene = new THREE.Scene();
     scene.background = new THREE.Color(Colors.background);
+
+    // light: behind the wizards (on the camera's side), shining towards the dragon,
+    // so the wizards' shadows fall towards the dragon
+    const light = new THREE.DirectionalLight(0xffffff, 4);
+    light.position.set(0, 5, 12);
+    light.target.position.set(Dragon.position.x, 0, Dragon.position.z); // the light points at the dragon
+    light.castShadow = true;
+    light.shadow.mapSize.set(2048, 2048); 
+    scene.add(light, light.target);
 
     // objects
     scene.add(createGround());
