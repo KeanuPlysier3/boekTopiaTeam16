@@ -22,12 +22,13 @@ export const createWizard = (booth) => {
 
 
   const geometry = new THREE.PlaneGeometry(1, 1); // 1 by 1 metre, scaled to the image size above
-  const material = new THREE.MeshBasicMaterial({
+  const material = new THREE.MeshLambertMaterial({
     map: texture,
     transparent: true, // use the image's transparency
     alphaTest: 0.5,    // fully skip almost-transparent pixels
     side: THREE.DoubleSide, //needed to cas shadows
   });
+  material.color.setScalar(6)
 
   const mesh = new THREE.Mesh(geometry, material);
   mesh.castShadow = true; //shadow of the wizard

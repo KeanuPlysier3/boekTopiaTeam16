@@ -18,8 +18,11 @@ export const createDragon = () => {
     alphaTest: 0.5,    // fully skip almost-transparent pixels
   });
 
+  material.color.setScalar(4)
+
   const mesh = new THREE.Mesh(geometry, material);
   mesh.receiveShadow = true;
+  mesh.castShadow = true; // the dragon blocks the moonlight from the windows: its shadow falls on the floor
 
   return mesh;
 };
