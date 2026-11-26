@@ -10,6 +10,7 @@ const props = defineProps({
 });
 
 const route = useRoute();
+const base = import.meta.env.BASE_URL; // templates can't read import.meta
 
 
 const spineColors = ['#8c3b2f', '#2f5d62', '#a7772b', '#4a4e7a', '#5f7a3a'];
@@ -19,7 +20,7 @@ const spineColor = computed(() => spineColors[props.riddle.id % spineColors.leng
 <template>
 <RouterLink :to="{ name: 'bookDetails', params: { bookId: riddle.id }, query: { ...route.query, saved: saved ? 1 : 0, player: booth ?? undefined } }" class="book">
 
-    <img v-if="riddle.silhouette" class="book__cover" :src="riddle.silhouette" alt="" />
+    <img v-if="riddle.image" class="book__cover" :src="base + riddle.image" alt="" />
     <span v-else class="book__cover book__cover--empty" :style="{ background: spineColor }" aria-hidden="true">
       {{ riddle.book.charAt(0) }}
     </span>

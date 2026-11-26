@@ -20,20 +20,21 @@ for (let booth = 1; booth <= 4; booth++) {
 </script>
 
 <template>
-  <main>
+  <div class="page">
     <header class="header">
       <p>Boektopia's Boekverslinder</p>
       <h1>Jouw boeken</h1>
     </header>
     <section class="sheet">
+      <h2 class="visually-hidden">Boeken per tovenaar</h2>
       <BookList :wizards="wizards" />
     </section>
-  </main>
+  </div>
 </template>
 
 <style scoped>
 /* PAGE */
-main {
+.page {
   width: min(100%, 40rem);
   min-height: 100svh;
   margin: 0 auto;

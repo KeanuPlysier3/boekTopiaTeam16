@@ -9,14 +9,19 @@ const riddles = JSON.parse(fs.readFileSync('../shared/riddles.json', 'utf8'));
 
 const books = Object.values(riddles) // the age groups
   .flat()                             // one list of all riddles
-  .map(({ id, character, book, author, publisher, isbn, silhouette, clues, correct }) => ({
+  .map(({ id, label, question, character, book, author, publisher, isbn, location, price, silhouette, image, clues, correct }) => ({
     id,
+    label,
+    question,
     character,
     book,
     author,
-    publisher: publisher ?? null, // not in shared/riddles.json yet: fill it in there, then run npm run books
+    publisher: publisher ?? null,
     isbn,
+    location: location ?? [], // every place at the fair where the book lies
+    price: price ?? null, // in euros
     silhouette,
+    image, // the book cover
     clues,
     answer: correct,
   }));

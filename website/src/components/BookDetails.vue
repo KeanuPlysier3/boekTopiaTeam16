@@ -5,6 +5,7 @@ import allRiddles from '../data/books.json';
 import { players } from '../data/players.js';
 
 const route = useRoute();
+const base = import.meta.env.BASE_URL; // templates can't read import.meta
 const bookId = computed(() => Number(route.params.bookId));
 const saved = computed(() => route.query.saved === '1');
 const player = computed(() => {
@@ -18,7 +19,7 @@ const spineColor = computed(() => spineColors[bookId.value % spineColors.length]
 </script>
 
 <template>
-  <main>
+  <div class="page">
     <RouterLink class="back" :to="{ name: 'results', query: { ...route.query, saved: undefined, player: undefined } }">
       <span aria-hidden="true">‹</span> Jouw boeken
     </RouterLink>
@@ -27,7 +28,7 @@ const spineColor = computed(() => spineColors[bookId.value % spineColors.length]
 
     <template v-else>
       <header class="hero">
-        <img v-if="riddle.silhouette" class="hero__cover" :src="riddle.silhouette" alt="" />
+        <img v-if="riddle.image" class="hero__cover"  :src="base + riddle.image" alt="" />
         <span v-else class="hero__cover hero__cover--empty" :style="{ background: spineColor }" aria-hidden="true">
           {{ riddle.book.charAt(0) }}
         </span>
@@ -59,9 +60,7 @@ const spineColor = computed(() => spineColors[bookId.value % spineColors.length]
         <span class="card__corner card__corner--bl" aria-hidden="true"></span>
         <h2 class="card__label">De vraag</h2>
         <p class="card__title">Wie ben ik?</p>
-        <!-- <ul class="clues">
-          <li v-for="clue in riddle.clues" :key="clue">{{ clue }}</li>
-        </ul> -->
+
 
          <p class="clue">{{riddle.clues[0] }}</p>
 
@@ -75,17 +74,33 @@ const spineColor = computed(() => spineColors[bookId.value % spineColors.length]
         </p>
       </section>
 
+      <section class="card card--outline price">
+        <h2 class="card__label">Boektopia Prijs</h2>
+        <p class="price__value">{{ "€" + riddle.price }}</p>
+      </section>
+
       <section class="card card--outline">
-        <h2 class="card__title">Vind dit boek op Boektopia</h2>
-        <div class="map" aria-hidden="true"></div>
+        <h2 class="card__label">Waar te vinden</h2>
+        <ul class="locations">
+          <li v-for="place in riddle.location" :key="place.label" class="location">
+            <svg class="location__pin" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" />
+              <circle cx="12" cy="10" r="2.5" />
+            </svg>
+            <span class="location__text">
+              <span class="location__hall">Hal {{ place.hall }} · {{ place.area }}</span>
+              <strong class="location__label">{{ place.label }}</strong>
+            </span>
+          </li>
+        </ul>
       </section>
     </template>
-  </main>
+  </div>
 </template>
 
 <style scoped>
 /* PAGE */
-main {
+.page {
   width: min(100%, 40rem);
   min-height: 100svh;
   margin: 0 auto;
@@ -428,5 +443,76 @@ main {
   min-height: 9rem;
   border-radius: 1rem;
   background: #f1e6cc;
+}
+
+/* PRICE */
+.price {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.price__value {
+  margin: 0;
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #4a3a63;
+}
+
+/* LOCATIONS */
+.locations {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.75rem 1rem;
+  border: 0.125rem solid #f0dcb0;
+  border-radius: 1rem;
+  background: #faf6fb;
+}
+
+.location__pin {
+  width: 2.5rem;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  padding: 0.5rem;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: #86608a;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.location__hall {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #86608a;
+}
+
+.location__text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.location__label {
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 </style>
