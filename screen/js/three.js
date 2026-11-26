@@ -90,8 +90,7 @@ export const init = async (playingBooths=[]) => {
     light.shadow.mapSize.set(2048, 2048); 
     scene.add(light, light.target);
 
-    // window light: moonlight from outside, behind the back wall, shining in through the windows
-    // the wall casts a shadow, so only the light through the (transparent) windows reaches the room
+    
     const windowLight = new THREE.SpotLight(WindowLight.color, WindowLight.intensity);
     windowLight.position.set(WindowLight.position.x, WindowLight.position.y, WindowLight.position.z); // outside, high above and behind the wall
     windowLight.angle = Math.PI / 6;         // how wide the cone is: wide enough to cover all windows
@@ -102,56 +101,45 @@ export const init = async (playingBooths=[]) => {
     windowLight.layers.enable(WindowLight.layer); // this light also lights the haze
     scene.add(windowLight, windowLight.target);
 
-    // objects
+    //OBJECTS
     scene.add(createGround());
 
-    // the room: sky, back wall and bookshelves (flat colours for now, textures come later)
+    //THE ROOM
     scene.add(createSky());
     scene.add(createWall());
     scene.add(createBookshelf(0), createBookshelf(1));
     scene.add(createSmallBookshelf());
     scene.add(createCeiling());
-    scene.add(createBookcase(0), createBookcase(1)); // filled bookcases on both sides: remove this line (and the import) to take them out
-    // visible moonlight rays: haze in the room, and an invisible wall above the real one so light only comes in through the windows
+    scene.add(createBookcase(0), createBookcase(1));
+
+    //THE HAZE 
     const haze = createHaze();
     scene.add(haze, createLightBlocker());
 
-    // dragon
+    //DRAGON
     dragon = createDragon();
     dragon.position.set(Dragon.position.x, Dragon.position.y, Dragon.position.z);
     scene.add(dragon);
 
-    // wizards and spells
+    //WIZARDS 
     setWizards(playingBooths);
 
-    // camera
+    //CAMERA
     const camera = new THREE.PerspectiveCamera(Camera.fov, 2, Camera.near, Camera.far); // 2 is the canvas default aspect
     camera.position.set(Camera.position.x, Camera.position.y, Camera.position.z);
     camera.lookAt(Camera.lookAt.x, Camera.lookAt.y, Camera.lookAt.z);
 
-    // GLOW: instead of drawing straight to the screen, every frame goes through these steps
-    // 1. pass() draws the scene into a hidden texture instead of the canvas. the texture keeps
-    //    brightness above 1, so the spells (brightness 3) stay brighter than everything else (1)
-
-    // 2. bloom() keeps only the pixels brighter than glowThreshold (the spells), blurs them outward
-
-    //    (glowRadius: how far) and scales the result (glowStrength: how bright): an image of only the glow
-    // 3. .add() lays that glow image on top of the normal scene, pixel by pixel
-
-    // 4. renderPipeline.render() (in render) shows the combined image on the canvas,
-    //    converting the colours back to what the screen can show
-
+    //RENDER PIPELINE scene -> glow -> haze -> screen
     const renderPipeline = new THREE.RenderPipeline(renderer);
     const scenePass = pass(scene, camera);
     const sceneColor = scenePass.getTextureNode('output');
     const glow = bloom(sceneColor, Spell.glowStrength, Spell.glowRadius, Spell.glowThreshold);
 
-    // RAYS: a second pass draws only the haze (its own layer), at low resolution, then it gets blurred
-    // and laid on top as well. the scene's depth tells the haze where walls and objects are, so it stops there
-    haze.material.depthNode = scenePass.getTextureNode('depth').sample(screenUV);
+    haze.material.depthNode = scenePass.getTextureNode('depth').sample(screenUV); //the haze needs the depth buffer from the scene pass, to know where the wall and dragon are
     const hazeLayers = new THREE.Layers();
     hazeLayers.disableAll();
-    hazeLayers.enable(WindowLight.layer);
+    hazeLayers.enable(WindowLight.layer); //prevent redrawing the room
+    
     const hazePass = pass(scene, camera, { depthBuffer: false });
     hazePass.setLayers(hazeLayers);
     hazePass.setResolutionScale(WindowLight.haze.resolution);
@@ -171,7 +159,7 @@ export const init = async (playingBooths=[]) => {
             spell.material.opacity = THREE.MathUtils.lerp(spell.material.opacity, 0, Spell.fadeSpeed);
         });
 
-        renderPipeline.render(); // renders the scene with the glow
+        renderPipeline.render(); 
 
         Object.values(wizards).forEach(({ wizard }) => wizardBreath(wizard, time));
         dragonBreath(dragon, time);

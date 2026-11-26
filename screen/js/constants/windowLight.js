@@ -7,7 +7,7 @@ export const WindowLight = {
 
   // the haze: an invisible box of "air" in the room that the moonlight shines through
   haze: {
-    strength: 0.07,    // how thick the air is: higher gives brighter rays
+    strength: 0.14,    // how thick the air is: higher gives brighter rays
     steps: 16,         // samples per pixel: more is smoother but slower
     resolution: 0.25,  // the haze is drawn at a quarter of the screen size, much lighter for the laptop
     blur: 0.6,         // softens the low-resolution haze

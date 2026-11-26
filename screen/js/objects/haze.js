@@ -4,15 +4,14 @@ import { bayer16 } from 'three/addons/tsl/math/Bayer.js';
 import { WindowLight } from '../constants/windowLight';
 import { Wall } from '../constants/wall';
 
-// HAZE: an invisible box of "air" filling the room. the moonlight shines through it, and where the
-// wall blocks the light the haze stays dark: that is what makes the rays through the windows visible
+
 export const createHaze = () => {
   const { haze } = WindowLight;
 
-  const material = new THREE.VolumeNodeMaterial();
+  const material = new THREE.VolumeNodeMaterial(); //creates the inside of the box
   material.steps = haze.steps;
-  material.offsetNode = bayer16(screenCoordinate);           // a tiny pattern that hides banding stripes
-  material.scatteringNode = Fn(() => uniform(haze.strength)); // the same thickness everywhere
+  material.offsetNode = bayer16(screenCoordinate);           
+  material.scatteringNode = Fn(() => uniform(haze.strength)); //air thickness
 
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(haze.size.x, haze.size.y, haze.size.z), material);
   mesh.position.set(haze.position.x, haze.position.y, haze.position.z);
