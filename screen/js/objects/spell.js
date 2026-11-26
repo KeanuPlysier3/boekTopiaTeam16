@@ -13,6 +13,7 @@ export const createSpell = (from, to) => {
     color: new THREE.Color(Colors.spell).multiplyScalar(Spell.brightness), // brighter than anything else, so only the beam glows
     transparent: true,
     opacity: 0, // invisible until the player casts
+    depthWrite: false,
   });
 
   const mesh = new THREE.Mesh(geometry, material);

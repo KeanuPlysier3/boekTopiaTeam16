@@ -1,16 +1,28 @@
 import * as THREE from 'three/webgpu';
 import { Dragon } from '../constants/dragon';
-import { Colors, SelfLight } from '../constants/colors';
-
-// where each wizard stands on the ground, in metres. the order matches the booths: booth 1 is on the left, booth 4 on the right
-// they stand in a row close to the camera, so they show at the bottom of the picture with the dragon behind them
 
 export const createDragon = () => {
-  const geometry = new THREE.BoxGeometry(Dragon.width, Dragon.height, Dragon.depth);
-  const material = new THREE.MeshPhongMaterial({ color: Colors.dragon, emissive: Colors.dragon, emissiveIntensity: SelfLight });
-  const mesh = new THREE.Mesh(geometry, material);
+  // the dragon's image, with its transparent background
 
+  const texture = new THREE.TextureLoader().load('/gameAssets/DRAGON.png', (loaded) => {
+    const aspect = loaded.image.width / loaded.image.height;
+    mesh.scale.set(Dragon.height * aspect, Dragon.height, 1);
+  });
+  texture.colorSpace = THREE.SRGBColorSpace; // show the image's own colours, not washed out
+
+  // a flat plane instead of a box: only the image shows, the transparent parts stay invisible
+  const geometry = new THREE.PlaneGeometry(1, 1); // 1 by 1 metre, scaled to the image size above
+  const material = new THREE.MeshLambertMaterial({ // Lambert reacts to light, so the wizards' shadows can fall on the dragon
+    map: texture,
+    transparent: true, // use the image's transparency
+    alphaTest: 0.5,    // fully skip almost-transparent pixels
+  });
+
+  material.color.setScalar(4)
+
+  const mesh = new THREE.Mesh(geometry, material);
   mesh.receiveShadow = true;
+  mesh.castShadow = true; // the dragon blocks the moonlight from the windows: its shadow falls on the floor
 
   return mesh;
 };

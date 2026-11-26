@@ -5,6 +5,9 @@ export const Colors = {
   grass: 0xC1E1C1, // soft green
   wizard: 0x2e3b69, // dark blue
   dragon: 0xBC2D15, // dark red
+  sky: 0x887FBA, // lilac, seen through the windows
+  wall: 0x3B2350, // dark purple
+  bookshelf: 0xDCB8A2, // light wood
   spell: 0x7CFF6B, // bright magic green, like the spell in the storyboard, stands out against the red dragon
 };
 

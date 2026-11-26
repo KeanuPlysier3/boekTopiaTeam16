@@ -13,6 +13,9 @@ let player1 = null; // booth number of player 1, the first booth in PLAYERS_READ
 let socket;
 let three;
 
+// seconds to m:ss, e.g. 105 → 1:45
+const formatTime = (seconds) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+
 //SOCKET LOGIC
 const initSocket = () => {
     socket = io();
@@ -33,7 +36,7 @@ const initSocket = () => {
         const list = leaderboardElement.querySelector('.leaderboard');
 
         // HEADER
-        list.innerHTML = `<li class="header"><div>#</div> <div>Groep</div> <div>Tijd</div> <div>Boeken gered</div> <div>Spelers</div> </li>`;
+        list.innerHTML = `<li class="header"><div><img src="/images/IconPodium.svg" alt="" /> Plaats</div> <div></div> <div class="percent"><img src="/images/IconBook.svg" alt="" /> Boeken gered</div> <div class="time"><img src="/images/IconClock.svg" alt="" /> Tijd</div></li>`;
         const rows = leaderboard.slice(0, ROWS);
         if (groupId !== null && !rows.some(entry => entry.groupId === groupId)) {
             const groupStats = leaderboard.find(entry => entry.groupId === groupId);
@@ -44,7 +47,9 @@ const initSocket = () => {
             const li = document.createElement('li');
             li.classList.toggle('latest', entry.groupId === groupId);
             const position = leaderboard.findIndex(e => e.groupId === entry.groupId) + 1;
-            li.innerHTML = `<div class="position">${position}</div> <div class="group">${entry.groupId}</div> <div class="time">${entry.time}s</div> <div class="percent">${entry.percent}%</div> <div class="players">${entry.players}</div>`;
+            const crown = position <= 3 ? '<img class="crown crown--dark" src="/images/crown-dark.svg" alt="" /><img class="crown crown--light" src="/images/crown-light.svg" alt="" />' : ''; // the top 3 get a crown, CSS shows the light one on your own (dark) row
+            const badge = entry.groupId === groupId ? '<span class="badge">Jouw team</span>' : '';
+            li.innerHTML = `<div class="position">${crown}<span>${position}</span></div> <div class="group">Team ${entry.groupId} ${badge}</div> <div class="percent">${entry.percent}%</div> <div class="time">${formatTime(entry.time)}</div>`;
             list.appendChild(li);
         });
 
@@ -52,7 +57,7 @@ const initSocket = () => {
         for (let position = rows.length + 1; position <= ROWS; position++) {
             const li = document.createElement('li');
             li.classList.add('empty');
-            li.innerHTML = `<div class="position">${position}</div> <div class="group">-</div> <div class="time">-</div> <div class="percent">-</div> <div class="players">-</div>`;
+            li.innerHTML = `<div class="position"><span>${position}</span></div> <div class="group">-</div> <div class="percent">-</div> <div class="time">-</div>`;
             list.appendChild(li);
         }
 

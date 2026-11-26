@@ -29,68 +29,196 @@
         }
         #setup[hidden], #lobby[hidden], #video[hidden], #explanation[hidden], #end[hidden] { display: none; }
         #setup h1, #lobby h1, #video h1, #explanation h1, #end h1 { margin: 0; font-size: 2.5rem; }
-        #end p { margin: 0; font-size: 1.375rem; color: #ccc; }
 
         /* VIDEO */
         #video { background: #000; }
         #introVideo { width: 100%; height: 100%; object-fit: contain; }
 
-        /* LEADERBOARD: one row per group, columns line up like a table */
+        /* END SCREEN */
+        #end {
+            gap: 1.5rem;
+            padding: 3rem;
+            box-sizing: border-box;
+            background:
+                radial-gradient(circle at center, rgba(13, 9, 15, 0.45) 0%, rgba(25, 12, 36, 0.85) 100%),
+                url('/images/background2.png') center / cover no-repeat,
+                #2a1838;
+            font-family: 'Lora', Georgia, serif;
+        }
+
+        #end h1 {
+            font-family: 'Cinzel Decorative', Georgia, serif;
+            font-weight: 700;
+            font-size: 4.5rem;
+            color: #f0c86e;
+        }
+
+        #leaderboard {
+            width: min(62rem, 90%);
+        }
+
+        /* LEADERBOARD */
         .leaderboard {
-            width: min(56.25rem, 90%);
-            margin: 0.75rem 0 0;
-            padding: 0;
-            list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 0.625rem;
+            gap: 1rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
         }
+
         .leaderboard li {
             display: grid;
-            grid-template-columns: 4rem 1fr 7.5rem 12.5rem 7.5rem; /* # | groep | tijd | boeken gered | spelers */
+            grid-template-columns: 5rem 1fr 12rem 8rem;
             align-items: center;
-            padding: 1rem 1.5rem;
-            border-radius: 0.75rem;
-            background: #23262f;
-            font-size: 1.625rem;
+            min-height: 4.5rem;
+            padding: 0 2rem;
+            box-sizing: border-box;
+            border: 0.1875rem solid transparent;
+            border-radius: 1rem;
+            background: #faf4fc;
+            color: #3b2a47;
+            font-size: 2rem;
+            font-weight: 700;
             text-align: left;
         }
-        .leaderboard .position { font-size: 2rem; font-weight: bold; color: #f5d33f; }
-        .leaderboard .group { font-weight: bold; }
-        .leaderboard .percent,
-        .leaderboard .time,
-        .leaderboard .players { text-align: right; color: #ccc; }
-        .leaderboard .percent { color: #fff; font-weight: bold; }
 
-        /* the group that just played */
-        .leaderboard li.latest {
-            background: #3fbf7f;
-            color: #000;
+        .leaderboard .position {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 3.5rem;
+            height: 3rem;
+            font-size: 1.5rem;
         }
-        .leaderboard li.latest .position,
-        .leaderboard li.latest .percent,
-        .leaderboard li.latest .time,
-        .leaderboard li.latest .players { color: #000; }
 
-        /* HEADER: column names, smaller and without a card */
+        .leaderboard .position img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .leaderboard .crown--light,
+        .leaderboard li.latest .crown--dark {
+            display: none;
+        }
+
+        .leaderboard li.latest .crown--light {
+            display: block;
+        }
+
+        .leaderboard .crown ~ span {
+            color: #fff;
+        }
+
+        .leaderboard li.latest .crown ~ span {
+            color: #3b2a47;
+        }
+
+        .leaderboard .position span {
+            position: relative;
+            margin-top: 0.75rem;
+        }
+
+        .leaderboard .group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .leaderboard .badge {
+            padding: 0.25rem 0.875rem;
+            border-radius: 999rem;
+            background: #fff4d6;
+            color: #3b2a47;
+            font-size: 1.125rem;
+        }
+
+        .leaderboard .percent {
+            text-align: center;
+        }
+
+        .leaderboard .time {
+            text-align: right;
+            font-weight: 400;
+            color: #6b5478;
+        }
+
+        .leaderboard li.latest {
+            border-color: #e8b84a;
+            background: #4a2a60;
+            box-shadow: 0 0 1.5rem rgba(240, 200, 110, 0.35);
+            color: #fff;
+        }
+
+        .leaderboard li.latest .time {
+            font-weight: 700;
+            color: #fff;
+        }
+
+        /* HEADER */
         .leaderboard li.header {
-            padding-top: 0;
+            min-height: 0;
             padding-bottom: 0;
             background: none;
-            color: #999;
-            font-size: 1.125rem;
-            text-transform: uppercase;
-            letter-spacing: 0.0625rem;
+            color: #f4ecf6;
+            font-size: 1.25rem;
         }
-        .leaderboard li.header div:nth-child(n + 3) { text-align: right; } /* line up with the numbers below */
 
-        /* BLANK ROWS: a place nobody has taken yet */
-        .leaderboard li.empty {
-            background: none;
-            border: 0.125rem dashed #3a3e4a;
-            color: #555;
+        .leaderboard li.header div {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
-        .leaderboard li.empty div { color: #555; }
+
+        .leaderboard li.header .percent {
+            justify-content: center;
+        }
+
+        .leaderboard li.header .time {
+            justify-content: flex-end;
+            color: #f4ecf6;
+        }
+
+        .leaderboard li.header img {
+            width: 1.75rem;
+            height: 1.75rem;
+        }
+
+        /* BLANK ROWS */
+        .leaderboard li.empty {
+            border: 0.125rem dashed rgba(255, 255, 255, 0.4);
+            background: none;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .leaderboard li.empty .time {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* IPAD HINT */
+        .end-hint {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 0.5rem 0 0;
+            padding: 0.875rem 2rem;
+            border: 0.125rem solid #e8b84a;
+            border-radius: 1rem;
+            background: rgba(42, 24, 56, 0.85);
+            color: #f0c86e;
+            font-size: 1.625rem;
+            font-weight: 700;
+        }
+
+        .end-hint img {
+            width: 2.25rem;
+            height: 2.25rem;
+        }
+
         /* LOBBY */
         #lobby {
             gap: 2.5rem;
@@ -578,11 +706,11 @@
 
     <div id="timer" hidden></div>
 
-    <div id="end" hidden>
-        <h1>Het spel is afgelopen!</h1>
-        <p>Bedankt voor het spelen.</p>
+    <section id="end" hidden>
+        <h1>Scorebord van vandaag</h1>
         <div id="leaderboard"></div>
-    </div>
+        <p class="end-hint"><img src="/images/IconBook.svg" alt="" /> Bekijk jullie boeken op je iPad!</p>
+    </section>
     <script type="module" src="/js/host.js"></script>
 </body>
 
