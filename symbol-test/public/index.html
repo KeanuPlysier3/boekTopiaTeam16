@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Symbool-test</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="laptop">
+    <section class="join">
+      <h1>Teken een symbool</h1>
+      <img id="qr" alt="QR-code naar de tekenpagina">
+      <p id="url"></p>
+    </section>
+
+    <section>
+      <h2>Laatste resultaten</h2>
+      <p id="empty" class="empty">Nog niets getekend.</p>
+      <ul id="feed" class="feed"></ul>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module">
+    import { SYMBOLS } from '/recognizer.js';
+    let feed;
+    const results = []; // newest first, at most 10
+
+    // the phone link and its QR code come from server.js
+    const showQr = async () => {
+      const info = await (await fetch('/info')).json();
+      document.querySelector('#qr').src = info.qr;
+      document.querySelector('#url').textContent = info.url;
+    };
+
+    // draw the stroke small, fitted into the preview box
+    const drawPreview = (canvas, points) => {
+      const ctx = canvas.getContext('2d');
+      const xs = points.map(p => p.x);
+      const ys = points.map(p => p.y);
+      const minX = Math.min(...xs);
+      const minY = Math.min(...ys);
+      const size = Math.max(Math.max(...xs) - minX, Math.max(...ys) - minY) || 1;
+      const scale = (canvas.width - 20) / size;
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = '#3a2149';
+      ctx.beginPath();
+      points.forEach((p, i) => {
+        const x = 10 + (p.x - minX) * scale;
+        const y = 10 + (p.y - minY) * scale;
+        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    };
+
+    const describe = (result) => `${result.name ? SYMBOLS[result.name] : 'niet herkend'} (${result.score.toFixed(2)})`;
+
+    // rebuild the list of the last 10 results
+    const render = () => {
+      document.querySelector('#empty').hidden = results.length > 0;
+      feed.innerHTML = '';
+      results.forEach(result => {
+        const li = document.createElement('li');
+        const canvas = document.createElement('canvas');
+        canvas.width = 120;
+        canvas.height = 120;
+        drawPreview(canvas, result.points);
+
+        const symbol = document.createElement('span');
+        symbol.className = 'feed__symbol';
+        symbol.textContent = result.dollar.name ? SYMBOLS[result.dollar.name] : '?';
+
+        const scores = document.createElement('p');
+        scores.className = 'feed__scores';
+        scores.innerHTML = `$1: ${describe(result.dollar)}<br>Richtingen: ${describe(result.directions)} · code "${result.directions.code}"`;
+
+        li.append(canvas, symbol, scores);
+        feed.append(li);
+      });
+    };
+
+    // a phone drew something: put it on top of the list
+    const addResult = (result) => {
+      results.unshift(result);
+      results.length = Math.min(results.length, 10);
+      render();
+    };
+
+    // everything that starts the page: show the QR code and listen for results
+    const init = () => {
+      feed = document.querySelector('#feed');
+      showQr();
+      const socket = io();
+      socket.on('result', addResult);
+    };
+
+    init();
+  </script>
+</body>
+</html>

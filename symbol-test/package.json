@@ -1,0 +1,16 @@
+{
+  "name": "symbol-test",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Test: draw a symbol on your phone, the laptop shows what was recognised.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "open": "^10.1.0",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.1"
+  }
+}
