@@ -38,10 +38,11 @@ const setActiveWizard = (wizard) => {
         @click="setActiveWizard(wizard)"
       >
         <img class="filter__image" :src="images[wizard.booth - 1].src" alt="" />
+        <span class="visually-hidden">Toon enkel Speler {{ wizard.booth }}</span>
       </button>
     </li>
 
-    <div class="secondary__filters">
+    <li class="secondary__filters">
       <button
         class="filter__stillToSave"
         :class="{ active: toSave }"
@@ -59,10 +60,10 @@ const setActiveWizard = (wizard) => {
       >
         <span class="filter__label">geredde boeken ({{activeWizard ? activeWizard.correct.length : wizards.reduce((acc, wizard) => acc + wizard.correct.length, 0) }})</span>
       </button>
-    </div>
+    </li>
   </ul>
 
-  <section class="books">
+  <div class="books">
     <ul class="book-list">
       <li
         v-for="wizard in activeWizard ? [activeWizard] : wizards"
@@ -78,7 +79,7 @@ const setActiveWizard = (wizard) => {
         />
       </li>
     </ul>
-  </section>
+  </div>
 </template>
 
 <style scoped>

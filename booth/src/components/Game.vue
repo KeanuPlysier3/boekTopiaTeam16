@@ -8,13 +8,20 @@ const emit = defineEmits(["castSpell", "answer"]);
 const isDev = import.meta.env.DEV;
 const hourGlassImage = import.meta.env.BASE_URL + "images/HourGlass.svg";
 const characterPlaceholder = import.meta.env.BASE_URL + "images/characterPlaceholder.avif";
+const base = import.meta.env.BASE_URL; // for the riddle's silhouette and cover paths
 
 const characterIcons = [
   { src: import.meta.env.BASE_URL + "images/TRIANGLE.avif", alt: "Jouw tovenaar: de driehoek" },
   { src: import.meta.env.BASE_URL + "images/CIRCLE.avif", alt: "Jouw tovenaar: de cirkel" },
   { src: import.meta.env.BASE_URL + "images/SQUARE.avif", alt: "Jouw tovenaar: het vierkant" },
   { src: import.meta.env.BASE_URL + "images/DIAMOND.avif", alt: "Jouw tovenaar: de ruit" },
-]; 
+];
+
+
+const handleImageError = (event) => {
+  if (event.target.src.endsWith(characterPlaceholder)) return;
+  event.target.src = characterPlaceholder;
+};
 
 
 const props = defineProps({
@@ -67,8 +74,8 @@ watch(() => props.riddleId, () => {
 
 
 watch(selectedAnswer, (answer, oldAnswer, onCleanup) => {
-  showButton.value = false;           
-  if (!answer) return;              
+  showButton.value = false;
+  if (!answer) return;
   const timeout = setTimeout(() => { showButton.value = true; }, 2000);
   onCleanup(() => clearTimeout(timeout));
 });
@@ -100,115 +107,128 @@ onUnmounted(() => stopSpellDetection()); // camera off and loop stopped when the
 </script>
 
 <template>
-<div>
-  <section v-if="riddle" class="game-screen">
-    <header class="top-bar">
-      <div class="player">
-        <img v-if="booth" class="player__icon" :src="characterIcons[booth - 1].src" :alt="characterIcons[booth - 1].alt" />
-        <span class="player__name">Speler {{ playerNumber }}</span>
-      </div>
-      <div class="timer">
-        <img class="timer__icon" :src="hourGlassImage" alt="" />
-        <span class="timer__time">{{ timerCount }}</span>
-      </div>
-    </header>
-
-    <div class="panel">
-      <div class="clues">
-        <div class="silhouette">
-          <img v-if="riddle.silhouette" :src="riddle.silhouette" alt="">
-          <img v-else :src="characterPlaceholder" alt="Onbekend personage">
+  <div>
+    <section v-if="riddle" class="game-screen">
+      <header class="top-bar">
+        <div class="player">
+          <img v-if="booth" class="player__icon" :src="characterIcons[booth - 1].src"
+            :alt="characterIcons[booth - 1].alt" />
+          <span class="player__name">Speler {{ playerNumber }}</span>
         </div>
+        <div class="timer">
+          <img class="timer__icon" :src="hourGlassImage" alt="" />
+          <span class="timer__time">{{ timerCount }}</span>
+        </div>
+      </header>
 
-        <ul class="clue-list">
-          <li v-for="(clue, index) in riddle.clues" :key="index">
-            <div v-if="index < shownClues" class="clue">
-              <span class="clue__label">Aanwijzing {{ index + 1 }}</span>
-              <p>{{ clue }}</p>
-            </div>
-            <div v-else class="clue clue--locked">
-              <svg class="clue__lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" fill="none" stroke="currentColor" stroke-width="2" /></svg>
-              <span class="clue__label">Aanwijzing {{ index + 1 }}</span>
-              <p>Gebruik een hint</p>
-            </div>
-          </li>
-        </ul>
-      </div>
+      <div class="panel">
+        <div class="clues">
+          <div class="silhouette">
+            <img v-if="riddle.label === 'character question'" :src="riddle.silhouette ? base + riddle.silhouette : characterPlaceholder"
+              @error="handleImageError" alt="Silhouet van het personage">
+            <img v-else :src="base + riddle.image" @error="handleImageError" alt="Boekomslag">
+          </div>
 
-      <div class="question">
-        <h1>Wie is dit personage?</h1>
-        <button class="hint-button" @click="showNextClue" :disabled="cluesLeft <= 0">
-          <svg class="hint-button__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg>
-          <span v-if="cluesLeft > 0">Hint (nog {{ cluesLeft }})</span>
-          <span v-else>Geen hints meer</span>
-        </button>
-      </div>
-
-      <ul class="answers" :class="{ chosen: selectedAnswer }">
-        <li v-for="(answer, index) in riddle.answers" :key="answer">
-          <button class="answer"
-            :class="{ correct: isDev && answer === riddle.correct, selected: answer === selectedAnswer }"
-            @click="setAnswer(answer)">
-            <span class="answer__letter" aria-hidden="true">{{ 'ABCD'[index] }}</span>
-            <span>{{ answer }}</span>
-          </button>
-        </li>
-      </ul>
-
-
-    </div>
-  </section>
-
-  <section v-else class="game-screen">
-    <h1>Oeps, er ging iets mis.</h1>
-  </section>
-
-
-  <section v-show="selectedAnswer" id="overlay">
-    <h2>Verstuur je antwoord</h2>
-
-    <div class="overlay__stage">
-      <video playsinline muted></video>
-      <canvas id="overlay__canvas"></canvas>
-
-      <button class="chosen-answer" :aria-expanded="showOptions" @click="showOptions = !showOptions">
-        <span class="chosen-answer__letter" aria-hidden="true">{{ riddle ? 'ABCD'[riddle.answers.indexOf(selectedAnswer)] : '' }}</span>
-        <span>{{ showOptions ? 'Sluit' : 'Wijzig' }}</span>
-        <svg class="chosen-answer__chevron" :class="{ open: showOptions }" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-      </button>
-
-      <Transition name="options">
-        <div v-if="showOptions && riddle" class="options">
-          <span class="options__label">Vraag</span>
-          <h3>Wie is dit personage?</h3>
-          <ul class="options__list">
-            <li v-for="(answer, index) in riddle.answers" :key="index">
-              <button class="option" :class="{ selected: answer === selectedAnswer }" @click="setAnswer(answer)">
-                <span class="option__letter" aria-hidden="true">{{ 'ABCD'[index] }}</span>
-                <span>{{ answer }}</span>
-              </button>
+          <ul class="clue-list">
+            <li v-for="(clue, index) in riddle.clues" :key="index">
+              <div v-if="index < shownClues" class="clue">
+                <span class="clue__label">Aanwijzing {{ index + 1 }}</span>
+                <p>{{ clue }}</p>
+              </div>
+              <div v-else class="clue clue--locked">
+                <svg class="clue__lock" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2" />
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4" fill="none" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span class="clue__label">Aanwijzing {{ index + 1 }}</span>
+                <p>Gebruik een hint</p>
+              </div>
             </li>
           </ul>
-          <p class="options__note">Tik op een antwoord. Daarna zwaai je opnieuw met je toverstaf.</p>
         </div>
-      </Transition>
 
-      <button class="cancel" aria-label="Annuleer" @click="setAnswer(null)">✕</button>
+        <div class="question">
+          <h1>{{ riddle.question }}</h1>
+          <button class="hint-button" @click="showNextClue" :disabled="cluesLeft <= 0">
+            <svg class="hint-button__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            </svg>
+            <span v-if="cluesLeft > 0">Hint (nog {{ cluesLeft }})</span>
+            <span v-else>Geen hints meer</span>
+          </button>
+        </div>
 
-      <Transition name="fallback">
-        <div v-if="showButton" class="fallback">
-          <div class="fallback__text">
-            <p class="fallback__title">Lukt het zwaaien niet?</p>
-            <p>Zwaai groter, of verstuur je spreuk met een tik.</p>
+        <ul class="answers" :class="{ chosen: selectedAnswer }">
+          <li v-for="(answer, index) in riddle.answers" :key="answer">
+            <button class="answer"
+              :class="{ correct: isDev && answer === riddle.correct, selected: answer === selectedAnswer }"
+              @click="setAnswer(answer)">
+              <span class="answer__letter" aria-hidden="true">{{ 'ABCD'[index] }}</span>
+              <span>{{ answer }}</span>
+            </button>
+          </li>
+        </ul>
+
+
+      </div>
+    </section>
+
+    <section v-else class="game-screen">
+      <h1>Oeps, er ging iets mis.</h1>
+    </section>
+
+
+    <section v-show="selectedAnswer" id="overlay">
+      <h2>Verstuur je antwoord</h2>
+
+      <div class="overlay__stage">
+        <video playsinline muted></video>
+        <canvas id="overlay__canvas"></canvas>
+
+        <button class="chosen-answer" :aria-expanded="showOptions" @click="showOptions = !showOptions">
+          <span class="chosen-answer__letter" aria-hidden="true">{{ riddle ?
+            'ABCD'[riddle.answers.indexOf(selectedAnswer)] : '' }}</span>
+          <span>{{ showOptions ? 'Sluit' : 'Wijzig' }}</span>
+          <svg class="chosen-answer__chevron" :class="{ open: showOptions }" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <Transition name="options">
+          <div v-if="showOptions && riddle" class="options">
+            <span class="options__label">Vraag</span>
+            <h3>Wie is dit personage?</h3>
+            <ul class="options__list">
+              <li v-for="(answer, index) in riddle.answers" :key="index">
+                <button class="option" :class="{ selected: answer === selectedAnswer }" @click="setAnswer(answer)">
+                  <span class="option__letter" aria-hidden="true">{{ 'ABCD'[index] }}</span>
+                  <span>{{ answer }}</span>
+                </button>
+              </li>
+            </ul>
+            <p class="options__note">Tik op een antwoord. Daarna zwaai je opnieuw met je toverstaf.</p>
           </div>
-          <button class="action" @click="answerRiddle(selectedAnswer)"><span aria-hidden="true">✦</span> Tik om te versturen</button>
-        </div>
-      </Transition>
-    </div>
+        </Transition>
 
-    <p class="overlay__note">Je kunt je antwoord nog wijzigen tot je zwaait.</p>
-  </section>
-</div>
+        <button class="cancel" aria-label="Annuleer" @click="setAnswer(null)">✕</button>
+
+        <Transition name="fallback">
+          <div v-if="showButton" class="fallback">
+            <div class="fallback__text">
+              <p class="fallback__title">Lukt het zwaaien niet?</p>
+              <p>Zwaai groter, of verstuur je spreuk met een tik.</p>
+            </div>
+            <button class="action" @click="answerRiddle(selectedAnswer)"><span aria-hidden="true">✦</span> Tik om te
+              versturen</button>
+          </div>
+        </Transition>
+      </div>
+
+      <p class="overlay__note">Je kunt je antwoord nog wijzigen tot je zwaait.</p>
+    </section>
+  </div>
 </template>
 
 <style scoped>
@@ -673,6 +693,7 @@ p {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .fallback-enter-active,
   .fallback-leave-active {
     transition: opacity 0.4s ease;
@@ -780,6 +801,7 @@ p {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .options-enter-from,
   .options-leave-to {
     transform: none;

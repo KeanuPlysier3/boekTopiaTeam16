@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <!-- no zooming: every touch is drawing -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Tekenen</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="phone">
+    <canvas id="canvas"></canvas>
+    <ul class="hints" aria-label="Symbolen die je kunt tekenen">
+      <li>|</li><li>—</li><li>^</li><li>v</li><li>ϟ</li>
+    </ul>
+    <p id="label" class="label" aria-live="polite">Teken een symbool</p>
+    <button id="clear" class="clear">Wissen</button>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module">
+    import { recognize, SYMBOLS } from '/recognizer.js';
+    let socket, canvas, ctx, label;
+    let points = [];
+    let drawing = false;
+
+    // sharp lines on retina screens: the canvas gets the real pixel size
+    const resize = () => {
+      const ratio = window.devicePixelRatio || 1; //devicePixel per CSS pixel
+      canvas.width = canvas.clientWidth * ratio; //more pixels than CSS pixels
+      canvas.height = canvas.clientHeight * ratio;
+
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);//set to 1:1 with new devicePixelRatio
+
+      ctx.lineWidth = 14;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = '#f0c86e';
+    };
+
+    const clear = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      points = [];
+      label.className = 'label';
+      label.textContent = 'Teken een symbool';
+    };
+
+    //SMOOTH LINE
+    const drawSegment = () => {
+      const n = points.length;
+      if (n < 3) return;
+      const a = points[n - 3], b = points[n - 2], c = points[n - 1];
+      ctx.beginPath();
+      ctx.moveTo((a.x + b.x) / 2, (a.y + b.y) / 2); //set pen position
+
+      ctx.quadraticCurveTo(b.x, b.y, (b.x + c.x) / 2, (b.y + c.y) / 2);//draw a curve to the midpoint of b and c, with b as control point (attracts the curve to b)
+      ctx.stroke();
+    };
+
+    //START
+    const start = (event) => {
+      clear();
+      drawing = true;
+      canvas.setPointerCapture(event.pointerId); //this finger belongs to this canvas until it is lifted
+      points.push({ x: event.clientX, y: event.clientY });
+    };
+
+    // finger moves: add the point and draw the next piece of line
+    const move = (event) => {
+      if (!drawing) return;
+      points.push({ x: event.clientX, y: event.clientY });
+      drawSegment();
+    };
+
+    // finger up (or the touch got interrupted): recognise the stroke and send it to the laptop
+    const finish = () => {
+      if (!drawing) return;
+      drawing = false;
+      const result = recognize(points);
+      if (!result) return clear(); // just a tap
+
+      // the big label follows $1; the laptop shows both methods
+      const best = result.dollar;
+      label.className = best.name ? 'label label--good' : 'label label--bad';
+      label.innerHTML = best.name
+        ? `${SYMBOLS[best.name]} herkend <small>zeker: ${Math.round(best.score * 100)}% · richtingen: ${result.directions.name ? SYMBOLS[result.directions.name] : '—'}</small>`
+        : `Niet herkend <small>probeer het nog eens</small>`;
+
+      socket.emit('result', { ...result, points: points.map(p => ({ x: Math.round(p.x), y: Math.round(p.y) })) });
+    };
+
+    // everything that starts the page: grab the elements, connect, attach the events
+    const init = () => {
+      socket = io();
+      canvas = document.querySelector('#canvas');
+      ctx = canvas.getContext('2d');
+      label = document.querySelector('#label');
+
+      resize();
+      window.addEventListener('resize', resize);
+
+      canvas.addEventListener('pointerdown', start);
+      canvas.addEventListener('pointermove', move);
+      
+      canvas.addEventListener('pointerup', finish);
+      canvas.addEventListener('pointercancel', finish);
+      document.querySelector('#clear').addEventListener('click', clear);
+
+      // iOS: block the page from scrolling or bouncing while drawing
+      document.addEventListener('touchmove', (event) => event.preventDefault(), { passive: false });
+    };
+
+    init();
+  </script>
+</body>
+</html>

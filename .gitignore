@@ -9,3 +9,6 @@ dist/
 
 # ESP32 Wi-Fi details (secrets.example.h shows the format)
 secrets.h
+
+# full Boektopia book export (large, only used to fill in riddles.json)
+shared/boektopia-2026-books.json

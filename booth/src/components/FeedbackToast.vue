@@ -11,14 +11,18 @@ const props = defineProps({
 // same lookup as Game.vue: all age groups in one list, find the riddle by id
 const allRiddles = Object.values(Riddles).flat();
 const riddle = computed(() => allRiddles.find(riddle => riddle.id === props.riddleId));
+const base = import.meta.env.BASE_URL;
 </script>
 
 <template>
   <div v-if="riddle" class="pill" :class="correct ? 'pill--correct' : 'pill--wrong'" role="status">
-    <strong>{{ correct ? 'Juist!' : 'Helaas!' }} Het was {{ riddle.correct }}</strong>
-    <span>
-      {{ riddle.book }}<template v-if="riddle.author"> · {{ riddle.author }}</template><template v-if="riddle.publisher"> · {{ riddle.publisher }}</template>
-    </span>
+    <img v-if="riddle.image" class="pill__cover" :src="base + riddle.image" alt="" />
+    <div class="pill__text">
+      <strong>{{ correct ? 'Juist!' : 'Helaas!' }} Het was {{ riddle.correct }}</strong>
+      <span>
+        {{ riddle.book }}<template v-if="riddle.author"> · {{ riddle.author }}</template><template v-if="riddle.publisher"> · {{ riddle.publisher }}</template>
+      </span>
+    </div>
   </div>
 </template>
 
@@ -32,9 +36,9 @@ const riddle = computed(() => allRiddles.find(riddle => riddle.id === props.ridd
   max-width: calc(100% - 32px);
   box-sizing: border-box;
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 12px 28px;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 1.75rem 0.5rem 1.5rem;
   border-radius: 999px;
   color: #fff;
   font-family: sans-serif;
@@ -49,6 +53,20 @@ const riddle = computed(() => allRiddles.find(riddle => riddle.id === props.ridd
 
 .pill--wrong {
   background: #c8373b;
+}
+
+/* COVER */
+.pill__cover {
+  height: 4rem;
+  width: auto;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.pill__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
 }
 
 strong {

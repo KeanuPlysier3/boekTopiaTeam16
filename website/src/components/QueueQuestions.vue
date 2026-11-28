@@ -72,7 +72,7 @@ const revealAnswer = () => {
                         correct: revealed && index === question.answer,
                         wrong: revealed && index === selectedAnswer && index !== question.answer,
                     }">
-                        <p>{{ option }}<span v-if="revealed && index === selectedAnswer"></span></p>
+                        <span class="option__text">{{ option }}</span>
                         <input type="radio" name="answer" :value="index" v-model="selectedAnswer" :disabled="revealed">
 
                         <template v-if="revealed">
@@ -254,7 +254,7 @@ const revealAnswer = () => {
   transition: border-color 0.15s, background 0.15s, color 0.15s;
 }
 
-.option p {
+.option__text {
   font-family: 'Nunito', system-ui, sans-serif;
   flex: 1;
   margin: 0;
