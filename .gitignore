@@ -12,3 +12,7 @@ secrets.h
 
 # full Boektopia book export (large, only used to fill in riddles.json)
 shared/boektopia-2026-books.json
+
+# Firebase server key
+firebase-key.json
+*firebase-adminsdk*.json
