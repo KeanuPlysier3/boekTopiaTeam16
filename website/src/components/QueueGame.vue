@@ -1,9 +1,13 @@
 <script setup>
 import { recognize, SYMBOLS } from "../../scripts/recognizer.js";
-import { onMounted, onUnmounted, ref } from "vue";
+import { nextTick, onUnmounted, ref } from "vue";
 import Heart from "./Heart.vue";
+import { useTicket } from "../composables/useTicket.js";
 
 //GLOBALS
+const queueGameStep = ref(1); // 1 = start screen, 2 = the game
+const { ticketNumber, nowServing, turn, waitingForNumber, error, requestTicket } = useTicket();
+
 const SIZE = 100; //BOOK SIZE
 
 const BASE_SPEED = 60; // speed at score 0
@@ -228,9 +232,12 @@ const init = () => {
   frameId = requestAnimationFrame(gameLoop);
 };
 
-onMounted(() => {
-  init();
-});
+//GO TO THE GAME
+const play = async () => {
+  queueGameStep.value++;
+  await nextTick(); // the canvases only exist once step 2 is on the page
+  if (canvas.value) init();
+};
 
 //UNMOUNT
 onUnmounted(() => {
@@ -241,7 +248,30 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section class="game">
+  <!-- STEP 1: START -->
+  <section v-if="queueGameStep === 1" class="start">
+    <h1 class="title">Wachtrij</h1>
+    <p aria-live="polite">
+      <template v-if="error">Er ging iets mis ({{ error }})</template>
+      <template v-else-if="turn === 'loading'">Even geduld…</template>
+      <template v-else-if="turn === 'waiting'">Nummer {{ ticketNumber }}: nog {{ ticketNumber - nowServing }} voor jullie</template>
+      <template v-else-if="turn === 'now'">Nummer {{ ticketNumber }}: kom naar het podium!</template>
+      <template v-else-if="turn === 'passed'">Jullie beurt is voorbij</template>
+      <template v-else>Jullie staan nog niet in de rij</template>
+    </p>
+
+    <button
+      class="button"
+      :disabled="waitingForNumber || (turn !== 'none' && turn !== 'passed')"
+      @click="requestTicket"
+    >
+      {{ waitingForNumber ? "Even geduld…" : "Ga in de rij staan" }}
+    </button>
+    <button class="button button--play" @click="play">Speel het spel</button>
+  </section>
+
+  <!-- STEP 2: GAME -->
+  <section v-else-if="queueGameStep === 2" class="game">
     <section class="game-top">
       <h2 class="visually-hidden">Game</h2>
       <canvas ref="gameDisplay" id="game-display" class="game-display"></canvas>
@@ -252,6 +282,14 @@ onUnmounted(() => {
           <Heart :hearts="hearts" :minShowHeart="2" :noHeart="1" />
           <Heart :hearts="hearts" :minShowHeart="3" :noHeart="2" />
         </ul>
+        <p class="next-player" aria-live="polite">
+          <template v-if="error">Er ging iets mis ({{ error }})</template>
+          <template v-else-if="turn === 'loading'">Even geduld…</template>
+          <template v-else-if="turn === 'waiting'">Nummer {{ ticketNumber }}: nog {{ ticketNumber - nowServing }} voor jullie</template>
+          <template v-else-if="turn === 'now'">Nummer {{ ticketNumber }}: kom naar het podium!</template>
+          <template v-else-if="turn === 'passed'">Jullie beurt is voorbij</template>
+          <template v-else>Jullie staan nog niet in de rij</template>
+        </p>
         <img
           v-if="characters[0]"
           :key="score"
@@ -281,6 +319,50 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
+/* SCREEN */
+.start {
+  min-height: 100svh;
+  box-sizing: border-box;
+  padding: 2rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: #1a1020 url("/images/background2.avif") center top / cover no-repeat;
+  color: #fbdc9b;
+  text-align: center;
+}
+
+/* TITLE */
+.title {
+  margin: 0;
+  font-family: "Cinzel Decorative", Georgia, serif;
+}
+
+/* BUTTON */
+.button {
+  width: min(100%, 20rem);
+  min-height: 3.5rem;
+  border: 0.125rem solid #f0dcb0;
+  border-radius: 1rem;
+  background: #faf6fb;
+  color: #3b2a47;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button--play {
+  background: #86608a;
+  color: #fff;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
 /* GAME */
 .game {
   position: relative;
