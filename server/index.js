@@ -8,6 +8,7 @@ import { Server } from 'socket.io';
 import { SCREEN_JOIN, BOOTH_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYER1, PLAYER_READY, PLAYERS_READY, CAST_SPELL, RIDDLE_ANSWER, SEND_RIDDLE, TIMER_COUNT, ANSWER_FEEDBACK, LEADERBOARD, SEND_QR_DATA, AGE_SELECTED, RESET_GAME, VIDEO_ENDED, PLAYERS_NUMBER } from '../shared/events.js';
 import Riddles from '../shared/riddles.json' with { type: 'json' };
 import { DRAGON_MAX_HP, SPELL_DAMAGE } from '../shared/game.js';
+import { signalRoundEnded } from './queue.js';
 
 
 //GLOBALS
@@ -17,7 +18,7 @@ let players = [];//for game logic
 let selectedAges = {}; // booth number → chosen age group, until the physical button is pressed
 const MAX_BOOTHS = 4;
 let timer = null;
-let MAX_TIME = 180000000;
+let MAX_TIME = 10;
 let timerCount = null;
 let gameState = 0;
 const clients = {};
@@ -27,7 +28,7 @@ const ESP_PORT = 3001;
 const esps = {};       
 
 const serverSettings = {
-  espUsed: true, // set to true if u want physical buttons
+  espUsed: false, // set to true if u want physical buttons
 };
 
 
@@ -207,6 +208,7 @@ const endGame = () => {
   sendQRdata(QRCodeData);
   sendLeaderboard(groupId);
   setGameState(GAME_STATE.END);
+  signalRoundEnded();
 };
 
 const sendQRdata = (data) => {

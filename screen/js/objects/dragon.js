@@ -4,10 +4,11 @@ import { Dragon } from '../constants/dragon';
 export const createDragon = () => {
   // the dragon's image, with its transparent background
 
-  const texture = new THREE.TextureLoader().load('/gameAssets/DRAGON.png', (loaded) => {
-    const aspect = loaded.image.width / loaded.image.height;
+  const texture = new THREE.TextureLoader().load('/gameAssets/dragonSheet.png', (loaded) => {
+    const aspect = loaded.image.width / Dragon.frames / loaded.image.height; // the size of one frame
     mesh.scale.set(Dragon.height * aspect, Dragon.height, 1);
   });
+  texture.repeat.x = 1 / Dragon.frames; // show one frame of the sheet
   texture.colorSpace = THREE.SRGBColorSpace; // show the image's own colours, not washed out
 
   // a flat plane instead of a box: only the image shows, the transparent parts stay invisible

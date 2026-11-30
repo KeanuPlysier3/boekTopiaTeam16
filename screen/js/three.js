@@ -30,15 +30,22 @@ const wizards = {};
 let scene = null;  // kept here, so a new round can swap the wizards without rebuilding everything
 let dragon = null;
 
+//DRAGON BREATHING
 const wizardBreath = (wizard, time) => {
     const t = (Math.sin(time * 0.002) + 1) / 2; // wave from 0 to 1, slowly
     wizard.scale.y = Wizard.height * THREE.MathUtils.lerp(1, 1.03, t); // if t is 0, scale is 1; if t is 1, scale is 1.03
 }
 
-// the dragon breathes slower and deeper than the wizards, it's a big beast
+//DRAGON BREATHING
 const dragonBreath = (dragon, time) => {
     const t = (Math.sin(time * 0.0012) + 1) / 2; // wave from 0 to 1, about once every 5 seconds
     dragon.scale.y = Dragon.height * THREE.MathUtils.lerp(1, 1.04, t);
+}
+
+//DRAGON SPRITE SHEET ANIMATION
+const dragonFlap = (dragon, time) => {
+    const frame = Math.floor(time / 1000 * Dragon.fps) % Dragon.playedFrames;
+    dragon.material.map.offset.x = frame / Dragon.frames;
 }
 
 // removes the previous round's wizards and spells, and adds one per playing booth
@@ -163,6 +170,7 @@ export const init = async (playingBooths=[]) => {
 
         Object.values(wizards).forEach(({ wizard }) => wizardBreath(wizard, time));
         dragonBreath(dragon, time);
+        dragonFlap(dragon, time);
     };
 
     await renderer.init();
