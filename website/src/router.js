@@ -3,6 +3,7 @@ import Results from './components/Results.vue';
 import QueueQuestions from './components/QueueQuestionsFrame.vue';
 import BookDetails from './components/BookDetails.vue';
 import QueueGame from './components/QueueGame.vue';
+import QueueStatus from './components/QueueStatus.vue';
 
 const routes = [
     {
@@ -25,6 +26,7 @@ const routes = [
         name: 'game',
         component: QueueGame,
     },
+    { path: '/status', name: 'status', component: QueueStatus },
 ]
 
 const router = createRouter({
