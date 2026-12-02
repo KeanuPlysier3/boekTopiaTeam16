@@ -1,20 +1,66 @@
 <script setup>
 import { recognize, SYMBOLS } from "../../scripts/recognizer.js";
-import { onMounted, onUnmounted, ref } from "vue";
+import { computed, onUnmounted, ref, watch } from "vue";
 import Heart from "./Heart.vue";
+
+// the place in the queue, from QueueGameFrame
+const props = defineProps({
+  ticketNumber: { type: Number, default: null },
+  nowServing: { type: Number, default: null },
+  turn: { type: String, required: true },
+  error: { type: String, default: null },
+  timer: { type: String, default: null },
+});
 
 //GLOBALS
 const SIZE = 100; //BOOK SIZE
 
+let firstTime = localStorage.getItem("firstTime") !== "false";
 const BASE_SPEED = 60; // speed at score 0
-const SPEED_STEP = 5;  // extra speed per point
+const DEMO_FALL_SPEED = 400; // speed of the demo book
+const SPEED_STEP = 10; // extra speed per point
 const MAX_SPEED = 300; // never faster than this
+const ROUND_STEP = 60; // extra base speed per full circle
+let round = 0; // how many full circles are done
+let turnStartScore = 0; // the score when this turn started
+
+
+const TURN_TIME = 10000; // how long one player plays, in milliseconds
+let switchTimer = null;
+let switchTimeLeft = 0; // what is left of the turn, when it pauses
+let switchStartedAt = 0;
+const turnId = ref(0); // restarts the ring animation
 
 let frameId = null;
 let lastTime = 0;
 
 const EFFECT_TIME = 0.6; // seconds
 let savedEffects = [];
+
+let amountOfPlayers = ref(1);
+let currentPlayer = ref(1);
+const nextPlayerNumber = computed(() =>
+  currentPlayer.value === amountOfPlayers.value ? 1 : currentPlayer.value + 1
+);
+
+const choosing = ref(true); // the player selection is open
+const explaining = ref(false); // "Zo werkt het" is open
+const feedbackId = ref(0); // restarts the feedback animation
+
+const demo = ref("off"); // off, fall, draw, done
+const playerSwitch = ref(false);
+
+const ourTurn = computed(() => props.turn === "now"); // the group has to go to the installation
+const groupsBefore = computed(() => props.ticketNumber - props.nowServing);
+const gamePaused = computed(
+  () =>
+    choosing.value ||
+    explaining.value ||
+    demo.value !== "off" ||
+    playerSwitch.value ||
+    hearts.value <= 0 ||
+    ourTurn.value
+);
 
 const score = ref(0);
 let onScreenBooks = [];
@@ -27,28 +73,27 @@ const canvas = ref(null);
 let ctx = null;
 const status = ref("idle");
 const message = ref("Teken een symbool");
-const detail = ref("");
 const hearts = ref(3);
 
 const characters = [
-  { image: "/gameAssets/character-triangle.png", alt: "triangle" },
-  { image: "/gameAssets/character-circle.png", alt: "circle" },
-  { image: "/gameAssets/character-square.png", alt: "square" },
-  { image: "/gameAssets/character-square.png", alt: "square" },
+  { amount: 1, image: "/gameAssets/character-triangle.avif", alt: "triangle" },
+  { amount: 2, image: "/gameAssets/character-circle.avif", alt: "circle" },
+  { amount: 3, image: "/gameAssets/character-square.avif", alt: "square" },
+  { amount: 4, image: "/gameAssets/character-diamond.avif", alt: "diamond" },
 ];
 
 const books = [
-  { name: "line", image: "/gameAssets/UI/verticalLine.png" },
-  { name: "dash", image: "/gameAssets/UI/horizontalLine.png" },
-  { name: "caret", image: "/gameAssets/UI/up.png" },
-  { name: "v", image: "/gameAssets/UI/down.png" },
-  { name: "lightning", image: "/gameAssets/UI/lightning.png" },
+  { name: "line", image: "/gameAssets/UI/verticalLine.avif" },
+  { name: "dash", image: "/gameAssets/UI/horizontalLine.avif" },
+  { name: "caret", image: "/gameAssets/UI/up.avif" },
+  { name: "v", image: "/gameAssets/UI/down.avif" },
+  { name: "lightning", image: "/gameAssets/UI/lightning.avif" },
 ];
 
 let points = [];
 let drawing = false;
 
-// sharp lines o n retina screens: the canvas gets the real pixel size
+//SHARP LINES
 const resize = () => {
   const ratio = window.devicePixelRatio || 1; //devicePixel per CSS pixel
   canvas.value.width = canvas.value.clientWidth * ratio; //more pixels than CSS pixels
@@ -56,7 +101,7 @@ const resize = () => {
 
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0); //set to 1:1 with new devicePixelRatio
 
-  // the playfield gets the same sizing, so the books are not stretched
+  //PLAY AREA
   gameDisplay.value.width = gameDisplay.value.clientWidth * ratio;
   gameDisplay.value.height = gameDisplay.value.clientHeight * ratio;
   ctx2.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -72,7 +117,6 @@ const clear = () => {
   points = [];
   status.value = "idle";
   message.value = "Teken een symbool";
-  detail.value = "";
 };
 
 //SMOOTH LINE
@@ -117,18 +161,14 @@ const finish = () => {
 
   status.value = best.name ? "good" : "bad";
   message.value = best.name ? `${SYMBOLS[best.name]} herkend` : "Niet herkend";
-  detail.value = best.name
-    ? `zeker: ${Math.round(best.score * 100)}% · richtingen: ${
-        result.directions.name ? SYMBOLS[result.directions.name] : "—"
-      }`
-    : "probeer het nog eens";
+  feedbackId.value++;
 };
 
 //NO SCROLLING
 const blockScroll = (event) => event.preventDefault();
 
 //GAME DISPLAY
-//LOAD IMAGES 
+//LOAD IMAGES
 const bookImages = Object.fromEntries(
   books.map((book) => {
     const img = new Image();
@@ -151,7 +191,13 @@ const drawSavedEffects = (seconds) => {
 
     ctx2.shadowColor = "#fbdc9b";
     ctx2.shadowBlur = 30; // golden glow around the book
-    ctx2.drawImage(bookImages[effect.name], centreX - size / 2, centreY - size / 2, size, size);
+    ctx2.drawImage(
+      bookImages[effect.name],
+      centreX - size / 2,
+      centreY - size / 2,
+      size,
+      size
+    );
 
     ctx2.restore(); // alpha and shadow only for this effect
   });
@@ -161,10 +207,10 @@ const drawSavedEffects = (seconds) => {
 
 const saveBook = (name) => {
   if (!name) return;
-  
-  if(onScreenBooks.some((book) => book.name === name)) {
-    score.value ++;
-  } 
+
+  if (onScreenBooks.some((book) => book.name === name)) {
+    score.value++;
+  }
 
   onScreenBooks
     .filter((book) => book.name === name)
@@ -178,25 +224,32 @@ const spawnBook = () => {
   onScreenBooks.push({ name: book.name, x, y: -SIZE });
 };
 
-
 //GAME LOOP
 const gameLoop = (time) => {
-  const seconds = lastTime ? (time - lastTime) / 1000 : 0; //TIME BETWEEN FRAMES
+  const seconds = lastTime ? Math.min((time - lastTime) / 1000, 0.1) : 0; //TIME BETWEEN FRAMES, never a big jump
   lastTime = time;
 
   const { clientWidth: width, clientHeight: height } = gameDisplay.value;
   ctx2.clearRect(0, 0, width, height);
 
   const last = onScreenBooks[onScreenBooks.length - 1];
-  if (onScreenBooks.length < 3 && (!last || last.y > SIZE * 1.5)) spawnBook();
+  if (demo.value === "off" && onScreenBooks.length < 3 && (!last || last.y > SIZE * 1.5))
+    spawnBook();
 
- const speed = Math.min(BASE_SPEED + score.value * SPEED_STEP, MAX_SPEED);
-
+  const paused = gamePaused.value && demo.value !== "fall";
+  const turnScore = score.value - turnStartScore;
+  const baseSpeed = BASE_SPEED + round * ROUND_STEP;
+  const speed = paused ? 0 : Math.min(baseSpeed + turnScore * SPEED_STEP, MAX_SPEED);
+  const fallSpeed = demo.value === "fall" ? DEMO_FALL_SPEED : speed;
 
   onScreenBooks.forEach((book) => {
-    book.y += speed * seconds;
+    book.y += fallSpeed * seconds;
     ctx2.drawImage(bookImages[book.name], book.x, book.y, SIZE, SIZE);
   });
+
+  // the demo book is low enough: freeze and show the drawing
+  if (demo.value === "fall" && onScreenBooks[0].y > drawPad.value.offsetTop / 2)
+    demo.value = "draw";
 
   drawSavedEffects(seconds);
 
@@ -209,8 +262,60 @@ const gameLoop = (time) => {
   frameId = requestAnimationFrame(gameLoop);
 };
 
+//TURNS
+const startTurn = () => {
+  clearTimeout(switchTimer); // never two timers at the same time
+  switchTimeLeft = 0;
+  turnStartScore = score.value;
+  clear();
+  drawing = false;
+  playerSwitch.value = false;
+  hearts.value = 3;
+  onScreenBooks = [];
+  savedEffects = [];
+
+  turnId.value++;
+
+  if (amountOfPlayers.value === 1) return; // nobody to switch with
+  startSwitchTimer(TURN_TIME);
+};
+
+const startSwitchTimer = (time) => {
+  clearTimeout(switchTimer);
+  switchTimeLeft = time;
+  switchStartedAt = Date.now();
+  switchTimer = setTimeout(() => {
+    switchTimer = null;
+    if (hearts.value > 0) playerSwitch.value = true;
+  }, time);
+};
+
+//OUR TURN: THE GAME WAITS
+watch(ourTurn, (isOurTurn) => {
+  if (isOurTurn && switchTimer) {
+    clearTimeout(switchTimer);
+    switchTimer = null;
+    switchTimeLeft -= Date.now() - switchStartedAt; // keep the rest for later
+  } else if (!isOurTurn && switchTimeLeft > 0 && !playerSwitch.value && hearts.value > 0) {
+    startSwitchTimer(switchTimeLeft);
+  }
+});
+
+const nextPlayer = () => {
+  if (nextPlayerNumber.value === 1) round++; // everyone has played
+  currentPlayer.value = nextPlayerNumber.value;
+  startTurn();
+};
+
+const newGame = () => {
+  currentPlayer.value = 1;
+  round = 0;
+  score.value = 0;
+  startTurn();
+};
+
 //INITIALIZE
-const init = () => {
+const play = () => {
   ctx = canvas.value.getContext("2d");
   ctx2 = gameDisplay.value.getContext("2d");
 
@@ -228,12 +333,45 @@ const init = () => {
   frameId = requestAnimationFrame(gameLoop);
 };
 
-onMounted(() => {
-  init();
-});
+//DEMO
+const checkInstructionsNeeded = () => {
+  choosing.value = false;
+
+  if (firstTime) {
+    explaining.value = true; // first "Zo werkt het", then the demo
+  } else {
+    play();
+    startTurn();
+  }
+};
+
+const startDemo = () => {
+  explaining.value = false;
+  play(); // the demo runs in the real game
+  demo.value = "fall";
+  onScreenBooks.push({
+    name: "caret",
+    x: gameDisplay.value.clientWidth / 2 - SIZE / 2,
+    y: -SIZE,
+  });
+};
+
+// the line is drawn
+const finishDemo = () => {
+  saveBook("caret"); // the book disappears, like in the game
+  score.value = 0; // the demo doesn't count
+  demo.value = "done";
+};
+
+const startAfterDemo = () => {
+  localStorage.setItem("firstTime", "false"); // only when they have seen it
+  demo.value = "off";
+  startTurn(); // the time starts after the demo
+};
 
 //UNMOUNT
 onUnmounted(() => {
+  clearTimeout(switchTimer);
   cancelAnimationFrame(frameId); // stop the game loop
   window.removeEventListener("resize", resize);
   document.removeEventListener("touchmove", blockScroll);
@@ -241,46 +379,702 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section class="game">
-    <section class="game-top">
-      <h2 class="visually-hidden">Game</h2>
-      <canvas ref="gameDisplay" id="game-display" class="game-display"></canvas>
-      <div class="hud">
-        <p class="score">Score: {{ score }}</p>
-        <ul class="hearts">
-          <Heart :hearts="hearts" :minShowHeart="1" :noHeart="0" />
-          <Heart :hearts="hearts" :minShowHeart="2" :noHeart="1" />
-          <Heart :hearts="hearts" :minShowHeart="3" :noHeart="2" />
-        </ul>
-        <img
-          v-if="characters[0]"
-          :key="score"
-          class="character"
-          :class="{ 'character--bounce': score > 0 }"
-          :src="characters[0].image"
-          :alt="characters[0].alt"
-        />
-      </div>
-      <p
-        class="label"
-        :class="{ 'label--good': status === 'good', 'label--bad': status === 'bad' }"
-      >
-        {{ message }} <small>{{ detail }}</small>
-      </p>
+  <div>
+    <section v-if="ourTurn" class="our_turn">
+      <h2 class="overlay__title">Jullie beurt!</h2>
+      <template v-if="timer">
+        <p class="our_turn__timer">{{ timer }}</p>
+        <p class="overlay__text">Start het spel aan de installatie binnen deze tijd, anders wordt jullie nummer overgeslagen.</p>
+      </template>
+      <template v-else>
+        <p class="our_turn__timer">{{ ticketNumber }}</p>
+        <p class="overlay__text">Ga naar het podium en toon dit nummer.</p>
+      </template>
+      <p class="our_turn__after">Na jullie beurt kan je hier verder spelen.</p>
+    </section>
+    <section v-if="hearts <= 0" class="game_over">
+      <svg class="game_over__heart" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 21S2 13.5 2 7.5A5 5 0 0 1 12 6a5 5 0 0 1 10 1.5C22 13.5 12 21 12 21z" />
+      </svg>
+      <h2 class="overlay__title">Alle harten zijn op</h2>
+      <p class="overlay__text">Jullie score: {{ score }}</p>
+      <p v-if="turn === 'waiting'" class="overlay__text">Nog {{ ticketNumber - nowServing }} groepen voor jullie</p>
+
+      <button class="start" type="button" @click="newGame">
+        <svg class="start__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 3l16 9-16 9z" />
+        </svg>
+        Nog eens
+      </button>
+      <button class="start start--stop" type="button">
+        <svg class="start__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+        </svg>
+        Stoppen
+      </button>
     </section>
 
-    <section ref="drawPad" class="game-bottom">
-      <span class="corner corner--tl" aria-hidden="true"></span>
-      <span class="corner corner--tr" aria-hidden="true"></span>
-      <span class="corner corner--bl" aria-hidden="true"></span>
-      <span class="corner corner--br" aria-hidden="true"></span>
-      <h2 class="draw-title">Teken de vorm op het boek:</h2>
-      <canvas ref="canvas" id="canvas" class="canvas"></canvas>
+    <section v-if="playerSwitch" class="player_switch">
+      <h2 class="overlay__title">Geef door aan speler {{ nextPlayerNumber }}</h2>
+      <p class="number" :class="`number--${nextPlayerNumber}`" aria-hidden="true">{{ nextPlayerNumber }}</p>
+      <svg
+        class="pass"
+        aria-hidden="true"
+        viewBox="0 0 153 77"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M1.50049 27.25C51.5005 47.25 101.5 47.25 151.5 27.25"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke="#FFFDD9"
+        />
+        <g filter="url(#filter0_d_106_14)">
+          <path
+            d="M74.4864 17.3929L88.0706 20.7798C90.616 21.4145 92.165 23.9924 91.5303 26.5379L84.2727 55.6467C83.638 58.1922 81.0601 59.7412 78.5146 59.1065L64.9305 55.7196C62.3851 55.085 60.8361 52.507 61.4707 49.9616L68.7284 20.8527C69.363 18.3073 71.941 16.7583 74.4864 17.3929Z"
+            fill="#170A29"
+            stroke-width="2.5"
+            stroke="#FFFDD9"
+          />
+          <rect
+            x="71.6387"
+            y="20.5469"
+            width="18"
+            height="26"
+            rx="2"
+            transform="rotate(14 71.6387 20.5469)"
+            fill="#FED484"
+            fill-opacity="0.85"
+          />
+          <rect
+            x="69.2324"
+            y="50.8652"
+            width="8"
+            height="2"
+            rx="1"
+            transform="rotate(14 69.2324 50.8652)"
+            fill="#FFFDD9"
+          />
+        </g>
+        <defs>
+          <filter
+            id="filter0_d_106_14"
+            x="42.8064"
+            y="-1.27148"
+            width="67.3884"
+            height="79.043"
+            filterUnits="userSpaceOnUse"
+            color-interpolation-filters="sRGB"
+          >
+            <feFlood flood-opacity="0" result="BackgroundImageFix" />
+            <feColorMatrix
+              in="SourceAlpha"
+              type="matrix"
+              values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
+              result="hardAlpha"
+            />
+            <feMorphology
+              radius="2"
+              operator="dilate"
+              in="SourceAlpha"
+              result="effect1_dropShadow_106_14"
+            />
+            <feOffset />
+            <feGaussianBlur stdDeviation="7" />
+            <feColorMatrix
+              type="matrix"
+              values="0 0 0 0 1 0 0 0 0 0.894 0 0 0 0 0.672 0 0 0 0.5 0"
+            />
+            <feBlend
+              mode="normal"
+              in2="BackgroundImageFix"
+              result="effect1_dropShadow_106_14"
+            />
+            <feBlend
+              mode="normal"
+              in="SourceGraphic"
+              in2="effect1_dropShadow_106_14"
+              result="shape"
+            />
+          </filter>
+        </defs>
+      </svg>
+
+      <p v-if="turn === 'waiting'" class="overlay__text">Nog {{ ticketNumber - nowServing }} groepen voor jullie</p>
+
+      <button class="start" type="button" @click="nextPlayer">
+        <svg class="start__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 3l16 9-16 9z" />
+        </svg>
+        Speler {{ nextPlayerNumber }} neemt over
+      </button>
+      <button class="start start--stop" type="button">
+        <svg class="start__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+        </svg>
+        Stoppen
+      </button>
     </section>
-  </section>
+
+    <section v-if="choosing" class="player_selection">
+      <h2 class="player_selection__title">Met hoeveel spelen jullie?</h2>
+      <ul class="player_selection__list">
+        <li v-for="(character, index) in characters" :key="index">
+          <button
+            @click="amountOfPlayers = character.amount"
+            class="amount"
+            :class="{ active: amountOfPlayers >= character.amount }"
+            type="button"
+          >
+            {{ character.amount }}
+          </button>
+        </li>
+      </ul>
+      <button class="start" type="button" @click="checkInstructionsNeeded">
+        <svg class="start__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 3l16 9-16 9z" />
+        </svg>
+        Speel de mini-game
+      </button>
+    </section>
+
+    <section v-if="explaining" class="explain">
+      <h2 class="overlay__title">Zo werkt het</h2>
+      <ul class="explain__list">
+        <li v-if="amountOfPlayers > 1" class="explain__item">
+          <span class="explain__icon" aria-hidden="true">
+            <span class="dot dot--1">1</span>
+            <svg class="explain__arrow" viewBox="0 0 24 24"><path d="M4 12h15M14 7l5 5-5 5" /></svg>
+            <span class="dot dot--2">2</span>
+          </span>
+          Om de beurt: na {{ TURN_TIME / 1000 }} seconden geef je de gsm door
+        </li>
+        <li class="explain__item">
+          <span class="explain__icon" aria-hidden="true">
+            <span class="explain__book"></span>
+            <span class="explain__book"></span>
+            <span class="explain__book"></span>
+          </span>
+          Samen zoveel mogelijk boeken redden
+        </li>
+        <li class="explain__item">
+          <span class="explain__icon" aria-hidden="true">
+            <svg v-for="n in 3" :key="n" class="explain__heart" viewBox="0 0 24 24">
+              <path d="M12 21S2 13.5 2 7.5A5 5 0 0 1 12 6a5 5 0 0 1 10 1.5C22 13.5 12 21 12 21z" />
+            </svg>
+          </span>
+          Elke speler begint met 3 harten
+        </li>
+      </ul>
+      <button class="start" type="button" @click="startDemo">
+        <svg class="start__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 3l16 9-16 9z" />
+        </svg>
+        Speel de mini-game
+      </button>
+    </section>
+
+    <Transition name="fade">
+      <section v-if="demo !== 'off'" class="instructions">
+        <h2 class="visually-hidden">Instructies</h2>
+
+        <div v-if="demo === 'draw'" class="instructions__draw">
+          <p class="instructions__title">Teken!</p>
+          <svg class="instructions__drawing" viewBox="0 0 40 50" aria-hidden="true">
+            <path
+              class="instructions__line"
+              pathLength="1"
+              d="M6 44L20 6l14 38"
+              @animationend="finishDemo"
+            />
+            <circle class="instructions__finger" r="3" />
+          </svg>
+        </div>
+
+        <button
+          v-else-if="demo === 'done'"
+          class="instructions__start"
+          type="button"
+          @click="startAfterDemo"
+        >
+          Tik om te spelen
+        </button>
+      </section>
+    </Transition>
+
+    <section class="game" :class="{ 'game--demo': demo === 'draw' || demo === 'done' }">
+      <section class="game-top">
+        <h2 class="visually-hidden">Game</h2>
+        <p v-if="turn === 'waiting' && groupsBefore === 1" class="almost">
+          Bijna jullie beurt
+          <span class="almost__hint">Ga al richting de installatie</span>
+        </p>
+        <canvas ref="gameDisplay" id="game-display" class="game-display"></canvas>
+        <div class="hud">
+          <p class="visually-hidden" aria-live="polite">
+            Speler {{ currentPlayer }} is aan de beurt<template v-if="amountOfPlayers > 1">, daarna speler {{ nextPlayerNumber }}</template>
+          </p>
+          <ul class="players" :class="{ 'players--paused': gamePaused }" aria-hidden="true">
+            <li class="dot dot--big" :class="`dot--${currentPlayer}`">
+              {{ currentPlayer }}
+              <svg v-if="amountOfPlayers > 1" :key="turnId" class="ring" viewBox="0 0 48 48">
+                <circle class="ring__fill" cx="24" cy="24" r="22" pathLength="1" :style="{ animationDuration: `${TURN_TIME}ms` }" />
+              </svg>
+            </li>
+            <li v-if="amountOfPlayers > 1" class="dot dot--small" :class="`dot--${nextPlayerNumber}`">
+              {{ nextPlayerNumber }}
+            </li>
+          </ul>
+          <ul class="hearts">
+            <Heart :hearts="hearts" :minShowHeart="1" :noHeart="0" />
+            <Heart :hearts="hearts" :minShowHeart="2" :noHeart="1" />
+            <Heart :hearts="hearts" :minShowHeart="3" :noHeart="2" />
+          </ul>
+          <Transition name="swap" mode="out-in">
+            <div :key="currentPlayer" class="character-spot" :class="`character-spot--${currentPlayer}`">
+              <img
+                v-if="characters[currentPlayer - 1]"
+                :key="score"
+                class="character"
+                :class="{ 'character--bounce': score > 0 }"
+                :src="characters[currentPlayer - 1].image"
+                :alt="characters[currentPlayer - 1].alt"
+              />
+            </div>
+          </Transition>
+        </div>
+        <p
+          :key="feedbackId"
+          class="label"
+          :class="{ 'label--good': status === 'good', 'label--bad': status === 'bad' }"
+          aria-live="polite"
+        >
+          {{ status === "idle" ? "" : message }}
+        </p>
+        <p class="book-score">
+          <span class="book-score__icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Geredde boeken:</span> {{ score }}
+        </p>
+      </section>
+
+      <section ref="drawPad" class="game-bottom">
+        <span class="corner corner--tl" aria-hidden="true"></span>
+        <span class="corner corner--tr" aria-hidden="true"></span>
+        <span class="corner corner--bl" aria-hidden="true"></span>
+        <span class="corner corner--br" aria-hidden="true"></span>
+        <h2 class="draw-title">Teken de vorm op het boek:</h2>
+        <canvas ref="canvas" id="canvas" class="canvas"></canvas>
+      </section>
+    </section>
+  </div>
 </template>
 
 <style scoped>
+/* PLAYER SELECTION */
+.player_selection {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  width: min(100%, 40rem);
+  margin: 0 auto;
+  padding: 24svh 1.25rem 7svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgb(28 14 46 / 80%);
+  color: #fff8e0;
+  text-align: center;
+}
+
+.player_selection__title {
+  margin: 0;
+  font-size: clamp(1.25rem, 6.4vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #fff0c4;
+}
+
+.player_selection__list {
+  margin: 1.75rem 0 auto;
+  padding: 0;
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+}
+
+/* GAME OVERLAYS */
+.game_over,
+.player_switch,
+.our_turn,
+.explain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  width: min(100%, 40rem);
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  overflow-y: auto;
+  background: rgb(28 14 46 / 80%);
+  color: #fff8e0;
+  text-align: center;
+}
+
+.player_switch,
+.our_turn {
+  background: rgb(28 14 46 / 92%);
+}
+
+.overlay__title {
+  margin: 0;
+  font-size: clamp(1.25rem, 6.4vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #fff0c4;
+}
+
+.overlay__text {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+.overlay__text + .start {
+  margin-top: 1.75rem;
+}
+
+.our_turn {
+  z-index: 2;
+}
+
+.explain {
+  justify-content: space-between;
+  padding-top: 18svh;
+  padding-bottom: 7svh;
+}
+
+/* OUR TURN */
+.our_turn__timer {
+  margin: 1rem 0 0.5rem;
+  font-family: "Cinzel Decorative", Georgia, serif;
+  font-size: 4.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #fbd283;
+  text-shadow: 0 0 1.5rem rgb(251 210 131 / 50%);
+}
+
+.our_turn .overlay__text {
+  max-width: 18rem;
+}
+
+.our_turn__after {
+  max-width: 18rem;
+  margin: 1.5rem 0 0;
+  font-size: 0.875rem;
+  color: #cdb4cf;
+}
+
+/* EXPLAIN */
+.explain__list {
+  margin: 2rem 0 auto;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  list-style: none;
+  text-align: left;
+}
+
+.explain__item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 21rem;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+}
+
+.explain__icon {
+  width: 7rem;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.explain__icon .dot {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.explain__arrow {
+  width: 1.25rem;
+  fill: none;
+  stroke: #fff8e0;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.explain__book {
+  width: 1.5rem;
+  height: 2.125rem;
+  border-radius: 0.25rem;
+  background: #fed484;
+  box-shadow: 0 0 0.75rem rgb(254 212 132 / 60%);
+}
+
+.explain__heart {
+  width: 1.625rem;
+  fill: #fed484;
+}
+
+/* GAME OVER */
+.game_over__heart {
+  width: 3.5rem;
+  height: 3.5rem;
+  flex-shrink: 0;
+  margin-bottom: 0.75rem;
+  fill: #fff0c4;
+  filter: drop-shadow(0 0 0.75rem rgb(251 220 155 / 70%));
+}
+
+/* NUMBER */
+.number {
+  width: 9.5rem;
+  height: 9.5rem;
+  flex-shrink: 0;
+  margin: 1.5rem 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #bf5a5e;
+  color: #fff8e0;
+  font-size: 3.75rem;
+  font-weight: 700;
+  box-shadow: 0 0 2.5rem rgb(255 240 196 / 30%);
+}
+
+.number--2 {
+  background: #ddb865;
+  color: #3b1f4d;
+}
+
+.number--3 {
+  background: #93709f;
+}
+
+.number--4 {
+  background: #4f7ea8;
+}
+
+/* PASS */
+.pass {
+  position: relative;
+  width: 9.5rem;
+  height: 4.75rem;
+  flex-shrink: 0;
+  margin-top: -1.25rem;
+  overflow: visible;
+}
+
+.pass + .start {
+  margin-top: 1.5rem;
+}
+
+/* AMOUNT */
+.amount {
+  width: 4rem;
+  height: 4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #bf5a5e;
+  color: #fff8e0;
+  font: inherit;
+  font-size: 1.625rem;
+  font-weight: 700;
+  opacity: 0.4;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.player_selection li:nth-child(2) .amount {
+  background: #ddb865;
+  color: #3b1f4d;
+}
+
+.player_selection li:nth-child(3) .amount {
+  background: #93709f;
+}
+
+.player_selection li:nth-child(4) .amount {
+  background: #4f7ea8;
+}
+
+.amount.active {
+  box-shadow: 0 0 1rem rgb(255 240 196 / 30%);
+  opacity: 1;
+}
+
+/* START */
+.start {
+  width: min(100%, 17rem);
+  min-height: 3.625rem;
+  flex-shrink: 0;
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border: 0;
+  border-radius: 999rem;
+  background: linear-gradient(#ffe6a8, #fffaf0);
+  box-shadow: 0 0 1.5rem rgb(251 220 155 / 60%);
+  color: #3b1f4d;
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.start:active {
+  background: #ffe6a8;
+}
+
+.start--stop,
+.start--stop:active {
+  margin-top: 1rem;
+  background: #352344;
+  box-shadow: none;
+  color: #fff8e0;
+}
+
+.amount:focus-visible,
+.start:focus-visible {
+  outline: 0.1875rem solid #fff;
+  outline-offset: 0.1875rem;
+}
+
+.start__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
+}
+
+/* INSTRUCTIONS */
+.instructions {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  width: min(100%, 40rem);
+  margin: 0 auto;
+  color: #fbdc9b;
+}
+
+.instructions__draw {
+  position: absolute;
+  right: 0;
+  bottom: 0.75rem;
+  left: 0;
+  height: 42svh;
+  padding: 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.instructions__title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.instructions__drawing {
+  flex: 1;
+  min-height: 0;
+  overflow: visible;
+}
+
+.instructions__line {
+  fill: none;
+  stroke: #fbdc9b;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  filter: drop-shadow(0 0 0.25rem #fbdc9b);
+  animation: draw 2.2s ease-in-out both;
+}
+
+.instructions__finger {
+  fill: #fff8e0;
+  offset-path: path("M6 44L20 6l14 38");
+  animation: follow 2.2s ease-in-out both;
+}
+
+.instructions__start {
+  width: 100%;
+  height: 100%;
+  padding: 0 1.25rem 21svh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1.5rem;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.instructions__start:focus-visible {
+  outline: 0.1875rem solid #fff;
+  outline-offset: -0.5rem;
+}
+
+@keyframes draw {
+  0%,
+  10% {
+    stroke-dashoffset: 1;
+  }
+  80%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes follow {
+  0%,
+  10% {
+    offset-distance: 0%;
+  }
+  80%,
+  100% {
+    offset-distance: 100%;
+  }
+}
+
+/* FADE */
+.fade-leave-active {
+  transition: opacity 0.4s ease-out;
+}
+
+.fade-leave-to {
+  opacity: 0;
+}
+
 /* GAME */
 .game {
   position: relative;
@@ -290,7 +1084,7 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: #1a1020 url("/images/UI/QueueGameBackground.png") center top / cover
+  background: #1a1020 url("/images/UI/QueueGameBackground.avif") center top / cover
     no-repeat;
   color: #fbdc9b;
 }
@@ -300,8 +1094,23 @@ onUnmounted(() => {
   left: -100vw;
 }
 
+/* DEMO */
+.game--demo {
+  background: linear-gradient(rgb(28 14 46 / 70%), rgb(28 14 46 / 70%)),
+    #1a1020 url("/images/UI/QueueGameBackground.avif") center top / cover no-repeat;
+}
+
+.game--demo .hud {
+  opacity: 0.35;
+}
+
+.game--demo .draw-title {
+  visibility: hidden;
+}
+
 /* PLAYFIELD */
 .game-top {
+  position: relative;
   flex: 1;
   min-height: 0;
   display: flex;
@@ -327,37 +1136,158 @@ onUnmounted(() => {
   padding: 1rem 1.25rem 0;
 }
 
-.score {
-  margin: 0;
-  font-size: 1.5rem;
-  font-weight: 700;
-}
-
 .hearts {
-  margin: 0.5rem 0 0;
+  margin: 0.625rem 0 0;
   padding: 0;
   list-style: none;
   display: flex;
   gap: 0.5rem;
 }
 
-.character {
+.character-spot {
+  position: relative;
   margin-top: auto;
   width: 44%;
-  max-height: 52%;
+  height: 52%;
   min-height: 0;
+}
+
+.character {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   object-position: left bottom;
   transform-origin: center bottom;
   animation: breathe 3s ease-in-out infinite;
 }
 
-.next-player {
+/* PLAYERS */
+.players {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  list-style: none;
+}
+
+.dot {
   position: relative;
-  margin: 0.25rem 0 0.75rem;
-  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #bf5a5e;
+  color: #fff8e0;
   font-weight: 700;
+}
+
+.dot--2 {
+  background: #ddb865;
+  color: #3b1f4d;
+}
+
+.dot--3 {
+  background: #93709f;
+}
+
+.dot--4 {
+  background: #4f7ea8;
+}
+
+.dot--big {
+  width: 3.25rem;
+  height: 3.25rem;
+  font-size: 1.5rem;
+  box-shadow: 0 0 1rem rgb(255 240 196 / 25%);
+}
+
+.dot--small {
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: 1rem;
+  opacity: 0.6;
+}
+
+/* RING */
+.ring {
+  position: absolute;
+  inset: -0.375rem;
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+
+.ring__fill {
+  fill: none;
+  stroke: #fff0c4;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: fill-ring linear both;
+}
+
+.players--paused .ring__fill {
+  animation-play-state: paused;
+}
+
+@keyframes fill-ring {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ALMOST */
+.almost {
+  position: absolute;
+  top: 1.25rem;
+  right: 1rem;
+  z-index: 1;
+  max-width: 55%;
+  margin: 0;
+  padding: 0.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 999rem;
+  background: #fff8e0;
+  box-shadow: 0 0 1.5rem rgb(251 220 155 / 50%);
+  color: #6b4a78;
+  font-weight: 700;
+  line-height: 1.25;
   text-align: center;
+}
+
+.almost__hint {
+  font-family: "Nunito", system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+/* BOOK SCORE */
+.book-score {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 0.75rem;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff8e0;
+}
+
+.book-score__icon {
+  width: 0.875rem;
+  height: 1.25rem;
+  border-radius: 0.1875rem;
+  background: #fed484;
+  box-shadow: 0 0 0.5rem rgb(254 212 132 / 70%);
 }
 
 /* DRAW PANEL */
@@ -473,36 +1403,47 @@ onUnmounted(() => {
 /* FEEDBACK */
 .label {
   position: absolute;
-  top: 1rem;
   right: 1.25rem;
+  bottom: 3.25rem;
   max-width: 50%;
   margin: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.125rem;
-  font-size: 1rem;
+  padding: 0.375rem 0.875rem;
+  border-radius: 999rem;
+  background: rgb(28 14 46 / 70%);
+  font-size: 0.9375rem;
   font-weight: 700;
   text-align: right;
-  text-shadow: 0 0.125rem 0.5rem rgb(26 16 32 / 80%);
+  color: #fff0c4;
+  animation: feedback 1.6s ease-out both;
 }
 
 .label:not(.label--good):not(.label--bad) {
   visibility: hidden;
 }
 
-.label small {
-  font-family: "Nunito", system-ui, sans-serif;
-  font-size: 0.75rem;
-  font-weight: 400;
-}
-
 .label--good {
-  color: #9fe0b0;
+  border: 0.0625rem solid #fbdc9b;
 }
 
 .label--bad {
-  color: #f3b0a8;
+  border: 0.0625rem solid #a98d68;
+  color: #d9c3dc;
+}
+
+@keyframes feedback {
+  0% {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+
+  15%, 70% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  100% {
+    opacity: 0;
+  }
 }
 
 /* CANVAS */
@@ -516,9 +1457,98 @@ onUnmounted(() => {
 
 /* CHARACTER ANIMATION */
 .character--bounce {
-  animation:
-    bounce 0.6s ease-out,
-    breathe 3s ease-in-out 0.6s infinite;
+  animation: bounce 0.6s ease-out, breathe 3s ease-in-out 0.6s infinite;
+}
+
+/* CHARACTER SWITCH */
+.swap-leave-active {
+  transform-origin: 50% 80%;
+  animation: twirl-out 0.45s ease-in both;
+}
+
+.swap-enter-active {
+  transform-origin: 50% 100%;
+  animation: twirl-in 0.9s ease-out both;
+}
+
+.swap-enter-active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  margin: auto;
+  width: 70%;
+  aspect-ratio: 1;
+  border: 0.375rem solid #bf5a5e;
+  border-radius: 50%;
+  animation: ring 0.9s ease-out both;
+}
+
+.character-spot--2::after {
+  border-color: #ddb865;
+}
+
+.character-spot--3::after {
+  border-color: #93709f;
+}
+
+.character-spot--4::after {
+  border-color: #4f7ea8;
+}
+
+@keyframes twirl-out {
+  0% {
+    transform: translateY(0rem) rotateY(0deg) scale(1, 1);
+    opacity: 1;
+  }
+
+  25% {
+    transform: translateY(0rem) rotateY(0deg) scale(1.12, 0.85);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-3rem) rotateY(720deg) scale(0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes twirl-in {
+  0% {
+    transform: translateY(-5rem) rotateY(-720deg) scale(0, 0);
+  }
+
+  55% {
+    transform: translateY(0rem) rotateY(0deg) scale(0.95, 1.1);
+  }
+
+  68% {
+    transform: translateY(0rem) rotateY(0deg) scale(1.18, 0.8);
+  }
+
+  84% {
+    transform: translateY(0rem) rotateY(0deg) scale(0.95, 1.06);
+  }
+
+  100% {
+    transform: translateY(0rem) rotateY(0deg) scale(1, 1);
+  }
+}
+
+@keyframes ring {
+  0%, 45% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+
+  55% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
 }
 
 @keyframes breathe {
@@ -531,16 +1561,22 @@ onUnmounted(() => {
   20% {
     transform: scale(1.08, 0.9);
   }
+
   50% {
     transform: translateY(-1.5rem) scale(0.95, 1.07);
   }
+
   80% {
     transform: scale(1.05, 0.95);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .character {
+  .label,
+  .character,
+  .swap-leave-active,
+  .swap-enter-active,
+  .swap-enter-active::after {
     animation: none;
   }
 }

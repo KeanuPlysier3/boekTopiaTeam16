@@ -2,7 +2,7 @@ import { io } from 'socket.io-client';
 import QRCode from 'qrcode';
 import { init as initThree } from './three.js';
 import { castSpell, setWizards } from './three.js';
-import { SCREEN_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYERS_READY, CAST_SPELL, TIMER_COUNT, LEADERBOARD, RESET_GAME, VIDEO_ENDED } from '../../shared/events.js';
+import { SCREEN_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYERS_READY, CAST_SPELL, TIMER_COUNT, LEADERBOARD, RESET_GAME, VIDEO_ENDED, QUEUE_STATUS } from '../../shared/events.js';
 import { DRAGON_MAX_HP } from '../../shared/game.js';
 
 const MAX_BOOTHS = 4;
@@ -27,6 +27,13 @@ const initSocket = () => {
     socket.on(BOOTHS_CONNECTED, connected => {
         status.textContent = `${connected} van ${MAX_BOOTHS} booths verbonden`;
         button.disabled = connected === 0;
+    });
+
+    socket.on(QUEUE_STATUS, ({ nowServing, lastNumber }) => {
+        const nextTeam = document.querySelector('#nextTeam');
+        nextTeam.textContent = nowServing <= lastNumber
+            ? `Volgende team: nummer ${nowServing}, kom naar het podium!`
+            : 'De wachtrij is leeg, wie durft?';
     });
 
     socket.on(LEADERBOARD, ({ leaderboard, groupId }) => {
@@ -89,7 +96,7 @@ const initSocket = () => {
         document.querySelector('#timer').textContent = '';
         document.querySelectorAll('.player').forEach(card => card.classList.remove('ready', 'player1'));
         showLeader();
-        
+
     });
 
     socket.on(PLAYERS_READY, boothNumbers => {

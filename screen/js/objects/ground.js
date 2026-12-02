@@ -4,7 +4,7 @@ import { Colors } from '../constants/colors';
 
 export const createGround = () => {
 
-    const texture = new THREE.TextureLoader().load("./gameAssets/ground.png"); // size comes from Ground, the texture repeats to fill it
+    const texture = new THREE.TextureLoader().load("./gameAssets/ground.avif"); // size comes from Ground, the texture repeats to fill it
   
     texture.colorSpace = THREE.SRGBColorSpace; //don't wash out the image
     texture.wrapS = THREE.RepeatWrapping; // repeat the image along x instead of stretching it

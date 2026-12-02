@@ -16,3 +16,5 @@ shared/boektopia-2026-books.json
 # Firebase server key
 firebase-key.json
 *firebase-adminsdk*.json
+# original PNGs (the projects use the AVIF versions)
+png/

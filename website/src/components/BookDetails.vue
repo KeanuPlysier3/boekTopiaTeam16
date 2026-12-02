@@ -4,7 +4,7 @@ import { RouterLink, useRoute } from 'vue-router';
 import allRiddles from '../data/books.json';
 import { players } from '../data/players.js';
 
-const route = useRoute();
+const route = { ...useRoute() }; // a copy: the book stays visible while this page fades out
 const base = import.meta.env.BASE_URL; // templates can't read import.meta
 const bookId = computed(() => Number(route.params.bookId));
 const saved = computed(() => route.query.saved === '1');

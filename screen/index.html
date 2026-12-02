@@ -41,7 +41,7 @@
             box-sizing: border-box;
             background:
                 radial-gradient(circle at center, rgba(13, 9, 15, 0.45) 0%, rgba(25, 12, 36, 0.85) 100%),
-                url('/images/background2.png') center / cover no-repeat,
+                url('/images/background2.avif') center / cover no-repeat,
                 #2a1838;
             font-family: 'Lora', Georgia, serif;
         }
@@ -55,6 +55,24 @@
 
         #leaderboard {
             width: min(62rem, 90%);
+        }
+
+        /* NEXT TEAM */
+        #nextTeam {
+            width: min(62rem, 90%);
+            margin: 0;
+            padding: 0.875rem 2rem;
+            box-sizing: border-box;
+            border: 0.1875rem solid #e8b84a;
+            border-radius: 1rem;
+            background: #4a2a60;
+            color: #f0c86e;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        #nextTeam:empty {
+            display: none;
         }
 
         /* LEADERBOARD */
@@ -708,6 +726,7 @@
 
     <section id="end" hidden>
         <h1>Scorebord van vandaag</h1>
+        <p id="nextTeam" aria-live="polite"></p>
         <div id="leaderboard"></div>
         <p class="end-hint"><img src="/images/IconBook.svg" alt="" /> Bekijk jullie boeken op je iPad!</p>
     </section>

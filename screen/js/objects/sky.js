@@ -2,7 +2,7 @@ import * as THREE from 'three/webgpu';
 import { Sky } from '../constants/sky';
 
 export const createSky = () => {
-  const texture = new THREE.TextureLoader().load('/gameAssets/sky.png');
+  const texture = new THREE.TextureLoader().load('/gameAssets/sky.avif');
   texture.colorSpace = THREE.SRGBColorSpace; // show the image's own colours, not washed out
 
   const geometry = new THREE.PlaneGeometry(Sky.width, Sky.height);

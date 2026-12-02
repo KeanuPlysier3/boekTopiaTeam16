@@ -2,7 +2,7 @@ import * as THREE from 'three/webgpu';
 import { Wall } from '../constants/wall';
 
 export const createWall = () => {
-  const texture = new THREE.TextureLoader().load("./gameAssets/Backwall.png"); // size comes from Wall, not from the image
+  const texture = new THREE.TextureLoader().load("./gameAssets/Backwall.avif"); // size comes from Wall, not from the image
 
   texture.colorSpace = THREE.SRGBColorSpace; //don't wash out the image
   const geometry = new THREE.PlaneGeometry(Wall.width, Wall.height);
