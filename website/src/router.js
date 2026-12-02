@@ -2,7 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router';
 import Results from './components/Results.vue';
 import QueueQuestions from './components/QueueQuestionsFrame.vue';
 import BookDetails from './components/BookDetails.vue';
-import QueueGame from './components/QueueGame.vue';
+import QueueGameFrame from './components/QueueGameFrame.vue';
 import QueueStatus from './components/QueueStatus.vue';
 
 const routes = [
@@ -24,7 +24,7 @@ const routes = [
     {
         path: '/game',
         name: 'game',
-        component: QueueGame,
+        component: QueueGameFrame,
     },
     { path: '/status', name: 'status', component: QueueStatus },
 ]

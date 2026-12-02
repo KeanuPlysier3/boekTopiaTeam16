@@ -16,6 +16,7 @@ This README is written for the people setting up and running the game at the fai
 4. [The booth hardware (ESP32 + button)](#4-the-booth-hardware-esp32--button)
 5. [Troubleshooting](#5-troubleshooting)
 6. [Developer notes](#6-developer-notes)
+7. [Firebase setup (the queue)](#7-firebase-setup-the-queue)
 
 ---
 
@@ -379,3 +380,176 @@ openssl req -x509 -out localhost.crt -keyout localhost.key -newkey rsa:2048 -nod
 If `openssl` isn't recognized, replace it with `& "C:\Program Files\Git\usr\bin\openssl.exe"`.
 
 The certificate is valid for 365 days. Generate a new one before the fair if it might expire.
+
+---
+
+## 7. Firebase setup (the queue)
+
+Families in the queue take a number on their own phone. Their phone uses mobile data, so it can't reach our laptop. **Firestore**, an online database from Firebase, sits in the middle like a mailbox:
+
+```
+ phone (website)               Firestore                      laptop (server)
+   │  "a ticket, please"  ──►  requests/{userId}  ──live──►   server/queue.js
+   │                                                          picks the next number
+   │  "you are number 14" ◄──  tickets/{userId}   ◄────────   writes the ticket
+```
+
+The phone only asks. **The server decides the number.** The laptop needs internet for this; without it, the game itself still works.
+
+### Your own Firebase or the team's?
+
+- **At the fair:** use the team's project (`boektopiateam16`). Ask a teammate for the key file and skip to [step 5](#firebase-step-5-give-the-server-its-key).
+- **For testing:** make your own project, so you don't change the team's queue. Follow all the steps.
+
+> **Run only one server per Firebase project.** Two servers would both answer the same requests.
+
+### Firebase step 1: Create a project
+
+1. Go to [console.firebase.google.com](https://console.firebase.google.com) and sign in with a Google account.
+2. **Create a project** and give it a name. Google Analytics can be off.
+3. Stay on the free **Spark** plan. You don't need a credit card.
+
+### Firebase step 2: Create the database
+
+1. **Databases and storage → Firestore → Create database.** Not *Realtime Database*: that's a different product, and our code doesn't work with it.
+2. Edition: **Standard**. Database ID: **`(default)`**.
+3. Location: **`eur3 (Europe)`**. You can't change this later.
+4. Choose **production mode**.
+5. Skip the scheduled backups (they need a paid plan) and click **Create**.
+
+Then make the one document you need, in the **Data** tab:
+
+1. **Start collection** → collection ID: `queue`.
+2. Document ID: `status`. Type it yourself, don't use Auto-ID.
+3. Add these fields and save:
+
+| Field | Type | Value | Meaning |
+|---|---|---|---|
+| `nowServing` | int64 | `1` | the number whose turn it is |
+| `lastNumber` | int64 | `0` | the last number handed out |
+| `roundsEnded` | int64 | `0` | how many rounds have ended |
+
+Don't create `requests` and `tickets`: they appear by themselves with the first ticket. `requests` is usually invisible, because the server deletes every request it has handled.
+
+### Firebase step 3: Turn on anonymous sign-in
+
+This gives every phone a hidden ID, without a login. A phone can't take a ticket without it.
+
+1. **Security → Authentication → Get started → Sign-in method.**
+2. Choose **Anonymous**, switch it **on** and click **Save**.
+3. The status must say **Enabled**.
+
+### Firebase step 4: Publish the rules
+
+The rules decide what phones may do. Go to **Firestore → Rules**, replace everything with this and click **Publish**:
+
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // the queue: everyone may look
+    match /queue/status {
+      allow get: if true;
+    }
+    // a request: only your own, with only the time in it
+    match /requests/{userId} {
+      allow create: if request.auth != null
+                    && request.auth.uid == userId
+                    && request.resource.data.keys().hasOnly(['createdAt'])
+                    && request.resource.data.createdAt == request.time;
+    }
+    // a ticket: only your own, and only reading
+    match /tickets/{userId} {
+      allow get: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}
+```
+
+Everything that isn't listed is refused. The server's key bypasses these rules.
+
+### Firebase step 5: Give the server its key
+
+> **The key file is secret.** Whoever has it can change the whole database. Never commit it, post it in a chat or put it in a `public/` folder. Leaked? Delete the key in Google Cloud (**IAM & Admin → Service Accounts → Keys**) and make a new one.
+
+1. **Settings → Project settings → Service accounts → Generate new private key.** A `.json` file downloads. (Using the team's project? Get the file from a teammate, for example on a USB stick.)
+2. Rename it to **`firebase-key.json`** and put it in the main folder of the project, next to `server/` and `website/`.
+3. Check that git ignores it. This must print a line:
+   ```bash
+   git check-ignore -v firebase-key.json
+   ```
+4. Add this line to `server/.env`:
+   ```
+   GOOGLE_APPLICATION_CREDENTIALS=../firebase-key.json
+   ```
+5. Install the packages:
+   ```bash
+   cd server
+   npm install
+   ```
+
+Always start the server **from the `server` folder**, otherwise it can't find `.env`.
+
+### Firebase step 6: Connect the website
+
+The website needs a **web app** in your Firebase project. Without one there is no valid `apiKey`, and no phone can sign in.
+
+1. **Settings → Project settings → General**, scroll down to **Your apps**. (Or **+ Add app** on the Project Overview.)
+2. Click the web icon **`</>`**.
+3. Give it a nickname, for example `boektopia-website`. Don't tick Firebase Hosting. Click **Register app**.
+4. Firebase shows a block of code. Copy **only these four values** into `website/scripts/firebase.js` and leave the rest of that file as it is:
+   ```js
+   const firebaseConfig = {
+     apiKey: "AIza...",
+     authDomain: "<project>.firebaseapp.com",
+     projectId: "<project>",
+     appId: "1:...:web:...",
+   };
+   ```
+   Use the copy button, don't type them over: a capital `I` and a small `l` look the same.
+5. Click **Continue to the console**. You can find the values again later under **Your apps**.
+6. Install the packages:
+   ```bash
+   cd website
+   npm install
+   ```
+
+You don't need the rest of what Firebase shows:
+
+| Firebase shows | Why we skip it |
+|---|---|
+| `npm install firebase` | it's already in `website/package.json` |
+| `getAnalytics`, `measurementId` | visitor statistics: we don't track the families' phones |
+| `storageBucket` | only for uploading files |
+| `messagingSenderId` | only for push notifications |
+
+These values aren't secret: every visitor's browser gets them, so they may go on GitHub. The rules protect the database. (The server's key from step 5 **is** secret.)
+
+The **key** (step 5) and the **config** (step 6) must come from the **same project**. Using your own project? Don't commit your changes to `firebase.js`, or the team's website connects to your database.
+
+### Firebase step 7: Test it
+
+1. Start the server, and start the website with `npm run dev`.
+2. Open `http://<laptop-ip>:5175/game` and click **Ga in de rij staan**. In an empty queue you get number **1** and *"kom naar het podium!"*.
+3. Refresh: it's still **1**.
+4. Do the same in a private window: number **2**, *"nog 1 voor jullie"*.
+5. Play a round until the end. The second window changes to *"kom naar het podium!"* without refreshing, and the leaderboard on the big screen shows **Volgende team: nummer 2**.
+
+### Starting the queue over
+
+1. Delete all documents in `tickets` (and in `requests`, if there are any).
+2. Set `lastNumber` to `0` and `nowServing` to `1`.
+
+### When Firebase doesn't work
+
+| You see | Meaning |
+|---|---|
+| `Could not load the default credentials` or `ENOENT` (server) | The key isn't found. Check the name (`firebase-key.json.json`?), the line in `.env`, and that you started from `server/`. |
+| `PERMISSION_DENIED` (server) | The key belongs to another project, or was deleted. |
+| `Cannot find package 'firebase-admin'` (server) | Run `npm install` in `server/`. |
+| `ticket failed: …` (server) | A ticket couldn't be saved. Check that `queue/status` has the fields from step 2, then restart the server. |
+| `queue stopped: …` (server) | The connection with Firestore ended. Restart the server. |
+| `auth/configuration-not-found`, `auth/operation-not-allowed` or `auth/admin-restricted-operation` (phone) | Anonymous sign-in is off (step 3). |
+| `auth/api-key-not-valid` (phone) | The `apiKey` in `website/scripts/firebase.js` is wrong, or still `"..."` (step 6). |
+| `permission-denied` (phone) | The rules aren't published (step 4), or this phone already has a request waiting. |
+| Stays on *"Even geduld…"* (phone) | The server isn't running, has no internet, or uses another project. |

@@ -6,6 +6,7 @@ import { auth, db } from "../../scripts/firebase.js";
 export const useTicket = () => {
   const ticketNumber = ref(null);     // this phone's ticket
   const nowServing = ref(null); // whose turn it is
+  const lastNumber = ref(null); // the last number handed out
   const ready = ref(false);     // we know whether this phone has a ticket
   const waitingForNumber = ref(false);     // waiting for the server
   const error = ref(null);
@@ -22,27 +23,30 @@ export const useTicket = () => {
     return "passed";
   });
 
-
+//REQUEST A TICKET
   const requestTicket = async () => {
     waitingForNumber.value = true;
     error.value = null;
     try {
-      await setDoc(doc(db, "requests", auth.currentUser.uid), { createdAt: serverTimestamp() });
+      await setDoc(doc(db, "requests", auth.currentUser.uid), { createdAt: serverTimestamp() });//time when the server receives the request (blank space filled by the server)
     } catch (err) {
       handleError(err);
     }
   };
 
+  //CONNECT TO FIRESTORE AND LISTEN FOR CHANGES
   const connectToQueue = async () => {
     try {
       
       const { user } = await signInAnonymously(auth); //wait for getAuth to finish (user exists in indexeddb or is created) -> await stops code below from running
+      //user is now signed in anonymously, and this gives them a token that has the right to write one thing now the createdAt field in requests/user.uid. 
 
       if (pageClosed) return; // page closed while signing in
 
       //listen at queue/status
       stopListeners.push(onSnapshot(doc(db, "queue", "status"), (queueDoc) => {
         nowServing.value = queueDoc.data()?.nowServing ?? null;
+        lastNumber.value = queueDoc.data()?.lastNumber ?? null;
       }, handleError));//failure usually means the rules were broken.
 
 
@@ -64,5 +68,5 @@ export const useTicket = () => {
     stopListeners.forEach((stopListener) => stopListener());
   });
 
-  return { ticketNumber, nowServing, turn, waitingForNumber, error, requestTicket };
+  return { ticketNumber, nowServing, lastNumber, turn, waitingForNumber, error, requestTicket };
 };

@@ -5,10 +5,11 @@ import https from 'https';
 import express from 'express';
 import { WebSocketServer } from 'ws';
 import { Server } from 'socket.io';
-import { SCREEN_JOIN, BOOTH_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYER1, PLAYER_READY, PLAYERS_READY, CAST_SPELL, RIDDLE_ANSWER, SEND_RIDDLE, TIMER_COUNT, ANSWER_FEEDBACK, LEADERBOARD, SEND_QR_DATA, AGE_SELECTED, RESET_GAME, VIDEO_ENDED, PLAYERS_NUMBER } from '../shared/events.js';
+import { SCREEN_JOIN, BOOTH_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYER1, PLAYER_READY, PLAYERS_READY, CAST_SPELL, RIDDLE_ANSWER, SEND_RIDDLE, TIMER_COUNT, ANSWER_FEEDBACK, LEADERBOARD, SEND_QR_DATA, AGE_SELECTED, RESET_GAME, VIDEO_ENDED, PLAYERS_NUMBER, QUEUE_STATUS } from '../shared/events.js';
 import Riddles from '../shared/riddles.json' with { type: 'json' };
 import { DRAGON_MAX_HP, SPELL_DAMAGE } from '../shared/game.js';
-import { signalRoundEnded } from './queue.js';
+import { signalRoundEnded, watchRequests, watchStatus, skipNumber } from './queue.js';
+import { start } from 'repl';
 
 
 //GLOBALS
@@ -23,6 +24,10 @@ let timerCount = null;
 let gameState = 0;
 const clients = {};
 let dragonHP = DRAGON_MAX_HP;
+
+const SKIP_TIME = 180000; // 3 minutes to come to the podium
+let skip = null;          // you already have this one
+let calledNumber = null;  // the number the timer is running for
 
 const ESP_PORT = 3001;  
 const esps = {};       
@@ -39,6 +44,38 @@ let leaderboard = [];
 const options = {
   key: fs.readFileSync('./localhost.key'),
   cert: fs.readFileSync('./localhost.crt')
+};
+
+//FIRESTORE
+let queueStatus = null; // the latest numbers, null until Firestore answers
+watchRequests();
+
+watchStatus((numbers) => {
+  queueStatus = numbers;
+  sendQueueStatus();
+  if (getCalledNumber() !== calledNumber) startSkipTimer(); //after a round ends the getCalledNumber() changes, so the timer should start for the next number
+});
+
+const getCalledNumber = () => {
+  if (!queueStatus) return null;
+  const { nowServing, lastNumber } = queueStatus;
+  return nowServing <= lastNumber ? nowServing : null;
+};
+
+const startSkipTimer = () => {
+  clearTimeout(skip);
+  calledNumber = getCalledNumber();
+  if (calledNumber === null) return; // nobody to wait for
+
+  skip = setTimeout(() => {
+    const nobodyCame = gameState === GAME_STATE.END
+      || (gameState === GAME_STATE.LOBBY && players.length === 0);
+    if (nobodyCame) skipNumber(calledNumber);
+  }, SKIP_TIME);
+};
+const sendQueueStatus = () => {  // next to sendLeaderboard
+  if (!screenId || !queueStatus) return;
+  io.to(screenId).emit(QUEUE_STATUS, queueStatus);
 };
 
 //EXPRESS
@@ -209,6 +246,9 @@ const endGame = () => {
   sendLeaderboard(groupId);
   setGameState(GAME_STATE.END);
   signalRoundEnded();
+  
+  startSkipTimer(); 
+
 };
 
 const sendQRdata = (data) => {
@@ -253,6 +293,7 @@ io.on('connection', socket => {
     sendBoothsConnected();
     sendPlayersReady();
     sendLeaderboard(); // a refreshed screen still has the list
+    sendQueueStatus();
   });
 
 
