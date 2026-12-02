@@ -214,3 +214,23 @@ The real cause turned out to be a known Safari bug: when a `<video>` is handed s
 **Why:** Four iPads each played their own copy of a 20 MB video, out of sync and slow on Wi-Fi. One video on the big screen keeps every booth in step, and families watch it together.
 
 **How:** The game states are now numbered in the order they happen: WAITING, LOBBY, VIDEO, EXPLANATION, GAME, END. In VIDEO the screen plays the intro and the booths show "Kijk naar het grote scherm". When the video ends, the screen sends `VIDEO_ENDED`; the server only accepts it from the screen during VIDEO, and switches everyone to EXPLANATION. Starting the game (Start button or physical button) now comes from EXPLANATION. If autoplay with sound is blocked, the screen plays the video muted. Not built yet: a fallback timeout in case the screen never reports the end of the video.
+
+## 2026-12-02: Mini-game while waiting in line
+
+**AI usage:** Claude Code split the queue page into `QueueGameFrame.vue` (the queue steps) and `QueueGame.vue` (the mini-game), and built the demo, the player turns, the overlays and their styling. The designs, the flow and the idea of a demo that plays the real game were Keanu's; the player selection logic and the first versions of `nextPlayer`, `newGame` and the switch timer were written by Keanu and reviewed by the AI.
+
+**Prompts:** "split it", "the instructions are animated, an actual book falls, then the screen pauses. The shape gets drawn the book disappears", "check nextPlayer and gameOver logic", "Every time its a new players turn it should go back to the base speed … After every full circle the baseSpeed also increases", and "build it" (for "Jullie beurt!", "Zo werkt het", the player circles and the score).
+
+**Why:** Families with a ticket can walk around for several minutes. A short drawing game on their phone keeps them close to the installation, and the whole family can play it by passing the phone around.
+
+**How:** The frame owns the queue and passes `ticketNumber`, `nowServing`, `turn`, `error` and `timer` down as props, so the game knows nothing about Firestore. The demo is not a copy of the game: the real game loop runs with one fixed book, freezes it with a `demo` state, and a CSS-animated line plus `@animationend` "saves" it. It only shows once, using `localStorage`. Every turn goes through one `startTurn()` with a single `setTimeout`, because the first version started a new game loop and a new timer at every switch. The speed uses the points of the current turn plus a bonus per full round, instead of the total score, so player 4 no longer starts at top speed. When it's the group's turn at the installation, the game pauses (books, timer and the CSS ring around the player number) and continues afterwards with the time that was left. Learned on the way: Safari only spins a 3D `rotateY` animation if every keyframe has the same list of transforms.
+
+## 2026-12-02: Countdown for the called group
+
+**AI usage:** Claude Code added `setSkipAt` to `server/queue.js`, the calls in `server/index.js`, `skipAt` in `website/src/composables/useTicket.js` and the countdown in `QueueGameFrame.vue`. Keanu asked for the 3-minute timer and chose the Firestore solution after comparing it with a phone-only clock.
+
+**Prompts:** "this should be a 3 minute timer", "the clock can just run locally dont u think?", "now that u explain it like that the firebase option does seem much better", and "put in the 0:00 line and the server one, improve the text indeed".
+
+**Why:** The called group has 3 minutes to come to the installation, or the server skips their number. The phone should show how much of that time is left.
+
+**How:** The server decides the skip, so it also writes when it will happen: `skipAt` (milliseconds since 1970) in `queue/status`, next to `nowServing`. Every phone counts down to that same moment with a `now` ref that ticks every second. A phone-only clock would restart after a reload, and Safari pauses timers in background tabs, so families who check their phone late would see too much time. When a round starts, the server sets `skipAt` to `null`, because the group has arrived; at 0:00 the phone shows "Ga naar het podium en toon dit nummer." instead. Who actually stands at the booths is checked by a person, not by code.

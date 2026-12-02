@@ -4,10 +4,10 @@ import { Wizard } from '../constants/wizard';
 // where each wizard stands on the ground, in metres. the order matches the booths: booth 1 is on the left, booth 4 on the right
 // they stand in a row close to the camera, so they show at the bottom of the picture with the dragon behind them
 const playerAssets = [
-  '/gameAssets/TRIANGLE.png',
-  '/gameAssets/CIRCLE.png',
-  '/gameAssets/SQUARE.png',
-  '/gameAssets/DIAMOND.png',
+  '/gameAssets/TRIANGLE.avif',
+  '/gameAssets/CIRCLE.avif',
+  '/gameAssets/SQUARE.avif',
+  '/gameAssets/DIAMOND.avif',
 ];
 
 export const createWizard = (booth) => {

@@ -8,7 +8,7 @@ import { Server } from 'socket.io';
 import { SCREEN_JOIN, BOOTH_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYER1, PLAYER_READY, PLAYERS_READY, CAST_SPELL, RIDDLE_ANSWER, SEND_RIDDLE, TIMER_COUNT, ANSWER_FEEDBACK, LEADERBOARD, SEND_QR_DATA, AGE_SELECTED, RESET_GAME, VIDEO_ENDED, PLAYERS_NUMBER, QUEUE_STATUS } from '../shared/events.js';
 import Riddles from '../shared/riddles.json' with { type: 'json' };
 import { DRAGON_MAX_HP, SPELL_DAMAGE } from '../shared/game.js';
-import { signalRoundEnded, watchRequests, watchStatus, skipNumber } from './queue.js';
+import { signalRoundEnded, watchRequests, watchStatus, skipNumber, setSkipAt } from './queue.js';
 import { start } from 'repl';
 
 
@@ -65,6 +65,7 @@ const getCalledNumber = () => {
 const startSkipTimer = () => {
   clearTimeout(skip);
   calledNumber = getCalledNumber();
+  setSkipAt(calledNumber === null ? null : Date.now() + SKIP_TIME); // the phones count down to this
   if (calledNumber === null) return; // nobody to wait for
 
   skip = setTimeout(() => {
@@ -193,6 +194,7 @@ const sendPlayersReady = () => {
 //GAME STATE
 const setGameState = (state) => {
   gameState = state;
+  if (state === GAME_STATE.VIDEO) setSkipAt(null); // the round started, so the called group is here
   io.emit(UPDATE_GAME_STATE, {
     gameState,
     playingBooths: players.map(player => player.boothNumber), // which booths are in this round

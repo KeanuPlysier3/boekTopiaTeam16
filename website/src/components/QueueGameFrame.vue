@@ -5,13 +5,25 @@ import { useTicket } from "../composables/useTicket.js";
 
 //GLOBALS
 const queueGameStep = ref(2); // 1 = welcome, 2 = searching, 3 = your number, 4 = your number + mini-game, 5 = the game
-const { ticketNumber, nowServing, lastNumber, turn, waitingForNumber, error, requestTicket } = useTicket();
+const { ticketNumber, nowServing, lastNumber, skipAt, turn, waitingForNumber, error, requestTicket } = useTicket();
 
 const MINUTES_PER_GROUP = 5; // for the estimated waiting time
 const NUMBER_TIME = 2500; // how long the number is shown on its own
 
 const groupsInLine = computed(() => Math.max(0, lastNumber.value - nowServing.value + 1));
 const groupsBefore = computed(() => ticketNumber.value - nowServing.value);
+//COUNTDOWN
+const now = ref(Date.now());
+const clock = setInterval(() => (now.value = Date.now()), 1000); // ticks every second
+
+const timer = computed(() => {
+  if (turn.value !== "now" || !skipAt.value) return "";
+  const secondsLeft = Math.max(0, Math.ceil((skipAt.value - now.value) / 1000));
+  if (secondsLeft === 0) return ""; // time is up, but they still have their turn
+  const minutes = Math.floor(secondsLeft / 60);
+  const seconds = String(secondsLeft % 60).padStart(2, "0");
+  return `${minutes}:${seconds}`; // 2:59
+});
 
 //SHOW THE RIGHT STEP
 let justJoined = false;
@@ -43,6 +55,7 @@ const play = () => {
 //UNMOUNT
 onUnmounted(() => {
   clearTimeout(numberTimeout);
+  clearInterval(clock);
 });
 </script>
 
@@ -97,7 +110,8 @@ onUnmounted(() => {
       <div aria-live="polite">
         <template v-if="turn === 'now'">
           <p class="ticket__groups">Jullie zijn aan de beurt!</p>
-          <p class="ticket__hint">Kom nu naar het podium.</p>
+          <p v-if="timer" class="ticket__hint">Kom binnen {{ timer }} naar het podium.</p>
+          <p v-else class="ticket__hint">Ga naar het podium en toon dit nummer.</p>
         </template>
         <template v-else>
           <p class="ticket__groups">
@@ -117,7 +131,7 @@ onUnmounted(() => {
       <p class="invite__intro">Blijf je liever in de buurt?</p>
       <h2 class="invite__title">Red boeken terwijl je wacht</h2>
       <div class="demo" aria-hidden="true">
-        <img class="demo__book" src="/gameAssets/UI/up.png" alt="" />
+        <img class="demo__book" src="/gameAssets/UI/up.avif" alt="" />
         <svg class="demo__drawing" viewBox="0 0 40 50">
           <path class="demo__line" pathLength="1" d="M6 44L20 6l14 38" />
           <circle class="demo__finger" r="6" />
@@ -137,6 +151,7 @@ onUnmounted(() => {
     :nowServing="nowServing"
     :turn="turn"
     :error="error"
+    :timer="timer"
   />
 </template>
 
@@ -153,7 +168,7 @@ onUnmounted(() => {
   align-items: center;
   background:
     linear-gradient(rgb(28 14 46 / 0%) 65%, rgb(28 14 46 / 85%)),
-    #2b1a4d url("/images/background3.png") center / cover no-repeat;
+    #2b1a4d url("/images/background3.avif") center / cover no-repeat;
   color: #fff8e0;
   text-align: center;
 }

@@ -7,6 +7,7 @@ export const useTicket = () => {
   const ticketNumber = ref(null);     // this phone's ticket
   const nowServing = ref(null); // whose turn it is
   const lastNumber = ref(null); // the last number handed out
+  const skipAt = ref(null); // when the called number is skipped
   const ready = ref(false);     // we know whether this phone has a ticket
   const waitingForNumber = ref(false);     // waiting for the server
   const error = ref(null);
@@ -47,6 +48,7 @@ export const useTicket = () => {
       stopListeners.push(onSnapshot(doc(db, "queue", "status"), (queueDoc) => {
         nowServing.value = queueDoc.data()?.nowServing ?? null;
         lastNumber.value = queueDoc.data()?.lastNumber ?? null;
+        skipAt.value = queueDoc.data()?.skipAt ?? null;
       }, handleError));//failure usually means the rules were broken.
 
 
@@ -68,5 +70,5 @@ export const useTicket = () => {
     stopListeners.forEach((stopListener) => stopListener());
   });
 
-  return { ticketNumber, nowServing, lastNumber, turn, waitingForNumber, error, requestTicket };
+  return { ticketNumber, nowServing, lastNumber, skipAt, turn, waitingForNumber, error, requestTicket };
 };

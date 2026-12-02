@@ -4,7 +4,7 @@ import { Dragon } from '../constants/dragon';
 export const createDragon = () => {
   // the dragon's image, with its transparent background
 
-  const texture = new THREE.TextureLoader().load('/gameAssets/dragonSheet.png', (loaded) => {
+  const texture = new THREE.TextureLoader().load('/gameAssets/dragonSheet.avif', (loaded) => {
     const aspect = loaded.image.width / Dragon.frames / loaded.image.height; // the size of one frame
     mesh.scale.set(Dragon.height * aspect, Dragon.height, 1);
   });

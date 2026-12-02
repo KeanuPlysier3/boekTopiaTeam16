@@ -1,14 +1,15 @@
 <script setup>
 import { recognize, SYMBOLS } from "../../scripts/recognizer.js";
-import { computed, onUnmounted, ref } from "vue";
+import { computed, onUnmounted, ref, watch } from "vue";
 import Heart from "./Heart.vue";
 
 // the place in the queue, from QueueGameFrame
-defineProps({
+const props = defineProps({
   ticketNumber: { type: Number, default: null },
   nowServing: { type: Number, default: null },
   turn: { type: String, required: true },
   error: { type: String, default: null },
+  timer: { type: String, default: null },
 });
 
 //GLOBALS
@@ -19,12 +20,16 @@ const BASE_SPEED = 60; // speed at score 0
 const DEMO_FALL_SPEED = 400; // speed of the demo book
 const SPEED_STEP = 10; // extra speed per point
 const MAX_SPEED = 300; // never faster than this
-const ROUND_STEP = 20; // extra base speed per full circle
+const ROUND_STEP = 60; // extra base speed per full circle
 let round = 0; // how many full circles are done
 let turnStartScore = 0; // the score when this turn started
 
+
 const TURN_TIME = 10000; // how long one player plays, in milliseconds
 let switchTimer = null;
+let switchTimeLeft = 0; // what is left of the turn, when it pauses
+let switchStartedAt = 0;
+const turnId = ref(0); // restarts the ring animation
 
 let frameId = null;
 let lastTime = 0;
@@ -39,9 +44,23 @@ const nextPlayerNumber = computed(() =>
 );
 
 const choosing = ref(true); // the player selection is open
+const explaining = ref(false); // "Zo werkt het" is open
+const feedbackId = ref(0); // restarts the feedback animation
 
 const demo = ref("off"); // off, fall, draw, done
 const playerSwitch = ref(false);
+
+const ourTurn = computed(() => props.turn === "now"); // the group has to go to the installation
+const groupsBefore = computed(() => props.ticketNumber - props.nowServing);
+const gamePaused = computed(
+  () =>
+    choosing.value ||
+    explaining.value ||
+    demo.value !== "off" ||
+    playerSwitch.value ||
+    hearts.value <= 0 ||
+    ourTurn.value
+);
 
 const score = ref(0);
 let onScreenBooks = [];
@@ -54,22 +73,21 @@ const canvas = ref(null);
 let ctx = null;
 const status = ref("idle");
 const message = ref("Teken een symbool");
-const detail = ref("");
 const hearts = ref(3);
 
 const characters = [
-  { amount: 1, image: "/gameAssets/character-triangle.png", alt: "triangle" },
-  { amount: 2, image: "/gameAssets/character-circle.png", alt: "circle" },
-  { amount: 3, image: "/gameAssets/character-square.png", alt: "square" },
-  { amount: 4, image: "/gameAssets/character-diamond.png", alt: "diamond" },
+  { amount: 1, image: "/gameAssets/character-triangle.avif", alt: "triangle" },
+  { amount: 2, image: "/gameAssets/character-circle.avif", alt: "circle" },
+  { amount: 3, image: "/gameAssets/character-square.avif", alt: "square" },
+  { amount: 4, image: "/gameAssets/character-diamond.avif", alt: "diamond" },
 ];
 
 const books = [
-  { name: "line", image: "/gameAssets/UI/verticalLine.png" },
-  { name: "dash", image: "/gameAssets/UI/horizontalLine.png" },
-  { name: "caret", image: "/gameAssets/UI/up.png" },
-  { name: "v", image: "/gameAssets/UI/down.png" },
-  { name: "lightning", image: "/gameAssets/UI/lightning.png" },
+  { name: "line", image: "/gameAssets/UI/verticalLine.avif" },
+  { name: "dash", image: "/gameAssets/UI/horizontalLine.avif" },
+  { name: "caret", image: "/gameAssets/UI/up.avif" },
+  { name: "v", image: "/gameAssets/UI/down.avif" },
+  { name: "lightning", image: "/gameAssets/UI/lightning.avif" },
 ];
 
 let points = [];
@@ -99,7 +117,6 @@ const clear = () => {
   points = [];
   status.value = "idle";
   message.value = "Teken een symbool";
-  detail.value = "";
 };
 
 //SMOOTH LINE
@@ -144,11 +161,7 @@ const finish = () => {
 
   status.value = best.name ? "good" : "bad";
   message.value = best.name ? `${SYMBOLS[best.name]} herkend` : "Niet herkend";
-  detail.value = best.name
-    ? `zeker: ${Math.round(best.score * 100)}% · richtingen: ${
-        result.directions.name ? SYMBOLS[result.directions.name] : "—"
-      }`
-    : "probeer het nog eens";
+  feedbackId.value++;
 };
 
 //NO SCROLLING
@@ -223,7 +236,7 @@ const gameLoop = (time) => {
   if (demo.value === "off" && onScreenBooks.length < 3 && (!last || last.y > SIZE * 1.5))
     spawnBook();
 
-  const paused = hearts.value <= 0 || playerSwitch.value === true || demo.value === "draw" || demo.value === "done";
+  const paused = gamePaused.value && demo.value !== "fall";
   const turnScore = score.value - turnStartScore;
   const baseSpeed = BASE_SPEED + round * ROUND_STEP;
   const speed = paused ? 0 : Math.min(baseSpeed + turnScore * SPEED_STEP, MAX_SPEED);
@@ -252,6 +265,7 @@ const gameLoop = (time) => {
 //TURNS
 const startTurn = () => {
   clearTimeout(switchTimer); // never two timers at the same time
+  switchTimeLeft = 0;
   turnStartScore = score.value;
   clear();
   drawing = false;
@@ -260,11 +274,32 @@ const startTurn = () => {
   onScreenBooks = [];
   savedEffects = [];
 
+  turnId.value++;
+
   if (amountOfPlayers.value === 1) return; // nobody to switch with
-  switchTimer = setTimeout(() => {
-    if (hearts.value > 0) playerSwitch.value = true;
-  }, TURN_TIME);
+  startSwitchTimer(TURN_TIME);
 };
+
+const startSwitchTimer = (time) => {
+  clearTimeout(switchTimer);
+  switchTimeLeft = time;
+  switchStartedAt = Date.now();
+  switchTimer = setTimeout(() => {
+    switchTimer = null;
+    if (hearts.value > 0) playerSwitch.value = true;
+  }, time);
+};
+
+//OUR TURN: THE GAME WAITS
+watch(ourTurn, (isOurTurn) => {
+  if (isOurTurn && switchTimer) {
+    clearTimeout(switchTimer);
+    switchTimer = null;
+    switchTimeLeft -= Date.now() - switchStartedAt; // keep the rest for later
+  } else if (!isOurTurn && switchTimeLeft > 0 && !playerSwitch.value && hearts.value > 0) {
+    startSwitchTimer(switchTimeLeft);
+  }
+});
 
 const nextPlayer = () => {
   if (nextPlayerNumber.value === 1) round++; // everyone has played
@@ -301,18 +336,24 @@ const play = () => {
 //DEMO
 const checkInstructionsNeeded = () => {
   choosing.value = false;
-  play(); // the demo runs in the real game
 
   if (firstTime) {
-    demo.value = "fall";
-    onScreenBooks.push({
-      name: "caret",
-      x: gameDisplay.value.clientWidth / 2 - SIZE / 2,
-      y: -SIZE,
-    });
+    explaining.value = true; // first "Zo werkt het", then the demo
   } else {
+    play();
     startTurn();
   }
+};
+
+const startDemo = () => {
+  explaining.value = false;
+  play(); // the demo runs in the real game
+  demo.value = "fall";
+  onScreenBooks.push({
+    name: "caret",
+    x: gameDisplay.value.clientWidth / 2 - SIZE / 2,
+    y: -SIZE,
+  });
 };
 
 // the line is drawn
@@ -339,6 +380,18 @@ onUnmounted(() => {
 
 <template>
   <div>
+    <section v-if="ourTurn" class="our_turn">
+      <h2 class="overlay__title">Jullie beurt!</h2>
+      <template v-if="timer">
+        <p class="our_turn__timer">{{ timer }}</p>
+        <p class="overlay__text">Start het spel aan de installatie binnen deze tijd, anders wordt jullie nummer overgeslagen.</p>
+      </template>
+      <template v-else>
+        <p class="our_turn__timer">{{ ticketNumber }}</p>
+        <p class="overlay__text">Ga naar het podium en toon dit nummer.</p>
+      </template>
+      <p class="our_turn__after">Na jullie beurt kan je hier verder spelen.</p>
+    </section>
     <section v-if="hearts <= 0" class="game_over">
       <svg class="game_over__heart" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 21S2 13.5 2 7.5A5 5 0 0 1 12 6a5 5 0 0 1 10 1.5C22 13.5 12 21 12 21z" />
@@ -487,6 +540,42 @@ onUnmounted(() => {
       </button>
     </section>
 
+    <section v-if="explaining" class="explain">
+      <h2 class="overlay__title">Zo werkt het</h2>
+      <ul class="explain__list">
+        <li v-if="amountOfPlayers > 1" class="explain__item">
+          <span class="explain__icon" aria-hidden="true">
+            <span class="dot dot--1">1</span>
+            <svg class="explain__arrow" viewBox="0 0 24 24"><path d="M4 12h15M14 7l5 5-5 5" /></svg>
+            <span class="dot dot--2">2</span>
+          </span>
+          Om de beurt: na {{ TURN_TIME / 1000 }} seconden geef je de gsm door
+        </li>
+        <li class="explain__item">
+          <span class="explain__icon" aria-hidden="true">
+            <span class="explain__book"></span>
+            <span class="explain__book"></span>
+            <span class="explain__book"></span>
+          </span>
+          Samen zoveel mogelijk boeken redden
+        </li>
+        <li class="explain__item">
+          <span class="explain__icon" aria-hidden="true">
+            <svg v-for="n in 3" :key="n" class="explain__heart" viewBox="0 0 24 24">
+              <path d="M12 21S2 13.5 2 7.5A5 5 0 0 1 12 6a5 5 0 0 1 10 1.5C22 13.5 12 21 12 21z" />
+            </svg>
+          </span>
+          Elke speler begint met 3 harten
+        </li>
+      </ul>
+      <button class="start" type="button" @click="startDemo">
+        <svg class="start__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 3l16 9-16 9z" />
+        </svg>
+        Speel de mini-game
+      </button>
+    </section>
+
     <Transition name="fade">
       <section v-if="demo !== 'off'" class="instructions">
         <h2 class="visually-hidden">Instructies</h2>
@@ -518,27 +607,31 @@ onUnmounted(() => {
     <section class="game" :class="{ 'game--demo': demo === 'draw' || demo === 'done' }">
       <section class="game-top">
         <h2 class="visually-hidden">Game</h2>
+        <p v-if="turn === 'waiting' && groupsBefore === 1" class="almost">
+          Bijna jullie beurt
+          <span class="almost__hint">Ga al richting de installatie</span>
+        </p>
         <canvas ref="gameDisplay" id="game-display" class="game-display"></canvas>
         <div class="hud">
-          <p class="score">Score: {{ score }}</p>
+          <p class="visually-hidden" aria-live="polite">
+            Speler {{ currentPlayer }} is aan de beurt<template v-if="amountOfPlayers > 1">, daarna speler {{ nextPlayerNumber }}</template>
+          </p>
+          <ul class="players" :class="{ 'players--paused': gamePaused }" aria-hidden="true">
+            <li class="dot dot--big" :class="`dot--${currentPlayer}`">
+              {{ currentPlayer }}
+              <svg v-if="amountOfPlayers > 1" :key="turnId" class="ring" viewBox="0 0 48 48">
+                <circle class="ring__fill" cx="24" cy="24" r="22" pathLength="1" :style="{ animationDuration: `${TURN_TIME}ms` }" />
+              </svg>
+            </li>
+            <li v-if="amountOfPlayers > 1" class="dot dot--small" :class="`dot--${nextPlayerNumber}`">
+              {{ nextPlayerNumber }}
+            </li>
+          </ul>
           <ul class="hearts">
             <Heart :hearts="hearts" :minShowHeart="1" :noHeart="0" />
             <Heart :hearts="hearts" :minShowHeart="2" :noHeart="1" />
             <Heart :hearts="hearts" :minShowHeart="3" :noHeart="2" />
           </ul>
-          <p class="next-player" aria-live="polite">
-            <template v-if="error">Er ging iets mis ({{ error }})</template>
-            <template v-else-if="turn === 'loading'">Even geduld…</template>
-            <template v-else-if="turn === 'waiting'"
-              >Nummer {{ ticketNumber }}: nog {{ ticketNumber - nowServing }} voor
-              jullie</template
-            >
-            <template v-else-if="turn === 'now'"
-              >Nummer {{ ticketNumber }}: kom naar het podium!</template
-            >
-            <template v-else-if="turn === 'passed'">Jullie beurt is voorbij</template>
-            <template v-else>Jullie staan nog niet in de rij</template>
-          </p>
           <Transition name="swap" mode="out-in">
             <div :key="currentPlayer" class="character-spot" :class="`character-spot--${currentPlayer}`">
               <img
@@ -553,10 +646,16 @@ onUnmounted(() => {
           </Transition>
         </div>
         <p
+          :key="feedbackId"
           class="label"
           :class="{ 'label--good': status === 'good', 'label--bad': status === 'bad' }"
+          aria-live="polite"
         >
-          {{ message }} <small>{{ detail }}</small>
+          {{ status === "idle" ? "" : message }}
+        </p>
+        <p class="book-score">
+          <span class="book-score__icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Geredde boeken:</span> {{ score }}
         </p>
       </section>
 
@@ -607,7 +706,9 @@ onUnmounted(() => {
 
 /* GAME OVERLAYS */
 .game_over,
-.player_switch {
+.player_switch,
+.our_turn,
+.explain {
   position: fixed;
   inset: 0;
   z-index: 1;
@@ -624,7 +725,8 @@ onUnmounted(() => {
   text-align: center;
 }
 
-.player_switch {
+.player_switch,
+.our_turn {
   background: rgb(28 14 46 / 92%);
 }
 
@@ -643,6 +745,94 @@ onUnmounted(() => {
 
 .overlay__text + .start {
   margin-top: 1.75rem;
+}
+
+.our_turn {
+  z-index: 2;
+}
+
+.explain {
+  justify-content: space-between;
+  padding-top: 18svh;
+  padding-bottom: 7svh;
+}
+
+/* OUR TURN */
+.our_turn__timer {
+  margin: 1rem 0 0.5rem;
+  font-family: "Cinzel Decorative", Georgia, serif;
+  font-size: 4.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #fbd283;
+  text-shadow: 0 0 1.5rem rgb(251 210 131 / 50%);
+}
+
+.our_turn .overlay__text {
+  max-width: 18rem;
+}
+
+.our_turn__after {
+  max-width: 18rem;
+  margin: 1.5rem 0 0;
+  font-size: 0.875rem;
+  color: #cdb4cf;
+}
+
+/* EXPLAIN */
+.explain__list {
+  margin: 2rem 0 auto;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  list-style: none;
+  text-align: left;
+}
+
+.explain__item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 21rem;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+}
+
+.explain__icon {
+  width: 7rem;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.explain__icon .dot {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.explain__arrow {
+  width: 1.25rem;
+  fill: none;
+  stroke: #fff8e0;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.explain__book {
+  width: 1.5rem;
+  height: 2.125rem;
+  border-radius: 0.25rem;
+  background: #fed484;
+  box-shadow: 0 0 0.75rem rgb(254 212 132 / 60%);
+}
+
+.explain__heart {
+  width: 1.625rem;
+  fill: #fed484;
 }
 
 /* GAME OVER */
@@ -894,7 +1084,7 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: #1a1020 url("/images/UI/QueueGameBackground.png") center top / cover
+  background: #1a1020 url("/images/UI/QueueGameBackground.avif") center top / cover
     no-repeat;
   color: #fbdc9b;
 }
@@ -907,7 +1097,7 @@ onUnmounted(() => {
 /* DEMO */
 .game--demo {
   background: linear-gradient(rgb(28 14 46 / 70%), rgb(28 14 46 / 70%)),
-    #1a1020 url("/images/UI/QueueGameBackground.png") center top / cover no-repeat;
+    #1a1020 url("/images/UI/QueueGameBackground.avif") center top / cover no-repeat;
 }
 
 .game--demo .hud {
@@ -920,6 +1110,7 @@ onUnmounted(() => {
 
 /* PLAYFIELD */
 .game-top {
+  position: relative;
   flex: 1;
   min-height: 0;
   display: flex;
@@ -945,14 +1136,8 @@ onUnmounted(() => {
   padding: 1rem 1.25rem 0;
 }
 
-.score {
-  margin: 0;
-  font-size: 1.5rem;
-  font-weight: 700;
-}
-
 .hearts {
-  margin: 0.5rem 0 0;
+  margin: 0.625rem 0 0;
   padding: 0;
   list-style: none;
   display: flex;
@@ -977,12 +1162,132 @@ onUnmounted(() => {
   animation: breathe 3s ease-in-out infinite;
 }
 
-.next-player {
+/* PLAYERS */
+.players {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  list-style: none;
+}
+
+.dot {
   position: relative;
-  margin: 0.25rem 0 0.75rem;
-  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #bf5a5e;
+  color: #fff8e0;
   font-weight: 700;
+}
+
+.dot--2 {
+  background: #ddb865;
+  color: #3b1f4d;
+}
+
+.dot--3 {
+  background: #93709f;
+}
+
+.dot--4 {
+  background: #4f7ea8;
+}
+
+.dot--big {
+  width: 3.25rem;
+  height: 3.25rem;
+  font-size: 1.5rem;
+  box-shadow: 0 0 1rem rgb(255 240 196 / 25%);
+}
+
+.dot--small {
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: 1rem;
+  opacity: 0.6;
+}
+
+/* RING */
+.ring {
+  position: absolute;
+  inset: -0.375rem;
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+
+.ring__fill {
+  fill: none;
+  stroke: #fff0c4;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: fill-ring linear both;
+}
+
+.players--paused .ring__fill {
+  animation-play-state: paused;
+}
+
+@keyframes fill-ring {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ALMOST */
+.almost {
+  position: absolute;
+  top: 1.25rem;
+  right: 1rem;
+  z-index: 1;
+  max-width: 55%;
+  margin: 0;
+  padding: 0.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 999rem;
+  background: #fff8e0;
+  box-shadow: 0 0 1.5rem rgb(251 220 155 / 50%);
+  color: #6b4a78;
+  font-weight: 700;
+  line-height: 1.25;
   text-align: center;
+}
+
+.almost__hint {
+  font-family: "Nunito", system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+/* BOOK SCORE */
+.book-score {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 0.75rem;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff8e0;
+}
+
+.book-score__icon {
+  width: 0.875rem;
+  height: 1.25rem;
+  border-radius: 0.1875rem;
+  background: #fed484;
+  box-shadow: 0 0 0.5rem rgb(254 212 132 / 70%);
 }
 
 /* DRAW PANEL */
@@ -1098,36 +1403,47 @@ onUnmounted(() => {
 /* FEEDBACK */
 .label {
   position: absolute;
-  top: 1rem;
   right: 1.25rem;
+  bottom: 3.25rem;
   max-width: 50%;
   margin: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.125rem;
-  font-size: 1rem;
+  padding: 0.375rem 0.875rem;
+  border-radius: 999rem;
+  background: rgb(28 14 46 / 70%);
+  font-size: 0.9375rem;
   font-weight: 700;
   text-align: right;
-  text-shadow: 0 0.125rem 0.5rem rgb(26 16 32 / 80%);
+  color: #fff0c4;
+  animation: feedback 1.6s ease-out both;
 }
 
 .label:not(.label--good):not(.label--bad) {
   visibility: hidden;
 }
 
-.label small {
-  font-family: "Nunito", system-ui, sans-serif;
-  font-size: 0.75rem;
-  font-weight: 400;
-}
-
 .label--good {
-  color: #9fe0b0;
+  border: 0.0625rem solid #fbdc9b;
 }
 
 .label--bad {
-  color: #f3b0a8;
+  border: 0.0625rem solid #a98d68;
+  color: #d9c3dc;
+}
+
+@keyframes feedback {
+  0% {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+
+  15%, 70% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  100% {
+    opacity: 0;
+  }
 }
 
 /* CANVAS */
@@ -1256,6 +1572,7 @@ onUnmounted(() => {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .label,
   .character,
   .swap-leave-active,
   .swap-enter-active,

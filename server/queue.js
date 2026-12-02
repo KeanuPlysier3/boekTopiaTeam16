@@ -82,6 +82,15 @@ export const watchStatus = (onChange) => {
   );
 };
 
+//WHEN THE TURN ENDS
+export const setSkipAt = async (skipAt) => {
+  try {
+    await status.update({ skipAt }); // milliseconds since 1970, or null
+  } catch (error) {
+    console.error('skipAt failed:', error.message);
+  }
+};
+
 export const skipNumber = async (number) => {
   try {
     await db.runTransaction(async (transaction) => {
