@@ -4,6 +4,7 @@ import QueueGame from "./QueueGame.vue";
 import { useTicket } from "../composables/useTicket.js";
 
 //GLOBALS
+const BASE = import.meta.env.BASE_URL; // "/" locally, "/bookTopiaTeam16/" on GitHub Pages
 const queueGameStep = ref(2); // 1 = welcome, 2 = searching, 3 = your number, 4 = your number + mini-game, 5 = the game
 const { ticketNumber, nowServing, lastNumber, skipAt, turn, waitingForNumber, error, requestTicket } = useTicket();
 
@@ -131,7 +132,7 @@ onUnmounted(() => {
       <p class="invite__intro">Blijf je liever in de buurt?</p>
       <h2 class="invite__title">Red boeken terwijl je wacht</h2>
       <div class="demo" aria-hidden="true">
-        <img class="demo__book" src="/gameAssets/UI/up.avif" alt="" />
+        <img class="demo__book" :src="BASE + 'gameAssets/UI/up.avif'" alt="" />
         <svg class="demo__drawing" viewBox="0 0 40 50">
           <path class="demo__line" pathLength="1" d="M6 44L20 6l14 38" />
           <circle class="demo__finger" r="6" />
