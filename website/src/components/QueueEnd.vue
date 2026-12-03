@@ -1,6 +1,8 @@
 <script setup>
 import { computed } from 'vue';
 
+const BASE = import.meta.env.BASE_URL; // "/" locally, "/bookTopiaTeam16/" on GitHub Pages
+
 const props = defineProps({
   state: {
     type: Object,
@@ -10,10 +12,10 @@ const props = defineProps({
 
 
 const badges = {
-  0: { name: 'nieuwelingenbadge', image: '/images/goldBadge-1.avif' }, // bronze
-  1: { name: 'beginnersbadge', image: '/images/goldBadge-1.avif' }, // bronze
-  2: { name: 'leerlingenbadge', image: '/images/silverBadge.avif' }, // silver
-  3: { name: 'meesterbadge', image: '/images/goldBadge.avif' }, // gold
+  0: { name: 'nieuwelingenbadge', image: BASE + 'images/goldBadge-1.avif' }, // bronze
+  1: { name: 'beginnersbadge', image: BASE + 'images/goldBadge-1.avif' }, // bronze
+  2: { name: 'leerlingenbadge', image: BASE + 'images/silverBadge.avif' }, // silver
+  3: { name: 'meesterbadge', image: BASE + 'images/goldBadge.avif' }, // gold
 };
 
 const badge = computed(() => badges[props.state.score] ?? badges[0]);

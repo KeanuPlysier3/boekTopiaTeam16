@@ -10,4 +10,7 @@ export const Wizard = {
   { x: .75, y: .9, z: 9 },     // booth 3
   { x: 2.25, y: .9, z: 9 },    // booth 4
 ],
+
+frames: 7, // columns in the spell sheet
+fps: 20,   // speed of the spell animation
 };

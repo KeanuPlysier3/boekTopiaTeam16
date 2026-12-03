@@ -48,6 +48,18 @@ const dragonFlap = (dragon, time) => {
     dragon.material.map.offset.x = frame / Dragon.frames;
 }
 
+const wizardSpell = (entry, time) => {
+    if (entry.spellStart === null) return; // not casting
+    const frame = Math.floor((time - entry.spellStart) / 1000 * Wizard.fps);
+
+    if (frame >= Wizard.frames) {
+        entry.wizard.material.map.offset.x = 0; // done: back to the first frame
+        entry.spellStart = null;
+    } else {
+        entry.wizard.material.map.offset.x = frame / Wizard.frames;
+    }
+};
+
 // removes the previous round's wizards and spells, and adds one per playing booth
 export const setWizards = (playingBooths = []) => {
     if (!scene) return; // the scene isn't built yet: init() calls this itself
@@ -67,10 +79,10 @@ export const setWizards = (playingBooths = []) => {
         wizard.position.set(position.x, position.y, position.z);
         scene.add(wizard);
 
-        const spell = createSpell(position, dragon.position);
+        const spell = createSpell(boothNumber, position, dragon.position);
         scene.add(spell);
 
-        wizards[boothNumber] = { wizard, spell };
+        wizards[boothNumber] = {wizard, spell, spellStart: null };
     });
 };
 
@@ -171,6 +183,7 @@ export const init = async (playingBooths=[]) => {
         Object.values(wizards).forEach(({ wizard }) => wizardBreath(wizard, time));
         dragonBreath(dragon, time);
         dragonFlap(dragon, time);
+        Object.values(wizards).forEach((entry) => wizardSpell(entry, time));
     };
 
     await renderer.init();
@@ -181,6 +194,10 @@ export const init = async (playingBooths=[]) => {
 
 export const castSpell = (boothNumber) => {
     const entry = wizards[boothNumber];
-    if (!entry) return; // the scene isn't ready yet, or there's no wizard for this booth
-    entry.spell.material.opacity = 1;
+    if (!entry) return;
+    entry.spellStart = performance.now();
+
+    setTimeout(() => {
+           entry.spell.material.opacity = 1;
+    }, 200);
 };
