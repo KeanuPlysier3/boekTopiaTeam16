@@ -1,4 +1,5 @@
 <script setup>
+const BASE = import.meta.env.BASE_URL; // "/" locally, "/bookTopiaTeam16/" on GitHub Pages
 const emit = defineEmits(["update"]);
 
 const update = () => {
@@ -14,7 +15,7 @@ const update = () => {
       <h1 class="start__title">Welkom in de Boektovenaarschool!</h1>
       <p class="start__intro">Krijg een voorsprong voor het gevecht met enkele opwarmvragen.</p>
 
-      <img class="book" src="/images/Flatbook.avif" alt="" />
+      <img class="book" :src="BASE + 'images/Flatbook.avif'" alt="" />
     </div>
 
     <button class="start__hint" @click="update">Tik om verder te gaan</button>

@@ -27,6 +27,7 @@ jobs:
           node-version: 24
       - run: npm ci
       - run: npm run build
+      - run: cp dist/index.html dist/404.html # Pages shows this for /game etc., so the router can take over
       - uses: actions/upload-pages-artifact@v3
         with:
           path: website/dist
