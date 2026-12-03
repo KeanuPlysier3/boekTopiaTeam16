@@ -32,7 +32,7 @@ const ESP_PORT = 3001;
 const esps = {};       
 
 const serverSettings = {
-  espUsed: false, // set to true if u want physical buttons
+  espUsed: true, // set to true if u want physical buttons
   queueUsed: false, // set to true if u want the queue system
 };
 
