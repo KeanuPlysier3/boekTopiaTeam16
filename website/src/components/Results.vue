@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted, nextTick } from 'vue';
 import BookList from './BookList.vue';
+import BookPdf from './BookPdf.vue';
 
 const wizards = ref([]);
 const listScreen = ref(1); // 1 = the books, 2 = save the list (same route, so the link stays the same)
@@ -31,6 +32,13 @@ onMounted(() => {
   }
 });
 
+
+//SAVE AS PDF
+const downloadPdf = async () => {
+  const covers = [...document.querySelectorAll('.pdf img')];
+  await Promise.all(covers.map((img) => img.decode().catch(() => {}))); // wait for the covers
+  window.print(); // the browser makes the PDF from BookPdf
+};
 
 const handleShare = async () => {
   const shareData = {
@@ -95,12 +103,13 @@ try {
         <p class="save__text">Bewaar deze link, of sla je boeken lijst op als pdf document.</p>
 
         <div class="save__actions">
-          <button class="button button--primary" type="button">
+          <button @click="downloadPdf" class="button button--primary" type="button">
             <svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14" />
             </svg>
-            Download PDF
+            Bewaar als PDF
           </button>
+          
           <button @click="handleShare" class="button button--secondary" type="button">
             <svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true">
               <rect x="9" y="9" width="11" height="11" rx="2" />
@@ -112,10 +121,20 @@ try {
         <p class="save__message" role="status">{{ shareMessage }}</p>
       </section>
     </Transition>
+
+    <BookPdf :wizards="wizards" />
   </div>
 </template>
 
 <style scoped>
+/* PRINT */
+@media print {
+  .page,
+  .save {
+    display: none;
+  }
+}
+
 /* PAGE */
 .page {
   width: min(100%, 40rem);

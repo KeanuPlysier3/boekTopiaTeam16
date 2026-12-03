@@ -12,12 +12,11 @@ const playerAssets = [
 
 export const createWizard = (booth) => {
 
-  //plane texture after texture loaded.
   const texture = new THREE.TextureLoader().load(playerAssets[booth - 1], (loaded) => {
-    const aspect = loaded.image.width / loaded.image.height;
+    const aspect = loaded.image.width / Wizard.frames / loaded.image.height; // one frame
     mesh.scale.set(Wizard.height * aspect, Wizard.height, 1);
   });
-
+  texture.repeat.x = 1 / Wizard.frames; // show one frame of the sheet
   texture.colorSpace = THREE.SRGBColorSpace; //don't wash out the image
 
 

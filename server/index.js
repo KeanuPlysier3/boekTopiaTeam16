@@ -8,7 +8,6 @@ import { Server } from 'socket.io';
 import { SCREEN_JOIN, BOOTH_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYER1, PLAYER_READY, PLAYERS_READY, CAST_SPELL, RIDDLE_ANSWER, SEND_RIDDLE, TIMER_COUNT, ANSWER_FEEDBACK, LEADERBOARD, SEND_QR_DATA, AGE_SELECTED, RESET_GAME, VIDEO_ENDED, PLAYERS_NUMBER, QUEUE_STATUS } from '../shared/events.js';
 import Riddles from '../shared/riddles.json' with { type: 'json' };
 import { DRAGON_MAX_HP, SPELL_DAMAGE } from '../shared/game.js';
-import { signalRoundEnded, watchRequests, watchStatus, skipNumber, setSkipAt } from './queue.js';
 import { start } from 'repl';
 
 
@@ -19,7 +18,7 @@ let players = [];//for game logic
 let selectedAges = {}; // booth number → chosen age group, until the physical button is pressed
 const MAX_BOOTHS = 4;
 let timer = null;
-let MAX_TIME = 10;
+let MAX_TIME = 18000000000;
 let timerCount = null;
 let gameState = 0;
 const clients = {};
@@ -34,8 +33,11 @@ const esps = {};
 
 const serverSettings = {
   espUsed: false, // set to true if u want physical buttons
+  queueUsed: false, // set to true if u want the queue system
 };
 
+//QUEUE -> when queueUsed is true 
+const queue = serverSettings.queueUsed ? await import('./queue.js') : null;
 
 let leaderboard = [];
 
@@ -48,13 +50,16 @@ const options = {
 
 //FIRESTORE
 let queueStatus = null; // the latest numbers, null until Firestore answers
-watchRequests();
 
-watchStatus((numbers) => {
-  queueStatus = numbers;
-  sendQueueStatus();
-  if (getCalledNumber() !== calledNumber) startSkipTimer(); //after a round ends the getCalledNumber() changes, so the timer should start for the next number
-});
+if (serverSettings.queueUsed) {
+  queue.watchRequests();
+
+  queue.watchStatus((numbers) => {
+    queueStatus = numbers;
+    sendQueueStatus();
+    if (getCalledNumber() !== calledNumber) startSkipTimer(); //after a round ends the getCalledNumber() changes, so the timer should start for the next number
+  });
+}
 
 const getCalledNumber = () => {
   if (!queueStatus) return null;
@@ -63,19 +68,21 @@ const getCalledNumber = () => {
 };
 
 const startSkipTimer = () => {
+  if (!serverSettings.queueUsed) return; // queue off: nothing to skip
   clearTimeout(skip);
   calledNumber = getCalledNumber();
-  setSkipAt(calledNumber === null ? null : Date.now() + SKIP_TIME); // the phones count down to this
+  queue.setSkipAt(calledNumber === null ? null : Date.now() + SKIP_TIME); // the phones count down to this
   if (calledNumber === null) return; // nobody to wait for
 
   skip = setTimeout(() => {
     const nobodyCame = gameState === GAME_STATE.END
       || (gameState === GAME_STATE.LOBBY && players.length === 0);
-    if (nobodyCame) skipNumber(calledNumber);
+    if (nobodyCame) queue.skipNumber(calledNumber);
   }, SKIP_TIME);
 };
+
 const sendQueueStatus = () => {  // next to sendLeaderboard
-  if (!screenId || !queueStatus) return;
+  if (!serverSettings.queueUsed || !screenId || !queueStatus) return;
   io.to(screenId).emit(QUEUE_STATUS, queueStatus);
 };
 
@@ -194,7 +201,7 @@ const sendPlayersReady = () => {
 //GAME STATE
 const setGameState = (state) => {
   gameState = state;
-  if (state === GAME_STATE.VIDEO) setSkipAt(null); // the round started, so the called group is here
+  if (serverSettings.queueUsed && state === GAME_STATE.VIDEO) queue.setSkipAt(null); // the round started, so the called group is here
   io.emit(UPDATE_GAME_STATE, {
     gameState,
     playingBooths: players.map(player => player.boothNumber), // which booths are in this round
@@ -247,7 +254,7 @@ const endGame = () => {
   sendQRdata(QRCodeData);
   sendLeaderboard(groupId);
   setGameState(GAME_STATE.END);
-  signalRoundEnded();
+  if (serverSettings.queueUsed) queue.signalRoundEnded();
   
   startSkipTimer(); 
 

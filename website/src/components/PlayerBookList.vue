@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from "vue";
-import allRiddles from "../data/books.json";
+import { findBooks } from "../../scripts/findBooks.js";
 import BookCard from "./BookCard.vue";
 
 const props = defineProps({
@@ -12,11 +12,8 @@ const props = defineProps({
 
 const emit = defineEmits(["showSaved"]); // parent switches to the "Gered" tab
 
-const findRiddles = (ids) =>
-  ids.map((id) => allRiddles.find((riddle) => riddle.id === id)).filter(Boolean);
-
-const savedBooks = computed(() => findRiddles(props.wizard.correct));
-const notSavedBooks = computed(() => findRiddles(props.wizard.wrong));
+const savedBooks = computed(() => findBooks(props.wizard.correct));
+const notSavedBooks = computed(() => findBooks(props.wizard.wrong));
 </script>
 
 <template>

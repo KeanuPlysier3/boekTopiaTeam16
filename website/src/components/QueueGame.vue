@@ -3,6 +3,8 @@ import { recognize, SYMBOLS } from "../../scripts/recognizer.js";
 import { computed, onUnmounted, ref, watch } from "vue";
 import Heart from "./Heart.vue";
 
+const BASE = import.meta.env.BASE_URL; // "/" locally, "/bookTopiaTeam16/" on GitHub Pages
+
 // the place in the queue, from QueueGameFrame
 const props = defineProps({
   ticketNumber: { type: Number, default: null },
@@ -76,18 +78,18 @@ const message = ref("Teken een symbool");
 const hearts = ref(3);
 
 const characters = [
-  { amount: 1, image: "/gameAssets/character-triangle.avif", alt: "triangle" },
-  { amount: 2, image: "/gameAssets/character-circle.avif", alt: "circle" },
-  { amount: 3, image: "/gameAssets/character-square.avif", alt: "square" },
-  { amount: 4, image: "/gameAssets/character-diamond.avif", alt: "diamond" },
+  { amount: 1, image: BASE + "gameAssets/character-triangle.avif", alt: "triangle" },
+  { amount: 2, image: BASE + "gameAssets/character-circle.avif", alt: "circle" },
+  { amount: 3, image: BASE + "gameAssets/character-square.avif", alt: "square" },
+  { amount: 4, image: BASE + "gameAssets/character-diamond.avif", alt: "diamond" },
 ];
 
 const books = [
-  { name: "line", image: "/gameAssets/UI/verticalLine.avif" },
-  { name: "dash", image: "/gameAssets/UI/horizontalLine.avif" },
-  { name: "caret", image: "/gameAssets/UI/up.avif" },
-  { name: "v", image: "/gameAssets/UI/down.avif" },
-  { name: "lightning", image: "/gameAssets/UI/lightning.avif" },
+  { name: "line", image: BASE + "gameAssets/UI/verticalLine.avif" },
+  { name: "dash", image: BASE + "gameAssets/UI/horizontalLine.avif" },
+  { name: "caret", image: BASE + "gameAssets/UI/up.avif" },
+  { name: "v", image: BASE + "gameAssets/UI/down.avif" },
+  { name: "lightning", image: BASE + "gameAssets/UI/lightning.avif" },
 ];
 
 let points = [];
