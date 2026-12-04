@@ -18,7 +18,7 @@ let players = [];//for game logic
 let selectedAges = {}; // booth number → chosen age group, until the physical button is pressed
 const MAX_BOOTHS = 4;
 let timer = null;
-let MAX_TIME = 18000000000;
+let MAX_TIME = 100;
 let timerCount = null;
 let gameState = 0;
 const clients = {};
@@ -33,7 +33,7 @@ const esps = {};
 
 const serverSettings = {
   espUsed: true, // set to true if u want physical buttons
-  queueUsed: false, // set to true if u want the queue system
+  queueUsed: true, // set to true if u want the queue system
 };
 
 //QUEUE -> when queueUsed is true 
@@ -173,6 +173,10 @@ const startGame = () => {
 const addPlayer = (boothNumber, age) => {
   if (!players.some(player => player.boothNumber === boothNumber)) { //NO DUPLICATES
     players.push({ boothNumber, age, seen: [], current: null, wrongAnswers: [], correctAnswers: [] });
+    if (serverSettings.queueUsed) {
+      clearTimeout(skip); // somebody came, so the called number is not skipped
+      queue.setSkipAt(null); // the phones stop counting down
+    }
   }
   io.to(booths[boothNumber]).emit(PLAYER_READY);       
   io.to(booths[players[0].boothNumber]).emit(PLAYER1);
