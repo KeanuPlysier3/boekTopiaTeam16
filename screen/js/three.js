@@ -100,8 +100,7 @@ export const init = async (playingBooths=[]) => {
     scene = new THREE.Scene();
     scene.background = new THREE.Color(Colors.background);
 
-    // light: behind the wizards (on the camera's side), shining towards the dragon,
-    // so the wizards' shadows fall towards the dragon
+    //WINDOW LIGHTING
     const light = new THREE.DirectionalLight(0xfff3e3, .7);
     light.position.set(0, 5, 12);
     light.target.position.set(Dragon.position.x, 0, Dragon.position.z); // the light points at the dragon
@@ -111,13 +110,13 @@ export const init = async (playingBooths=[]) => {
 
     
     const windowLight = new THREE.SpotLight(WindowLight.color, WindowLight.intensity);
-    windowLight.position.set(WindowLight.position.x, WindowLight.position.y, WindowLight.position.z); // outside, high above and behind the wall
-    windowLight.angle = Math.PI / 6;         // how wide the cone is: wide enough to cover all windows
+    windowLight.position.set(WindowLight.position.x, WindowLight.position.y, WindowLight.position.z); 
+    windowLight.angle = Math.PI / 6;         // CONE WIDTH
     windowLight.penumbra = 0.3;              // slightly soft edge on the cone
-    windowLight.target.position.set(Dragon.position.x, 0, 4); // the floor in the middle of the room, where the rays now land
-    windowLight.castShadow = true;           // the wall and the dragon block this light
-    windowLight.shadow.mapSize.set(2048, 2048); // sharper shadow edges
-    windowLight.layers.enable(WindowLight.layer); // this light also lights the haze
+    windowLight.target.position.set(Dragon.position.x, 0, 4); 
+    windowLight.castShadow = true;           // BLOCKED BY WALL 
+    windowLight.shadow.mapSize.set(2048, 2048); //SHARPER SHADOWS
+    windowLight.layers.enable(WindowLight.layer);
     scene.add(windowLight, windowLight.target);
 
     //OBJECTS

@@ -46,7 +46,7 @@ const buildQuery = (players) => {
 
 const showBoothLink = () => {
     const baseUrl = import.meta.env.DEV
-        ? `http://${window.location.hostname}:5175`
+        ?  `https://keanuplysier3.github.io/bookTopiaTeam16/`
         : `https://keanuplysier3.github.io/bookTopiaTeam16/`;
 
     
