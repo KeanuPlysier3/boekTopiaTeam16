@@ -5,10 +5,12 @@ import https from 'https';
 import express from 'express';
 import { WebSocketServer } from 'ws';
 import { Server } from 'socket.io';
-import { SCREEN_JOIN, BOOTH_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYER1, PLAYER_READY, PLAYERS_READY, CAST_SPELL, RIDDLE_ANSWER, SEND_RIDDLE, TIMER_COUNT, ANSWER_FEEDBACK, LEADERBOARD, SEND_QR_DATA, AGE_SELECTED, RESET_GAME, VIDEO_ENDED, PLAYERS_NUMBER, QUEUE_STATUS } from '../shared/events.js';
+import { SCREEN_JOIN, BOOTH_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYER1, PLAYER_READY, PLAYERS_READY, CAST_SPELL, RIDDLE_ANSWER, SEND_RIDDLE, TIMER_COUNT, ANSWER_FEEDBACK, LEADERBOARD, SEND_QR_DATA, AGE_SELECTED, RESET_GAME, VIDEO_ENDED, PLAYERS_NUMBER, QUEUE_STATUS, PASSWORD_SET, PASSWORD_CORRECT } from '../shared/events.js';
 import Riddles from '../shared/riddles.json' with { type: 'json' };
 import { DRAGON_MAX_HP, SPELL_DAMAGE } from '../shared/game.js';
-import { start } from 'repl';
+import { pass } from 'three/src/nodes/display/PassNode.js';
+
+
 
 
 //GLOBALS
@@ -23,12 +25,29 @@ let timerCount = null;
 let gameState = 0;
 const clients = {};
 let dragonHP = DRAGON_MAX_HP;
+let password = null; // the password for the current round, null if nobody is called yet
+
+//MAGIC PASSWORDS 
+const passwords = [
+  'abracadabra',
+  'hocuspocus',
+  'simsalabim',
+  'drakenvuur',
+  'toverstaf',
+  'sterrenstof',
+  'maneschijn',
+  'vuurvogel',
+  'tovenaarshoed',
+  'zilverdraak',
+];
+
 
 const SKIP_TIME = 180000; // 3 minutes to come to the podium
 let skip = null;          // you already have this one
 let calledNumber = null;  // the number the timer is running for
+let roundNumber = null;   // the number that was called when this round started, null for walk-ins
 
-const ESP_PORT = 3001;  
+const ESP_PORT = 3001;
 const esps = {};       
 
 const serverSettings = {
@@ -68,18 +87,24 @@ const getCalledNumber = () => {
 };
 
 const startSkipTimer = () => {
-  if (!serverSettings.queueUsed) return; // queue off: nothing to skip
+  if (!serverSettings.queueUsed) return; 
   clearTimeout(skip);
   calledNumber = getCalledNumber();
   queue.setSkipAt(calledNumber === null ? null : Date.now() + SKIP_TIME); // the phones count down to this
   if (calledNumber === null) return; // nobody to wait for
-
+  setPasswordLogic()
   skip = setTimeout(() => {
     const nobodyCame = gameState === GAME_STATE.END
       || (gameState === GAME_STATE.LOBBY && players.length === 0);
     if (nobodyCame) queue.skipNumber(calledNumber);
   }, SKIP_TIME);
 };
+
+const setPasswordLogic = () => {
+  password = passwords[Math.floor(Math.random() * passwords.length)]; // a new password is set for the next group, so the previous group can't join anymore
+  queue.setPassword(password); // a new password is set for the next group, so the previous group can't join anymore
+  io.emit(PASSWORD_SET, {password, calledNumber}); // the booths can show the password for the current group
+}
 
 const sendQueueStatus = () => {  // next to sendLeaderboard
   if (!serverSettings.queueUsed || !screenId || !queueStatus) return;
@@ -174,6 +199,7 @@ const addPlayer = (boothNumber, age) => {
   if (!players.some(player => player.boothNumber === boothNumber)) { //NO DUPLICATES
     players.push({ boothNumber, age, seen: [], current: null, wrongAnswers: [], correctAnswers: [] });
     if (serverSettings.queueUsed) {
+      if (players.length === 1) roundNumber = getCalledNumber(); // the first player starts the round: remember who it is for
       clearTimeout(skip); // somebody came, so the called number is not skipped
       queue.setSkipAt(null); // the phones stop counting down
     }
@@ -205,7 +231,6 @@ const sendPlayersReady = () => {
 //GAME STATE
 const setGameState = (state) => {
   gameState = state;
-  if (serverSettings.queueUsed && state === GAME_STATE.VIDEO) queue.setSkipAt(null); // the round started, so the called group is here
   io.emit(UPDATE_GAME_STATE, {
     gameState,
     playingBooths: players.map(player => player.boothNumber), // which booths are in this round
@@ -258,7 +283,7 @@ const endGame = () => {
   sendQRdata(QRCodeData);
   sendLeaderboard(groupId);
   setGameState(GAME_STATE.END);
-  if (serverSettings.queueUsed) queue.signalRoundEnded();
+  if (serverSettings.queueUsed) queue.signalRoundEnded(roundNumber);
   
   startSkipTimer(); 
 
@@ -297,6 +322,15 @@ io.on('connection', socket => {
     io.emit('clients', clients);
     sendBoothsConnected();
   });
+
+  
+  //update the password screens
+  socket.on(PASSWORD_CORRECT, () => {
+     password = null; // reset the password after a correct entry
+     queue.setPassword(null); // reset the password in the queue system
+     io.emit(PASSWORD_CORRECT, {});
+  });
+
 
 
   //SCREEN CONNECTIONS

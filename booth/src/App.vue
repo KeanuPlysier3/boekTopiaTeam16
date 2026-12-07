@@ -15,7 +15,9 @@ import {
   AGE_SELECTED,
   RESET_GAME,
   TIMER_COUNT,
-  PLAYERS_NUMBER
+  PLAYERS_NUMBER,
+  PASSWORD_SET,
+  PASSWORD_CORRECT
 } from "../../shared/events.js";
 import Waiting from "./components/waiting.vue";
 import Age from "./components/Age.vue";
@@ -39,6 +41,8 @@ const booth = ref(null);
 const gameState = ref(GAME_STATE.WAITING);
 const playerNumber = ref(null); // the number of this booth in the current game, e.g. 1 for the first booth that joined
 const QRCodeData = ref(null);
+const teamNumber = ref(null);
+const passwordScreen = ref(null);
 // a refreshed booth picks up its riddle again, until the server sends a new one
 const riddleId = ref(Number(localStorage.getItem("riddleId")) || null);
 
@@ -51,6 +55,10 @@ const forgetRiddle = () => {
 };
 
 
+const handlePasswordCorrect = () => {
+  passwordScreen.value = false;
+  socket.emit(PASSWORD_CORRECT, { passwordCorrect: true });
+};
 
 const sendReady = (age) => {
   socket.emit(PLAYER_READY, { age });
@@ -89,6 +97,19 @@ onMounted(() => {
 
     if (!update.playingBooths) return;
     playing.value = update.playingBooths;
+  });
+
+  socket.on(PASSWORD_SET, (data) => {
+    let password = data.password;
+    passwordScreen.value = password !== null;
+    
+    teamNumber.value = data.calledNumber;
+  });
+
+    socket.on(PASSWORD_CORRECT, () => {
+    let password = null;
+    passwordScreen.value = password !== null;
+    teamNumber.value = null;
   });
 
   socket.on(SEND_QR_DATA, (data) => {
@@ -170,6 +191,8 @@ const count = ref(0);
     <Transition name="fade" mode="out-in">
     <Waiting v-if="gameState === GAME_STATE.WAITING" :booth="booth" />
 
+    <PasswordScreen v-if="passwordScreen" :password="password" :teamNumber="teamNumber" @passwordcorrect="handlePasswordCorrect" />
+    
     <Age
       v-else-if="gameState === GAME_STATE.LOBBY"
       :player1="player1"

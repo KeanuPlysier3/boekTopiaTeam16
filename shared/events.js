@@ -43,3 +43,7 @@ export const VIDEO_ENDED = 'video:ended'; // Screen to server: the intro video o
 export const PLAYERS_NUMBER = 'players:number'; // Server to booths: booth numbers in join order, index + 1 = player number
 
 export const QUEUE_STATUS = 'queue:status';
+
+export const PASSWORD_SET = 'password:set'; // Server to booths: the password for the current group
+
+export const PASSWORD_CORRECT = 'password:correct'; // Server to booths: the password was correct
