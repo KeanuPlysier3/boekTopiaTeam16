@@ -8,7 +8,6 @@ import { Server } from 'socket.io';
 import { SCREEN_JOIN, BOOTH_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYER1, PLAYER_READY, PLAYERS_READY, CAST_SPELL, RIDDLE_ANSWER, SEND_RIDDLE, TIMER_COUNT, ANSWER_FEEDBACK, LEADERBOARD, SEND_QR_DATA, AGE_SELECTED, RESET_GAME, VIDEO_ENDED, PLAYERS_NUMBER, QUEUE_STATUS, PASSWORD_SET, PASSWORD_CORRECT } from '../shared/events.js';
 import Riddles from '../shared/riddles.json' with { type: 'json' };
 import { DRAGON_MAX_HP, SPELL_DAMAGE } from '../shared/game.js';
-import { pass } from 'three/src/nodes/display/PassNode.js';
 
 
 
@@ -51,7 +50,7 @@ const ESP_PORT = 3001;
 const esps = {};       
 
 const serverSettings = {
-  espUsed: true, // set to true if u want physical buttons
+  espUsed: false, // set to true if u want physical buttons
   queueUsed: true, // set to true if u want the queue system
 };
 
@@ -86,12 +85,18 @@ const getCalledNumber = () => {
   return nowServing <= lastNumber ? nowServing : null;
 };
 
+const clearPassword = () => {
+  password = null;
+  queue.setPassword(null);
+  io.emit(PASSWORD_SET, { password, calledNumber: null });
+};
+
 const startSkipTimer = () => {
   if (!serverSettings.queueUsed) return; 
   clearTimeout(skip);
   calledNumber = getCalledNumber();
   queue.setSkipAt(calledNumber === null ? null : Date.now() + SKIP_TIME); // the phones count down to this
-  if (calledNumber === null) return; // nobody to wait for
+  if (calledNumber === null) return clearPassword();
   setPasswordLogic()
   skip = setTimeout(() => {
     const nobodyCame = gameState === GAME_STATE.END
@@ -285,7 +290,7 @@ const endGame = () => {
   setGameState(GAME_STATE.END);
   if (serverSettings.queueUsed) queue.signalRoundEnded(roundNumber);
   
-  startSkipTimer(); 
+  if (roundNumber !== getCalledNumber()) startSkipTimer();
 
 };
 
@@ -356,6 +361,7 @@ io.on('connection', socket => {
     }
     booths[number] = socket.id;
     reply({ number, gameState, player1: players[0]?.boothNumber === number, playingBooths: players.map(player => player.boothNumber), joined: players.some(player => player.boothNumber === number), playerNumber: players.findIndex(player => player.boothNumber === number) + 1 || null, serverSettings }); // settings on every (re)connect; joined so a refreshed booth stays past the age screen
+    socket.emit(PASSWORD_SET, { password, calledNumber }); // a reloaded booth gets the password screen back
 
 
     console.log(`Booth ${number} joined: ${socket.id}`);

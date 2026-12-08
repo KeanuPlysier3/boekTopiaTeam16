@@ -17,6 +17,7 @@ export const Bookcase = {
   colors: {
     wood: 0xb8946f, // warm sandy wood, dimmed so it sits in the dark room
     back: 0x2a1e36, // dark shadowy purple inside of the case
-    books: [0x7b4fa0, 0x4b2e6b, 0x3c5f9e, 0x3d8c8a, 0xe6c35c, 0x9c3c7e], // purple, dark purple, blue, teal, yellow, a little magenta
+    // the background colour of each row of public/gameAssets/spines.avif
+    books: [0x2b5f56, 0x56386c, 0x926a92, 0x6e7fb5, 0xc2a252, 0x814f76], // teal, dark purple, lilac, blue, yellow, magenta
   },
 };

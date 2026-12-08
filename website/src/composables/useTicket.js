@@ -11,6 +11,7 @@ export const useTicket = () => {
   const ready = ref(false);     // we know whether this phone has a ticket
   const waitingForNumber = ref(false);     // waiting for the server
   const error = ref(null);
+  const password = ref(null); // the password for the game, if any
   const stopListeners = [];
   let pageClosed = false;
 
@@ -47,6 +48,7 @@ export const useTicket = () => {
       //listen at queue/status
       stopListeners.push(onSnapshot(doc(db, "queue", "status"), (queueDoc) => {
         nowServing.value = queueDoc.data()?.nowServing ?? null;
+        password.value = queueDoc.data()?.password ?? null;
         lastNumber.value = queueDoc.data()?.lastNumber ?? null;
         skipAt.value = queueDoc.data()?.skipAt ?? null;
       }, handleError));//failure usually means the rules were broken.
@@ -70,5 +72,5 @@ export const useTicket = () => {
     stopListeners.forEach((stopListener) => stopListener());
   });
 
-  return { ticketNumber, nowServing, lastNumber, skipAt, turn, waitingForNumber, error, requestTicket };
+  return { ticketNumber, nowServing, lastNumber, skipAt, turn, waitingForNumber, error, password, requestTicket };
 };

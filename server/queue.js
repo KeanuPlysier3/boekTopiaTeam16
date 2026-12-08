@@ -32,7 +32,8 @@ const handleInOrder = async (request, previous) => {
   try {
     await giveTicket(request);
   } catch (error) {
-    console.error('ticket failed:', error.message); // the next requests just continue
+    console.error('ticket failed:', error.message);
+    await request.ref.delete().catch(() => { });
   }
 };
 
@@ -91,7 +92,7 @@ export const setSkipAt = async (skipAt) => {
 };
 
 
-export const setPassword = async () => {
+export const setPassword = async (password) => {
   try {
     await status.update({ password:password  }); // set a new password
   } catch (error) {
