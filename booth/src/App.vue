@@ -15,7 +15,9 @@ import {
   AGE_SELECTED,
   RESET_GAME,
   TIMER_COUNT,
-  PLAYERS_NUMBER
+  PLAYERS_NUMBER,
+  PASSWORD_SET,
+  PASSWORD_CORRECT,
 } from "../../shared/events.js";
 import Waiting from "./components/waiting.vue";
 import Age from "./components/Age.vue";
@@ -24,8 +26,7 @@ import Game from "./components/Game.vue";
 import End from "./components/End.vue";
 import NotPlaying from "./components/NotPlaying.vue";
 import FeedbackPill from "./components/FeedbackToast.vue";
-import { time } from "@tensorflow/tfjs-core";
-
+import PasswordScreen from "./components/PasswordScreen.vue";
 // io.to(booths[player.boothNumber]).emit(SEND_RIDDLE, { riddleId: riddle.id });
 
 let socket;
@@ -39,6 +40,9 @@ const booth = ref(null);
 const gameState = ref(GAME_STATE.WAITING);
 const playerNumber = ref(null); // the number of this booth in the current game, e.g. 1 for the first booth that joined
 const QRCodeData = ref(null);
+const teamNumber = ref(null);
+const passwordScreen = ref(null);
+const password = ref(null);
 // a refreshed booth picks up its riddle again, until the server sends a new one
 const riddleId = ref(Number(localStorage.getItem("riddleId")) || null);
 
@@ -50,7 +54,10 @@ const forgetRiddle = () => {
   riddleId.value = null;
 };
 
-
+const handlePasswordCorrect = () => {
+  passwordScreen.value = false;
+  socket.emit(PASSWORD_CORRECT, { passwordCorrect: true });
+};
 
 const sendReady = (age) => {
   socket.emit(PLAYER_READY, { age });
@@ -91,13 +98,26 @@ onMounted(() => {
     playing.value = update.playingBooths;
   });
 
+  socket.on(PASSWORD_SET, (data) => {
+    password.value = data.password;
+    passwordScreen.value = password.value !== null;
+
+    teamNumber.value = data.calledNumber;
+  });
+
+  socket.on(PASSWORD_CORRECT, () => {
+    let password = null;
+    passwordScreen.value = password !== null;
+    teamNumber.value = null;
+  });
+
   socket.on(SEND_QR_DATA, (data) => {
     QRCodeData.value = data;
   });
 
   socket.on(TIMER_COUNT, (data) => {
     const minutes = Math.floor(data.timerCount / 60);
-    const seconds = String(data.timerCount % 60).padStart(2, "0"); 
+    const seconds = String(data.timerCount % 60).padStart(2, "0");
     timerCount.value = `${minutes}:${seconds}`;
   });
 
@@ -166,49 +186,55 @@ const count = ref(0);
 
 <template>
   <main>
-
     <Transition name="fade" mode="out-in">
-    <Waiting v-if="gameState === GAME_STATE.WAITING" :booth="booth" />
+      <Waiting v-if="gameState === GAME_STATE.WAITING" :booth="booth" />
 
-    <Age
-      v-else-if="gameState === GAME_STATE.LOBBY"
-      :player1="player1"
-      :joined="joined"
-      :booth="booth"
-      :espUsed="espUsed"
-      :playerNumber="playerNumber"
-      @video="setVideoState"
-      @ready="(age) => sendReady(age)"
-      @ageSelected="(age) => espUsed && socket.emit(AGE_SELECTED, { age })"
-    />
-    <NotPlaying v-else-if="!isPlaying" />
+      <PasswordScreen
+        v-else-if="passwordScreen && gameState === GAME_STATE.LOBBY"
+        :password="password"
+        :team-number="teamNumber"
+        @handle-password-correct="handlePasswordCorrect"
+      />
 
-    <Video
-      v-else-if="gameState === GAME_STATE.VIDEO || gameState === GAME_STATE.EXPLANATION"
-      :explanation="gameState === GAME_STATE.EXPLANATION"
-      :player1="player1"
-      :espUsed="espUsed"
-      @game="setGameState"
-    />
+      <Age
+        v-else-if="gameState === GAME_STATE.LOBBY"
+        :player1="player1"
+        :joined="joined"
+        :booth="booth"
+        :espUsed="espUsed"
+        :playerNumber="playerNumber"
+        @video="setVideoState"
+        @ready="(age) => sendReady(age)"
+        @ageSelected="(age) => espUsed && socket.emit(AGE_SELECTED, { age })"
+      />
+      <NotPlaying v-else-if="!isPlaying" />
 
-    <Game
-      v-else-if="gameState === GAME_STATE.GAME"
-      :riddleId="riddleId"
-      :player1="player1"
-      :playerNumber="playerNumber"
-      :booth="booth"
-      :timerCount="timerCount"
-      @castSpell="castSpell"
-      @answer="answer"
-    />
+      <Video
+        v-else-if="gameState === GAME_STATE.VIDEO || gameState === GAME_STATE.EXPLANATION"
+        :explanation="gameState === GAME_STATE.EXPLANATION"
+        :player1="player1"
+        :espUsed="espUsed"
+        @game="setGameState"
+      />
 
-    <End
-      v-else-if="gameState === GAME_STATE.END"
-      :qrData="QRCodeData"
-      :booth="booth"
-      :playerNumber="playerNumber"
-      @reset="resetGame"
-    />
+      <Game
+        v-else-if="gameState === GAME_STATE.GAME"
+        :riddleId="riddleId"
+        :player1="player1"
+        :playerNumber="playerNumber"
+        :booth="booth"
+        :timerCount="timerCount"
+        @castSpell="castSpell"
+        @answer="answer"
+      />
+
+      <End
+        v-else-if="gameState === GAME_STATE.END"
+        :qrData="QRCodeData"
+        :booth="booth"
+        :playerNumber="playerNumber"
+        @reset="resetGame"
+      />
     </Transition>
 
     <Transition name="toast">

@@ -1,6 +1,7 @@
 import { initializeApp, applicationDefault } from 'firebase-admin/app';
 import { getFirestore, FieldValue } from 'firebase-admin/firestore';
 
+
 const app = initializeApp({ credential: applicationDefault() });
 const db = getFirestore(app);
 const status = db.doc('queue/status');//(write down where the status is stored in firestore)
@@ -31,7 +32,8 @@ const handleInOrder = async (request, previous) => {
   try {
     await giveTicket(request);
   } catch (error) {
-    console.error('ticket failed:', error.message); // the next requests just continue
+    console.error('ticket failed:', error.message);
+    await request.ref.delete().catch(() => { });
   }
 };
 
@@ -49,20 +51,18 @@ export const watchRequests = () => {
 
 
 //END OF ROUND SIGNAL
-export const signalRoundEnded = async () => {
+export const signalRoundEnded = async (roundNumber) => {
   try {
     await db.runTransaction(async (transaction) => {
       const queueSnap = await transaction.get(status);
       const { nowServing, lastNumber } = queueSnap.data();
 
-      const somebodyHadThisNumber = nowServing <= lastNumber;//IF LASTNUMBER = NOWSERVING -> THEY ARE LAST IN LINE 
-      
-      // SOMEBODY HAS THIS NUMBER  -> THEY JUST PLAYED, CALL THE NEXT NUMBER
-      // NOBODY HAS THIS NUMBER    -> THE LINE IS EMPTY, KEEP IT FOR THE NEXT FAMILY THAT JOINS
+      const calledGroupPlayed = roundNumber === nowServing && nowServing <= lastNumber;
+
 
       transaction.update(status, {
         roundsEnded: FieldValue.increment(1),
-        nowServing: somebodyHadThisNumber ? nowServing + 1 : nowServing,
+        nowServing: calledGroupPlayed ? nowServing + 1 : nowServing,
       });
     });
     console.log('queue signal sent');
@@ -88,6 +88,15 @@ export const setSkipAt = async (skipAt) => {
     await status.update({ skipAt }); // milliseconds since 1970, or null
   } catch (error) {
     console.error('skipAt failed:', error.message);
+  }
+};
+
+
+export const setPassword = async (password) => {
+  try {
+    await status.update({ password:password  }); // set a new password
+  } catch (error) {
+    console.error('set password failed:', error.message);
   }
 };
 

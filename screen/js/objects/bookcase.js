@@ -1,8 +1,44 @@
 import * as THREE from 'three/webgpu';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Bookcase } from '../constants/bookcase';
 
 // one 1x1x1 box, reused for every part and scaled to size: much lighter than a new geometry per book
 const box = new THREE.BoxGeometry(1, 1, 1);
+
+// all 60 spines in one image: 10 per row, one row per colour
+const atlas = new THREE.TextureLoader().load('/gameAssets/spines.avif');
+atlas.colorSpace = THREE.SRGBColorSpace; // otherwise the colours look washed out
+const spineMaterial = new THREE.MeshLambertMaterial({ map: atlas });
+const sideMaterial = new THREE.MeshLambertMaterial({ vertexColors: true }); // every book brings its own colour
+
+const COLUMNS = 10;
+const ROWS = 6;
+const INSET = 0.02; // stay a little inside each spine, so the neighbour doesn't bleed in
+
+// the coloured box of one book
+const bookBox = ({ size, position }, color) => {
+  const geometry = new THREE.BoxGeometry(size.x, size.y, size.z).translate(position.x, position.y, position.z);
+  const { r, g, b } = new THREE.Color(color);
+  const colorList = new Float32Array(geometry.attributes.position.count * 3);
+  for (let i = 0; i < colorList.length; i += 3) colorList.set([r, g, b], i);
+  geometry.setAttribute('color', new THREE.BufferAttribute(colorList, 3));
+  return geometry;
+};
+
+// the front of one book, showing one spine out of the big image
+const bookFront = ({ size, position }, spine) => {
+  const geometry = new THREE.PlaneGeometry(size.x, size.y)
+    .translate(position.x, position.y, position.z + size.z / 2 + 0.002); // just in front of the box
+  const column = spine % COLUMNS;
+  const row = Math.floor(spine / COLUMNS); // counted from the top of the image
+  const uv = geometry.attributes.uv;
+  for (let i = 0; i < uv.count; i++) {
+    const u = INSET + uv.getX(i) * (1 - 2 * INSET);
+    const v = INSET + uv.getY(i) * (1 - 2 * INSET);
+    uv.setXY(i, (column + u) / COLUMNS, (ROWS - 1 - row + v) / ROWS);
+  }
+  return geometry;
+};
 
 // adds a box of the given size, position and material to the group
 const addBox = (group, material, size, position) => {
@@ -20,7 +56,8 @@ export const createBookcase = (side) => {
   // Lambert materials: lit by the scene lights, they do not glow by themselves
   const wood = new THREE.MeshLambertMaterial({ color: colors.wood });
   const back = new THREE.MeshLambertMaterial({ color: colors.back });
-  const bookMaterials = colors.books.map((color) => new THREE.MeshLambertMaterial({ color }));
+  const sides = []; // geometry of every book, merged into one object at the end
+  const fronts = [];
 
   // inside the group: x runs along the wall, y goes up from the floor, +z is the open front
   addBox(group, back, { x: width, y: height, z: 0.05 }, { x: 0, y: height / 2, z: -depth / 2 });
@@ -46,13 +83,20 @@ export const createBookcase = (side) => {
       if (Math.random() < 0.06) { x += 0.3; continue; } // now and then a gap, like in the image
 
       const bookHeight = space * (0.6 + Math.random() * 0.3);
-      const material = bookMaterials[Math.floor(Math.random() * bookMaterials.length)];
-      addBox(group, material,
-        { x: bookWidth * 0.95, y: bookHeight, z: depth * 0.8 },
-        { x: x + bookWidth / 2, y: floor + bookHeight / 2, z: 0 });
+      const spine = Math.floor(Math.random() * COLUMNS * ROWS);
+      const book = {
+        size: { x: bookWidth * 0.95, y: bookHeight, z: depth * 0.8 },
+        position: { x: x + bookWidth / 2, y: floor + bookHeight / 2, z: 0 },
+      };
+      sides.push(bookBox(book, colors.books[Math.floor(spine / COLUMNS)]));
+      fronts.push(bookFront(book, spine));
       x += bookWidth;
     }
   }
+
+  // two objects for all books: much faster to prepare than one per book or per spine
+  group.add(new THREE.Mesh(mergeGeometries(sides), sideMaterial));
+  group.add(new THREE.Mesh(mergeGeometries(fronts), spineMaterial));
 
   const position = Bookcase.positions[side];
   group.position.set(position.x, 0, position.z);

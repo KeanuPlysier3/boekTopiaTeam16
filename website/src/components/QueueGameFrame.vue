@@ -6,7 +6,7 @@ import { useTicket } from "../composables/useTicket.js";
 //GLOBALS
 const BASE = import.meta.env.BASE_URL; // "/" locally, "/bookTopiaTeam16/" on GitHub Pages
 const queueGameStep = ref(2); // 1 = welcome, 2 = searching, 3 = your number, 4 = your number + mini-game, 5 = the game
-const { ticketNumber, nowServing, lastNumber, skipAt, turn, waitingForNumber, error, requestTicket } = useTicket();
+const { ticketNumber, nowServing, lastNumber, skipAt, turn, waitingForNumber, error, password, requestTicket } = useTicket();
 
 const MINUTES_PER_GROUP = 5; // for the estimated waiting time
 const NUMBER_TIME = 2500; // how long the number is shown on its own
@@ -111,8 +111,11 @@ onUnmounted(() => {
       <div aria-live="polite">
         <template v-if="turn === 'now'">
           <p class="ticket__groups">Jullie zijn aan de beurt!</p>
-          <p v-if="timer" class="ticket__hint">Kom binnen {{ timer }} naar het podium.</p>
-          <p v-else class="ticket__hint">Ga naar het podium en toon dit nummer.</p>
+          <p>Paswoord: {{ password }}</p>
+          <div v-if="timer" class="ticket__time">
+          <p class="ticket__hint">start binnen {{ timer }} een spel.</p>
+          </div>
+          <p v-else class="ticket__hint">veel plezier!</p>
         </template>
         <template v-else>
           <p class="ticket__groups">
