@@ -6,52 +6,85 @@ import '@tensorflow/tfjs-backend-webgl';
 import * as poseDetection from '@tensorflow-models/pose-detection';
 
 
+//GLOBALS
 let detector = undefined;
 let video = undefined;
 let canvas = undefined;
 let ctx = undefined;
-let onSpell = undefined; // the function to call once per cast spell, handed in by the Vue component
-let animationId = undefined; // the requestAnimationFrame id, so it can be cancelled when the component is destroyed
-let stream = undefined; // the camera stream, so it can be stopped
-let running = false; // false stops the detect loop, even mid-frame
+let onSpell = undefined;
+let animationId = undefined; 
+let stream = undefined; 
+let running = false; 
+
 // Safari on iPad has a known bug: a <video> handed straight to the GPU (WebGPU/WebGL) arrives upside down,
 // so MoveNet measured people upside down. copying each frame onto a normal 2D canvas first avoids that bug,
 // so MoveNet always measures this canvas, never the video itself
+
 let frameCanvas = undefined;
 let frameCtx = undefined;
 
 const minScore = 0.2; //min certainity
+let booth = undefined; // this booth's number (1-4), picks the hat
+let hat = undefined;   // the loaded hat image, undefined until loaded or without a booth number
 
-// the thresholds for recognising a spell, in one place so they can be tuned by feel
+
+//HAT SETTINGS
+const hats = {
+    1: { src: 'gameAssets/TRIANGLE_hat.avif', lift: -0.3 },
+    2: { src: 'gameAssets/CIRCLE_hat.avif',   lift: -0.3 },
+    3: { src: 'gameAssets/SQUARE_hat.avif',   lift: -0.3 },
+    4: { src: 'gameAssets/DIAMOND_hat.avif',  lift: -0.6 },
+};
+
+const hatStyle = {
+    width: 2.5,     // hat width, in ear-to-ear distances
+    smoothing: 0.3, // 0 to 1: how much the hat follows the new position per frame, lower is calmer
+};
+
+let hatPosition = null; // the smoothed { x, y, width, angle }, so the hat doesn't tremble
+
+
+//SPELL SETTINGS
 const spell = {
-    readyMaxAngle: 90,   // elbow bent at least this far, hand above the shoulder
-    minDrop: 0.6,        // how far the hand must swing down, in upper-arm lengths
-    castMinAngle: 120,   // the arm counts as opened past this
-    swingTimeout: 800,   // ms between ready and cast: a swing is quick
+    raisedMargin: 0.3,
+    minStroke: 0.5, 
+    turnsNeeded: 2,    
+    turnTimeout: 1000,  
     cooldown: 1000,
 };
 
 
-//spell memory
+//SPELL MEMORY
+const newArmState = () => ({
+    start: null,  
+    peak: null,    
+    turns: 0,     
+    lastTurnAt: 0, 
+});
+
 const spellState = {
-    readyAt: { left: null, right: null },      // when the arm was last in the ready pose (ms), null = not ready
-    readyWristY: { left: null, right: null },  // how high the wrist was at that moment, in pixels
-    cooldownUntil: 0,                          // no new spell before this moment (ms)
+    arms: { left: newArmState(), right: newArmState() },
+    cooldownUntil: 0, // no new spell before this moment (ms)
 };
 
 
-export const motionDetection = async (spellCallback) => {
+//START DETECTION
+export const motionDetection = async (spellCallback, boothNumber) => {
     onSpell = spellCallback;
+    booth = boothNumber;
     running = true;
 
-    //the backend
+    //HAT
+    await loadHat();
+
+    //BACKEND
     const success = await tf.setBackend('webgpu') || await tf.setBackend('webgl');
 
     await tf.ready();
     if (!running) return; // stopped while starting up
 
 
-    //the webcam, playing
+    //WEBCAM
     video = document.querySelector("video");
     const constraints = {
         audio: false,
@@ -62,28 +95,29 @@ export const motionDetection = async (spellCallback) => {
         }
     };
     await getMedia(constraints);
-    if (!running) return stopCamera(); // stopped while the camera was starting
+    if (!running) return stopCamera();
 
-    if (!stream) return; // no camera: the answer can still be confirmed with the button
+    if (!stream) return;
 
-    // the hidden canvas every camera frame is copied onto, the same size as the camera image
+    //FRAME CANVAS
     frameCanvas = document.createElement('canvas');
     frameCanvas.width = video.videoWidth;
     frameCanvas.height = video.videoHeight;
     frameCtx = frameCanvas.getContext('2d');
 
-    //the overlay gets the same size in pixels as the video, so keypoint x/y can be drawn as they are
+    //OVERLAY FOR DRAWING
     canvas = document.querySelector("#overlay__canvas");
     canvas.width = video.videoWidth;
     canvas.height = video.videoHeight;
     ctx = canvas.getContext("2d");
 
 
+    //MODEL
     detector = await poseDetection.createDetector(
         poseDetection.SupportedModels.MoveNet,
         {
             modelType: poseDetection.movenet.modelType.SINGLEPOSE_LIGHTNING,
-            modelUrl: import.meta.env.BASE_URL + 'models/movenet/model.json', // local copy, no internet needed
+            modelUrl: import.meta.env.BASE_URL + 'models/movenet/model.json', //LOCAL MODEL
         }
     );
     if (!running) return stopSpellDetection(); // stopped while the model was loading
@@ -94,6 +128,7 @@ export const motionDetection = async (spellCallback) => {
 };
 
 
+//STOP CAMERA
 // turns the camera off: clearing srcObject alone keeps it running
 const stopCamera = () => {
     stream?.getTracks().forEach(track => track.stop());
@@ -101,6 +136,14 @@ const stopCamera = () => {
     if (video) video.srcObject = null;
 };
 
+//RESET WAVING
+// forgets the turns counted so far, so a new answer starts from 0
+export const resetSpell = () => {
+    spellState.arms.left = newArmState();
+    spellState.arms.right = newArmState();
+};
+
+//STOP DETECTION
 // undoes everything motionDetection set up, safe to call at any moment
 export const stopSpellDetection = () => {
     running = false;
@@ -112,13 +155,14 @@ export const stopSpellDetection = () => {
     detector?.dispose(); // frees the model's memory, a new round loads it again
     detector = undefined;
 
-    spellState.readyAt.left = null;
-    spellState.readyAt.right = null;
-    spellState.readyWristY.left = null;
-    spellState.readyWristY.right = null;
+    resetSpell();
     spellState.cooldownUntil = 0;
+
+    hat = undefined;
+    hatPosition = null;
 };
 
+//GET CAMERA
 async function getMedia(constraints) {
     try {
         stream = await navigator.mediaDevices.getUserMedia(constraints);
@@ -131,17 +175,19 @@ async function getMedia(constraints) {
 }
 
 
+//DETECT LOOP
 const detect = async () => {
-    if (!running) return; // stopped before this frame started
+    if (!running) return;
 
-    frameCtx.drawImage(video, 0, 0); // copy the frame onto the 2D canvas, see the Safari bug at the top
-    const poses = await detector.estimatePoses(frameCanvas);
-    if (!running) return; // stopped while estimatePoses was busy
+    frameCtx.drawImage(video, 0, 0);
+    const poses = await detector.estimatePoses(frameCanvas); //Get the keypoints 
+    if (!running) return;
 
     drawKeypoints(poses);
 
     if (poses.length > 0) {
-        const left = measureArm(poses[0], 'left');
+        drawHat(poses[0]);
+        const left = measureArm(poses[0], 'left'); //POSES[0] -> ONLY ONE PERSON 
         const right = measureArm(poses[0], 'right');
         drawArm(left);
         drawArm(right);
@@ -155,7 +201,7 @@ const detect = async () => {
     animationId = requestAnimationFrame(detect);
 }
 
-// a green circle on every keypoint the model is reasonably sure about
+//DRAW KEYPOINTS
 const drawKeypoints = (poses) => {
     ctx.clearRect(0, 0, canvas.width, canvas.height); // wipe the previous frame's dots
     if (poses.length === 0) return; // nobody in view
@@ -164,60 +210,95 @@ const drawKeypoints = (poses) => {
     poses[0].keypoints.forEach((keypoint) => {
         if (keypoint.score < minScore) return;
         ctx.beginPath();
-        ctx.arc(keypoint.x, keypoint.y, 15, 0, Math.PI * 2); // a full circle, radius 10 px
+        ctx.arc(keypoint.x, keypoint.y, 15, 0, Math.PI * 2); // a full circle, radius 15 px
         ctx.fill();
     });
 }
 
-// finds a keypoint by its name, e.g. 'left_wrist'
+//FIND POINT
 const point = (pose, name) => pose.keypoints.find((keypoint) => keypoint.name === name);
 
 
+//POINT MATH
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+const sub = (a, b) => ({ x: a.x - b.x, y: a.y - b.y });
+const dot = (a, b) => a.x * b.x + a.y * b.y; // below 0: the two steps point (roughly) opposite ways
 
-// the angle at the elbow, between the upper arm (to the shoulder) and the forearm (to the wrist)
-const angleAt = (a, b, c) => {
-    const ab = { x: a.x - b.x, y: a.y - b.y };
-    const cb = { x: c.x - b.x, y: c.y - b.y };
-    const dot = ab.x * cb.x + ab.y * cb.y;
-    const lengths = Math.hypot(ab.x, ab.y) * Math.hypot(cb.x, cb.y);
-    const cos = Math.min(1, Math.max(-1, dot / lengths)); // rounding can push it a hair past ±1, which would give NaN
-    return Math.acos(cos) * 180 / Math.PI; // acos gives radians, convert to degrees
+
+//LOAD HAT
+const loadHat = async () => {
+    if (!hats[booth]) return; // no (valid) booth number: no hat
+    const image = new Image();
+    image.src = import.meta.env.BASE_URL + hats[booth].src;
+    try {
+        await image.decode(); // wait until the image can be drawn
+        hat = image;
+    } catch (error) {
+        hat = undefined; // image missing: the game works without a hat
+    }
 };
 
 
+//DRAW HAT
+const drawHat = (pose) => {
+    if (!hat) return;
+
+    const leftEar = point(pose, 'left_ear');
+    const rightEar = point(pose, 'right_ear');
+    const leftEye = point(pose, 'left_eye');
+    const rightEye = point(pose, 'right_eye');
+    if ([leftEar, rightEar, leftEye, rightEye].some((p) => p.score < minScore)) return; // head not visible enough
+
+    const earWidth = dist(leftEar, rightEar); // the ruler for the head
+    const angle = Math.atan2(leftEar.y - rightEar.y, leftEar.x - rightEar.x); // head tilt
+
+    const target = {
+        x: (leftEye.x + rightEye.x) / 2,                            // between the eyes
+        y: (leftEye.y + rightEye.y) / 2 - earWidth * hats[booth].lift, // moved up above the head
+        width: earWidth * hatStyle.width,
+        angle,
+    };
+
+    //SMOOTHING
+    if (!hatPosition) hatPosition = { ...target }; // first frame: jump straight there
+    Object.keys(target).forEach((key) => {
+        hatPosition[key] += (target[key] - hatPosition[key]) * hatStyle.smoothing;
+    });
+
+    //DRAW
+    const { x, y, width } = hatPosition;
+    const height = width * (hat.naturalHeight / hat.naturalWidth); // keep the image's shape
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(hatPosition.angle);
+    ctx.drawImage(hat, -width / 2, -height, width, height); // bottom centre of the hat on the point
+    ctx.restore();
+};
+
+
+//MEASURE ARM
 const measureArm = (pose, side) => {
-    //capure points
     const shoulder = point(pose, side + '_shoulder');
     const elbow = point(pose, side + '_elbow');
     const wrist = point(pose, side + '_wrist');
-    const nose = point(pose, 'nose');
 
-    if ([shoulder, elbow, wrist, nose].some((p) => p.score < minScore)) return null; // if any of the points are not visible enough, return null
+    if ([shoulder, elbow, wrist].some((p) => p.score < minScore)) return null; //NULL IF ANY POINT IS UNCERTAIN
 
-    const elbowAngle = angleAt(shoulder, elbow, wrist);
-    const wristAboveHead = wrist.y < nose.y;
-    const handMid = wrist.y > shoulder.y; // wrist below the shoulder, used for loaded
-    const forearm = Math.hypot(wrist.x - elbow.x, wrist.y - elbow.y);
-    const handLow = wrist.y > elbow.y + forearm * 0.3; // wrist clearly below the elbow
-    const upperArm = Math.hypot(elbow.x - shoulder.x, elbow.y - shoulder.y);
-    const handHigh = wrist.y < shoulder.y - upperArm * 0.25; // wrist clearly above the shoulder
-
+    const upperArm = Math.hypot(elbow.x - shoulder.x, elbow.y - shoulder.y); //UPPER ARM LENGTH 
 
     return {
-
-        shoulder, elbow, wrist, elbowAngle, upperArm,
-        ready: wrist.y < shoulder.y && elbowAngle <= spell.readyMaxAngle, // hand above the shoulder, elbow bent 90° or less
-
+        shoulder, elbow, wrist, upperArm,
+        raised: wrist.y <= shoulder.y + upperArm * spell.raisedMargin, //ARM RAISED OR NOT WITH MARGIN
     };
-
 };
 
+//DRAW ARM
 // draws line between shoulder, elbow and wrist.
 const drawArm = (arm) => {
     if (!arm) return;
     ctx.strokeStyle = performance.now() < spellState.cooldownUntil ? 'limegreen' // just cast a spell
-    : arm.ready ? 'blue'                                                    // ready to swing
-    : 'yellow';   
+        : arm.raised ? 'blue'                                                       // raised, now wave
+            : 'yellow';
     ctx.lineWidth = 10;
     ctx.beginPath();
     ctx.moveTo(arm.shoulder.x, arm.shoulder.y);
@@ -227,47 +308,52 @@ const drawArm = (arm) => {
 };
 
 
+//UPDATE SPELL
 const updateSpell = (side, arm, now) => {
+    const wrist = arm && { x: arm.wrist.x, y: arm.wrist.y }; // a copy, so the stored points don't change with the next frame
+
+    //RAISED
+    if (!arm || !arm.raised) {
+        spellState.arms[side] = newArmState();
+        return;
+    }
+
+    const state = spellState.arms[side];
+    const size = arm.upperArm;
+
+    //NEW MOVEMENT -> ARM JUST WENT UP OR MOVEMENT WAS TOO SLOW
+    if (!state.start || now - state.lastTurnAt > spell.turnTimeout) {
+        Object.assign(state, newArmState(), { start: wrist, peak: wrist, lastTurnAt: now });
+        return;
+    }
+
+    //STROKE
+    if (dist(wrist, state.start) > dist(state.peak, state.start)) state.peak = wrist;
+
+    //TURN LONG ENOUGH
+    const strokeLong = dist(state.peak, state.start) >= spell.minStroke * size;
+    const cameBack = dist(wrist, state.peak) >= spell.minStroke * size;
+    const opposite = dot(sub(wrist, state.peak), sub(state.peak, state.start)) < 0; // pointing back
+
+    if (strokeLong && cameBack && opposite) {
+        state.turns++;
+        state.lastTurnAt = now;
+        state.start = state.peak; 
+        state.peak = wrist;
+    }
+
     if (now < spellState.cooldownUntil) return; // still in cooldown
-    if (!arm) return; // arm not visible enough this frame
 
-    // 1. READY: remember when and where the hand was, every frame the pose is held
-    if (arm.ready) {
-        spellState.readyAt[side] = now;
-        spellState.readyWristY[side] = arm.wrist.y;
-        return;
-    }
-
-    const readyAt = spellState.readyAt[side];
-    if (readyAt === null) return; // this arm was never ready, nothing to swing from
-
-    // too long since the ready pose: a swing is quick, so forget it
-    if (now - readyAt > spell.swingTimeout) {
-        spellState.readyAt[side] = null;
-        spellState.readyWristY[side] = null;
-        return;
-    }
-
-    // 2. SWING: how far the hand moved down since it was ready (y grows downwards)
-    const drop = arm.wrist.y - spellState.readyWristY[side];
-    const swung = drop > arm.upperArm * spell.minDrop;
-
-    // 3. CAST: the arm opened, or the hand reached shoulder height (when the arm points at the camera, the angle can't be read)
-    const opened = arm.elbowAngle > spell.castMinAngle;
-    const forward = arm.wrist.y >= arm.shoulder.y - arm.upperArm * 0.3;
-
-    if (swung && (opened || forward)) {
-        spellState.readyAt.left = null;
-        spellState.readyAt.right = null;
-        spellState.readyWristY.left = null;
-        spellState.readyWristY.right = null;
+    //ENOUGHT TURNS
+    if (state.turns >= spell.turnsNeeded) {
+        resetSpell();
         spellState.cooldownUntil = now + spell.cooldown;
         spellCast(side);
     }
 };
 
 
+//CAST SPELL
 const spellCast = (side) => {
     if (onSpell) onSpell(side); // the only place onSpell is called
 };
-
