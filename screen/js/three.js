@@ -77,6 +77,15 @@ const setSheet = (dragon, texture) => {
     dragon.material.needsUpdate = true; // tell three.js the image changed
 };
 
+//SHOW FRAME
+// frame 0–11 is the top row, 12–21 the bottom row
+const showFrame = (sheet, frame) => {
+    const column = frame % Dragon.columns;
+    const row = Math.floor(frame / Dragon.columns);
+    sheet.offset.x = column / Dragon.columns;
+    sheet.offset.y = 1 - (row + 1) / Dragon.rows; // three.js counts from the bottom of the image
+};
+
 //DRAGON SPRITE SHEET ANIMATION
 const dragonFlap = (dragon, time) => {
     const { normal, angry } = dragon.userData.sheets;
@@ -95,10 +104,10 @@ const dragonFlap = (dragon, time) => {
     }
 
     //FLAP
-    const frame = Math.floor((time - dragonAnim.flapStart) / 1000 * Dragon.fps) % Dragon.playedFrames;
+    const frame = Math.floor((time - dragonAnim.flapStart) / 1000 * Dragon.fps) % Dragon.frames;
 
     //WAITING
-    if (dragonAnim.state === 'waiting' && time >= dragonAnim.reactAt && frame === Dragon.angryAfter + 1) { // frame 7 would show now
+    if (dragonAnim.state === 'waiting' && time >= dragonAnim.reactAt && frame === Dragon.angryAfter + 1) { // the frame after angryAfter would show now
         dragonAnim.state = 'angry';
         dragonAnim.angryStart = time;
         angry.offset.x = 0;
@@ -106,11 +115,11 @@ const dragonFlap = (dragon, time) => {
         return;
     }
 
-    normal.offset.x = frame / Dragon.frames;
+    showFrame(normal, frame);
 }
 
 //WIZARD SPELL ANIMATION
-// casting: up to the pointing frame. pointing: held there until the book is in the case. lowering: the rest, then back
+
 const wizardSpell = (entry, time) => {
     if (entry.spellStart === null) return; // not casting
     const sheet = entry.wizard.material.map;

@@ -3,7 +3,6 @@ import QRCode from 'qrcode';
 import { init as initThree } from './three.js';
 import { castSpell, setWizards, resetScene } from './three.js';
 import { SCREEN_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYERS_READY, CAST_SPELL, TIMER_COUNT, LEADERBOARD, RESET_GAME, VIDEO_ENDED, QUEUE_STATUS } from '../../shared/events.js';
-import { DRAGON_MAX_HP } from '../../shared/game.js';
 
 const MAX_BOOTHS = 4;
 const ROWS = 5; // leaderboard rows, filled with blank rows when fewer groups have played
@@ -30,10 +29,21 @@ const initSocket = () => {
     });
 
     socket.on(QUEUE_STATUS, ({ nowServing, lastNumber }) => {
+        const called = nowServing <= lastNumber; // somebody in the line has this number
+
+        //END SCREEN
         const nextTeam = document.querySelector('#nextTeam');
-        nextTeam.textContent = nowServing <= lastNumber
+        nextTeam.textContent = called
             ? `Volgende team: nummer ${nowServing}, kom naar het podium!`
             : 'De wachtrij is leeg, wie durft?';
+
+        //LOBBY TITLE
+        // the called team, or the general title when the line is empty
+        document.querySelector('#lobby .lobby-eyebrow').hidden = !called;
+        document.querySelector('#lobbyTitle').textContent = called ? `Team ${nowServing}` : 'De raad zoekt boektovenaars!';
+
+        //HUD TEAM
+        document.querySelector('#hudTeam').textContent = called ? `Team ${nowServing}` : 'Boektovenaars';
     });
 
     socket.on(LEADERBOARD, ({ leaderboard, groupId }) => {
@@ -84,14 +94,12 @@ const initSocket = () => {
     });
 
 
-    socket.on(CAST_SPELL, ({ boothNumber, dragonHP }) => {
+    socket.on(CAST_SPELL, ({ boothNumber }) => {
         castSpell(boothNumber);
-        showHp(dragonHP, DRAGON_MAX_HP);
     });
 
     //RESET GAME 
     socket.on(RESET_GAME, () => {
-        showHp(DRAGON_MAX_HP);
         player1 = null;
         document.querySelector('#timer').textContent = '';
         document.querySelectorAll('.player').forEach(card => card.classList.remove('ready', 'player1'));
@@ -134,8 +142,7 @@ const showState = (state, playingBooths) => {
     document.querySelector('#video').hidden = state !== GAME_STATE.VIDEO;
     document.querySelector('#explanation').hidden = state !== GAME_STATE.EXPLANATION;
     playIntro(state === GAME_STATE.VIDEO);
-    document.querySelector('#hp').hidden = state !== GAME_STATE.GAME;
-    document.querySelector('#timer').hidden = state !== GAME_STATE.GAME;
+    document.querySelector('#hud').hidden = state !== GAME_STATE.GAME;
     document.querySelector('#end').hidden = state !== GAME_STATE.END;
 
     if (state === GAME_STATE.GAME) {
@@ -145,24 +152,28 @@ const showState = (state, playingBooths) => {
 };
 
 //intro video: plays on the big screen, so every booth stays in sync
+const introDropTime = 800; // same as the drop-in transition of .video-panel in index.html
+let introTimeout = null;
+
 const playIntro = (play) => {
     const video = document.querySelector('#introVideo');
-    if (play && video.paused) {
+    if (play && video.paused && !introTimeout) {
         video.currentTime = 0; // a refreshed screen starts the video from the beginning
-        video.play().catch(() => {
-            // the browser blocks autoplay with sound until someone clicked the page: play muted instead
-            video.muted = true;
-            video.play();
-        });
+        // wait until the panel has dropped in before playing
+        introTimeout = setTimeout(() => {
+            introTimeout = null;
+            video.play().catch(() => {
+                // the browser blocks autoplay with sound until someone clicked the page: play muted instead
+                video.muted = true;
+                video.play();
+            });
+        }, introDropTime);
     }
-    if (!play && !video.paused) video.pause();
-};
-
-//HP bar
-const showHp = (hp, maxHp = DRAGON_MAX_HP) => {
-    const clamped = Math.max(0, Math.min(hp, maxHp));
-    document.querySelector('#hpFill').style.width = `${(clamped / maxHp) * 100}%`;
-    document.querySelector('#hpText').textContent = clamped;
+    if (!play) {
+        clearTimeout(introTimeout);
+        introTimeout = null;
+        if (!video.paused) video.pause();
+    }
 };
 
 // one character per booth, the same order as on the iPads (booth 1 = triangle)
@@ -173,16 +184,15 @@ const characters = [
     { image: '/images/DiamondEnd.avif', alt: 'De ruit', shape: '<polygon points="50,8 92,50 50,92 8,50" />' },
 ];
 
-// the lobby instructions: physical button (ESP32) or the buttons on the iPad
+// the instruction for player 1: physical button (ESP32) or the button on the iPad
 const instructions = {
-    esp: { join: 'Druk op de rode knop', leader: 'Speler 1: druk op de rode knop om te starten' },
-    iPad: { join: 'Tik op Verder', leader: 'Speler 1: tik op "Start het spel" op je iPad' },
+    esp: 'Speler 1: druk op de rode knop om te starten',
+    iPad: 'Speler 1: tik op "Start het spel" op je iPad',
 };
 
 const showInstructions = (espUsed) => {
     const text = espUsed ? instructions.esp : instructions.iPad;
-    document.querySelector('#stepJoin').textContent = text.join;
-    document.querySelectorAll('.leader-text').forEach(element => element.textContent = text.leader); // lobby and explanation
+    document.querySelectorAll('.leader-text').forEach(element => element.textContent = text); // lobby and explanation
 };
 
 // "Wachten op spelers" until there is a player 1, then the instruction for player 1
@@ -206,7 +216,7 @@ const showPlayers = () => {
                     <span class="sparkle sparkle--2" aria-hidden="true">✦</span>
                     <img class="player__image" src="${character.image}" alt="${character.alt}" />
                 </div>
-                <p class="player__name">Speler ${number}</p>
+                <p class="player__name">Podium ${number}</p>
                 <p class="player__hint"><span class="player__waiting">Stap op een podium</span><span class="player__ready"><span class="player__check" aria-hidden="true">✓</span>Klaar!</span></p>
             </div>`;
     }
@@ -221,7 +231,6 @@ const init = () => {
     eventListeners();
     showBoothLink();
     showPlayers();
-    showHp(DRAGON_MAX_HP);
     initSocket();
 }
 
