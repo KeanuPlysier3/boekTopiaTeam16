@@ -123,3 +123,13 @@ export const createBookcase = (side) => {
 
   return group;
 };
+
+//REMOVE BOOKCASE
+// takes a case out of the scene and frees what only this case uses
+export const removeBookcase = (group) => {
+  group.removeFromParent();
+  group.children.forEach((part) => {
+    if (part.geometry !== box) part.geometry.dispose();                                   // the shared box stays
+    if (part.material !== sideMaterial && part.material !== spineMaterial) part.material.dispose(); // so do the shared materials
+  });
+};

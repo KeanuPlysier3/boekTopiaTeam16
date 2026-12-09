@@ -1,7 +1,7 @@
 import { io } from 'socket.io-client';
 import QRCode from 'qrcode';
 import { init as initThree } from './three.js';
-import { castSpell, setWizards } from './three.js';
+import { castSpell, setWizards, resetScene } from './three.js';
 import { SCREEN_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYERS_READY, CAST_SPELL, TIMER_COUNT, LEADERBOARD, RESET_GAME, VIDEO_ENDED, QUEUE_STATUS } from '../../shared/events.js';
 import { DRAGON_MAX_HP } from '../../shared/game.js';
 
@@ -96,8 +96,9 @@ const initSocket = () => {
         document.querySelector('#timer').textContent = '';
         document.querySelectorAll('.player').forEach(card => card.classList.remove('ready', 'player1'));
         showLeader();
-
+        resetScene(); 
     });
+
 
     socket.on(PLAYERS_READY, boothNumbers => {
         if (!boothNumbers.length) return;

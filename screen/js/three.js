@@ -10,8 +10,8 @@ import { createSky } from './objects/sky';
 import { createWall } from './objects/wall';
 import { createBookshelf } from './objects/bookshelf';
 import { createSmallBookshelf } from './objects/smallBookshelf';
-import { createBookcase } from './objects/bookcase';
-import { createPile } from './objects/pile';
+import { createBookcase, removeBookcase } from './objects/bookcase';
+import { createPile, removePile } from './objects/pile';
 import { createCeiling } from './objects/ceiling';
 import { createHaze, createLightBlocker } from './objects/haze';
 import { WindowLight } from './constants/windowLight';
@@ -30,12 +30,26 @@ import { Flight } from './constants/flight';
 
 
 const wizards = {};
-let scene = null;  // kept here, so a new round can swap the wizards without rebuilding everything
+let scene = null; 
 let dragon = null;
-let pile = []; // every book on the floor, with its position and shelf destination, for the spells later
-const slots = { left: [], right: [] }; // the free gaps in each bookcase
-let flying = []; // the books flying to their bookcase right now
-let fadingAuras = []; // auras of books whose wizard already cast a newer spell
+let pile = []; // the books still waiting to be saved: a spell takes the first one
+let books = []; // every book of this round, also the ones already saved
+let bookcases = [];
+const slots = { left: [], right: [] };
+let flying = [];
+let fadingAuras = [];
+
+//LIBRARY
+const buildLibrary = () => {
+    bookcases = [createBookcase(0), createBookcase(1)];
+    scene.add(...bookcases);
+    slots.left = bookcases[0].userData.slots;
+    slots.right = bookcases[1].userData.slots;
+
+    books = createPile();
+    pile = [...books]; // a copy: shift() empties this one, books keeps them all
+    books.forEach((book) => scene.add(book.mesh));
+};
 
 //DRAGON BREATHING
 const wizardBreath = (wizard, time) => {
@@ -188,15 +202,9 @@ export const init = async (playingBooths=[]) => {
     scene.add(createBookshelf(0), createBookshelf(1));
     scene.add(createSmallBookshelf());
     scene.add(createCeiling());
-    const leftCase = createBookcase(0);
-    const rightCase = createBookcase(1);
-    scene.add(leftCase, rightCase);
-    slots.left = leftCase.userData.slots;
-    slots.right = rightCase.userData.slots;
 
-    //BOOK PILE
-    pile = createPile();
-    pile.forEach((book) => scene.add(book.mesh));
+    //BOOKCASES AND BOOK PILE
+    buildLibrary();
 
     //THE HAZE 
     const haze = createHaze();
@@ -253,12 +261,11 @@ export const init = async (playingBooths=[]) => {
         dragonFlap(dragon, time);
         Object.values(wizards).forEach((entry) => wizardSpell(entry, time));
 
-        //FLYING BOOKS
+        //FLYING 
         flying.forEach((book) => updateFlight(book, time));
-        flying = flying.filter((book) => book.flight); // landed books drop out
+        flying = flying.filter((book) => book.flight); // landed books flight object is deleted so they are no longer flying
 
         //BEAMS
-        // every visible beam is rebuilt each frame, so it sways. while its book flies, it follows the book
         Object.values(wizards).forEach((entry) => {
             if (entry.spell.material.opacity < 0.01) return; // invisible: no need to rebuild
             const target = entry.book?.flight ? centreOf(entry.book) : entry.spell.userData.target;
@@ -266,7 +273,6 @@ export const init = async (playingBooths=[]) => {
         });
 
         //AURAS
-        // the aura shines along with its beam, and is removed once the beam has faded
         Object.values(wizards).forEach((entry) => {
             if (!entry.aura) return;
             entry.aura.material.opacity = entry.spell.material.opacity * Spell.auraOpacity;
@@ -275,7 +281,6 @@ export const init = async (playingBooths=[]) => {
                 entry.aura = null;
             }
         });
-        // an aura that lost its beam to a newer spell fades by itself
         fadingAuras.forEach((aura) => {
             aura.material.opacity = THREE.MathUtils.lerp(aura.material.opacity, 0, Spell.fadeSpeed);
             if (aura.material.opacity < 0.01) removeAura(aura);
@@ -290,34 +295,55 @@ export const init = async (playingBooths=[]) => {
 };
 
 //NEXT BOOK
-// the middle of a book, also for a leaning one: the box around the whole book, and its centre
 const centreOf = (book) => new THREE.Box3().setFromObject(book.mesh).getCenter(new THREE.Vector3());
+
+//RESET SCENE
+export const resetScene = () => {
+    if (!scene) return; // the scene isn't built yet
+
+    Object.values(wizards).forEach((entry) => {
+        if (entry.aura) removeAura(entry.aura);
+        entry.aura = null;
+        entry.book = null;
+    });
+    fadingAuras.forEach(removeAura);
+    fadingAuras = [];
+    flying = [];
+
+    bookcases.forEach(removeBookcase);
+    removePile(books);
+    buildLibrary();
+};
+
+//RELEASE SPELL
+const releaseSpell = (entry, id) => {
+    if (entry.spellId !== id) return; // a newer spell is running
+    entry.holdUntil = 0;                   // the beam may start fading
+    entry.lowerStart = performance.now();  // the wizard lowers the wand
+};
 
 export const castSpell = (boothNumber) => {
     const entry = wizards[boothNumber];
     if (!entry) return;
 
     //THIS SPELL
-    // a new spell from the same wizard takes over the beam: older spells may no longer fade it or lower the wand
     const id = ++entry.spellId;
-    const release = () => {
-        if (entry.spellId !== id) return; // a newer spell is running
-        entry.holdUntil = 0;                   // the beam may start fading
-        entry.lowerStart = performance.now();  // the wizard lowers the wand
-    };
 
     //TARGET
-    const book = pile.shift(); // take the next book out of the line, so the next spell gets the one after it
-    aimSpell(entry.spell, book ? centreOf(book) : dragon.position); // no books left: aim at the dragon
-    entry.book = book ?? null; // the beam follows this book while it flies
+    const book = pile.shift(); 
+    aimSpell(entry.spell, book ? centreOf(book) : dragon.position);
+    entry.book = book ?? null;
 
     //AURA
-    if (entry.aura) fadingAuras.push(entry.aura); // the previous book's aura fades by itself
+    if (entry.aura) fadingAuras.push(entry.aura);
     entry.aura = book ? createAura(boothNumber, book.size) : null;
-    if (entry.aura) book.mesh.add(entry.aura); // a child of the book: it moves and turns along with it
+
+    if (entry.aura) book.mesh.add(entry.aura); //AURA AS CHILD OF BOOK
+
     entry.spellStart = performance.now();
     entry.lowerStart = null;
-    entry.holdUntil = Infinity; // full strength until the book is in the case
+    entry.holdUntil = Infinity; //TILL BOOK IN CASE OR NO BOOK
+
     if (dragonAnim.state === 'flap') { // already waiting or angry: keep going
         dragonAnim.state = 'waiting';
         dragonAnim.reactAt = performance.now() + Dragon.reactDelay;
@@ -327,7 +353,7 @@ export const castSpell = (boothNumber) => {
         entry.spell.material.opacity = 1;
 
         if (!book) { // no book to save: hold the beam for a moment, then let go
-            setTimeout(release, Spell.hold);
+            setTimeout(releaseSpell, Spell.hold, entry, id); // setTimeout passes entry and id on
             return;
         }
 
@@ -336,22 +362,21 @@ export const castSpell = (boothNumber) => {
             const slot = takeSlot(book.destination);
             if (!slot) { // every gap is full: the book disappears
                 scene.remove(book.mesh);
-                release();
+                releaseSpell(entry, id);
                 return;
             }
-            startFlight(book, slot.position, slot.room, performance.now(), release);
+            startFlight(book, slot.position, slot.room, performance.now(), releaseSpell, entry, id);
             flying.push(book);
         }, Flight.delay);
     }, 200);
 };
 
 //TAKE SLOT
-// a random free gap in the book's own bookcase, or in the other one if that is full
 const takeSlot = (destination) => {
     const order = destination === 'left' ? ['left', 'right'] : ['right', 'left'];
     for (const side of order) {
         const free = slots[side];
-        if (free.length === 0) continue;
+        if (free.length === 0) continue;//skip to the next side
         const [position] = free.splice(Math.floor(Math.random() * free.length), 1);
         return { position, room: side === 'left' ? 1 : -1 }; // the left case faces +x, the right one -x
     }

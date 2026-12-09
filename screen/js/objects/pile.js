@@ -140,3 +140,11 @@ export const createPile = () => {
 
   return books; // every book with its mesh, position, angle, tilt, size, spine and destination
 };
+
+//REMOVE PILE
+export const removePile = (books) => {
+  books.forEach((book) => {
+    book.mesh.removeFromParent();
+    book.mesh.traverse((part) => part.geometry?.dispose());
+  });
+};
