@@ -1,12 +1,10 @@
-import * as THREE from 'three/webgpu';
 import { SmallBookshelf } from '../constants/smallBookshelf';
-import { Colors } from '../constants/colors';
+import { buildCase } from './bookcase';
 
 export const createSmallBookshelf = () => {
-  const geometry = new THREE.BoxGeometry(SmallBookshelf.width, SmallBookshelf.height, SmallBookshelf.depth);
-  const material = new THREE.MeshLambertMaterial({ color: Colors.bookshelf });
-  const mesh = new THREE.Mesh(geometry, material);
-  mesh.position.set(SmallBookshelf.position.x, SmallBookshelf.position.y, SmallBookshelf.position.z);
+  const group = buildCase(SmallBookshelf); // same wood, back and books as the big bookcases
 
-  return mesh;
+  group.position.set(SmallBookshelf.position.x, SmallBookshelf.position.y, SmallBookshelf.position.z);
+
+  return group;
 };

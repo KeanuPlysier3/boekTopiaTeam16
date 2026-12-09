@@ -13,4 +13,5 @@ export const Wizard = {
 
 frames: 7, // columns in the spell sheet
 fps: 20,   // speed of the spell animation
+pointFrame: 4, // frame 5, counted from 0: the wand furthest out, where the beam starts. held until the book is in the case
 };

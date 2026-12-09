@@ -6,14 +6,14 @@ import { Bookcase } from '../constants/bookcase';
 const box = new THREE.BoxGeometry(1, 1, 1);
 
 // all 60 spines in one image: 10 per row, one row per colour
-const atlas = new THREE.TextureLoader().load('/gameAssets/spines.avif');
+export const atlas = new THREE.TextureLoader().load('/gameAssets/spines.avif');
 atlas.colorSpace = THREE.SRGBColorSpace; // otherwise the colours look washed out
-const spineMaterial = new THREE.MeshLambertMaterial({ map: atlas });
+export const spineMaterial = new THREE.MeshLambertMaterial({ map: atlas });
 const sideMaterial = new THREE.MeshLambertMaterial({ vertexColors: true }); // every book brings its own colour
 
-const COLUMNS = 10;
-const ROWS = 6;
-const INSET = 0.02; // stay a little inside each spine, so the neighbour doesn't bleed in
+export const COLUMNS = 10;
+export const ROWS = 6;
+export const INSET = 0.02; // stay a little inside each spine, so the neighbour doesn't bleed in
 
 // the coloured box of one book
 const bookBox = ({ size, position }, color) => {
@@ -48,9 +48,10 @@ const addBox = (group, material, size, position) => {
   group.add(mesh);
 };
 
-// side: 0 for the left bookcase, 1 for the right one
-export const createBookcase = (side) => {
-  const { width, height, depth, shelves, board, colors } = Bookcase;
+// a filled case of any size, standing on the floor at the group's origin, open side facing +z
+// also used by the small bookshelf in front of the back wall
+export const buildCase = ({ width, height, depth, shelves, board }) => {
+  const { colors } = Bookcase;
   const group = new THREE.Group(); // all parts in one group, so the whole case moves and rotates as one
 
   // Lambert materials: lit by the scene lights, they do not glow by themselves
@@ -58,6 +59,7 @@ export const createBookcase = (side) => {
   const back = new THREE.MeshLambertMaterial({ color: colors.back });
   const sides = []; // geometry of every book, merged into one object at the end
   const fronts = [];
+  const slots = []; // the gaps between the books, where saved books can go
 
   // inside the group: x runs along the wall, y goes up from the floor, +z is the open front
   addBox(group, back, { x: width, y: height, z: 0.05 }, { x: 0, y: height / 2, z: -depth / 2 });
@@ -80,7 +82,11 @@ export const createBookcase = (side) => {
       const bookWidth = 0.1 + Math.random() * 0.12;
       if (x + bookWidth > width / 2 - board) break; // the row is full
 
-      if (Math.random() < 0.06) { x += 0.3; continue; } // now and then a gap, like in the image
+      if (Math.random() < 0.06) { // now and then a gap, like in the image
+        slots.push(new THREE.Vector3(x + 0.15, floor, 0)); // its bottom centre, inside the case
+        x += 0.3;
+        continue;
+      }
 
       const bookHeight = space * (0.6 + Math.random() * 0.3);
       const spine = Math.floor(Math.random() * COLUMNS * ROWS);
@@ -97,10 +103,23 @@ export const createBookcase = (side) => {
   // two objects for all books: much faster to prepare than one per book or per spine
   group.add(new THREE.Mesh(mergeGeometries(sides), sideMaterial));
   group.add(new THREE.Mesh(mergeGeometries(fronts), spineMaterial));
+  group.userData.slots = slots;
+
+  return group;
+};
+
+// side: 0 for the left bookcase, 1 for the right one
+export const createBookcase = (side) => {
+  const group = buildCase(Bookcase);
 
   const position = Bookcase.positions[side];
   group.position.set(position.x, 0, position.z);
   group.rotation.y = position.rotationY;
+
+  //SLOTS IN THE WORLD
+  // the gaps were measured inside the case: turn them into room positions, now the case is placed
+  group.updateMatrixWorld();
+  group.userData.slots = group.userData.slots.map((slot) => group.localToWorld(slot));
 
   return group;
 };

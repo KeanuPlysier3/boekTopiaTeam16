@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, watch, onMounted, onUnmounted } from "vue";
 import Riddles from "../../../shared/riddles.json";
-import { motionDetection, stopSpellDetection } from "../js/motionDetection.js";
+import { motionDetection, stopSpellDetection, resetSpell } from "../js/motionDetection.js";
 
 const emit = defineEmits(["castSpell", "answer"]);
 
@@ -93,6 +93,7 @@ const castSpell = () => {
 const setAnswer = (answer) => {
   showOptions.value = false;
   selectedAnswer.value = answer;
+  resetSpell(); // waving before choosing doesn't count, the player waves again for this answer
 };
 
 //SPELL DETECTION
@@ -100,7 +101,7 @@ const onSpell = () => {
   if (selectedAnswer.value) answerRiddle(selectedAnswer.value);
 };
 
-onMounted(() => motionDetection(onSpell));
+onMounted(() => motionDetection(onSpell, props.booth));
 onUnmounted(() => stopSpellDetection()); // camera off and loop stopped when the game screen goes away
 
 
