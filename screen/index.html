@@ -101,11 +101,11 @@
 
         /* END SCREEN */
         #end {
-            gap: 1.5rem;
+            gap: 1.25rem;
             padding: 3rem;
             box-sizing: border-box;
             background:
-                radial-gradient(circle at center, rgba(13, 9, 15, 0.45) 0%, rgba(25, 12, 36, 0.85) 100%),
+                radial-gradient(circle at center, rgba(13, 9, 15, 0.2) 0%, rgba(37, 17, 52, 0.75) 100%),
                 url('/images/background2.avif') center / cover no-repeat,
                 #2a1838;
             font-family: 'Lora', Georgia, serif;
@@ -115,36 +115,41 @@
             font-family: 'Cinzel Decorative', Georgia, serif;
             font-weight: 700;
             font-size: 4.5rem;
-            color: #f0c86e;
+            line-height: 1;
+            color: #ffe8af;
+            text-shadow: 0 0 1.5rem rgba(255, 232, 175, 0.5);
+        }
+
+        .end-star {
+            font-weight: 400;
+        }
+
+        .end-hourglass,
+        #end.lost .end-star {
+            display: none;
+        }
+
+        #end.lost .end-hourglass {
+            display: block;
+            width: 2.5rem;
+        }
+
+        #endMessage {
+            margin: 0;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ebe5cc;
         }
 
         #leaderboard {
-            width: min(62rem, 90%);
-        }
-
-        /* NEXT TEAM */
-        #nextTeam {
-            width: min(62rem, 90%);
-            margin: 0;
-            padding: 0.875rem 2rem;
-            box-sizing: border-box;
-            border: 0.1875rem solid #e8b84a;
-            border-radius: 1rem;
-            background: #4a2a60;
-            color: #f0c86e;
-            font-size: 2rem;
-            font-weight: 700;
-        }
-
-        #nextTeam:empty {
-            display: none;
+            width: min(56rem, 90%);
         }
 
         /* LEADERBOARD */
         .leaderboard {
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            gap: 0.875rem;
             margin: 0;
             padding: 0;
             list-style: none;
@@ -152,154 +157,114 @@
 
         .leaderboard li {
             display: grid;
-            grid-template-columns: 5rem 1fr 12rem 8rem;
+            grid-template-columns: 5rem 1fr 8rem 8rem;
             align-items: center;
-            min-height: 4.5rem;
-            padding: 0 2rem;
+            min-height: 3.75rem;
+            padding: 0 1.5rem;
             box-sizing: border-box;
-            border: 0.1875rem solid transparent;
-            border-radius: 1rem;
-            background: #faf4fc;
-            color: #3b2a47;
-            font-size: 2rem;
+            border: 0.0625rem solid rgba(230, 217, 236, 0.6);
+            border-radius: 0.75rem;
+            background: rgba(48, 28, 72, 0.92);
+            color: #fff;
+            font-size: 1.75rem;
             font-weight: 700;
             text-align: left;
         }
 
         .leaderboard .position {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 3.5rem;
-            height: 3rem;
-            font-size: 1.5rem;
+            text-align: center;
+            color: #a998b6;
         }
 
-        .leaderboard .position img {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
-        .leaderboard .crown--light,
-        .leaderboard li.latest .crown--dark {
-            display: none;
-        }
-
-        .leaderboard li.latest .crown--light {
-            display: block;
-        }
-
-        .leaderboard .crown ~ span {
-            color: #fff;
-        }
-
-        .leaderboard li.latest .crown ~ span {
-            color: #3b2a47;
-        }
-
-        .leaderboard .position span {
-            position: relative;
-            margin-top: 0.75rem;
+        .leaderboard li.top .position {
+            color: #ffd27a;
         }
 
         .leaderboard .group {
             display: flex;
-            align-items: center;
+            align-items: baseline;
             gap: 1rem;
         }
 
         .leaderboard .badge {
-            padding: 0.25rem 0.875rem;
-            border-radius: 999rem;
-            background: #fff4d6;
-            color: #3b2a47;
             font-size: 1.125rem;
+            color: #7a5a8a;
         }
 
-        .leaderboard .percent {
+        .leaderboard .books {
             text-align: center;
         }
 
         .leaderboard .time {
-            text-align: right;
+            text-align: center;
             font-weight: 400;
-            color: #6b5478;
         }
 
         .leaderboard li.latest {
-            border-color: #e8b84a;
-            background: #4a2a60;
-            box-shadow: 0 0 1.5rem rgba(240, 200, 110, 0.35);
-            color: #fff;
-        }
-
-        .leaderboard li.latest .time {
-            font-weight: 700;
-            color: #fff;
-        }
-
-        /* HEADER */
-        .leaderboard li.header {
-            min-height: 0;
-            padding-bottom: 0;
-            background: none;
-            color: #f4ecf6;
-            font-size: 1.25rem;
-        }
-
-        .leaderboard li.header div {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .leaderboard li.header .percent {
-            justify-content: center;
-        }
-
-        .leaderboard li.header .time {
-            justify-content: flex-end;
-            color: #f4ecf6;
-        }
-
-        .leaderboard li.header img {
-            width: 1.75rem;
-            height: 1.75rem;
-        }
-
-        /* BLANK ROWS */
-        .leaderboard li.empty {
-            border: 0.125rem dashed rgba(255, 255, 255, 0.4);
-            background: none;
-            color: rgba(255, 255, 255, 0.5);
-        }
-
-        .leaderboard li.empty .time {
-            color: rgba(255, 255, 255, 0.5);
-        }
-
-        /* IPAD HINT */
-        .end-hint {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin: 0.5rem 0 0;
-            padding: 0.875rem 2rem;
+            min-height: 4.25rem;
             border: 0.125rem solid #e8b84a;
-            border-radius: 1rem;
-            background: rgba(42, 24, 56, 0.85);
-            color: #f0c86e;
-            font-size: 1.625rem;
-            font-weight: 700;
+            background: #fbf6f2;
+            color: #2a1838;
         }
 
-        .end-hint img {
-            width: 2.25rem;
-            height: 2.25rem;
+        .leaderboard li.latest .position {
+            color: #2a1838;
+        }
+
+        /* NEXT TEAM */
+        .next-team {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 2rem;
+        }
+
+        .next-team p {
+            margin: 0;
+        }
+
+        #nextTeamLabel {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffe8af;
+        }
+
+        .next-team__badge {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            padding: 1rem 3rem;
+        }
+
+        .next-team__shape {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            fill: rgba(48, 28, 72, 0.92);
+            stroke: rgba(232, 184, 74, 0.8);
+            stroke-width: 0.125rem;
+        }
+
+        .next-team__ornament {
+            position: relative;
+            width: 3.75rem;
+            transform: rotate(-45deg);
+        }
+
+        .next-team__ornament--right {
+            transform: scaleX(-1) rotate(-45deg);
+        }
+
+        #nextTeam {
+            position: relative;
+            font-family: 'Cinzel Decorative', Georgia, serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #ffe8af;
+            text-shadow: 0 0 1rem rgba(255, 232, 175, 0.5);
         }
 
         /* LOBBY */
@@ -351,7 +316,7 @@
             margin: -1.5rem 0 0;
             font-family: 'Lora', Georgia, serif;
             font-size: 1.75rem;
-            color: #ffe8af;
+            color: #ebe5cc;
         }
 
         /* PLAYERS */
@@ -452,10 +417,6 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 50%;
-            background: #5fae75;
-            color: #fff;
-            font-size: 0.875rem;
         }
 
         .player.ready {
@@ -523,7 +484,7 @@
             margin: 0;
             font-size: 2rem;
             font-style: italic;
-            color: #f4ecf6;
+            color: #ebe5cc;
         }
 
         .waiting__dots {
@@ -706,6 +667,67 @@
         }
         #start:disabled { background: #444; color: #999; cursor: not-allowed; }
 
+        /* GAME OVER */
+        #gameOver {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            background: rgba(8, 4, 12, 0.7);
+            font-family: 'Lora', Georgia, serif;
+            color: #fff;
+            text-align: center;
+            animation: gameover-in 0.6s ease-out;
+        }
+
+        #gameOver[hidden] { display: none; }
+
+        #gameOver h1 {
+            margin: 0;
+            font-family: 'Cinzel Decorative', Georgia, serif;
+            font-size: 5rem;
+            font-weight: 700;
+            line-height: 1;
+            color: #ffe8af;
+            text-shadow: 0 0 1.5rem rgba(255, 232, 175, 0.5);
+        }
+
+        #gameOver p {
+            margin: 0;
+            font-size: 1.75rem;
+            color: #ebe5cc;
+        }
+
+        .gameover-bar {
+            width: 30rem;
+            height: 0.5rem;
+            margin-top: 2rem;
+            border: 0.0625rem solid rgba(232, 184, 74, 0.6);
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+
+        .gameover-bar span {
+            display: block;
+            height: 100%;
+            background: #f0c86e;
+            animation: gameover-bar 10s linear forwards;
+        }
+
+        @keyframes gameover-in {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes gameover-bar {
+            from { width: 100%; }
+            to { width: 0%; }
+        }
+
         /* HUD */
         #hud {
             position: absolute;
@@ -867,10 +889,28 @@
 
 
     <section id="end" hidden>
-        <h1>Scorebord van vandaag</h1>
-        <p id="nextTeam" aria-live="polite"></p>
+        <div class="explain-title">
+            <h1>Scorebord</h1>
+            <div class="explain-divider" aria-hidden="true"><span></span><b class="end-star">✦</b><img class="end-hourglass" src="/images/TimeIcon.svg" alt="" /><span></span></div>
+        </div>
+        <p id="endMessage"></p>
         <div id="leaderboard"></div>
-        <p class="end-hint"><img src="/images/IconBook.svg" alt="" /> Bekijk jullie boeken op je iPad!</p>
+        <div class="next-team" aria-live="polite">
+            <p id="nextTeamLabel"></p>
+            <div class="next-team__badge">
+                <svg class="next-team__shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                    <polygon points="6,0 94,0 100,50 94,100 6,100 0,50" vector-effect="non-scaling-stroke" />
+                </svg>
+                <img class="next-team__ornament" src="/images/Ui%20design/Corner%20ornament%20(organic).svg" alt="" />
+                <p id="nextTeam"></p>
+                <img class="next-team__ornament next-team__ornament--right" src="/images/Ui%20design/Corner%20ornament%20(organic).svg" alt="" />
+            </div>
+        </div>
+    </section>
+    <section id="gameOver" hidden>
+        <h1 id="gameOverTitle"></h1>
+        <p id="gameOverText"></p>
+        <div class="gameover-bar" aria-hidden="true"><span></span></div>
     </section>
     <script type="module" src="/js/host.js"></script>
 </body>

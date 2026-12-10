@@ -18,6 +18,7 @@ import {
   PLAYERS_NUMBER,
   PASSWORD_SET,
   PASSWORD_CORRECT,
+  TEAM_CHECK
 } from "../../shared/events.js";
 import Waiting from "./components/waiting.vue";
 import Age from "./components/Age.vue";
@@ -34,6 +35,7 @@ const player1 = ref(false);
 const joined = ref(false); // true once the server confirms this booth joined the round (Klaar or physical button)
 const feedback = ref(null);
 let feedbackTimeout = null;
+const FEEDBACK_TIME = 3300; // same as the end of the animation in FeedbackToast.vue
 const timerCount = ref(null);
 const espUsed = ref(false);
 const booth = ref(null);
@@ -45,6 +47,8 @@ const passwordScreen = ref(null);
 const password = ref(null);
 // a refreshed booth picks up its riddle again, until the server sends a new one
 const riddleId = ref(Number(localStorage.getItem("riddleId")) || null);
+const teamCheck = ref(false); // the "Iedereen klaar?" popup for player 1
+const playingBooths = ref([]); // booth numbers that joined this round, in join order
 
 const playing = ref([]);
 const isPlaying = computed(() => playing.value.includes(booth.value));
@@ -71,7 +75,18 @@ const answer = (answer) => {
   socket.emit(RIDDLE_ANSWER, { riddleId: riddleId.value, answer });
 };
 const setVideoState = () => {
+  teamCheck.value = false;
   updateGameState(GAME_STATE.VIDEO);
+};
+
+//TEAM CHECK
+const openTeamCheck = () => {
+  teamCheck.value = true;
+};
+
+const closeTeamCheck = () => {
+  teamCheck.value = false;
+  if (espUsed.value) socket.emit(TEAM_CHECK); // the server resets its popup flag, so the next press opens it again
 };
 
 const resetGame = () => {
@@ -93,6 +108,7 @@ onMounted(() => {
     gameState.value = update.gameState;
     if (update.gameState !== GAME_STATE.GAME) forgetRiddle();
     if (update.gameState === GAME_STATE.WAITING) joined.value = false; // a new round starts from the age screen
+    if (update.gameState !== GAME_STATE.LOBBY) teamCheck.value = false; // the popup only exists in the lobby
 
     if (!update.playingBooths) return;
     playing.value = update.playingBooths;
@@ -111,6 +127,11 @@ onMounted(() => {
     teamNumber.value = null;
   });
 
+  // first press on the physical button: the server asks player 1 to check the team
+  socket.on(TEAM_CHECK, () => {
+    teamCheck.value = true;
+  });
+
   socket.on(SEND_QR_DATA, (data) => {
     QRCodeData.value = data;
   });
@@ -122,6 +143,7 @@ onMounted(() => {
   });
 
   socket.on(PLAYERS_NUMBER, (boothNumbers) => {
+    playingBooths.value = boothNumbers; // for the team check
     const index = boothNumbers.indexOf(booth.value); // -1 if this booth isn't playing
     playerNumber.value = index === -1 ? null : index + 1;
   });
@@ -131,6 +153,8 @@ onMounted(() => {
     timerCount.value = null; // no old timer
     player1.value = false; // the server sends PLAYER1 again to whoever joins first
     playerNumber.value = null; // no old player number
+    teamCheck.value = false; // no open popup
+    playingBooths.value = []; // nobody joined yet
     joined.value = false; // back to the age screen
     QRCodeData.value = null; // no old QR code
     clearTimeout(feedbackTimeout);
@@ -156,7 +180,7 @@ onMounted(() => {
   socket.on(ANSWER_FEEDBACK, (data) => {
     clearTimeout(feedbackTimeout); // stop the old timer, if there is one
     feedback.value = data;
-    feedbackTimeout = setTimeout(() => (feedback.value = null), 3000);
+    feedbackTimeout = setTimeout(() => (feedback.value = null), FEEDBACK_TIME);
   });
 
   socket.on("connect", () => {
@@ -203,7 +227,11 @@ const count = ref(0);
         :booth="booth"
         :espUsed="espUsed"
         :playerNumber="playerNumber"
+        :teamCheck="teamCheck"
+        :playingBooths="playingBooths"
         @video="setVideoState"
+        @openTeamCheck="openTeamCheck"
+        @closeTeamCheck="closeTeamCheck"
         @ready="(age) => sendReady(age)"
         @ageSelected="(age) => espUsed && socket.emit(AGE_SELECTED, { age })"
       />
@@ -224,6 +252,7 @@ const count = ref(0);
         :playerNumber="playerNumber"
         :booth="booth"
         :timerCount="timerCount"
+        :feedbackShowing="feedback !== null"
         @castSpell="castSpell"
         @answer="answer"
       />
@@ -243,6 +272,7 @@ const count = ref(0);
         :key="feedback.riddleId"
         :riddleId="feedback.riddleId"
         :correct="feedback.correct"
+        :booth="booth"
       />
     </Transition>
   </main>
@@ -265,7 +295,6 @@ main {
 .toast-enter-from,
 .toast-leave-to {
   opacity: 0;
-  transform: translate(-50%, -20px);
 }
 
 /* FADE */

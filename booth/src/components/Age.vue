@@ -1,11 +1,14 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from "vue";
+import TeamCheck from "./TeamCheck.vue";
 defineProps({
   player1: Boolean,
   espUsed: Boolean,
   joined: Boolean,
   booth: Number,
   playerNumber: Number,
+  teamCheck: Boolean,
+  playingBooths: Array,
 });
 
 const images = [{
@@ -31,14 +34,15 @@ const showKeyboard = ref(false);
 const ageOptions = ["8-10", "11-13", "14-16", "17+"];
 const selectedAge = ref(null);
 const startScreen = ref(true); // the "tap to continue" screen, before choosing an age
-const moonImage = import.meta.env.BASE_URL + "images/moon.avif"; // public/ files are served under the base (/booth/)
+const moonImage = import.meta.env.BASE_URL + "gameAssets/moon.svg"; // public/ files are served under the base (/booth/)
+const cornerImage = import.meta.env.BASE_URL + "images/Corner.svg";
 const crownImage = import.meta.env.BASE_URL + "images/crown.avif";
 
 const closeStartScreen = () => {
   startScreen.value = false;
 };
 
-const emit = defineEmits(["ready", "video", "ageSelected"]);
+const emit = defineEmits(["ready", "video", "ageSelected", "openTeamCheck", "closeTeamCheck"]);
 
 const toggleKeyboard = () => {
   showKeyboard.value = !showKeyboard.value;
@@ -58,8 +62,17 @@ const pressReady = () => {
   emit("ready", Number(typedAge.value)); // the screen only changes once the server confirms (joined)
 };
 
+// "Start het spel" first shows the team check, the start button lives in the popup
+const openTeamCheck = () => {
+  emit("openTeamCheck");
+};
+
 const pressStartVideo = () => {
   emit("video");
+};
+
+const closeTeamCheck = () => {
+  emit("closeTeamCheck");
 };
 
 </script>
@@ -67,20 +80,35 @@ const pressStartVideo = () => {
 <template>
 
   <div class="age" :class="{ 'age--away': !startScreen || joined }">
+    <Transition name="popup">
+      <TeamCheck
+        v-if="teamCheck"
+        :espUsed="espUsed"
+        :playingBooths="playingBooths"
+        :images="images"
+        @close="closeTeamCheck"
+        @start="pressStartVideo"
+      />
+    </Transition>
+
     <div class="start-screen-frame" aria-hidden="true">
-      <span class="frame-corner frame-corner--tl"></span>
-      <span class="frame-corner frame-corner--tr"></span>
-      <span class="frame-corner frame-corner--bl"></span>
-      <span class="frame-corner frame-corner--br"></span>
+      <span class="frame-line frame-line--top"></span>
+      <span class="frame-line frame-line--bottom"></span>
+      <span class="frame-line frame-line--left"></span>
+      <span class="frame-line frame-line--right"></span>
+      <img class="frame-corner frame-corner--tl" :src="cornerImage" alt="" />
+      <img class="frame-corner frame-corner--tr" :src="cornerImage" alt="" />
+      <img class="frame-corner frame-corner--bl" :src="cornerImage" alt="" />
+      <img class="frame-corner frame-corner--br" :src="cornerImage" alt="" />
     </div>
 
     <Transition name="fade" mode="out-in">
       <section v-if="!joined && startScreen" class="start-screen">
         <div class="start-screen-content">
-          <img :src="moonImage" alt="">
-          <h1>Boektopia <br> heeft je nodig</h1>
-          <p>Sluit je aan bij de ra-ra-raad van Boektovenaars om de draak te verslaan, en Boektopia’s boeken te redden.
-          </p>
+          <img class="moon" :src="moonImage" alt="">
+          <div class="divider" aria-hidden="true"><span></span>✦<span></span></div>
+          <h1>Welkom, <br> Boektovenaar!</h1>
+          <p>Sluit je aan bij de ra-ra-raad van Boektovenaars om Boektopia’s boeken te redden uit de klauwen van de draak.</p>
           <button class="hint" @click="closeStartScreen">Tik op het scherm om verder te gaan</button>
         </div>
       </section>
@@ -89,32 +117,20 @@ const pressStartVideo = () => {
         <h1>Welkom, <br> Boektovenaar!</h1>
         <p>Hoe oud ben je?</p>
         <button class="age-display" :aria-expanded="showKeyboard" @click="toggleKeyboard">Leeftijd: {{ typedAge }}<span class="age-display__caret" aria-hidden="true"></span></button>
-        <!-- <ul class="age-cards">
-          <li v-for="age in ageOptions" :key="age">
-            <button class="age-card" :class="{ selected: selectedAge === age }" @click="selectAge(age)">
-              {{ age }} jaar
-            </button>
-          </li>
-        </ul> -->
-
-        <!-- <button v-if="!espUsed" class="action" :disabled="!selectedAge" @click="pressReady"><span
-            aria-hidden="true">✦</span> Verder</button> -->
-
-        <p v-if="espUsed" class="message">Druk op de fysieke knop om te bevestigen</p>
+        <button v-if="!espUsed" class="start-button" :disabled="!typedAge" @click="pressReady">Klaar</button>
+        <p v-if="espUsed" class="message">Vul je leeftijd in, en druk op de fysieke knop om te bevestigen</p>
 
       </section>
 
       <section v-else class="age-screen">
-        <div v-if="player1 == true" class="message">
+        <div v-if="player1 == true" class="message message--leader">
           <img class="crown" :src="crownImage" alt="" />
           <h1>Klaar speler 1?</h1>
+          <p class="leader">Jij start het spel voor je hele team</p>
           <img class="character" :src="images[booth - 1].src" :alt="images[booth - 1].alt" />
-          <div class="leader">
-            <p>Jij bent de leider!</p>
-            <button v-if="!espUsed" class="action" @click="pressStartVideo"><span aria-hidden="true">✦</span> Start het
-              spel</button>
-          </div>
-          <p v-if="espUsed">Druk op de fysieke knop om het spel te starten</p>
+          <button v-if="!espUsed" class="start-button" @click="openTeamCheck"><svg class="start-button__icon"
+              viewBox="0 0 10 12" aria-hidden="true"><polygon points="0,0 10,6 0,12" /></svg> Start het spel</button>
+          <p v-else class="leader">Druk op de fysieke knop om het spel te starten</p>
         </div>
         <div v-else class="message">
           <h1>Ben je er klaar voor?</h1>
@@ -131,8 +147,7 @@ const pressStartVideo = () => {
         <h2 class="visually-hidden">Toetsenbord</h2>
         <div class="keyboard__keys">
           <button v-for="digit in 9" :key="digit" class="key" @click="pressKey(digit)">{{ digit }}</button>
-          <button class="key key--done" :disabled="!typedAge" @click="pressReady">Klaar</button>
-          <button class="key" @click="pressKey(0)">0</button>
+          <button class="key key--zero" @click="pressKey(0)">0</button>
           <button class="key key--backspace" aria-label="Wis" @click="pressKey('backspace')">⌫</button>
         </div>
         </div>
@@ -176,64 +191,72 @@ const pressStartVideo = () => {
 .start-screen-frame {
   position: absolute;
   inset: 1.25rem;
-  border: 0.0625rem solid rgba(214, 173, 92, 0.7);
-  border-radius: 1.5rem;
   pointer-events: none;
 }
 
 /* CORNERS */
 .frame-corner {
   position: absolute;
-  top: 0.5rem;
-  left: 0.5rem;
-  width: 7rem;
-  height: 7rem;
-  border-top: 0.1875rem solid #e8b84a;
-  border-left: 0.1875rem solid #e8b84a;
-  border-top-left-radius: 1rem;
-}
-
-.frame-corner::before {
-  content: "";
-  position: absolute;
-  top: 0.375rem;
-  left: 0.375rem;
-  width: 4.5rem;
-  height: 4.5rem;
-  border-top: 0.0625rem solid #e8b84a;
-  border-left: 0.0625rem solid #e8b84a;
-  border-top-left-radius: 0.625rem;
-}
-
-.frame-corner::after {
-  content: "";
-  position: absolute;
-  top: 1.25rem;
-  left: 1.25rem;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: #f0c86e;
+  top: 0;
+  left: 0;
+  width: 5rem;
+  height: 5rem;
 }
 
 .frame-corner--tr {
   left: auto;
-  right: 0.5rem;
+  right: 0;
   transform: scaleX(-1);
 }
 
 .frame-corner--bl {
   top: auto;
-  bottom: 0.5rem;
+  bottom: 0;
   transform: scaleY(-1);
 }
 
 .frame-corner--br {
   top: auto;
   left: auto;
-  right: 0.5rem;
-  bottom: 0.5rem;
+  right: 0;
+  bottom: 0;
   transform: scale(-1, -1);
+}
+
+/* FRAME LINES */
+.frame-line {
+  position: absolute;
+  background: rgba(232, 184, 74, 0.6);
+}
+
+.frame-line--top,
+.frame-line--bottom {
+  left: 5rem;
+  right: 5rem;
+  height: 0.0625rem;
+}
+
+.frame-line--top {
+  top: 1rem;
+}
+
+.frame-line--bottom {
+  bottom: 1rem;
+}
+
+.frame-line--left,
+.frame-line--right {
+  top: 5rem;
+  bottom: 5rem;
+  width: 0.0625rem;
+}
+
+.frame-line--left {
+  left: 1rem;
+}
+
+.frame-line--right {
+  right: 1rem;
 }
 
 .start-screen-content {
@@ -244,9 +267,24 @@ const pressStartVideo = () => {
   max-width: 56rem;
 }
 
-.start-screen img {
-  width: 11.25rem;
+.start-screen .moon {
+  width: 5rem;
   height: auto;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: -0.75rem;
+  color: #f0c86e;
+  font-size: 0.875rem;
+}
+
+.divider span {
+  width: 5rem;
+  height: 0.0625rem;
+  background: rgba(240, 200, 110, 0.6);
 }
 
 .start-screen h1 {
@@ -255,14 +293,15 @@ const pressStartVideo = () => {
   font-weight: 700;
   font-size: 3.5rem;
   line-height: 1.15;
-  color: #f0c86e;
+  color: #ffe8af;
+  text-shadow: 0 0 1.5rem rgba(255, 232, 175, 0.5);
 }
 
 .start-screen p {
   margin: 0;
   font-size: 1.625rem;
   line-height: 1.4;
-  color: #f4ecf6;
+  color: #ebe5cc;
 }
 
 .start-screen .hint {
@@ -355,7 +394,7 @@ const pressStartVideo = () => {
   margin: 0;
   font-size: 1.625rem;
   line-height: 1.4;
-  color: #f4ecf6;
+  color: #ebe5cc;
 }
 
 .message {
@@ -363,41 +402,6 @@ const pressStartVideo = () => {
   flex-direction: column;
   align-items: center;
   gap: 1.25rem;
-}
-
-/* BUTTON */
-.action {
-  margin-top: 1.5rem;
-  padding: 1.125rem 3.5rem;
-  border: 0.125rem solid #e8b84a;
-  border-radius: 999rem;
-  background: linear-gradient(#4a2a60, #2a1638);
-  box-shadow: 0 0 1.5rem rgba(240, 200, 110, 0.35);
-  color: #f4ecf6;
-  font-family: inherit;
-  font-size: 1.625rem;
-  font-weight: 700;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.action span {
-  color: #f0c86e;
-}
-
-.action:active {
-  transform: scale(0.98);
-}
-
-.action:disabled {
-  opacity: 0.45;
-  box-shadow: none;
-  cursor: not-allowed;
-}
-
-.action:focus-visible {
-  outline: 0.1875rem solid #f5d33f;
-  outline-offset: 0.375rem;
 }
 
 /* AGE DISPLAY */
@@ -501,17 +505,8 @@ const pressStartVideo = () => {
   line-height: 1;
 }
 
-.key--done {
-  border-color: #3b2a47;
-  background: #3b2a47;
-  color: #fff;
-  font-size: 1.375rem;
-}
-
-.key--done:disabled {
-  border-color: transparent;
-  background: #b0a4b8;
-  cursor: not-allowed;
+.key--zero {
+  grid-column: 2;
 }
 
 .keyboard-enter-active,
@@ -589,20 +584,104 @@ const pressStartVideo = () => {
   margin-bottom: -0.75rem;
 }
 
-.leader {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
+/* LEADER */
+.message--leader {
+  gap: 0.75rem;
 }
 
-.leader p,
+.message--leader h1 {
+  color: #ffe8af;
+  text-shadow: 0 0 1.5rem rgba(255, 232, 175, 0.5);
+}
+
+.message--leader .character {
+  width: 15rem;
+}
+
+.age-screen .leader,
 .wait {
   font-size: 1.375rem;
   font-weight: 700;
 }
 
-.leader .action {
-  margin-top: 0;
+.age-screen .leader {
+  color: #ebe5cc;
+}
+
+/* START BUTTON */
+.start-button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding: 1rem 2.25rem;
+  border: 0.125rem solid #e8b84a;
+  border-radius: 0.75rem;
+  background: rgba(42, 22, 56, 0.85);
+  box-shadow: 0 0 1.25rem rgba(240, 200, 110, 0.3);
+  color: #ffe8af;
+  font-family: inherit;
+  font-size: 1.5rem;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.start-button__icon {
+  width: 0.875rem;
+  fill: #ffe8af;
+}
+
+.start-button:active {
+  transform: scale(0.97);
+}
+
+.start-button:disabled {
+  opacity: 0.45;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.start-button:focus-visible {
+  outline: 0.1875rem solid #f5d33f;
+  outline-offset: 0.375rem;
+}
+
+/* POPUP */
+.popup-enter-active,
+.popup-leave-active {
+  transition: opacity 0.35s ease;
+}
+
+.popup-enter-active :deep(.team-check__panel) {
+  transition: transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.35s ease;
+}
+
+.popup-leave-active :deep(.team-check__panel) {
+  transition: transform 0.3s ease-in, opacity 0.3s ease-in;
+}
+
+.popup-enter-from,
+.popup-leave-to {
+  opacity: 0;
+}
+
+.popup-enter-from :deep(.team-check__panel) {
+  opacity: 0;
+  transform: translateY(3rem) scale(0.92);
+}
+
+.popup-leave-to :deep(.team-check__panel) {
+  opacity: 0;
+  transform: translateY(2rem) scale(0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .popup-enter-active :deep(.team-check__panel),
+  .popup-leave-active :deep(.team-check__panel) {
+    transition: opacity 0.2s ease;
+    transform: none;
+  }
 }
 
 /* FADE */

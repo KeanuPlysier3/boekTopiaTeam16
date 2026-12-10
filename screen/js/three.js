@@ -331,7 +331,8 @@ const releaseSpell = (entry, id) => {
     entry.lowerStart = performance.now();  // the wizard lowers the wand
 };
 
-export const castSpell = (boothNumber) => {
+// onSaved runs when the book is in a bookcase, so host.js can tell the server
+export const castSpell = (boothNumber, onSaved = () => {}) => {
     const entry = wizards[boothNumber];
     if (!entry) return;
 
@@ -358,26 +359,36 @@ export const castSpell = (boothNumber) => {
         dragonAnim.reactAt = performance.now() + Dragon.reactDelay;
     }
 
-    setTimeout(() => {
-        entry.spell.material.opacity = 1;
+    setTimeout(showBeam, 200, entry, id, book, onSaved); 
+};
 
-        if (!book) { // no book to save: hold the beam for a moment, then let go
-            setTimeout(releaseSpell, Spell.hold, entry, id); // setTimeout passes entry and id on
-            return;
-        }
+//SHOW BEAM
+const showBeam = (entry, id, book, onSaved) => {
+    entry.spell.material.opacity = 1;
 
-        //FLY
-        setTimeout(() => {
-            const slot = takeSlot(book.destination);
-            if (!slot) { // every gap is full: the book disappears
-                scene.remove(book.mesh);
-                releaseSpell(entry, id);
-                return;
-            }
-            startFlight(book, slot.position, slot.room, performance.now(), releaseSpell, entry, id);
-            flying.push(book);
-        }, Flight.delay);
-    }, 200);
+    if (!book) { // no book to save: hold the beam for a moment, then let go
+        setTimeout(releaseSpell, Spell.hold, entry, id);
+        return;
+    }
+    setTimeout(flyBook, Flight.delay, entry, id, book, onSaved);
+};
+
+//FLY
+const flyBook = (entry, id, book, onSaved) => {
+    const slot = takeSlot(book.destination);
+    if (!slot) { // every gap is full: the book disappears
+        scene.remove(book.mesh);
+        bookLanded(entry, id, onSaved); 
+        return;
+    }
+    startFlight(book, slot.position, slot.room, performance.now(), bookLanded, entry, id, onSaved);
+    flying.push(book);
+};
+
+//LANDED
+const bookLanded = (entry, id, onSaved) => {
+    releaseSpell(entry, id);
+    onSaved();
 };
 
 //TAKE SLOT

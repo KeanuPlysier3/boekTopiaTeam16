@@ -198,7 +198,7 @@ const showBoothLink = () => {
   margin: 0;
   font-size: 1.25rem;
   font-style: italic;
-  color: #e5d6ec;
+  color: #ebe5cc;
 }
 
 .result h1 {

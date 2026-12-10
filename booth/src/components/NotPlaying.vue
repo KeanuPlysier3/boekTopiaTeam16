@@ -58,7 +58,7 @@ p {
   margin: 0;
   font-size: 1.625rem;
   line-height: 1.4;
-  color: #f4ecf6;
+  color: #ebe5cc;
 }
 
 /* FRAME */
