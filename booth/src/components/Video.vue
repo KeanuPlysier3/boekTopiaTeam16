@@ -11,7 +11,7 @@ const emit = defineEmits(["game"]);
 const cornerImage = import.meta.env.BASE_URL + "images/Corner.svg";
 const lookUpImage = import.meta.env.BASE_URL + "images/Look-up arrow.svg";
 
-//--- GAME START ---
+//GROUP: GAME START
 
 //START
 const pressStartGame = () => {
@@ -22,29 +22,29 @@ const pressStartGame = () => {
 <template>
   <div class="video-screen">
     <div class="frame" aria-hidden="true">
-      <span class="frame-line frame-line--top"></span>
-      <span class="frame-line frame-line--bottom"></span>
-      <span class="frame-line frame-line--left"></span>
-      <span class="frame-line frame-line--right"></span>
-      <img class="frame-corner frame-corner--tl" :src="cornerImage" alt="" />
-      <img class="frame-corner frame-corner--tr" :src="cornerImage" alt="" />
-      <img class="frame-corner frame-corner--bl" :src="cornerImage" alt="" />
-      <img class="frame-corner frame-corner--br" :src="cornerImage" alt="" />
+      <span class="frame__line frame__line--top"></span>
+      <span class="frame__line frame__line--bottom"></span>
+      <span class="frame__line frame__line--left"></span>
+      <span class="frame__line frame__line--right"></span>
+      <img class="frame__corner frame__corner--tl" :src="cornerImage" alt="" />
+      <img class="frame__corner frame__corner--tr" :src="cornerImage" alt="" />
+      <img class="frame__corner frame__corner--bl" :src="cornerImage" alt="" />
+      <img class="frame__corner frame__corner--br" :src="cornerImage" alt="" />
     </div>
 
     <Transition name="fade" mode="out-in">
       <section v-if="!explanation" key="look-up" class="screen">
-        <img class="look-up" :src="lookUpImage" alt="" />
-        <h1 class="title--small">Kijk naar het grote scherm</h1>
+        <img class="screen__look-up" :src="lookUpImage" alt="" />
+        <h1 class="screen__title screen__title--small">Kijk naar het grote scherm</h1>
       </section>
 
       <section v-else-if="player1" key="start" class="screen">
-        <svg class="play" viewBox="0 0 10 12" aria-hidden="true">
+        <svg class="screen__play" viewBox="0 0 10 12" aria-hidden="true">
           <polygon points="0,0 10,6 0,12" />
         </svg>
         <h1>Start het spel</h1>
         <button v-if="!espUsed" class="action" @click="pressStartGame">We zijn er klaar voor!</button>
-        <p v-else class="hint">Druk op de knop</p>
+        <p v-else class="screen__hint">Druk op de knop</p>
       </section>
 
       <section v-else key="wait" class="screen">
@@ -95,12 +95,12 @@ h1 {
   text-shadow: 0 0 1.5rem rgba(255, 232, 175, 0.5);
 }
 
-.title--small {
+.screen__title--small {
   font-family: "Lora", Georgia, serif;
   font-size: 2.25rem;
 }
 
-.hint {
+.screen__hint {
   margin: 0;
   font-size: 1.375rem;
   font-weight: 700;
@@ -109,14 +109,14 @@ h1 {
 }
 
 /* LOOK UP */
-.look-up {
+.screen__look-up {
   width: 20rem;
   height: auto;
   animation: arrow-up 1.6s ease-in-out infinite;
 }
 
 /* PLAY */
-.play {
+.screen__play {
   width: 4.5rem;
   fill: #f0c86e;
   filter: drop-shadow(0 0 1rem rgba(240, 200, 110, 0.6));
@@ -193,10 +193,10 @@ h1 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .look-up,
-  .play,
+  .screen__look-up,
+  .screen__play,
   .dots span,
-  .hint {
+  .screen__hint {
     animation: none;
   }
 }
@@ -208,7 +208,7 @@ h1 {
   pointer-events: none;
 }
 
-.frame-corner {
+.frame__corner {
   position: absolute;
   top: 0;
   left: 0;
@@ -216,19 +216,19 @@ h1 {
   height: 5rem;
 }
 
-.frame-corner--tr {
+.frame__corner--tr {
   left: auto;
   right: 0;
   transform: scaleX(-1);
 }
 
-.frame-corner--bl {
+.frame__corner--bl {
   top: auto;
   bottom: 0;
   transform: scaleY(-1);
 }
 
-.frame-corner--br {
+.frame__corner--br {
   top: auto;
   left: auto;
   right: 0;
@@ -236,38 +236,38 @@ h1 {
   transform: scale(-1, -1);
 }
 
-.frame-line {
+.frame__line {
   position: absolute;
   background: rgba(232, 184, 74, 0.6);
 }
 
-.frame-line--top,
-.frame-line--bottom {
+.frame__line--top,
+.frame__line--bottom {
   left: 5rem;
   right: 5rem;
   height: 0.0625rem;
 }
 
-.frame-line--top {
+.frame__line--top {
   top: 1rem;
 }
 
-.frame-line--bottom {
+.frame__line--bottom {
   bottom: 1rem;
 }
 
-.frame-line--left,
-.frame-line--right {
+.frame__line--left,
+.frame__line--right {
   top: 5rem;
   bottom: 5rem;
   width: 0.0625rem;
 }
 
-.frame-line--left {
+.frame__line--left {
   left: 1rem;
 }
 
-.frame-line--right {
+.frame__line--right {
   right: 1rem;
 }
 

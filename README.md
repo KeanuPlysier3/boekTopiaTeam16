@@ -257,7 +257,7 @@ booth/
 │   │   └── NotPlaying.vue      a round is busy without this booth
 │   └── js/
 │       ├── motionDetection.js  camera → arm waving → spell, plus the wizard hat
-│       └── mediapipe-pose.js   stand-in so the build works
+│       └── mediapipePose.js    stand-in so the build works
 └── public/                     covers, fonts, images, pose model (all offline)
 ```
 

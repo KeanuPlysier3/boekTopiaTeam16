@@ -21,7 +21,7 @@ import {
   PASSWORD_CORRECT,
   TEAM_CHECK
 } from "../../shared/events.js";
-import Waiting from "./components/waiting.vue";
+import Waiting from "./components/Waiting.vue";
 import Age from "./components/Age.vue";
 import Video from "./components/Video.vue";
 import Game from "./components/Game.vue";
@@ -39,7 +39,7 @@ const espUsed = ref(false);
 const booth = ref(null);
 const gameState = ref(GAME_STATE.WAITING);
 const playerNumber = ref(null);
-const QRCodeData = ref(null);
+const qrCodeData = ref(null);
 const teamNumber = ref(null);
 const passwordScreen = ref(null);
 const password = ref(null);
@@ -57,7 +57,7 @@ let socket;
 let feedbackTimeout = null;
 const FEEDBACK_TIME = 3300;
 
-//--- PLAYER ACTIONS ---
+//GROUP: PLAYER ACTIONS
 
 //PASSWORD
 const handlePasswordCorrect = () => {
@@ -80,7 +80,7 @@ const answer = (answer) => {
   socket.emit(RIDDLE_ANSWER, { riddleId: riddleId.value, answer });
 };
 
-//--- TEAM CHECK ---
+//GROUP: TEAM CHECK
 
 //OPEN
 const openTeamCheck = () => {
@@ -93,7 +93,7 @@ const closeTeamCheck = () => {
   if (espUsed.value) socket.emit(TEAM_CHECK);
 };
 
-//--- GAME STATE ---
+//GROUP: GAME STATE
 
 //UPDATE
 const updateGameState = (state) => {
@@ -154,7 +154,7 @@ onMounted(() => {
   });
 
   socket.on(SEND_QR_DATA, (data) => {
-    QRCodeData.value = data;
+    qrCodeData.value = data;
   });
 
   socket.on(TIMER_COUNT, (data) => {
@@ -177,7 +177,7 @@ onMounted(() => {
     teamCheck.value = false; // no open popup
     playingBooths.value = []; // nobody joined yet
     joined.value = false;
-    QRCodeData.value = null; // no old QR code
+    qrCodeData.value = null; // no old QR code
     clearTimeout(feedbackTimeout);
     feedback.value = null; // no old feedback pill
     playing.value = [];
@@ -235,8 +235,8 @@ onUnmounted(() => socket.disconnect());
       <PasswordScreen
         v-else-if="passwordScreen && gameState === GAME_STATE.LOBBY"
         :password="password"
-        :team-number="teamNumber"
-        @handle-password-correct="handlePasswordCorrect"
+        :teamNumber="teamNumber"
+        @handlePasswordCorrect="handlePasswordCorrect"
       />
 
       <Age
@@ -278,7 +278,7 @@ onUnmounted(() => socket.disconnect());
 
       <End
         v-else-if="gameState === GAME_STATE.END"
-        :qrData="QRCodeData"
+        :qrData="qrCodeData"
         :booth="booth"
         :playerNumber="playerNumber"
         @reset="resetGame"

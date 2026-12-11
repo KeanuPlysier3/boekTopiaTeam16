@@ -8,7 +8,7 @@ export default defineConfig({
   base: '/booth/',
   resolve: {
     alias: {
-      '@mediapipe/pose': fileURLToPath(new URL('./src/js/mediapipe-pose.js', import.meta.url)),
+      '@mediapipe/pose': fileURLToPath(new URL('./src/js/mediapipePose.js', import.meta.url)),
     },
   },
   server: {

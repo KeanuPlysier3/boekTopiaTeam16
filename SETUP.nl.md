@@ -825,7 +825,7 @@ Dit bestand vertelt het bord met welke wifi het moet verbinden.
 
 1. Klik in de Arduino IDE op **File → Open**.
 2. Kies `esp32/websocket/websocket.ino`. Er opent ook een tabblad voor `secrets.h`.
-3. Zoek `SERVER_IP` (rond regel 47).
+3. Zoek `SERVER_IP` (rond regel 11).
 4. Vul **het IP-adres van jouw laptop** in, dat je in de lijst **Clients** van de router gevonden hebt ([zo doe je dat](#zoek-het-ip-adres-van-je-laptop)).
 
 ![De regel SERVER_IP in de code](docs/arduino-server-ip.png)
@@ -858,7 +858,7 @@ Dit bestand vertelt het bord met welke wifi het moet verbinden.
 
 ### 7.7 Stel het boothnummer in en upload
 
-1. Verander `BOOTH` (rond regel 13) in de booth waar dit bord bij hoort: `1`, `2`, `3` of `4`.
+1. Verander `BOOTH` (rond regel 8) in de booth waar dit bord bij hoort: `1`, `2`, `3` of `4`.
 
 ![De regel BOOTH in de code](docs/arduino-booth.png)
 

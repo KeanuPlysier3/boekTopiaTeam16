@@ -109,7 +109,7 @@ const answersDelay = 500;
 let answersTimeout = null;
 const SEND_DELAY = 500;
 
-//--- RIDDLE FLOW ---
+//GROUP: RIDDLE FLOW
 
 //INTRO
 const startIntro = () => {
@@ -136,7 +136,7 @@ const handleImageError = (event) => {
   event.target.src = characterPlaceholder;
 };
 
-//--- ANSWERING ---
+//GROUP: ANSWERING
 
 //SELECT
 const setAnswer = (answer) => {
@@ -158,7 +158,7 @@ const sendAnswer = (answer) => {
   emit("answer", answer);
 };
 
-//--- SPELLS ---
+//GROUP: SPELLS
 
 //DETECTED
 const onSpell = () => {
@@ -233,11 +233,11 @@ onUnmounted(() => {
           </div>
         </div>
 
-        <ul class="answers" :class="{ chosen: selectedAnswer }">
+        <ul class="answers" :class="{ 'answers--chosen': selectedAnswer }">
           <li v-for="(answer, index) in riddle.answers" :key="answer">
             <button class="answer" :class="[
               'answer--' + 'abcd'[index],
-              { correct: isDev && answer === riddle.correct, selected: answer === selectedAnswer }
+              { 'answer--correct': isDev && answer === riddle.correct, 'answer--selected': answer === selectedAnswer }
             ]" @click="setAnswer(answer)">
               <span class="answer__letter" aria-hidden="true">{{ 'ABCD'[index] }}</span>
               <span>{{ answer }}</span>
@@ -300,7 +300,7 @@ onUnmounted(() => {
             <span class="chosen-answer__letter" aria-hidden="true">{{ riddle ?
               'ABCD'[riddle.answers.indexOf(selectedAnswer)] : '' }}</span>
             <span>{{ showOptions ? 'Sluit' : 'Wijzig' }}</span>
-            <svg class="chosen-answer__chevron" :class="{ open: showOptions }" viewBox="0 0 24 24" aria-hidden="true">
+            <svg class="chosen-answer__chevron" :class="{ 'chosen-answer__chevron--open': showOptions }" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
                 stroke-linejoin="round" />
             </svg>
@@ -312,7 +312,7 @@ onUnmounted(() => {
               <h3>Wie is dit personage?</h3>
               <ul class="options__list">
                 <li v-for="(answer, index) in riddle.answers" :key="index">
-                  <button class="option" :class="{ selected: answer === selectedAnswer }" @click="setAnswer(answer)">
+                  <button class="option" :class="{ 'option--selected': answer === selectedAnswer }" @click="setAnswer(answer)">
                     <span class="option__letter" aria-hidden="true">{{ 'ABCD'[index] }}</span>
                     <span>{{ answer }}</span>
                   </button>
@@ -649,17 +649,17 @@ p {
   font-size: 1.25rem;
 }
 
-.chosen .answer {
+.answers--chosen .answer {
   opacity: 0.55;
 }
 
-.chosen .answer.selected {
+.answers--chosen .answer.answer--selected {
   opacity: 1;
   border-color: #e8b84a;
   box-shadow: 0 0 0 0.25rem rgba(232, 184, 74, 0.45);
 }
 
-.correct {
+.answer--correct {
   outline: 0.1875rem dashed #2a1838;
   outline-offset: 0.375rem;
 }
@@ -1167,7 +1167,7 @@ p {
   transition: transform 0.25s ease;
 }
 
-.chosen-answer__chevron.open {
+.chosen-answer__chevron.chosen-answer__chevron--open {
   transform: rotate(180deg);
 }
 
@@ -1221,7 +1221,7 @@ p {
   cursor: pointer;
 }
 
-.option.selected {
+.option.option--selected {
   border-color: #e8b84a;
 }
 

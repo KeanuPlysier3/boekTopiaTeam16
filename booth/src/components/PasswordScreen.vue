@@ -11,12 +11,12 @@ const emit = defineEmits(["handlePasswordCorrect"]);
 
 //REFS
 const input = ref("");
-const FeedbackToast = ref(false);
+const feedbackToast = ref(false);
 
 //GLOBALS
 const cornerImage = import.meta.env.BASE_URL + "images/Corner.svg";
 
-//--- PASSWORD ---
+//GROUP: PASSWORD
 
 //CHECK
 const checkPassword = () =>{
@@ -24,7 +24,7 @@ const checkPassword = () =>{
         emit("handlePasswordCorrect");
     }
     else{
-         FeedbackToast.value = true;
+         feedbackToast.value = true;
     }
 }
 </script>
@@ -32,14 +32,14 @@ const checkPassword = () =>{
 <template>
   <section class="password">
     <div class="frame" aria-hidden="true">
-      <span class="frame-line frame-line--top"></span>
-      <span class="frame-line frame-line--bottom"></span>
-      <span class="frame-line frame-line--left"></span>
-      <span class="frame-line frame-line--right"></span>
-      <img class="frame-corner frame-corner--tl" :src="cornerImage" alt="" />
-      <img class="frame-corner frame-corner--tr" :src="cornerImage" alt="" />
-      <img class="frame-corner frame-corner--bl" :src="cornerImage" alt="" />
-      <img class="frame-corner frame-corner--br" :src="cornerImage" alt="" />
+      <span class="frame__line frame__line--top"></span>
+      <span class="frame__line frame__line--bottom"></span>
+      <span class="frame__line frame__line--left"></span>
+      <span class="frame__line frame__line--right"></span>
+      <img class="frame__corner frame__corner--tl" :src="cornerImage" alt="" />
+      <img class="frame__corner frame__corner--tr" :src="cornerImage" alt="" />
+      <img class="frame__corner frame__corner--bl" :src="cornerImage" alt="" />
+      <img class="frame__corner frame__corner--br" :src="cornerImage" alt="" />
     </div>
 
     <h2 class="password__title">Welkom groep {{ teamNumber }}</h2>
@@ -51,7 +51,7 @@ const checkPassword = () =>{
     </label>
     <button class="password__button" @click="checkPassword">Controleer</button>
 
-    <p v-if="FeedbackToast" class="password__error">Wachtwoord is incorrect</p>
+    <p v-if="feedbackToast" class="password__error">Wachtwoord is incorrect</p>
   </section>
 </template>
 
@@ -83,42 +83,42 @@ const checkPassword = () =>{
   pointer-events: none;
 }
 
-.frame-line {
+.frame__line {
   position: absolute;
   background: rgba(232, 184, 74, 0.6);
 }
 
-.frame-line--top,
-.frame-line--bottom {
+.frame__line--top,
+.frame__line--bottom {
   left: 5rem;
   right: 5rem;
   height: 0.0625rem;
 }
 
-.frame-line--top {
+.frame__line--top {
   top: 1rem;
 }
 
-.frame-line--bottom {
+.frame__line--bottom {
   bottom: 1rem;
 }
 
-.frame-line--left,
-.frame-line--right {
+.frame__line--left,
+.frame__line--right {
   top: 5rem;
   bottom: 5rem;
   width: 0.0625rem;
 }
 
-.frame-line--left {
+.frame__line--left {
   left: 1rem;
 }
 
-.frame-line--right {
+.frame__line--right {
   right: 1rem;
 }
 
-.frame-corner {
+.frame__corner {
   position: absolute;
   top: 0;
   left: 0;
@@ -126,19 +126,19 @@ const checkPassword = () =>{
   height: 5rem;
 }
 
-.frame-corner--tr {
+.frame__corner--tr {
   left: auto;
   right: 0;
   transform: scaleX(-1);
 }
 
-.frame-corner--bl {
+.frame__corner--bl {
   top: auto;
   bottom: 0;
   transform: scaleY(-1);
 }
 
-.frame-corner--br {
+.frame__corner--br {
   top: auto;
   left: auto;
   right: 0;

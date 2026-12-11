@@ -39,8 +39,8 @@ const checkImage = import.meta.env.BASE_URL + "images/check.svg";
     :style="{ '--spell': spellColor }" role="status">
     <div class="card">
       <div class="card__content">
-        <img v-if="correct" class="badge" :src="checkImage" alt="" />
-        <span v-else class="badge" aria-hidden="true">
+        <img v-if="correct" class="card__badge" :src="checkImage" alt="" />
+        <span v-else class="card__badge" aria-hidden="true">
           <svg viewBox="0 0 24 24">
             <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" />
           </svg>
@@ -52,7 +52,7 @@ const checkImage = import.meta.env.BASE_URL + "images/check.svg";
       </div>
     </div>
 
-    <svg v-if="correct" class="spell-shape" viewBox="0 0 100 100" aria-hidden="true">
+    <svg v-if="correct" class="feedback__shape" viewBox="0 0 100 100" aria-hidden="true">
       <g v-html="spellShape"></g>
     </svg>
   </div>
@@ -139,7 +139,7 @@ const checkImage = import.meta.env.BASE_URL + "images/check.svg";
 }
 
 /* BADGE */
-.badge {
+.card__badge {
   position: absolute;
   top: 0;
   left: 50%;
@@ -152,12 +152,12 @@ const checkImage = import.meta.env.BASE_URL + "images/check.svg";
   transform: translate(-50%, -50%);
 }
 
-.feedback--wrong .badge {
+.feedback--wrong .card__badge {
   background-color: #b05f7c;
   box-shadow: 0 0 1.5rem rgba(176, 95, 124, 0.6);
 }
 
-.badge svg {
+.card__badge svg {
   width: 55%;
   fill: none;
   stroke: #fff;
@@ -167,7 +167,7 @@ const checkImage = import.meta.env.BASE_URL + "images/check.svg";
 }
 
 /* SPELL SHAPE */
-.spell-shape {
+.feedback__shape {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -233,7 +233,7 @@ const checkImage = import.meta.env.BASE_URL + "images/check.svg";
   .card,
   .feedback--correct .card,
   .feedback--wrong .card,
-  .spell-shape {
+  .feedback__shape {
     animation: none;
   }
 }

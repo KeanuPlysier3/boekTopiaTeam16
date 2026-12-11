@@ -66,7 +66,7 @@ const spellState = {
     cooldownUntil: 0,
 };
 
-//--- CAMERA ---
+//GROUP: CAMERA
 
 //START
 export const motionDetection = async (spellCallback, boothNumber) => {
@@ -160,7 +160,7 @@ export const stopSpellDetection = () => {
     hatPosition = null;
 };
 
-//--- POSE TRACKING ---
+//GROUP: POSE TRACKING
 
 //DETECT
 const detect = async () => {
@@ -227,7 +227,7 @@ const drawArm = (arm) => {
     ctx.stroke();
 };
 
-//--- VECTOR MATH ---
+//GROUP: VECTOR MATH
 
 //POINT
 const point = (pose, name) => pose.keypoints.find((keypoint) => keypoint.name === name);
@@ -241,7 +241,7 @@ const sub = (a, b) => ({ x: a.x - b.x, y: a.y - b.y });
 //DOT
 const dot = (a, b) => a.x * b.x + a.y * b.y;
 
-//--- WIZARD HAT ---
+//GROUP: WIZARD HAT
 
 //LOAD
 const loadHat = async () => {
@@ -293,7 +293,7 @@ const drawHat = (pose) => {
     ctx.restore();
 };
 
-//--- SPELL GESTURE ---
+//GROUP: SPELL GESTURE
 
 //UPDATE
 const updateSpell = (side, arm, now) => {

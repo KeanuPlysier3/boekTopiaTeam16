@@ -826,7 +826,7 @@ This file tells the board which Wi-Fi to join.
 
 1. In the Arduino IDE: **File → Open**.
 2. Choose `esp32/websocket/websocket.ino`. A tab for `secrets.h` opens with it.
-3. Find `SERVER_IP` (around line 47).
+3. Find `SERVER_IP` (around line 11).
 4. Set it to **your laptop's IP address**, the one you found in the router's **Clients** list ([how](#find-your-laptops-ip-address)).
 
 ![The SERVER_IP line in the code](docs/arduino-server-ip.png)
@@ -859,7 +859,7 @@ This file tells the board which Wi-Fi to join.
 
 ### 7.7 Set the booth number and upload
 
-1. Change `BOOTH` (around line 13) to the booth this board belongs to: `1`, `2`, `3` or `4`.
+1. Change `BOOTH` (around line 8) to the booth this board belongs to: `1`, `2`, `3` or `4`.
 
 ![The BOOTH line in the code](docs/arduino-booth.png)
 
