@@ -44,7 +44,7 @@ void stepChase()
 }
 
 // BUTTON AND WEBSOCKET SETTINGS
-const char *SERVER_IP = "10.42.0.159";
+const char *SERVER_IP = "10.42.0.116";
 const int SERVER_PORT = 3001;
 const int BUTTON_PIN = 6;
 

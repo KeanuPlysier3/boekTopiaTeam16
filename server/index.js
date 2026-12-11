@@ -49,10 +49,11 @@ let calledNumber = null;  // the number the timer is running for
 let roundNumber = null;   // the number that was called when this round started, null for walk-ins
 
 const ESP_PORT = 3001;
+const SPELL_DELAY = 3000; // ms, until the feedback card flies off the iPad (FeedbackToast.vue)
 const esps = {};       
 
 const serverSettings = {
-  espUsed: false, // set to true if u want physical buttons
+  espUsed: true, // set to true if u want physical buttons
   queueUsed: true, // set to true if u want the queue system
 };
 
@@ -265,6 +266,10 @@ const castSpell = (boothNumber) => {
   if (!players.some(player => player.boothNumber === boothNumber)) return; // only booths in this round
   if (!boothNumber || gameState !== GAME_STATE.GAME) return;
   spellsCast++;
+  setTimeout(shootSpell, SPELL_DELAY, boothNumber);
+}
+
+const shootSpell = (boothNumber) => {
   sendToEsp(boothNumber, 'castSpell'); // the LED strip of this booth lights up
   io.to(screenId).emit(CAST_SPELL, { boothNumber });
 }
@@ -343,7 +348,7 @@ io.on('connection', socket => {
   clients[socket.id] = { id: socket.id };
 
   //DISCONNECTIONS
-  socket.on('disconnect', () => {
+  socket.on('disconnect', () => { 
     delete clients[socket.id];
     io.emit('clients', clients);
     sendBoothsConnected();
