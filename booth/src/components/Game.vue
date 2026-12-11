@@ -329,8 +329,7 @@ onUnmounted(() => {
                 <p class="fallback__title">Lukt het zwaaien niet?</p>
                 <p>Zwaai groter, of verstuur je spreuk met een tik.</p>
               </div>
-              <button class="action" @click="answerRiddle(selectedAnswer)"><span aria-hidden="true">✦</span> Tik om te
-                versturen</button>
+              <button class="action" @click="answerRiddle(selectedAnswer)">Tik om te versturen</button>
             </div>
           </Transition>
         </div>
@@ -917,20 +916,16 @@ p {
 /* BUTTON */
 .action {
   align-self: center;
-  padding: 1.125rem 3.5rem;
+  padding: 1rem 2.25rem;
   border: 0.125rem solid #e8b84a;
-  border-radius: 999rem;
-  background: linear-gradient(#4a2a60, #2a1638);
-  box-shadow: 0 0 1.5rem rgba(240, 200, 110, 0.35);
-  color: #f4ecf6;
+  border-radius: 0.75rem;
+  background: rgba(42, 22, 56, 0.85);
+  box-shadow: 0 0 1.25rem rgba(240, 200, 110, 0.3);
+  color: #ffe8af;
   font-family: inherit;
   font-size: 1.5rem;
   font-weight: 700;
   cursor: pointer;
-}
-
-.action span {
-  color: #f0c86e;
 }
 
 .action:disabled {

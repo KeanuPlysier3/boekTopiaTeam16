@@ -385,8 +385,12 @@ const revealAnswer = () => {
   color: #fff;
 }
 
-.btn--primary:only-child::before {
-  content: "✦  ";
+.btn--primary:only-child {
+  border-radius: 0.75rem;
+  border: 0.125rem solid #e8b84a;
+  background: rgba(42, 22, 56, 0.85);
+  box-shadow: 0 0 1.25rem rgba(240, 200, 110, 0.3);
+  color: #ffe8af;
 }
 
 .btn--primary:not(:only-child)::before {

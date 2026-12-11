@@ -14,7 +14,10 @@ const props = defineProps({
   timer: { type: String, default: null },
 });
 
+const emit = defineEmits(["setStep"]); // QueueGameFrame decides which step is shown
+
 //GLOBALS
+const QUEUE_STEP = 4; // the number screen in QueueGameFrame
 const SIZE = 100; //BOOK SIZE
 
 let firstTime = localStorage.getItem("firstTime") !== "false";
@@ -27,7 +30,7 @@ let round = 0; // how many full circles are done
 let turnStartScore = 0; // the score when this turn started
 
 
-const TURN_TIME = 10000; // how long one player plays, in milliseconds
+const TURN_TIME = 30000; // how long one player plays, in milliseconds
 let switchTimer = null;
 let switchTimeLeft = 0; // what is left of the turn, when it pauses
 let switchStartedAt = 0;
@@ -51,6 +54,7 @@ const feedbackId = ref(0); // restarts the feedback animation
 
 const demo = ref("off"); // off, fall, draw, done
 const playerSwitch = ref(false);
+const paused = ref(false); // the pause menu is open
 
 const ourTurn = computed(() => props.turn === "now"); // the group has to go to the installation
 const groupsBefore = computed(() => props.ticketNumber - props.nowServing);
@@ -60,6 +64,7 @@ const gamePaused = computed(
     explaining.value ||
     demo.value !== "off" ||
     playerSwitch.value ||
+    paused.value ||
     hearts.value <= 0 ||
     ourTurn.value
 );
@@ -298,10 +303,24 @@ watch(ourTurn, (isOurTurn) => {
     clearTimeout(switchTimer);
     switchTimer = null;
     switchTimeLeft -= Date.now() - switchStartedAt; // keep the rest for later
-  } else if (!isOurTurn && switchTimeLeft > 0 && !playerSwitch.value && hearts.value > 0) {
+  } else if (!isOurTurn && switchTimeLeft > 0 && !playerSwitch.value && !paused.value && hearts.value > 0) {
     startSwitchTimer(switchTimeLeft);
   }
 });
+
+//PAUSE: same as our turn, the switch timer keeps the time that is left
+const pauseGame = () => {
+  paused.value = true;
+  if (!switchTimer) return;
+  clearTimeout(switchTimer);
+  switchTimer = null;
+  switchTimeLeft -= Date.now() - switchStartedAt;
+};
+
+const resumeGame = () => {
+  paused.value = false;
+  if (switchTimeLeft > 0 && !ourTurn.value) startSwitchTimer(switchTimeLeft);
+};
 
 const nextPlayer = () => {
   if (nextPlayerNumber.value === 1) round++; // everyone has played
@@ -372,6 +391,11 @@ const startAfterDemo = () => {
 };
 
 //UNMOUNT
+//BACK TO THE QUEUE
+const goToQueue = () => {
+  emit("setStep", QUEUE_STEP);
+};
+
 onUnmounted(() => {
   clearTimeout(switchTimer);
   cancelAnimationFrame(frameId); // stop the game loop
@@ -394,7 +418,7 @@ onUnmounted(() => {
       </template>
       <p class="our_turn__after">Na jullie beurt kan je hier verder spelen.</p>
     </section>
-    <section v-if="hearts <= 0" class="game_over">
+    <section v-else-if="hearts <= 0" class="game_over">
       <svg class="game_over__heart" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 21S2 13.5 2 7.5A5 5 0 0 1 12 6a5 5 0 0 1 10 1.5C22 13.5 12 21 12 21z" />
       </svg>
@@ -402,13 +426,13 @@ onUnmounted(() => {
       <p class="overlay__text">Jullie score: {{ score }}</p>
       <p v-if="turn === 'waiting'" class="overlay__text">Nog {{ ticketNumber - nowServing }} groepen voor jullie</p>
 
-      <button class="start" type="button" @click="newGame">
+      <button class="start start--again" type="button" @click="newGame">
         <svg class="start__icon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M5 3l16 9-16 9z" />
         </svg>
-        Nog eens
+        Opnieuw
       </button>
-      <button class="start start--stop" type="button">
+      <button class="start start--stop start--quit" type="button" @click="goToQueue">
         <svg class="start__icon" viewBox="0 0 24 24" aria-hidden="true">
           <rect x="3" y="3" width="18" height="18" rx="2" />
         </svg>
@@ -416,103 +440,32 @@ onUnmounted(() => {
       </button>
     </section>
 
-    <section v-if="playerSwitch" class="player_switch">
-      <h2 class="overlay__title">Geef door aan speler {{ nextPlayerNumber }}</h2>
-      <p class="number" :class="`number--${nextPlayerNumber}`" aria-hidden="true">{{ nextPlayerNumber }}</p>
-      <svg
-        class="pass"
-        aria-hidden="true"
-        viewBox="0 0 153 77"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M1.50049 27.25C51.5005 47.25 101.5 47.25 151.5 27.25"
-          stroke-width="3"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke="#FFFDD9"
-        />
-        <g filter="url(#filter0_d_106_14)">
-          <path
-            d="M74.4864 17.3929L88.0706 20.7798C90.616 21.4145 92.165 23.9924 91.5303 26.5379L84.2727 55.6467C83.638 58.1922 81.0601 59.7412 78.5146 59.1065L64.9305 55.7196C62.3851 55.085 60.8361 52.507 61.4707 49.9616L68.7284 20.8527C69.363 18.3073 71.941 16.7583 74.4864 17.3929Z"
-            fill="#170A29"
-            stroke-width="2.5"
-            stroke="#FFFDD9"
-          />
-          <rect
-            x="71.6387"
-            y="20.5469"
-            width="18"
-            height="26"
-            rx="2"
-            transform="rotate(14 71.6387 20.5469)"
-            fill="#FED484"
-            fill-opacity="0.85"
-          />
-          <rect
-            x="69.2324"
-            y="50.8652"
-            width="8"
-            height="2"
-            rx="1"
-            transform="rotate(14 69.2324 50.8652)"
-            fill="#FFFDD9"
-          />
-        </g>
-        <defs>
-          <filter
-            id="filter0_d_106_14"
-            x="42.8064"
-            y="-1.27148"
-            width="67.3884"
-            height="79.043"
-            filterUnits="userSpaceOnUse"
-            color-interpolation-filters="sRGB"
-          >
-            <feFlood flood-opacity="0" result="BackgroundImageFix" />
-            <feColorMatrix
-              in="SourceAlpha"
-              type="matrix"
-              values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
-              result="hardAlpha"
-            />
-            <feMorphology
-              radius="2"
-              operator="dilate"
-              in="SourceAlpha"
-              result="effect1_dropShadow_106_14"
-            />
-            <feOffset />
-            <feGaussianBlur stdDeviation="7" />
-            <feColorMatrix
-              type="matrix"
-              values="0 0 0 0 1 0 0 0 0 0.894 0 0 0 0 0.672 0 0 0 0.5 0"
-            />
-            <feBlend
-              mode="normal"
-              in2="BackgroundImageFix"
-              result="effect1_dropShadow_106_14"
-            />
-            <feBlend
-              mode="normal"
-              in="SourceGraphic"
-              in2="effect1_dropShadow_106_14"
-              result="shape"
-            />
-          </filter>
-        </defs>
-      </svg>
+    <section v-else-if="playerSwitch" class="player_switch">
+      <h2 class="switch__title">
+        <span class="switch__small">Geef door aan</span>
+        Speler {{ nextPlayerNumber }}
+      </h2>
+      <div class="switch__divider" aria-hidden="true">
+        <span></span><img :src="BASE + 'images/Star.svg'" alt="" /><span></span>
+      </div>
+      <p class="overlay__text">Speler {{ nextPlayerNumber }} neemt over</p>
+      <p class="number number--switch" :class="`number--${nextPlayerNumber}`" aria-hidden="true">{{ nextPlayerNumber }}</p>
+      <div class="pass" aria-hidden="true">
+        <svg class="pass__arrow" viewBox="0 0 153 50">
+          <path d="M4 8C50 44 103 44 146 8M146 8l-12 1M146 8l-2 12" />
+        </svg>
+        <span class="pass__phone"></span>
+      </div>
 
       <p v-if="turn === 'waiting'" class="overlay__text">Nog {{ ticketNumber - nowServing }} groepen voor jullie</p>
 
-      <button class="start" type="button" @click="nextPlayer">
+      <button class="start start--again" type="button" @click="nextPlayer">
         <svg class="start__icon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M5 3l16 9-16 9z" />
         </svg>
-        Speler {{ nextPlayerNumber }} neemt over
+        Speler {{ nextPlayerNumber }}
       </button>
-      <button class="start start--stop" type="button">
+      <button class="start start--stop start--quit" type="button" @click="goToQueue">
         <svg class="start__icon" viewBox="0 0 24 24" aria-hidden="true">
           <rect x="3" y="3" width="18" height="18" rx="2" />
         </svg>
@@ -520,8 +473,33 @@ onUnmounted(() => {
       </button>
     </section>
 
-    <section v-if="choosing" class="player_selection">
+    <section v-else-if="paused" class="player_switch">
+      <h2 class="switch__title">Gepauzeerd</h2>
+      <div class="switch__divider" aria-hidden="true">
+        <span></span>
+        <svg class="switch__pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
+        <span></span>
+      </div>
+      <button class="start start--again" type="button" @click="resumeGame">
+        <svg class="start__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 3l16 9-16 9z" />
+        </svg>
+        Speler {{ currentPlayer }}
+      </button>
+      <button class="start start--stop start--quit" type="button" @click="goToQueue">
+        <svg class="start__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+        </svg>
+        Stoppen
+      </button>
+    </section>
+    <section v-else-if="choosing" class="player_selection">
+      <button class="back" type="button" @click="goToQueue">← Terug</button>
       <h2 class="player_selection__title">Met hoeveel spelen jullie?</h2>
+      <div class="player_selection__divider" aria-hidden="true">
+        <span></span><img :src="BASE + 'images/Star.svg'" alt="" /><span></span>
+      </div>
+      <p class="player_selection__text">Spelers wisselen elke {{ TURN_TIME / 1000 }} seconden.</p>
       <ul class="player_selection__list">
         <li v-for="(character, index) in characters" :key="index">
           <button
@@ -529,20 +507,22 @@ onUnmounted(() => {
             class="amount"
             :class="{ active: amountOfPlayers >= character.amount }"
             type="button"
+            :aria-label="`${character.amount} ${character.amount === 1 ? 'speler' : 'spelers'}`"
           >
             {{ character.amount }}
           </button>
+          <span class="amount__label" :class="{ active: amountOfPlayers >= character.amount }" aria-hidden="true">Speler {{ character.amount }}</span>
         </li>
       </ul>
-      <button class="start" type="button" @click="checkInstructionsNeeded">
+      <button class="start start--gold" type="button" @click="checkInstructionsNeeded">
         <svg class="start__icon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M5 3l16 9-16 9z" />
         </svg>
-        Speel de mini-game
+        Start minigame
       </button>
     </section>
 
-    <section v-if="explaining" class="explain">
+    <section v-else-if="explaining" class="explain">
       <h2 class="overlay__title">Zo werkt het</h2>
       <ul class="explain__list">
         <li v-if="amountOfPlayers > 1" class="explain__item">
@@ -613,6 +593,9 @@ onUnmounted(() => {
           Bijna jullie beurt
           <span class="almost__hint">Ga al richting de installatie</span>
         </p>
+        <button class="pause" type="button" aria-label="Pauze" @click="pauseGame">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
+        </button>
         <canvas ref="gameDisplay" id="game-display" class="game-display"></canvas>
         <div class="hud">
           <p class="visually-hidden" aria-live="polite">
@@ -656,7 +639,6 @@ onUnmounted(() => {
           {{ status === "idle" ? "" : message }}
         </p>
         <p class="book-score">
-          <span class="book-score__icon" aria-hidden="true"></span>
           <span class="visually-hidden">Geredde boeken:</span> {{ score }}
         </p>
       </section>
@@ -681,29 +663,103 @@ onUnmounted(() => {
   z-index: 1;
   width: min(100%, 40rem);
   margin: 0 auto;
-  padding: 24svh 1.25rem 7svh;
+  padding: 4rem 1.25rem;
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: rgb(28 14 46 / 80%);
+  justify-content: center;
+  background:
+    linear-gradient(rgb(28 14 46 / 55%), rgb(28 14 46 / 90%)),
+    #2b1a4d url("/images/UI/QueueGameBackground.avif") center / cover no-repeat;
   color: #fff8e0;
   text-align: center;
 }
 
 .player_selection__title {
+  max-width: 18rem;
   margin: 0;
-  font-size: clamp(1.25rem, 6.4vw, 1.75rem);
+  font-family: "Cinzel Decorative", Georgia, serif;
+  font-size: clamp(1.5rem, 7vw, 2rem);
   font-weight: 700;
-  line-height: 1.3;
-  color: #fff0c4;
+  line-height: 1.25;
+  color: #fbd283;
+}
+
+.player_selection__divider {
+  width: min(100%, 13rem);
+  margin-top: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.player_selection__divider span {
+  flex: 1;
+  height: 0.0625rem;
+  background: rgb(232 184 74 / 70%);
+}
+
+.player_selection__divider img {
+  width: 1.25rem;
+}
+
+.player_selection__text {
+  margin: 3.5rem 0 0;
+  font-weight: 700;
 }
 
 .player_selection__list {
-  margin: 1.75rem 0 auto;
+  margin: 2.25rem 0 0;
   padding: 0;
   display: flex;
   gap: 1rem;
   list-style: none;
+}
+
+.player_selection__list li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.amount__label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  opacity: 0.6;
+}
+
+.amount__label.active {
+  color: #fbd283;
+  opacity: 1;
+}
+
+.player_selection .start {
+  position: absolute;
+  white-space: nowrap;
+  bottom: 7svh;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* BACK */
+.back {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.25rem;
+  padding: 0.5rem;
+  border: 0;
+  background: none;
+  color: #fff8e0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.back:focus-visible {
+  outline: 0.1875rem solid #fff;
+  outline-offset: 0.1875rem;
 }
 
 /* GAME OVERLAYS */
@@ -881,14 +937,85 @@ onUnmounted(() => {
 .pass {
   position: relative;
   width: 9.5rem;
-  height: 4.75rem;
+  height: 3rem;
   flex-shrink: 0;
-  margin-top: -1.25rem;
-  overflow: visible;
+  margin: -0.5rem 0 1.5rem;
 }
 
-.pass + .start {
-  margin-top: 1.5rem;
+.pass__arrow {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #fbd283;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pass__phone {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  width: 1.375rem;
+  height: 2rem;
+  margin-left: -0.6875rem;
+  border-radius: 0.25rem;
+  background: #fed484;
+  box-shadow: 0 0 0.75rem rgb(254 212 132 / 60%);
+  animation: pass-phone 1.6s ease-in-out infinite;
+}
+
+@keyframes pass-phone {
+  0%,
+  100% {
+    transform: translateX(-1.5rem) rotate(-14deg);
+  }
+
+  50% {
+    transform: translateX(1.5rem) rotate(14deg);
+  }
+}
+
+/* SWITCH */
+.switch__title {
+  margin: 0;
+  font-family: "Cinzel Decorative", Georgia, serif;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fbd283;
+}
+
+.switch__small {
+  display: block;
+  font-size: 0.6em;
+}
+
+.switch__divider {
+  width: min(100%, 13rem);
+  margin: 0.75rem 0 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.switch__divider span {
+  flex: 1;
+  height: 0.0625rem;
+  background: rgb(232 184 74 / 70%);
+}
+
+.switch__pause {
+  width: 1.25rem;
+  fill: #fbd283;
+}
+
+.switch__divider img {
+  width: 1.25rem;
+}
+
+.number--switch {
+  animation: breathe 3s ease-in-out infinite;
 }
 
 /* AMOUNT */
@@ -952,12 +1079,46 @@ onUnmounted(() => {
   background: #ffe6a8;
 }
 
+.start--gold,
+.start--gold:active {
+  width: auto;
+  min-height: 0;
+  padding: 1rem 2.25rem;
+  border: 0.125rem solid #e8b84a;
+  border-radius: 0.75rem;
+  background: rgba(42, 22, 56, 0.85);
+  box-shadow: 0 0 1.25rem rgba(240, 200, 110, 0.3);
+  color: #ffe8af;
+  font-size: 1.375rem;
+}
+
 .start--stop,
 .start--stop:active {
   margin-top: 1rem;
   background: #352344;
   box-shadow: none;
   color: #fff8e0;
+}
+
+.start--again,
+.start--again:active,
+.start--quit,
+.start--quit:active {
+  width: min(100%, 20rem);
+  min-height: 4rem;
+  border: 0.125rem solid #e8b84a;
+  background: #432a58;
+  box-shadow: 0 0 1.25rem rgba(240, 200, 110, 0.3);
+  color: #ffe8af;
+  font-size: 1.5rem;
+}
+
+.start--quit,
+.start--quit:active {
+  border-color: #c39bd3;
+  background: transparent;
+  box-shadow: 0 0 1.25rem rgba(195, 155, 211, 0.25);
+  color: #e3c6ef;
 }
 
 .amount:focus-visible,
@@ -1247,9 +1408,11 @@ onUnmounted(() => {
 .almost {
   position: absolute;
   top: 1.25rem;
-  right: 1rem;
+  left: 50%;
   z-index: 1;
-  max-width: 55%;
+  width: max-content;
+  max-width: calc(100% - 11rem);
+  transform: translateX(-50%);
   margin: 0;
   padding: 0.5rem 1.25rem;
   display: flex;
@@ -1270,6 +1433,36 @@ onUnmounted(() => {
   font-weight: 400;
 }
 
+/* PAUSE */
+.pause {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  z-index: 1;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0.125rem solid #e8b84a;
+  border-radius: 50%;
+  background: rgba(42, 22, 56, 0.85);
+  box-shadow: 0 0 1.25rem rgba(240, 200, 110, 0.3);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pause svg {
+  width: 1.5rem;
+  fill: #ffe8af;
+}
+
+.pause:focus-visible {
+  outline: 0.1875rem solid #fff;
+  outline-offset: 0.1875rem;
+}
+
 /* BOOK SCORE */
 .book-score {
   position: absolute;
@@ -1282,14 +1475,6 @@ onUnmounted(() => {
   font-size: 1.5rem;
   font-weight: 700;
   color: #fff8e0;
-}
-
-.book-score__icon {
-  width: 0.875rem;
-  height: 1.25rem;
-  border-radius: 0.1875rem;
-  background: #fed484;
-  box-shadow: 0 0 0.5rem rgb(254 212 132 / 70%);
 }
 
 /* DRAW PANEL */
@@ -1578,7 +1763,9 @@ onUnmounted(() => {
   .character,
   .swap-leave-active,
   .swap-enter-active,
-  .swap-enter-active::after {
+  .swap-enter-active::after,
+  .number--switch,
+  .pass__phone {
     animation: none;
   }
 }

@@ -4,12 +4,19 @@ import QueueGame from "./QueueGame.vue";
 import { useTicket } from "../composables/useTicket.js";
 
 //GLOBALS
-const BASE = import.meta.env.BASE_URL; // "/" locally, "/bookTopiaTeam16/" on GitHub Pages
-const queueGameStep = ref(2); // 1 = welcome, 2 = searching, 3 = your number, 4 = your number + mini-game, 5 = the game
+const BASE = import.meta.env.BASE_URL; 
+const queueGameStep = ref(2); 
 const { ticketNumber, nowServing, lastNumber, skipAt, turn, waitingForNumber, error, password, requestTicket } = useTicket();
 
-const MINUTES_PER_GROUP = 5; // for the estimated waiting time
-const NUMBER_TIME = 2500; // how long the number is shown on its own
+const toggleState = ref("waiting");
+
+const setToggleState = (state) => {
+  if(queueGameStep.value !== 3 && queueGameStep.value !== 4) return; 
+  toggleState.value = state;
+};
+
+const MINUTES_PER_GROUP = 5; 
+const NUMBER_TIME = 2500; 
 
 const groupsInLine = computed(() => Math.max(0, lastNumber.value - nowServing.value + 1));
 const groupsBefore = computed(() => ticketNumber.value - nowServing.value);
@@ -31,7 +38,7 @@ let justJoined = false;
 let numberTimeout = null;
 
 const updateStep = () => {
-  if (queueGameStep.value === 5) return; // the game keeps running
+  if (queueGameStep.value === 5) return; 
   if (waitingForNumber.value) justJoined = true;
 
   if (error.value) queueGameStep.value = 1;
@@ -48,6 +55,11 @@ const updateStep = () => {
 
 watch([turn, waitingForNumber, error], updateStep, { immediate: true });
 
+//STEP FROM QUEUEGAME (terug, stoppen)
+const setStep = (step) => {
+  queueGameStep.value = step;
+};
+
 //GO TO THE GAME
 const play = () => {
   queueGameStep.value = 5;
@@ -61,17 +73,35 @@ onUnmounted(() => {
 </script>
 
 <template>
+  <Transition name="fade" mode="out-in">
   <!-- STEP 1: WELCOME -->
   <section v-if="queueGameStep === 1" class="screen welcome">
-    <span class="corner corner--tl" aria-hidden="true"></span>
-    <span class="corner corner--tr" aria-hidden="true"></span>
-    <span class="corner corner--bl" aria-hidden="true"></span>
-    <span class="corner corner--br" aria-hidden="true"></span>
-    <h1 class="title"><span class="title__small">Boektopia’s</span> Boekverslinder</h1>
+    <div class="frame" aria-hidden="true">
+      <span class="frame__line frame__line--top"></span>
+      <span class="frame__line frame__line--bottom"></span>
+      <span class="frame__line frame__line--left"></span>
+      <span class="frame__line frame__line--right"></span>
+      <img class="frame__corner frame__corner--tl" :src="BASE + 'images/Corner.svg'" alt="" />
+      <img class="frame__corner frame__corner--tr" :src="BASE + 'images/Corner.svg'" alt="" />
+      <img class="frame__corner frame__corner--bl" :src="BASE + 'images/Corner.svg'" alt="" />
+      <img class="frame__corner frame__corner--br" :src="BASE + 'images/Corner.svg'" alt="" />
+    </div>
+
+    <h1 class="title">
+      <span class="title__small">
+        <img class="title__ornament" :src="BASE + 'images/leftOrnament.svg'" alt="" />
+        Boektopia’s
+        <img class="title__ornament" :src="BASE + 'images/rightOrnament.svg'" alt="" />
+      </span>
+      Boekverslinder
+    </h1>
+    <div class="divider" aria-hidden="true">
+      <span></span><img class="star" :src="BASE + 'images/Star.svg'" alt="" /><span></span>
+    </div>
     <p class="welcome__intro">
-      Groepen in de digitale rij gaan voor op de gewone rij. Je hoeft ook niet te blijven staan: loop gerust rond, je
-      gsm laat weten wanneer het jullie beurt is.
+      Digitale rij heeft voorrang. Loop gerust rond, maar check af en toe wanneer je aan de beurt bent.
     </p>
+    <img class="star welcome__star" :src="BASE + 'images/Star.svg'" alt="" />
 
     <div class="welcome__join">
       <p v-if="error" class="welcome__line" role="alert">Er ging iets mis ({{ error }})</p>
@@ -86,8 +116,8 @@ onUnmounted(() => {
         </template>
       </template>
 
-      <button class="button" type="button" :disabled="turn !== 'none' && turn !== 'passed'" @click="requestTicket">
-        Zet je in de rij
+      <button class="button button--join" type="button" :disabled="turn !== 'none' && turn !== 'passed'" @click="requestTicket">
+        Zet me in de rij!
       </button>
     </div>
   </section>
@@ -100,52 +130,59 @@ onUnmounted(() => {
   </section>
 
   <!-- STEP 3 AND 4: NUMBER -->
-  <section v-else-if="queueGameStep === 3 || queueGameStep === 4" class="screen number">
-    <div class="ticket">
-      <span class="corner corner--tl" aria-hidden="true"></span>
-      <span class="corner corner--tr" aria-hidden="true"></span>
-      <span class="corner corner--bl" aria-hidden="true"></span>
-      <span class="corner corner--br" aria-hidden="true"></span>
-      <h1 class="ticket__label">Jullie nummer</h1>
-      <p class="ticket__number">{{ ticketNumber }}</p>
-      <div aria-live="polite">
-        <template v-if="turn === 'now'">
-          <p class="ticket__groups">Jullie zijn aan de beurt!</p>
-          <p>Paswoord: {{ password }}</p>
-          <div v-if="timer" class="ticket__time">
-          <p class="ticket__hint">start binnen {{ timer }} een spel.</p>
-          </div>
-          <p v-else class="ticket__hint">veel plezier!</p>
-        </template>
-        <template v-else>
-          <p class="ticket__groups">
-            Nog <strong>{{ groupsBefore }}</strong> {{ groupsBefore === 1 ? "groep" : "groepen" }}
-          </p>
-          <p class="ticket__time">~ {{ groupsBefore * MINUTES_PER_GROUP }} minuten</p>
-          <p class="ticket__hint">Loop gerust rond. We laten jullie weten wanneer het jullie beurt is.</p>
-        </template>
-      </div>
-    </div>
-
-    <section v-if="queueGameStep === 4" class="invite">
-      <span class="corner corner--tl" aria-hidden="true"></span>
-      <span class="corner corner--tr" aria-hidden="true"></span>
-      <span class="corner corner--bl" aria-hidden="true"></span>
-      <span class="corner corner--br" aria-hidden="true"></span>
-      <p class="invite__intro">Blijf je liever in de buurt?</p>
-      <h2 class="invite__title">Red boeken terwijl je wacht</h2>
-      <div class="demo" aria-hidden="true">
-        <img class="demo__book" :src="BASE + 'gameAssets/UI/up.avif'" alt="" />
-        <svg class="demo__drawing" viewBox="0 0 40 50">
-          <path class="demo__line" pathLength="1" d="M6 44L20 6l14 38" />
-          <circle class="demo__finger" r="6" />
-        </svg>
-      </div>
-      <button class="button" type="button" @click="play">
-        <svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z" /></svg>
-        Speel de mini-game
+  <section v-else-if="queueGameStep === 3 || queueGameStep === 4" class="screen number"
+    :class="{ 'number--minigame': toggleState === 'minigame' }">
+    <nav class="tabs">
+      <button class="tab" :class="{ active: toggleState === 'waiting' }" type="button"
+        @click="() => setToggleState('waiting')">
+        Wachtrij
+        <span class="tab__line" aria-hidden="true"><span></span><img :src="BASE + 'images/Star.svg'" alt="" /><span></span></span>
       </button>
-    </section>
+      <button class="tab" :class="{ active: toggleState === 'minigame' }" type="button"
+        @click="() => setToggleState('minigame')">
+        Minigame
+        <span class="tab__line" aria-hidden="true"><span></span><img :src="BASE + 'images/Star.svg'" alt="" /><span></span></span>
+      </button>
+    </nav>
+
+    <Transition name="fade" mode="out-in">
+      <div v-if="toggleState === 'waiting'" key="waiting" class="ticket">
+        <img class="ticket__corner ticket__corner--tl" :src="BASE + 'images/Corner.svg'" alt="" />
+        <img class="ticket__corner ticket__corner--tr" :src="BASE + 'images/Corner.svg'" alt="" />
+        <img class="ticket__corner ticket__corner--bl" :src="BASE + 'images/Corner.svg'" alt="" />
+        <img class="ticket__corner ticket__corner--br" :src="BASE + 'images/Corner.svg'" alt="" />
+        <h1 class="ticket__label">Jullie zijn team</h1>
+        <p class="ticket__number">{{ ticketNumber }}</p>
+        <div class="divider" aria-hidden="true">
+          <span></span><img class="star" :src="BASE + 'images/Star.svg'" alt="" /><span></span>
+        </div>
+        <div aria-live="polite">
+          <template v-if="turn === 'now'">
+            <p class="ticket__text">Jullie zijn aan de beurt!</p>
+            <p class="ticket__time">Paswoord: {{ password }}</p>
+            <p v-if="timer" class="ticket__text">Start binnen {{ timer }} een spel.</p>
+            <p v-else class="ticket__text">Veel plezier!</p>
+          </template>
+          <template v-else>
+            <p class="ticket__text">Jullie beurt over</p>
+            <p class="ticket__time">~ {{ groupsBefore * MINUTES_PER_GROUP }} min</p>
+            <p class="ticket__text">Loop gerust nog even rond!</p>
+          </template>
+        </div>
+      </div>
+
+      <div v-else key="minigame" class="invite">
+        <h1 class="invite__title">Red boeken terwijl je wacht</h1>
+        <p class="invite__intro">Teken de vorm om de boeken te redden.</p>
+        <div class="scene" aria-hidden="true">
+          <img class="scene__wizard" :src="BASE + 'gameAssets/character-triangle.avif'" alt="" />
+          <img class="scene__book scene__book--top" :src="BASE + 'gameAssets/UI/up.avif'" alt="" />
+          <img class="scene__book scene__book--saved" :src="BASE + 'gameAssets/UI/up.avif'" alt="" />
+        </div>
+        <button class="button button--join" type="button" @click="play">Naar de minigame</button>
+      
+      </div>
+    </Transition>
   </section>
 
   <!-- STEP 5: GAME -->
@@ -156,7 +193,9 @@ onUnmounted(() => {
     :turn="turn"
     :error="error"
     :timer="timer"
+    @setStep="setStep"
   />
+  </Transition>
 </template>
 
 <style scoped>
@@ -179,43 +218,22 @@ onUnmounted(() => {
 
 /* WELCOME */
 .welcome {
-  justify-content: space-between;
-  gap: 2rem;
-  padding: 5rem 2.5rem 4rem;
-}
-
-.welcome::before {
-  content: "";
-  position: absolute;
-  inset: 1rem;
-  border: 0.0625rem solid #b48a4a;
-  border-radius: 1rem;
-  pointer-events: none;
-}
-
-.welcome .corner--tl,
-.welcome .corner--tr {
-  top: 1.25rem;
-}
-
-.welcome .corner--bl,
-.welcome .corner--br {
-  bottom: 1.25rem;
-}
-
-.welcome .corner--tl,
-.welcome .corner--bl {
-  left: 1.25rem;
-}
-
-.welcome .corner--tr,
-.welcome .corner--br {
-  right: 1.25rem;
+  overflow: hidden;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 5rem 2.75rem 4.5rem;
 }
 
 .welcome__intro {
-  max-width: 19rem;
-  margin: 0 0 auto;
+  max-width: 20rem;
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.4;
+  color: #fff;
+}
+
+.welcome__star {
+  margin: 1.5rem 0;
 }
 
 .welcome__join {
@@ -224,21 +242,112 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 0.5rem;
 }
 
 .welcome__line {
   margin: 0;
   font-size: 1.125rem;
+  font-weight: 700;
+  color: #fbd283;
 }
 
 .welcome__time {
   margin: 0;
-  color: #cdb4cf;
+  color: #fff;
+}
+
+/* FRAME */
+.frame {
+  position: absolute;
+  inset: 1rem;
+  pointer-events: none;
+}
+
+.frame__line {
+  position: absolute;
+  background: rgb(232 184 74 / 70%);
+}
+
+.frame__line--top,
+.frame__line--bottom {
+  left: 4rem;
+  right: 4rem;
+  height: 0.0625rem;
+}
+
+.frame__line--top {
+  top: 0.75rem;
+}
+
+.frame__line--bottom {
+  bottom: 0.75rem;
+}
+
+.frame__line--left,
+.frame__line--right {
+  top: 4rem;
+  bottom: 4rem;
+  width: 0.0625rem;
+}
+
+.frame__line--left {
+  left: 0.75rem;
+}
+
+.frame__line--right {
+  right: 0.75rem;
+}
+
+.frame__corner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.frame__corner--tr {
+  left: auto;
+  right: 0;
+  transform: scaleX(-1);
+}
+
+.frame__corner--bl {
+  top: auto;
+  bottom: 0;
+  transform: scaleY(-1);
+}
+
+.frame__corner--br {
+  top: auto;
+  left: auto;
+  right: 0;
+  bottom: 0;
+  transform: scale(-1, -1);
+}
+
+/* DIVIDER */
+.divider {
+  width: min(100%, 17rem);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.divider span {
+  flex: 1;
+  height: 0.0625rem;
+  background: rgb(232 184 74 / 70%);
+}
+
+.star {
+  width: 1.25rem;
 }
 
 /* TITLE */
 .title {
-  margin: auto 0 0;
+  margin: 0;
   font-family: "Cinzel Decorative", Georgia, serif;
   font-size: clamp(1.5rem, 8vw, 2.5rem);
   font-weight: 700;
@@ -248,11 +357,15 @@ onUnmounted(() => {
 }
 
 .title__small {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   font-size: 0.62em;
-  font-weight: 400;
-  color: #fff8e0;
-  text-shadow: none;
+}
+
+.title__ornament {
+  width: 1.75rem;
 }
 
 /* SEARCHING */
@@ -282,156 +395,291 @@ onUnmounted(() => {
   }
 }
 
+/* JOIN BUTTON */
+.button.button--join {
+  width: auto;
+  min-height: 0;
+  margin-top: 1.25rem;
+  padding: 1rem 2.25rem;
+  border: 0.125rem solid #e8b84a;
+  border-radius: 0.75rem;
+  background: rgba(42, 22, 56, 0.85);
+  box-shadow: 0 0 1.25rem rgba(240, 200, 110, 0.3);
+  color: #ffe8af;
+  font-size: 1.5rem;
+}
+
+.button.button--join:active {
+  background: rgba(42, 22, 56, 0.85);
+  transform: scale(0.97);
+}
+
 /* NUMBER */
 .number {
-  justify-content: center;
-  gap: 1rem;
-  padding: 1.25rem 1.125rem;
+  gap: 2rem;
+  padding: 3rem 1.5rem;
 }
 
-.ticket,
-.invite {
-  position: relative;
-  width: 100%;
-  box-sizing: border-box;
-  border-radius: 1.5rem;
+.number--minigame {
+  background:
+    linear-gradient(rgb(28 14 46 / 55%), rgb(28 14 46 / 90%)),
+    #2b1a4d url("/images/UI/QueueGameBackground.avif") center / cover no-repeat;
 }
 
-.ticket::before,
-.invite::before {
-  content: "";
-  position: absolute;
-  inset: 0.4375rem;
-  border: 0.0625rem solid #ecc88a;
-  border-radius: 1.125rem;
-  pointer-events: none;
+/* TABS */
+.tabs {
+  display: flex;
+  gap: 2.5rem;
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  border: 0;
+  background: none;
+  color: #fff8e0;
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tab.active {
+  color: #fbd283;
+}
+
+.tab__line {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  width: 8rem;
+  visibility: hidden;
+}
+
+.tab.active .tab__line {
+  visibility: visible;
+}
+
+.tab__line span {
+  flex: 1;
+  height: 0.125rem;
+  background: #fff8e0;
+}
+
+.tab__line img {
+  width: 0.875rem;
+}
+
+.tab:focus-visible {
+  outline: 0.1875rem solid #fff;
+  outline-offset: 0.25rem;
 }
 
 /* TICKET */
 .ticket {
-  padding: 1.125rem 2rem 1.25rem;
-  background: linear-gradient(#fdf9fd 45%, #ffd9e0);
-  color: #784a78;
-  animation: appear 0.4s ease-out;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 3.5rem 2rem 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 0.125rem solid #e8b84a;
+  border-radius: 1rem;
+  background: #351e4a;
+  box-shadow: 0 0 1.5rem rgb(251 210 131 / 45%);
+}
+
+.ticket__corner {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  width: 2.5rem;
+}
+
+.ticket__corner--tr {
+  left: auto;
+  right: 0.5rem;
+  transform: scaleX(-1);
+}
+
+.ticket__corner--bl {
+  top: auto;
+  bottom: 0.5rem;
+  transform: scaleY(-1);
+}
+
+.ticket__corner--br {
+  top: auto;
+  left: auto;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  transform: scale(-1, -1);
 }
 
 .ticket__label {
   margin: 0;
-  font-size: 1rem;
-  font-weight: 700;
+  font-family: "Cinzel Decorative", Georgia, serif;
+  font-size: 1.375rem;
+  color: #fbd283;
 }
 
 .ticket__number {
-  margin: 0 0 0.75rem;
-  font-size: 4rem;
+  margin: 0;
+  font-family: "Cinzel Decorative", Georgia, serif;
+  font-size: 7rem;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.1;
+  color: #fbd283;
+  text-shadow: 0 0 1.5rem rgb(251 210 131 / 50%);
 }
 
-.ticket__groups {
+.ticket .divider {
+  margin-bottom: 1.5rem;
+}
+
+.ticket p {
   margin: 0;
+}
+
+.ticket__text {
   font-size: 1.125rem;
 }
 
-.ticket__groups strong {
-  padding: 0 0.25rem;
-  font-size: 1.75rem;
-  line-height: 1;
-}
-
 .ticket__time {
-  margin: 0;
-  color: #a582a8;
-}
-
-.ticket__hint {
-  max-width: 17rem;
-  margin: 1rem auto 0;
+  font-size: 2rem;
   font-weight: 700;
-  line-height: 1.3;
+  color: #fbd283;
 }
 
 /* INVITE */
 .invite {
-  padding: 2rem 1.25rem 2.25rem;
+  width: 100%;
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: #2b1a38;
-  animation: appear 0.4s ease-out;
-}
-
-.invite::before {
-  border-color: #b48a4a;
-}
-
-.invite__intro {
-  margin: 0;
-  font-size: 1.0625rem;
 }
 
 .invite__title {
   margin: 0;
-  font-size: clamp(1.0625rem, 5.4vw, 1.5rem);
+  font-size: 1.75rem;
   font-weight: 700;
-  line-height: 1.3;
   color: #fbd283;
 }
 
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(1rem);
+.invite__intro {
+  margin: 0.25rem 0 0;
+  font-size: 1.125rem;
+}
+
+/* SCENE */
+.scene {
+  position: relative;
+  width: 100%;
+  max-width: 22rem;
+  flex: 1;
+  min-height: 16rem;
+  margin: 1.5rem 0;
+}
+
+.scene__wizard {
+  position: absolute;
+  left: 2%;
+  bottom: 10%;
+  width: 40%;
+  transform-origin: bottom;
+  animation: wizard-jump 4s ease-out infinite;
+}
+
+.scene__book {
+  position: absolute;
+  width: 26%;
+}
+
+.scene__book--top {
+  top: 5%;
+  left: 48%;
+  rotate: -12deg;
+  animation: float 2.6s ease-in-out 0.4s infinite;
+}
+
+.scene__book--saved {
+  top: 42%;
+  right: 4%;
+  rotate: 10deg;
+  animation:
+    float 2.6s ease-in-out infinite,
+    book-vanish 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% {
+    translate: 0 -0.75rem;
   }
 }
 
-/* DEMO */
-.demo {
-  position: relative;
-  margin: 1rem 0 1.5rem;
+@keyframes wizard-jump {
+  0%,
+  50%,
+  100% {
+    transform: none;
+  }
+
+  55% {
+    transform: scale(1.08, 0.9);
+  }
+
+  62% {
+    transform: translateY(-1.5rem) scale(0.95, 1.07);
+  }
+
+  70% {
+    transform: scale(1.05, 0.95);
+  }
 }
 
-.demo__book {
-  display: block;
-  width: 5.5rem;
+@keyframes book-vanish {
+  0%,
+  58%,
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+
+  68%,
+  88% {
+    opacity: 0;
+    scale: 0.6;
+  }
 }
 
-.demo__drawing {
-  position: absolute;
-  top: 1rem;
-  left: 8rem;
-  width: 2.5rem;
-  height: 3.125rem;
-  overflow: visible;
+@media (prefers-reduced-motion: reduce) {
+  .scene__wizard,
+  .scene__book {
+    animation: none;
+  }
 }
 
-.demo__line {
-  fill: none;
-  stroke: #fff8e0;
-  stroke-width: 5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 1;
-  filter: drop-shadow(0 0 0.375rem #fbdc9b);
-  animation: draw 2.6s ease-in-out infinite;
+.invite__note {
+  margin: 1rem 0 0;
+  font-size: 0.875rem;
+  color: #ebe5cc;
 }
 
-.demo__finger {
-  fill: #f1ecf2;
-  offset-path: path("M6 44L20 6l14 38");
-  animation: follow 2.6s ease-in-out infinite;
+/* FADE */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
 }
 
-@keyframes draw {
-  0% { stroke-dashoffset: 1; opacity: 1; }
-  60%, 85% { stroke-dashoffset: 0; opacity: 1; }
-  100% { stroke-dashoffset: 0; opacity: 0; }
-}
-
-@keyframes follow {
-  0% { offset-distance: 0%; opacity: 1; }
-  60%, 85% { offset-distance: 100%; opacity: 1; }
-  100% { offset-distance: 100%; opacity: 0; }
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
 }
 
 /* BUTTON */
@@ -476,86 +724,4 @@ onUnmounted(() => {
   fill: currentColor;
 }
 
-/* CORNERS */
-.corner {
-  position: absolute;
-  width: 2rem;
-  height: 2rem;
-  border: 0 solid #d9b56a;
-  pointer-events: none;
-}
-
-.corner::after {
-  content: "";
-  position: absolute;
-  width: 0.375rem;
-  height: 0.375rem;
-  border-radius: 50%;
-  background: #fbdc9b;
-}
-
-.corner--tl {
-  top: 0.75rem;
-  left: 0.75rem;
-  border-top-width: 0.1875rem;
-  border-left-width: 0.1875rem;
-  border-top-left-radius: 0.875rem;
-}
-
-.corner--tl::after {
-  top: 0.25rem;
-  left: 0.25rem;
-}
-
-.corner--tr {
-  top: 0.75rem;
-  right: 0.75rem;
-  border-top-width: 0.1875rem;
-  border-right-width: 0.1875rem;
-  border-top-right-radius: 0.875rem;
-}
-
-.corner--tr::after {
-  top: 0.25rem;
-  right: 0.25rem;
-}
-
-.corner--bl {
-  bottom: 0.75rem;
-  left: 0.75rem;
-  border-bottom-width: 0.1875rem;
-  border-left-width: 0.1875rem;
-  border-bottom-left-radius: 0.875rem;
-}
-
-.corner--bl::after {
-  bottom: 0.25rem;
-  left: 0.25rem;
-}
-
-.corner--br {
-  right: 0.75rem;
-  bottom: 0.75rem;
-  border-right-width: 0.1875rem;
-  border-bottom-width: 0.1875rem;
-  border-bottom-right-radius: 0.875rem;
-}
-
-.corner--br::after {
-  right: 0.25rem;
-  bottom: 0.25rem;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ticket,
-  .invite,
-  .demo__line,
-  .demo__finger {
-    animation: none;
-  }
-
-  .demo__finger {
-    offset-distance: 100%;
-  }
-}
 </style>

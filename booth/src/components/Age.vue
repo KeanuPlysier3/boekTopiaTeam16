@@ -35,6 +35,7 @@ const ageOptions = ["8-10", "11-13", "14-16", "17+"];
 const selectedAge = ref(null);
 const startScreen = ref(true); // the "tap to continue" screen, before choosing an age
 const moonImage = import.meta.env.BASE_URL + "gameAssets/moon.svg"; // public/ files are served under the base (/booth/)
+const starImage = import.meta.env.BASE_URL + "images/Star.svg";
 const cornerImage = import.meta.env.BASE_URL + "images/Corner.svg";
 const crownImage = import.meta.env.BASE_URL + "images/crown.avif";
 
@@ -106,7 +107,7 @@ const closeTeamCheck = () => {
       <section v-if="!joined && startScreen" class="start-screen">
         <div class="start-screen-content">
           <img class="moon" :src="moonImage" alt="">
-          <div class="divider" aria-hidden="true"><span></span>✦<span></span></div>
+          <div class="divider" aria-hidden="true"><span></span><img class="divider__star" :src="starImage" alt="" /><span></span></div>
           <h1>Welkom, <br> Boektovenaar!</h1>
           <p>Sluit je aan bij de ra-ra-raad van Boektovenaars om Boektopia’s boeken te redden uit de klauwen van de draak.</p>
           <button class="hint" @click="closeStartScreen">Tik op het scherm om verder te gaan</button>
@@ -279,6 +280,10 @@ const closeTeamCheck = () => {
   margin-top: -0.75rem;
   color: #f0c86e;
   font-size: 0.875rem;
+}
+
+.divider__star {
+  width: 1.125rem;
 }
 
 .divider span {

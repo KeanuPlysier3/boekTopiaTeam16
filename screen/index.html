@@ -120,8 +120,9 @@
             text-shadow: 0 0 1.5rem rgba(255, 232, 175, 0.5);
         }
 
-        .end-star {
-            font-weight: 400;
+        .end-star,
+        .explain-divider__star {
+            width: 1.75rem;
         }
 
         .end-hourglass,
@@ -848,7 +849,7 @@
     <section id="explanation" hidden>
         <div class="explain-title">
             <h1>Red de boeken!</h1>
-            <div class="explain-divider" aria-hidden="true"><span></span>✦<span></span></div>
+            <div class="explain-divider" aria-hidden="true"><span></span><img class="explain-divider__star" src="/images/Star.svg" alt="" /><span></span></div>
         </div>
         <ol class="explain-steps">
             <li class="explain-step">
@@ -891,7 +892,7 @@
     <section id="end" hidden>
         <div class="explain-title">
             <h1>Scorebord</h1>
-            <div class="explain-divider" aria-hidden="true"><span></span><b class="end-star">✦</b><img class="end-hourglass" src="/images/TimeIcon.svg" alt="" /><span></span></div>
+            <div class="explain-divider" aria-hidden="true"><span></span><img class="end-star" src="/images/Star.svg" alt="" /><img class="end-hourglass" src="/images/TimeIcon.svg" alt="" /><span></span></div>
         </div>
         <p id="endMessage"></p>
         <div id="leaderboard"></div>
