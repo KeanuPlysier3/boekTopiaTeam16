@@ -44,7 +44,7 @@
   {
     "id": 2,
     "label": "character question",
-    "question": "Van wie is deze schaduw?",
+    "question": "Psst, ik ben slim en sluw. Herken je mij op de foto hier links?",
     "character": "Vos",
     "book": "Vos en Haas",
     "author": "Sylvia Vanden Heede",
@@ -114,7 +114,7 @@
   {
     "id": 4,
     "label": "character question",
-    "question": "Wie verstopt zich in deze schaduw?",
+    "question": "Kijk eens naar mijn oor! Herken je mij op de foto hier links?",
     "character": "Rikki",
     "book": "Rikki helpt Sinterklaas",
     "author": "Guido van Genechten",
@@ -170,7 +170,7 @@
   {
     "id": 6,
     "label": "character question",
-    "question": "Dit personage zit nog vast bij de draak. Wie is het?",
+    "question": "Hihi, ik ben nog maar klein, maar ik groei! Herken je mij op de foto hier links?",
     "character": "Lotje",
     "book": "Nieuwsgierige Lotje",
     "author": "Lieve Baeten",
@@ -338,7 +338,7 @@
   {
     "id": 12,
     "label": "character question",
-    "question": "Van wie is deze schaduw?",
+    "question": "Hokus pokus! Herken je mij op de foto hier links?",
     "character": "Mimi",
     "book": "Heksje Mimi en de kapotte bezem",
     "author": "Kathleen Amant",
@@ -394,7 +394,7 @@
   {
     "id": 14,
     "label": "character question",
-    "question": "Wie verstopt zich in deze schaduw?",
+    "question": "Hallo daar! Herken je mij op de foto hier links?",
     "character": "Panda",
     "book": "Het grote boek van Panda en Eekhoorn",
     "author": "Ed Franck",
@@ -457,7 +457,7 @@
   {
     "id": 16,
     "label": "character question",
-    "question": "Dit personage zit nog vast bij de draak. Wie is het?",
+    "question": "Hallo vrienden, het avontuur roept! Herken je mij op de foto hier links?",
     "character": "Jommeke",
     "book": "Jommeke: Eerste stripmopjes om zelf te lezen",
     "author": "Jef Nys",
@@ -527,7 +527,7 @@
   {
     "id": 18,
     "label": "character question",
-    "question": "Van wie is deze schaduw?",
+    "question": "Ik en mijn pop zijn er klaar voor! Herken je mij op de foto hier links?",
     "character": "Wiske",
     "book": "Suske en Wiske: Eerste stripmopjes om zelf te lezen",
     "author": "Willy Vandersteen",
@@ -590,7 +590,7 @@
   {
     "id": 20,
     "label": "character question",
-    "question": "Wie verstopt zich in deze schaduw?",
+    "question": "Haha, niemand is zo sluw als ik! Herken je mij op de foto hier links?",
     "character": "Reinaert",
     "book": "Reinaert de Vos",
     "author": "Paul Wauters",
@@ -646,7 +646,7 @@
   {
     "id": 22,
     "label": "character question",
-    "question": "Dit personage zit nog vast bij de draak. Wie is het?",
+    "question": "Ahoy matrozen, zingen jullie mee? Herken je mij op de foto hier links?",
     "character": "Kapitein Winokio",
     "book": "De groentjes van Kapitein Winokio",
     "author": "Kapitein Winokio",
@@ -702,7 +702,7 @@
   {
     "id": 24,
     "label": "character question",
-    "question": "Van wie is deze schaduw?",
+    "question": "Niet bang zijn, ik bijt niet! Herken je mij op de foto hier links?",
     "character": "Krokodil",
     "book": "De lieve krokodil",
     "author": "Leo Timmers",
@@ -758,7 +758,7 @@
   {
     "id": 26,
     "label": "character question",
-    "question": "Wie verstopt zich in deze schaduw?",
+    "question": "Kom je mee op kleurenjacht? Herken je mij op de foto hier links?",
     "character": "Otto",
     "book": "Het mooiste boek van alle kleuren",
     "author": "Tom Schamp",
@@ -870,7 +870,7 @@
   {
     "id": 30,
     "label": "character question",
-    "question": "Dit personage zit nog vast bij de draak. Wie is het?",
+    "question": "Ssst, ik heb al stiekem naar het antwoord gespiekt! Herken je mij op de foto hier links?",
     "character": "Spiekpietje Max",
     "book": "Spiekpietje Max",
     "author": "Thais Vanderheyden",
@@ -926,7 +926,7 @@
   {
     "id": 32,
     "label": "character question",
-    "question": "Van wie is deze schaduw?",
+    "question": "Wij groeien elke dag een beetje! Herken je ons op de foto hier links?",
     "character": "Luuk en Lotje",
     "book": "Luuk en Lotje, grote broer en grote zus!",
     "author": "Ruth Wielockx",
@@ -982,7 +982,7 @@
   {
     "id": 34,
     "label": "character question",
-    "question": "Wie verstopt zich in deze schaduw?",
+    "question": "Klein maar dapper! Herken je mij op de foto hier links?",
     "character": "Muis",
     "book": "Muis en Draak: Ridder Muis",
     "author": "Dirk Nielandt",
@@ -1038,7 +1038,7 @@
   {
     "id": 36,
     "label": "character question",
-    "question": "Dit personage zit nog vast bij de draak. Wie is het?",
+    "question": "Kom je met mij mee op ontdekking? Herken je mij op de foto hier links?",
     "character": "Camille",
     "book": "Ik leer lezen met Camille: Waar is Moustache?",
     "author": "Camille Dhont",
@@ -1094,7 +1094,7 @@
   {
     "id": 38,
     "label": "character question",
-    "question": "Van wie is deze schaduw?",
+    "question": "Oe-oe, ik ben nog maar net geboren! Herken je mij op de foto hier links?",
     "character": "Nora",
     "book": "Jules wordt grote broer",
     "author": "Annemie Berebrouckx",
@@ -1150,7 +1150,7 @@
   {
     "id": 40,
     "label": "character question",
-    "question": "Wie verstopt zich in deze schaduw?",
+    "question": "Tuut tuut, hier kom ik aan! Herken je mij op de foto hier links?",
     "character": "Kleine Tractor",
     "book": "Kleine Tractor is jarig",
     "author": "Natalie Quintart",
@@ -1206,7 +1206,7 @@
   {
     "id": 42,
     "label": "character question",
-    "question": "Dit personage zit nog vast bij de draak. Wie is het?",
+    "question": "Ik ben nog maar klein, maar ik kan het helemaal zelf! Herken je mij op de foto hier links?",
     "character": "Lotta",
     "book": "Lotta is jarig",
     "author": "Diane Put",
@@ -1318,7 +1318,7 @@
   {
     "id": 46,
     "label": "character question",
-    "question": "Van wie is deze schaduw?",
+    "question": "Pluizig en groen van hart! Herken je mij op de foto hier links?",
     "character": "Willow",
     "book": "Willow en Warre bouwen een warm nest",
     "author": "Yasmine Versteele",
@@ -1430,7 +1430,7 @@
   {
     "id": 50,
     "label": "character question",
-    "question": "Wie verstopt zich in deze schaduw?",
+    "question": "Tring tring, opzij! Herken je mij op de foto hier links?",
     "character": "Zjef",
     "book": "De wieltjesclub",
     "author": "Ineke Debels",
@@ -1668,7 +1668,7 @@
   {
     "id": 58,
     "label": "character question",
-    "question": "Dit personage zit nog vast bij de draak. Wie is het?",
+    "question": "Hé jij daar! Ik ben echt geen gewone kabouter. Herken je mij op de foto hier links?",
     "character": "Kabouter Korsakov",
     "book": "Kabouter Korsakov",
     "author": "Koen Brandt en Philip Maes",
@@ -1731,7 +1731,7 @@
   {
     "id": 60,
     "label": "character question",
-    "question": "Van wie is deze schaduw?",
+    "question": "La la la, wij zingen voor jou! Herken je ons op de foto hier links?",
     "character": "De Boeboeks",
     "book": "Het Boek van de Boeboeks",
     "author": "Marc de Bel",
@@ -1864,7 +1864,7 @@
   {
     "id": 64,
     "label": "character question",
-    "question": "Wie verstopt zich in deze schaduw?",
+    "question": "Kraa! Herken je mij op de foto hier links?",
     "character": "Flip",
     "book": "Jommeke: De zingende aap",
     "author": "Jef Nys",
@@ -1920,7 +1920,7 @@
   {
     "id": 66,
     "label": "character question",
-    "question": "Dit personage zit nog vast bij de draak. Wie is het?",
+    "question": "Smurfentastisch dat je er bent, jonge smurf! Herken je mij op de foto hier links?",
     "character": "Grote Smurf",
     "book": "De Smurfen: De smurfenbeker",
     "author": "Peyo",
@@ -1976,7 +1976,7 @@
   {
     "id": 68,
     "label": "character question",
-    "question": "Van wie is deze schaduw?",
+    "question": "Ik ben de slimste van allemaal, natuurlijk! Herken je mij op de foto hier links?",
     "character": "Lambik",
     "book": "Suske en Wiske: De boekenduikers",
     "author": "Willy Vandersteen",
@@ -2032,7 +2032,7 @@
   {
     "id": 70,
     "label": "character question",
-    "question": "Wie verstopt zich in deze schaduw?",
+    "question": "Waf waf! Herken je mij op de foto hier links?",
     "character": "Billie",
     "book": "Bollie en Billie: Maak dat de kat wijs",
     "author": "Jean Roba",
@@ -2130,7 +2130,7 @@
   {
     "id": 73,
     "label": "character question",
-    "question": "Dit personage zit nog vast bij de draak. Wie is het?",
+    "question": "Ik heb al heel wat van de wereld gezien! Herken je mij op de foto hier links?",
     "character": "Hamley",
     "book": "Hamley en de Draak",
     "author": "Sandra J. Paul",
@@ -2193,7 +2193,7 @@
   {
     "id": 75,
     "label": "character question",
-    "question": "Van wie is deze schaduw?",
+    "question": "Do re mi, de les begint! Herken je mij op de foto hier links?",
     "character": "Meester Haarbal",
     "book": "Meester Haarbal",
     "author": "Rik Peters",
@@ -2277,7 +2277,7 @@
   {
     "id": 78,
     "label": "character question",
-    "question": "Wie verstopt zich in deze schaduw?",
+    "question": "Miauw... of toch niet? Herken je mij op de foto hier links?",
     "character": "Cato",
     "book": "Het kattenmeisje 1: Groene klauwen",
     "author": "Nico De Braeckeleer",
@@ -2333,7 +2333,7 @@
   {
     "id": 80,
     "label": "character question",
-    "question": "Dit personage zit nog vast bij de draak. Wie is het?",
+    "question": "Wablieft? Ik ben de rijkste man van de straat, hoor! Herken je mij op de foto hier links?",
     "character": "Boma",
     "book": "F.C. De Kampioenen: De Kampioenen gaan kamperen",
     "author": "Hec Leemans",
@@ -2396,7 +2396,7 @@
   {
     "id": 82,
     "label": "character question",
-    "question": "Van wie is deze schaduw?",
+    "question": "Waar moet ik nu naartoe? Herken je mij op de foto hier links?",
     "character": "Atman",
     "book": "Atman!",
     "author": "Bart Moeyaert",
@@ -2459,7 +2459,7 @@
   {
     "id": 84,
     "label": "character question",
-    "question": "Wie verstopt zich in deze schaduw?",
+    "question": "Boe! Wij zijn met twee. Herken je ons op de foto hier links?",
     "character": "Frank en Stijn",
     "book": "Frank en Stijn en het monsterlijke plan",
     "author": "Reine De Pelseneer",
@@ -2543,7 +2543,7 @@
   {
     "id": 87,
     "label": "character question",
-    "question": "Dit personage zit nog vast bij de draak. Wie is het?",
+    "question": "Knor knor, kom je met mij spelen? Herken je mij op de foto hier links?",
     "character": "Ribbeltje",
     "book": "Max en Ribbeltje",
     "author": "Emi Catteeuw en Yarne Daeren",
@@ -2928,7 +2928,7 @@
   {
     "id": 100,
     "label": "character question",
-    "question": "Welk personage zit nog vast bij de draak?",
+    "question": "Kom, Bobbie, er wacht een nieuw avontuur! Herken je mij op de foto hier links?",
     "character": "Kuifje",
     "book": "Kuifje in Tibet",
     "author": "Hergé",
@@ -2984,7 +2984,7 @@
   {
     "id": 102,
     "label": "character question",
-    "question": "Wie herken je in deze schaduw?",
+    "question": "Kiekeboe! Herken je mij op de foto hier links?",
     "character": "Marcel Kiekeboe",
     "book": "De Kiekeboes: De snor van Kiekeboe",
     "author": "Merho",
@@ -3096,7 +3096,7 @@
   {
     "id": 106,
     "label": "character question",
-    "question": "Welk personage zit nog vast bij de draak?",
+    "question": "Ik schiet sneller dan mijn schaduw. Herken je mij op de foto hier links?",
     "character": "Lucky Luke",
     "book": "Lucky Luke Integraal 1",
     "author": "Morris",
@@ -3264,7 +3264,7 @@
   {
     "id": 112,
     "label": "character question",
-    "question": "Wie herken je in deze schaduw?",
+    "question": "Ten aanval! Of toch maar niet... Herken je ons op de foto hier links?",
     "character": "Blutch en Chesterfield",
     "book": "De Blauwbloezen: Waar is Arabesk?",
     "author": "Raoul Cauvin en Willy Lambil",
@@ -3334,7 +3334,7 @@
   {
     "id": 114,
     "label": "character question",
-    "question": "Van welk personage is deze schaduw?",
+    "question": "Wij wonen diep in het magische bos. Herken je ons op de foto hier links?",
     "character": "Findel en Pomido",
     "book": "Findel en Pomido: De Zeedraak van Zephyra",
     "author": "Kevin De Meersman",
@@ -3600,7 +3600,7 @@
   {
     "id": 122,
     "label": "character question",
-    "question": "Welk personage zit nog vast bij de draak?",
+    "question": "Wat raar, alles wordt hier steeds vreemder! Herken je mij op de foto hier links?",
     "character": "Alice",
     "book": "Little Liars Club 7: Het fopidool",
     "author": "Jonas Boets",
@@ -3768,7 +3768,7 @@
   {
     "id": 128,
     "label": "character question",
-    "question": "Van welk personage is deze schaduw?",
+    "question": "Oei, game over! Herken je mij op de foto hier links?",
     "character": "Kleine Barbaar",
     "book": "Ai Ai Eye",
     "author": "Midam",
@@ -3824,7 +3824,7 @@
   {
     "id": 130,
     "label": "character question",
-    "question": "Welk personage zit nog vast bij de draak?",
+    "question": "Mag ik eens spieken op jouw blad? Herken je mij op de foto hier links?",
     "character": "Ducobu",
     "book": "Op naar de top",
     "author": "Zidrou en Godi",
@@ -3936,7 +3936,7 @@
   {
     "id": 134,
     "label": "character question",
-    "question": "Wie herken je in deze schaduw?",
+    "question": "Mijn volgende uitvinding is klaar! Herken je mij op de foto hier links?",
     "character": "Yoko Tsuno",
     "book": "De tweeling van Saturnus",
     "author": "Roger Leloup",
@@ -4048,7 +4048,7 @@
   {
     "id": 138,
     "label": "character question",
-    "question": "Van welk personage is deze schaduw?",
+    "question": "Mwahaha! Herken je mij op de foto hier links?",
     "character": "Krimson",
     "book": "De zaak Krimson #1",
     "author": "Charel Cambré",
@@ -4335,7 +4335,7 @@
   {
     "id": 148,
     "label": "character question",
-    "question": "Van welk personage is deze schaduw?",
+    "question": "Ik ben misschien geen gewone superheld. Herken je mij op de foto hier links?",
     "character": "Floris",
     "book": "Laatste mislukte superheld",
     "author": "Bart De Wolf",
@@ -5686,7 +5686,7 @@
   {
     "id": 191,
     "label": "character question",
-    "question": "Welk personage herken je in deze schaduw?",
+    "question": "Ik volg een spoor. Herken je mij op de foto hier links?",
     "character": "Commissaris Ansor",
     "book": "Commissaris Ansor 1: Oostende 1905",
     "author": "Patrick Weber en Olivier Wozniak",
@@ -5770,7 +5770,7 @@
   {
     "id": 194,
     "label": "character question",
-    "question": "Dit personage zit nog vast bij de draak. Wie is het?",
+    "question": "Hallo vrienden, het avontuur roept! Herken je mij op de foto hier links?",
     "character": "Jommeke",
     "book": "Jommeke: Eerste stripmopjes om zelf te lezen",
     "author": "Jef Nys",
@@ -5805,7 +5805,7 @@
   {
     "id": 195,
     "label": "character question",
-    "question": "Van wie is deze schaduw?",
+    "question": "Ik en mijn pop zijn er klaar voor! Herken je mij op de foto hier links?",
     "character": "Wiske",
     "book": "Suske en Wiske: Eerste stripmopjes om zelf te lezen",
     "author": "Willy Vandersteen",
@@ -5840,7 +5840,7 @@
   {
     "id": 196,
     "label": "character question",
-    "question": "Wie verstopt zich in deze schaduw?",
+    "question": "Kraa! Herken je mij op de foto hier links?",
     "character": "Flip",
     "book": "Jommeke: De zingende aap",
     "author": "Jef Nys",
@@ -5868,7 +5868,7 @@
   {
     "id": 197,
     "label": "character question",
-    "question": "Dit personage zit nog vast bij de draak. Wie is het?",
+    "question": "Smurfentastisch dat je er bent, jonge smurf! Herken je mij op de foto hier links?",
     "character": "Grote Smurf",
     "book": "De Smurfen: De smurfenbeker",
     "author": "Peyo",
@@ -5896,7 +5896,7 @@
   {
     "id": 198,
     "label": "character question",
-    "question": "Van wie is deze schaduw?",
+    "question": "Ik ben de slimste van allemaal, natuurlijk! Herken je mij op de foto hier links?",
     "character": "Lambik",
     "book": "Suske en Wiske: De boekenduikers",
     "author": "Willy Vandersteen",
@@ -5924,7 +5924,7 @@
   {
     "id": 199,
     "label": "character question",
-    "question": "Wie verstopt zich in deze schaduw?",
+    "question": "Waf waf! Herken je mij op de foto hier links?",
     "character": "Billie",
     "book": "Bollie en Billie: Maak dat de kat wijs",
     "author": "Jean Roba",
@@ -5952,7 +5952,7 @@
   {
     "id": 200,
     "label": "character question",
-    "question": "Welk personage zit nog vast bij de draak?",
+    "question": "Kom, Bobbie, er wacht een nieuw avontuur! Herken je mij op de foto hier links?",
     "character": "Kuifje",
     "book": "Kuifje in Tibet",
     "author": "Hergé",
@@ -5980,7 +5980,7 @@
   {
     "id": 201,
     "label": "character question",
-    "question": "Wie herken je in deze schaduw?",
+    "question": "Kiekeboe! Herken je mij op de foto hier links?",
     "character": "Marcel Kiekeboe",
     "book": "De Kiekeboes: De snor van Kiekeboe",
     "author": "Merho",
@@ -6008,7 +6008,7 @@
   {
     "id": 202,
     "label": "character question",
-    "question": "Welk personage zit nog vast bij de draak?",
+    "question": "Ik schiet sneller dan mijn schaduw. Herken je mij op de foto hier links?",
     "character": "Lucky Luke",
     "book": "Lucky Luke Integraal 1",
     "author": "Morris",
@@ -6036,7 +6036,7 @@
   {
     "id": 203,
     "label": "character question",
-    "question": "Wie herken je in deze schaduw?",
+    "question": "Ten aanval! Of toch maar niet... Herken je ons op de foto hier links?",
     "character": "Blutch en Chesterfield",
     "book": "De Blauwbloezen: Waar is Arabesk?",
     "author": "Raoul Cauvin en Willy Lambil",
@@ -6064,7 +6064,7 @@
   {
     "id": 204,
     "label": "character question",
-    "question": "Dit personage zit nog vast bij de draak. Wie is het?",
+    "question": "Wablieft? Ik ben de rijkste man van de straat, hoor! Herken je mij op de foto hier links?",
     "character": "Boma",
     "book": "F.C. De Kampioenen: De Kampioenen gaan kamperen",
     "author": "Hec Leemans",
@@ -6092,7 +6092,7 @@
   {
     "id": 205,
     "label": "character question",
-    "question": "Van welk personage is deze schaduw?",
+    "question": "Mwahaha! Herken je mij op de foto hier links?",
     "character": "Krimson",
     "book": "De zaak Krimson #1",
     "author": "Charel Cambré",
@@ -6120,7 +6120,7 @@
   {
     "id": 206,
     "label": "character question",
-    "question": "Wie herken je in deze schaduw?",
+    "question": "Mijn volgende uitvinding is klaar! Herken je mij op de foto hier links?",
     "character": "Yoko Tsuno",
     "book": "De tweeling van Saturnus",
     "author": "Roger Leloup",
@@ -6148,7 +6148,7 @@
   {
     "id": 207,
     "label": "character question",
-    "question": "Welk personage herken je hier?",
+    "question": "Allee, ik ben de grappigste van heel Tollembeek! Herken je mij op de foto hier links?",
     "character": "Urbanus",
     "book": "Urbanus: De vliegende kerktoren",
     "author": "Urbanus en Willy Linthout",
@@ -6358,7 +6358,7 @@
   {
     "id": 214,
     "label": "character question",
-    "question": "Wie zit er achter deze schaduw?",
+    "question": "Haha, niemand is zo sluw als ik! Herken je mij op de foto hier links?",
     "character": "Reinaert",
     "book": "ReinAard",
     "author": "Tom Lanoye",
@@ -7478,7 +7478,7 @@
   {
     "id": 250,
     "label": "character question",
-    "question": "Dit personage zit nog vast bij de draak. Wie is het?",
+    "question": "Hallo vrienden, het avontuur roept! Herken je mij op de foto hier links?",
     "character": "Jommeke",
     "book": "Jommeke: Eerste stripmopjes om zelf te lezen",
     "author": "Jef Nys",
@@ -7513,7 +7513,7 @@
   {
     "id": 251,
     "label": "character question",
-    "question": "Van wie is deze schaduw?",
+    "question": "Ik en mijn pop zijn er klaar voor! Herken je mij op de foto hier links?",
     "character": "Wiske",
     "book": "Suske en Wiske: Eerste stripmopjes om zelf te lezen",
     "author": "Willy Vandersteen",
@@ -7548,7 +7548,7 @@
   {
     "id": 252,
     "label": "character question",
-    "question": "Wie verstopt zich in deze schaduw?",
+    "question": "Kraa! Herken je mij op de foto hier links?",
     "character": "Flip",
     "book": "Jommeke: De zingende aap",
     "author": "Jef Nys",
@@ -7576,7 +7576,7 @@
   {
     "id": 253,
     "label": "character question",
-    "question": "Dit personage zit nog vast bij de draak. Wie is het?",
+    "question": "Smurfentastisch dat je er bent, jonge smurf! Herken je mij op de foto hier links?",
     "character": "Grote Smurf",
     "book": "De Smurfen: De smurfenbeker",
     "author": "Peyo",
@@ -7604,7 +7604,7 @@
   {
     "id": 254,
     "label": "character question",
-    "question": "Van wie is deze schaduw?",
+    "question": "Ik ben de slimste van allemaal, natuurlijk! Herken je mij op de foto hier links?",
     "character": "Lambik",
     "book": "Suske en Wiske: De boekenduikers",
     "author": "Willy Vandersteen",
@@ -7632,7 +7632,7 @@
   {
     "id": 255,
     "label": "character question",
-    "question": "Wie verstopt zich in deze schaduw?",
+    "question": "Waf waf! Herken je mij op de foto hier links?",
     "character": "Billie",
     "book": "Bollie en Billie: Maak dat de kat wijs",
     "author": "Jean Roba",
@@ -7660,7 +7660,7 @@
   {
     "id": 256,
     "label": "character question",
-    "question": "Welk personage zit nog vast bij de draak?",
+    "question": "Kom, Bobbie, er wacht een nieuw avontuur! Herken je mij op de foto hier links?",
     "character": "Kuifje",
     "book": "Kuifje in Tibet",
     "author": "Hergé",
@@ -7688,7 +7688,7 @@
   {
     "id": 257,
     "label": "character question",
-    "question": "Wie herken je in deze schaduw?",
+    "question": "Kiekeboe! Herken je mij op de foto hier links?",
     "character": "Marcel Kiekeboe",
     "book": "De Kiekeboes: De snor van Kiekeboe",
     "author": "Merho",
@@ -7716,7 +7716,7 @@
   {
     "id": 258,
     "label": "character question",
-    "question": "Welk personage zit nog vast bij de draak?",
+    "question": "Ik schiet sneller dan mijn schaduw. Herken je mij op de foto hier links?",
     "character": "Lucky Luke",
     "book": "Lucky Luke Integraal 1",
     "author": "Morris",
@@ -7744,7 +7744,7 @@
   {
     "id": 259,
     "label": "character question",
-    "question": "Wie herken je in deze schaduw?",
+    "question": "Ten aanval! Of toch maar niet... Herken je ons op de foto hier links?",
     "character": "Blutch en Chesterfield",
     "book": "De Blauwbloezen: Waar is Arabesk?",
     "author": "Raoul Cauvin en Willy Lambil",
@@ -7772,7 +7772,7 @@
   {
     "id": 260,
     "label": "character question",
-    "question": "Dit personage zit nog vast bij de draak. Wie is het?",
+    "question": "Wablieft? Ik ben de rijkste man van de straat, hoor! Herken je mij op de foto hier links?",
     "character": "Boma",
     "book": "F.C. De Kampioenen: De Kampioenen gaan kamperen",
     "author": "Hec Leemans",
@@ -7800,7 +7800,7 @@
   {
     "id": 261,
     "label": "character question",
-    "question": "Van welk personage is deze schaduw?",
+    "question": "Mwahaha! Herken je mij op de foto hier links?",
     "character": "Krimson",
     "book": "De zaak Krimson #1",
     "author": "Charel Cambré",
@@ -7828,7 +7828,7 @@
   {
     "id": 262,
     "label": "character question",
-    "question": "Wie herken je in deze schaduw?",
+    "question": "Mijn volgende uitvinding is klaar! Herken je mij op de foto hier links?",
     "character": "Yoko Tsuno",
     "book": "De tweeling van Saturnus",
     "author": "Roger Leloup",
@@ -7856,7 +7856,7 @@
   {
     "id": 263,
     "label": "character question",
-    "question": "Welk personage herken je hier?",
+    "question": "Allee, ik ben de grappigste van heel Tollembeek! Herken je mij op de foto hier links?",
     "character": "Urbanus",
     "book": "Urbanus: De vliegende kerktoren",
     "author": "Urbanus en Willy Linthout",

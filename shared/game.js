@@ -1,5 +1,4 @@
 // Game settings shared by server and screen, so they can't drift apart.
 
-// The dragon's HP at the start of a round, and the damage of one spell.
-export const DRAGON_MAX_HP = 10000;
-export const SPELL_DAMAGE = 100;
+// The number of books a team has to save to win the round (the pile on the screen has the same number).
+export const BOOKS_TO_SAVE = 20;

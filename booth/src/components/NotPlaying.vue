@@ -1,14 +1,19 @@
 <script setup>
+const cornerImage = import.meta.env.BASE_URL + "images/Corner.svg";
 const moonImage = import.meta.env.BASE_URL + "images/moon.avif";
 </script>
 
 <template>
   <section class="not-playing">
     <div class="frame" aria-hidden="true">
-      <span class="frame-corner frame-corner--tl"></span>
-      <span class="frame-corner frame-corner--tr"></span>
-      <span class="frame-corner frame-corner--bl"></span>
-      <span class="frame-corner frame-corner--br"></span>
+      <span class="frame-line frame-line--top"></span>
+      <span class="frame-line frame-line--bottom"></span>
+      <span class="frame-line frame-line--left"></span>
+      <span class="frame-line frame-line--right"></span>
+      <img class="frame-corner frame-corner--tl" :src="cornerImage" alt="" />
+      <img class="frame-corner frame-corner--tr" :src="cornerImage" alt="" />
+      <img class="frame-corner frame-corner--bl" :src="cornerImage" alt="" />
+      <img class="frame-corner frame-corner--br" :src="cornerImage" alt="" />
     </div>
     <img class="moon" :src="moonImage" alt="" />
     <h1>Er is een spel bezig</h1>
@@ -58,53 +63,76 @@ p {
   margin: 0;
   font-size: 1.625rem;
   line-height: 1.4;
-  color: #f4ecf6;
+  color: #ebe5cc;
 }
 
 /* FRAME */
 .frame {
   position: absolute;
   inset: 1.25rem;
-  border: 0.0625rem solid rgba(214, 173, 92, 0.7);
-  border-radius: 1.5rem;
   pointer-events: none;
+}
+
+.frame-line {
+  position: absolute;
+  background: rgba(232, 184, 74, 0.6);
+}
+
+.frame-line--top,
+.frame-line--bottom {
+  left: 5rem;
+  right: 5rem;
+  height: 0.0625rem;
+}
+
+.frame-line--top {
+  top: 1rem;
+}
+
+.frame-line--bottom {
+  bottom: 1rem;
+}
+
+.frame-line--left,
+.frame-line--right {
+  top: 5rem;
+  bottom: 5rem;
+  width: 0.0625rem;
+}
+
+.frame-line--left {
+  left: 1rem;
+}
+
+.frame-line--right {
+  right: 1rem;
 }
 
 .frame-corner {
   position: absolute;
-  top: 0.5rem;
-  left: 0.5rem;
-  width: 7rem;
-  height: 7rem;
-  border-top: 0.1875rem solid #e8b84a;
-  border-left: 0.1875rem solid #e8b84a;
-  border-top-left-radius: 1rem;
+  top: 0;
+  left: 0;
+  width: 5rem;
+  height: 5rem;
 }
 
-.frame-corner::before {
-  content: "";
-  position: absolute;
-  top: 0.375rem;
-  left: 0.375rem;
-  width: 4.5rem;
-  height: 4.5rem;
-  border-top: 0.0625rem solid #e8b84a;
-  border-left: 0.0625rem solid #e8b84a;
-  border-top-left-radius: 0.625rem;
+.frame-corner--tr {
+  left: auto;
+  right: 0;
+  transform: scaleX(-1);
 }
 
-.frame-corner::after {
-  content: "";
-  position: absolute;
-  top: 1.25rem;
-  left: 1.25rem;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: #f0c86e;
+.frame-corner--bl {
+  top: auto;
+  bottom: 0;
+  transform: scaleY(-1);
 }
 
-.frame-corner--tr { left: auto; right: 0.5rem; transform: scaleX(-1); }
-.frame-corner--bl { top: auto; bottom: 0.5rem; transform: scaleY(-1); }
-.frame-corner--br { top: auto; left: auto; right: 0.5rem; bottom: 0.5rem; transform: scale(-1, -1); }
+.frame-corner--br {
+  top: auto;
+  left: auto;
+  right: 0;
+  bottom: 0;
+  transform: scale(-1, -1);
+}
 </style>

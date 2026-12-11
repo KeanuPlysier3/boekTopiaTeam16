@@ -5,9 +5,9 @@ import https from 'https';
 import express from 'express';
 import { WebSocketServer } from 'ws';
 import { Server } from 'socket.io';
-import { SCREEN_JOIN, BOOTH_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYER1, PLAYER_READY, PLAYERS_READY, CAST_SPELL, RIDDLE_ANSWER, SEND_RIDDLE, TIMER_COUNT, ANSWER_FEEDBACK, LEADERBOARD, SEND_QR_DATA, AGE_SELECTED, RESET_GAME, VIDEO_ENDED, PLAYERS_NUMBER, QUEUE_STATUS, PASSWORD_SET, PASSWORD_CORRECT } from '../shared/events.js';
+import { SCREEN_JOIN, BOOTH_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYER1, PLAYER_READY, PLAYERS_READY, CAST_SPELL, RIDDLE_ANSWER, SEND_RIDDLE, TIMER_COUNT, ANSWER_FEEDBACK, LEADERBOARD, SEND_QR_DATA, AGE_SELECTED, RESET_GAME, VIDEO_ENDED, PLAYERS_NUMBER, QUEUE_STATUS, PASSWORD_SET, PASSWORD_CORRECT, BOOK_SAVED, TEAM_CHECK } from '../shared/events.js';
 import Riddles from '../shared/riddles.json' with { type: 'json' };
-import { DRAGON_MAX_HP, SPELL_DAMAGE } from '../shared/game.js';
+import { BOOKS_TO_SAVE } from '../shared/game.js';
 
 
 
@@ -19,12 +19,14 @@ let players = [];//for game logic
 let selectedAges = {}; // booth number → chosen age group, until the physical button is pressed
 const MAX_BOOTHS = 4;
 let timer = null;
-let MAX_TIME = 10000000;
+let MAX_TIME = 1800000000;
 let timerCount = null;
 let gameState = 0;
 const clients = {};
-let dragonHP = DRAGON_MAX_HP;
+let spellsCast = 0; // spells sent to the screen this round
+let booksSaved = 0; // books that actually landed in a bookcase this round
 let password = null; // the password for the current round, null if nobody is called yet
+let popup = false; // whether the popup is currently shown on the screen
 
 //MAGIC PASSWORDS 
 const passwords = [
@@ -164,7 +166,15 @@ const physicalButtonPressed = (boothNumber) => {
   // LOBBY
   if (gameState === GAME_STATE.LOBBY) {
     if (alreadyJoined) {
-      if (isPlayer1) setGameState(GAME_STATE.VIDEO);
+      if (isPlayer1){
+        if(!popup){
+          popup = true;
+          io.to(booths[boothNumber]).emit(TEAM_CHECK); // only player 1 sees the team check
+        }
+      else{
+         setGameState(GAME_STATE.VIDEO);
+      }
+    }
       return;
     }
     const age = selectedAges[boothNumber];
@@ -184,13 +194,15 @@ const physicalButtonPressed = (boothNumber) => {
 const startGame = () => {
   if (timer) clearInterval(timer);
   timerCount = MAX_TIME;
+  spellsCast = 0;
+  booksSaved = 0;
   timer = setInterval(() => {
     if (timerCount > 0) {
       timerCount--;
       io.emit(TIMER_COUNT, { timerCount });
     } else {
       clearInterval(timer);
-      endGame(); // time is up
+      endGame(false); // time is up
     }
   }, 1000);
 
@@ -252,15 +264,24 @@ const sendToEsp = (boothNumber, message) => {
 const castSpell = (boothNumber) => {
   if (!players.some(player => player.boothNumber === boothNumber)) return; // only booths in this round
   if (!boothNumber || gameState !== GAME_STATE.GAME) return;
-  dragonHP = Math.max(0, dragonHP - SPELL_DAMAGE); // never below 0
+  spellsCast++;
   sendToEsp(boothNumber, 'castSpell'); // the LED strip of this booth lights up
-  io.to(screenId).emit(CAST_SPELL, { boothNumber, dragonHP });
-  if (dragonHP <= 0) endGame(); // dragon defeated
+  io.to(screenId).emit(CAST_SPELL, { boothNumber });
 }
+
+//BOOK SAVED
+// the screen reports a book that landed in a bookcase; the server counts it and decides when the round is won
+const bookSaved = () => {
+  if (gameState !== GAME_STATE.GAME) return; // time ran out while the book was flying
+  if (booksSaved >= spellsCast) return;      // never more books than spells cast
+  booksSaved++;
+  io.to(screenId).emit(BOOK_SAVED, { booksSaved });
+  if (booksSaved >= BOOKS_TO_SAVE) endGame(true); // all books saved
+};
 
 
 //END GAME
-const endGame = () => {
+const endGame = (win) => {
   if (gameState !== GAME_STATE.GAME) return;
   clearInterval(timer);
 
@@ -268,12 +289,12 @@ const endGame = () => {
 
   leaderboard.push({
     groupId: groupId,
-    percent: Math.round((1 - dragonHP / DRAGON_MAX_HP) * 100),
+    booksSaved,
     time: MAX_TIME - timerCount,
     players: players.length,
   });
 
-  leaderboard.sort((a, b) => b.percent - a.percent || a.time - b.time); // highest % first, same %: fastest first
+  leaderboard.sort((a, b) => b.booksSaved - a.booksSaved || a.time - b.time); // most books first, same books: fastest first
 
   let QRCodeData = [];
 
@@ -286,7 +307,7 @@ const endGame = () => {
   });
 
   sendQRdata(QRCodeData);
-  sendLeaderboard(groupId);
+  sendLeaderboard(groupId, win);
   setGameState(GAME_STATE.END);
   if (serverSettings.queueUsed) queue.signalRoundEnded(roundNumber);
   
@@ -298,9 +319,9 @@ const sendQRdata = (data) => {
   io.emit(SEND_QR_DATA, { data });
 };
 
-const sendLeaderboard = (groupId = null) => {
+const sendLeaderboard = (groupId = null, win = null) => {
   if (!screenId) return;
-  io.to(screenId).emit(LEADERBOARD, { leaderboard, groupId });
+  io.to(screenId).emit(LEADERBOARD, { leaderboard, groupId, win, booksSaved }); // win is null when no round just ended
 };
 
 const sendRiddle = (player) => {
@@ -336,6 +357,14 @@ io.on('connection', socket => {
      io.emit(PASSWORD_CORRECT, {});
   });
 
+  // booth 1 pressed "ga terug"
+  socket.on(TEAM_CHECK, () => {
+    const boothNumber = Number(Object.keys(booths).find(key => booths[key] === socket.id));
+    const isPlayer1 = players[0]?.boothNumber === boothNumber;
+    if (!boothNumber || !isPlayer1 || gameState !== GAME_STATE.LOBBY) return; // only player 1, only in the lobby
+    popup = false; // reset the popup state on the server
+  });
+
 
 
   //SCREEN CONNECTIONS
@@ -344,6 +373,7 @@ io.on('connection', socket => {
     socket.emit(UPDATE_GAME_STATE, { gameState, playingBooths: players.map(player => player.boothNumber), serverSettings }); // settings once, so the lobby shows the right instructions
     sendBoothsConnected();
     sendPlayersReady();
+    socket.emit(BOOK_SAVED, { booksSaved }); // a refreshed screen shows the right count and bookcases
     sendLeaderboard(); // a refreshed screen still has the list
     sendQueueStatus();
   });
@@ -360,6 +390,7 @@ io.on('connection', socket => {
       while (booths[number]) number++;
     }
     booths[number] = socket.id;
+    if (players[0]?.boothNumber === number) popup = false; // a refreshed player 1 has no popup open, so the next press opens it again
     reply({ number, gameState, player1: players[0]?.boothNumber === number, playingBooths: players.map(player => player.boothNumber), joined: players.some(player => player.boothNumber === number), playerNumber: players.findIndex(player => player.boothNumber === number) + 1 || null, serverSettings }); // settings on every (re)connect; joined so a refreshed booth stays past the age screen
     socket.emit(PASSWORD_SET, { password, calledNumber }); // a reloaded booth gets the password screen back
 
@@ -412,7 +443,9 @@ io.on('connection', socket => {
     if (gameState !== GAME_STATE.END) return;
     
     io.emit(RESET_GAME); // notify all clients to reset
-    dragonHP = DRAGON_MAX_HP;
+    spellsCast = 0;
+    booksSaved = 0;
+    popup = false;
     players = [];
     sendPlayersReady();
     selectedAges = {};
@@ -428,6 +461,12 @@ io.on('connection', socket => {
     addPlayer(boothNumber, ageCategory);
   });
 
+
+  //BOOK SAVED (only the screen knows when a book has landed)
+  socket.on(BOOK_SAVED, () => {
+    if (socket.id !== screenId) return;
+    bookSaved();
+  });
 
   //CAST SPELL TESTING ONLY
   socket.on(CAST_SPELL, () => {

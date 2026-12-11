@@ -183,14 +183,12 @@ const detect = async () => {
     const poses = await detector.estimatePoses(frameCanvas); //Get the keypoints 
     if (!running) return;
 
-    drawKeypoints(poses);
 
     if (poses.length > 0) {
         drawHat(poses[0]);
         const left = measureArm(poses[0], 'left'); //POSES[0] -> ONLY ONE PERSON 
         const right = measureArm(poses[0], 'right');
-        drawArm(left);
-        drawArm(right);
+       
 
 
         const now = performance.now(); // ms since the page loaded
@@ -241,6 +239,7 @@ const loadHat = async () => {
 
 //DRAW HAT
 const drawHat = (pose) => {
+     ctx.clearRect(0, 0, canvas.width, canvas.height);
     if (!hat) return;
 
     const leftEar = point(pose, 'left_ear');

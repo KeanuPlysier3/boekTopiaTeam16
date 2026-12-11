@@ -20,6 +20,9 @@ export const PLAYERS_READY = 'players:ready';
 
 export const CAST_SPELL = 'player:castSpell';
 
+// Screen to server: a book landed in a bookcase. Server to screen: the new number of saved books.
+export const BOOK_SAVED = 'book:saved';
+
 // The steps the booths and the screen move through.
 export const GAME_STATE = { WAITING: 0, LOBBY: 1, VIDEO: 2, EXPLANATION: 3, GAME: 4, END: 5 }; // in the order they happen
 
@@ -47,3 +50,5 @@ export const QUEUE_STATUS = 'queue:status';
 export const PASSWORD_SET = 'password:set'; // Server to booths: the password for the current group
 
 export const PASSWORD_CORRECT = 'password:correct'; // Server to booths: the password was correct
+
+export const TEAM_CHECK = 'team:check'; // Server to booths: the team check event

@@ -60,7 +60,8 @@ p {
 }
 
 .waiting {
-  font-size: 22px;
+  font-size: 1.375rem;
+  color: #ebe5cc;
 }
 
 /* fixed width so the text doesn't shift as dots appear */
