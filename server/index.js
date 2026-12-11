@@ -270,6 +270,7 @@ const castSpell = (boothNumber) => {
 }
 
 const shootSpell = (boothNumber) => {
+  if(gameState !== GAME_STATE.GAME) return; 
   sendToEsp(boothNumber, 'castSpell'); // the LED strip of this booth lights up
   io.to(screenId).emit(CAST_SPELL, { boothNumber });
 }
