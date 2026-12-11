@@ -12,6 +12,7 @@ const props = defineProps({
   turn: { type: String, required: true },
   error: { type: String, default: null },
   timer: { type: String, default: null },
+  password: { type: String, default: null }, // shown on the "Jullie beurt!" screen
 });
 
 const emit = defineEmits(["setStep"]); // QueueGameFrame decides which step is shown
@@ -407,16 +408,30 @@ onUnmounted(() => {
 <template>
   <div>
     <section v-if="ourTurn" class="our_turn">
-      <h2 class="overlay__title">Jullie beurt!</h2>
-      <template v-if="timer">
-        <p class="our_turn__timer">{{ timer }}</p>
-        <p class="overlay__text">Start het spel aan de installatie binnen deze tijd, anders wordt jullie nummer overgeslagen.</p>
-      </template>
-      <template v-else>
-        <p class="our_turn__timer">{{ ticketNumber }}</p>
-        <p class="overlay__text">Ga naar het podium en toon dit nummer.</p>
-      </template>
-      <p class="our_turn__after">Na jullie beurt kan je hier verder spelen.</p>
+      <h2 class="our_turn__title">
+        <span class="our_turn__team">Team {{ ticketNumber }}</span>
+        Jullie beurt!
+      </h2>
+      <div class="switch__divider" aria-hidden="true">
+        <span></span><img :src="BASE + 'images/Star.svg'" alt="" /><span></span>
+      </div>
+      <img class="our_turn__dragon" :src="BASE + 'images/dragonHead.avif'" alt="" />
+      <p class="our_turn__go">Ga naar de installatie!</p>
+      <div class="our_turn__info">
+        <p v-if="timer" class="our_turn__item">
+          <img class="our_turn__icon" :src="BASE + 'images/HourGlassGold.svg'" alt="" />
+          Tijd om een spel te starten
+          <strong>{{ timer }}</strong>
+        </p>
+        <p v-if="password" class="our_turn__item">
+          <svg class="our_turn__icon our_turn__key" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="8" cy="8" r="5" />
+            <path d="M11.5 11.5L21 21M17 17l2.5-2.5M14.5 14.5l2-2" />
+          </svg>
+          Wachtwoord
+          <strong>{{ password }}</strong>
+        </p>
+      </div>
     </section>
     <section v-else-if="hearts <= 0" class="game_over">
       <svg class="game_over__heart" viewBox="0 0 24 24" aria-hidden="true">
@@ -816,25 +831,66 @@ onUnmounted(() => {
 }
 
 /* OUR TURN */
-.our_turn__timer {
-  margin: 1rem 0 0.5rem;
+.our_turn__title {
+  margin: 0;
   font-family: "Cinzel Decorative", Georgia, serif;
-  font-size: 4.5rem;
+  font-size: 2.25rem;
   font-weight: 700;
-  line-height: 1;
+  line-height: 1.2;
   color: #fbd283;
-  text-shadow: 0 0 1.5rem rgb(251 210 131 / 50%);
 }
 
-.our_turn .overlay__text {
-  max-width: 18rem;
+.our_turn__team {
+  display: block;
+  font-size: 0.55em;
 }
 
-.our_turn__after {
-  max-width: 18rem;
-  margin: 1.5rem 0 0;
-  font-size: 0.875rem;
-  color: #cdb4cf;
+.our_turn__dragon {
+  width: 13rem;
+  animation: breathe 3s ease-in-out infinite;
+}
+
+.our_turn__go {
+  margin: 1.5rem 0 2rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fbd283;
+}
+
+.our_turn__info {
+  display: flex;
+  justify-content: center;
+}
+
+.our_turn__item {
+  margin: 0;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.our_turn__item + .our_turn__item {
+  border-left: 0.0625rem solid rgb(232 184 74 / 70%);
+}
+
+.our_turn__icon {
+  width: 1.5rem;
+}
+
+.our_turn__key {
+  fill: none;
+  stroke: #fbd283;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.our_turn__item strong {
+  font-size: 1.375rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #fbd283;
 }
 
 /* EXPLAIN */
@@ -1765,6 +1821,7 @@ onUnmounted(() => {
   .swap-enter-active,
   .swap-enter-active::after,
   .number--switch,
+  .our_turn__dragon,
   .pass__phone {
     animation: none;
   }

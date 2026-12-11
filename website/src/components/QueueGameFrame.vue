@@ -193,6 +193,7 @@ onUnmounted(() => {
     :turn="turn"
     :error="error"
     :timer="timer"
+    :password="password"
     @setStep="setStep"
   />
   </Transition>
