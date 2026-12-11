@@ -244,3 +244,13 @@ The real cause turned out to be a known Safari bug: when a `<video>` is handed s
 **Why:** A correct answer should visibly save a book: the beam hits a book on the pile, and the book flies back into the library. That makes the goal of the game (saving books) concrete on the big screen.
 
 **How:** The pile is built without physics: rows of flat books, each row lying on the thickest book of the row below, plus two books leaning against the side. The array is in the order books get taken (leaning books first, then the rows from the top), so no book is ever left floating. Physics would have looked more natural, but books around a removed one would then need to keep simulating; taking from the top avoids that. The flight is time-based: `updateFlight` knows from the elapsed time which phase the book is in, so it also knows when the book is in the case, without any collision check. At that moment it calls `onArrive`, a callback from `castSpell` that lets the beam fade and the wizard lower the wand. The target spots are the random gaps the bookcases already had, converted to room positions with `localToWorld`. The upright rotation is built with `makeBasis` (length up, spine to the room). Every spell gets an id, so when the same wizard casts again, the older book still lands but no longer fades the new beam.
+
+## 2026-12-11: All styling and CSS animations
+
+**AI usage:** Claude Code wrote all the CSS and its animations. Keanu only changed small things.
+
+**Prompt:** every styling request came with the same condition: only change the CSS, don't change any logic.
+
+**Why:** The logic stays in Keanu's hands, while the AI takes care of how it looks and moves.
+
+**How:** Styling tasks stay styling: no changes to scripts, events or state, only the CSS and the template structure the look needs.

@@ -1,15 +1,24 @@
 <script setup>
+//IMPORTS
 import { ref } from 'vue';
-const cornerImage = import.meta.env.BASE_URL + "images/Corner.svg";
 
+//PROPS
 const props = defineProps({
     password: String,
     teamNumber: Number
 });
 const emit = defineEmits(["handlePasswordCorrect"]);
+
+//REFS
 const input = ref("");
 const FeedbackToast = ref(false);
 
+//GLOBALS
+const cornerImage = import.meta.env.BASE_URL + "images/Corner.svg";
+
+//--- PASSWORD ---
+
+//CHECK
 const checkPassword = () =>{
     if(input.value.trim().toLowerCase() === props.password){
         emit("handlePasswordCorrect");
@@ -18,8 +27,6 @@ const checkPassword = () =>{
          FeedbackToast.value = true;
     }
 }
-
-
 </script>
 
 <template>

@@ -1,41 +1,42 @@
 <script setup>
+//IMPORTS
 import QRCode from 'qrcode';
 import { onMounted, ref } from 'vue';
-const cornerImage = import.meta.env.BASE_URL + "images/Corner.svg";
-const emit = defineEmits(["castSpell", "reset"]);
 
+//PROPS
+const emit = defineEmits(["castSpell", "reset"]);
 const props = defineProps({
-  // from the server: { data: [{ boothNumber, correctAnswers, wrongAnswers }, ...] }, one entry per player
   qrData: {
     type: Object,
-    default: null, // null if the data hasn't arrived, e.g. after a refresh
+    default: null,
   },
   playerNumber: {
     type: Number,
-    default: null, // null until the server sends this booth's number
+    default: null,
   },
   booth: {
     type: Number,
-    default: null, // which booth this iPad is: decides the character
+    default: null,
   },
 });
 
-// one character per booth, the same order as in Age.vue
+//REFS
+const url = ref('');
+const qr = ref(null);
+
+//GLOBALS
+const cornerImage = import.meta.env.BASE_URL + "images/Corner.svg";
 const characters = [
   { src: import.meta.env.BASE_URL + "images/TriangleEnd.avif", alt: "Jouw tovenaar: de driehoek" },
   { src: import.meta.env.BASE_URL + "images/CircleEnd.avif", alt: "Jouw tovenaar: de cirkel" },
   { src: import.meta.env.BASE_URL + "images/SquareEnd.avif", alt: "Jouw tovenaar: het vierkant" },
   { src: import.meta.env.BASE_URL + "images/DiamondEnd.avif", alt: "Jouw tovenaar: de ruit" },
 ];
-
 const starImage = import.meta.env.BASE_URL + "images/Star.svg";
-const url = ref('');
-const qr = ref(null);
 
-onMounted(() => {
-    showBoothLink();
-});
+//--- QR CODE ---
 
+//QUERY
 const buildQuery = (players) => {
   const params = new URLSearchParams();
   players.forEach(player => {
@@ -45,18 +46,22 @@ const buildQuery = (players) => {
   return params.toString();
 };
 
-
+//RENDER
 const showBoothLink = () => {
     const baseUrl = import.meta.env.DEV
         ?  `https://keanuplysier3.github.io/bookTopiaTeam16/`
         : `https://keanuplysier3.github.io/bookTopiaTeam16/`;
 
-    
     const players = props.qrData?.data ?? [];
     url.value = players.length ? `${baseUrl}?${buildQuery(players)}` : baseUrl;
 
     QRCode.toCanvas(qr.value, url.value, { width: 320, margin: 1 });
 };
+
+//LIFECYCLE
+onMounted(() => {
+    showBoothLink();
+});
 </script>
 
 <template>
@@ -72,7 +77,6 @@ const showBoothLink = () => {
       <img class="frame-corner frame-corner--br" :src="cornerImage" alt="" />
     </div>
 
-    <!-- PLAYER CARD: player number and title are placeholders until the data reaches the booth -->
     <article class="player-card">
       <h2 class="player-card__name">Speler {{ playerNumber }}</h2>
       <div class="player-card__art">

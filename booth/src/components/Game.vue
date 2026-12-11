@@ -1,17 +1,18 @@
 <script setup>
+//IMPORTS
 import { ref, computed, watch, onMounted, onUnmounted } from "vue";
 import Riddles from "../../../shared/riddles.json";
 import { motionDetection, stopSpellDetection, resetSpell } from "../js/motionDetection.js";
 
-//PROPS AND EMITS
+//PROPS
 const props = defineProps({
   playerNumber: {
     type: Number,
-    default: null // null until the server sends this booth's number
+    default: null
   },
   riddleId: {
     type: Number,
-    default: null // null until the server sends the first riddle
+    default: null
   },
   player1: {
     type: Boolean,
@@ -27,61 +28,27 @@ const props = defineProps({
   },
   feedbackShowing: {
     type: Boolean,
-    default: false // true while the answer popup from App.vue is on screen
+    default: false
   }
 });
-
 const emit = defineEmits(["castSpell", "answer"]);
 
-//IMAGES
-const isDev = import.meta.env.DEV;
-const hourGlassImage = import.meta.env.BASE_URL + "images/HourGlass.svg";
-const characterPlaceholder = import.meta.env.BASE_URL + "images/characterPlaceholder.avif";
-const base = import.meta.env.BASE_URL; // for the riddle's silhouette and cover paths
-const cornerImage = import.meta.env.BASE_URL + "images/cornerpurple.svg";
-const bodyImage = import.meta.env.BASE_URL + "images/Body.avif";
-const armImage = import.meta.env.BASE_URL + "images/Arm.avif";
-
-
-const characterIcons = [
-  { src: import.meta.env.BASE_URL + "images/TRIANGLE.avif", alt: "Jouw tovenaar: de driehoek" },
-  { src: import.meta.env.BASE_URL + "images/CIRCLE.avif", alt: "Jouw tovenaar: de cirkel" },
-  { src: import.meta.env.BASE_URL + "images/SQUARE.avif", alt: "Jouw tovenaar: het vierkant" },
-  { src: import.meta.env.BASE_URL + "images/DIAMOND.avif", alt: "Jouw tovenaar: de ruit" },
-];
-
-//QUESTION TITLES
-const questionTitles = {
-  "author question": "Wie is de auteur?",
-  "character question": "Wie is dit personage?",
-  "genre question": "Welk genre is dit boek?",
-  "story question": "Ken jij dit verhaal?",
-  "who am i question": "Wie ben ik?",
-};
-
-//ONE LIST
-const allRiddles = Object.values(Riddles).flat();
-const riddle = computed(() => allRiddles.find(riddle => riddle.id === props.riddleId));
-
-//REVEAL LOGIC
+//REFS
 const showClue = ref(false);
 const shownClues = ref(1);
 const selectedAnswer = ref(null);
-const cluesLeft = computed(() => riddle.value ? riddle.value.clues.length - shownClues.value : 0);
 const showButton = ref(false);
 const showOptions = ref(false);
 const firstTime = ref(true);
-
-//ANSWERS INTRO
 const showAnswers = ref(false);
-const answersDelay = 500; // the card first shows only the picture and question
-let answersTimeout = null;
 
-//SEND ANSWER
-const SEND_DELAY = 500; // after the wave, before the answer goes to the server
-let sending = false; // true between the wave and the next riddle
+//COMPUTED AND WATCHERS
+const allRiddles = Object.values(Riddles).flat();
 
-//TIMER LOOK
+const riddle = computed(() => allRiddles.find(riddle => riddle.id === props.riddleId));
+
+const cluesLeft = computed(() => riddle.value ? riddle.value.clues.length - shownClues.value : 0);
+
 const timeAlmostUp = computed(() => props.timerCount !== null && props.timerCount <= "0:30" && props.timerCount.startsWith("0:"));
 
 watch(() => showClue.value, () => {
@@ -90,7 +57,8 @@ watch(() => showClue.value, () => {
   }
 });
 
-//RESET ON NEW RIDDLE
+let sending = false;
+
 watch(() => props.riddleId, () => {
   shownClues.value = 1;
   selectedAnswer.value = null;
@@ -105,12 +73,10 @@ watch(() => selectedAnswer.value, () => {
   }
 });
 
-//INTRO AFTER FEEDBACK
 watch(() => props.feedbackShowing, (showing) => {
   if (!showing) startIntro();
 });
 
-//FALLBACK BUTTON
 watch(selectedAnswer, (answer, oldAnswer, onCleanup) => {
   showButton.value = false;
   if (!answer) return;
@@ -118,55 +84,90 @@ watch(selectedAnswer, (answer, oldAnswer, onCleanup) => {
   onCleanup(() => clearTimeout(timeout));
 });
 
-//IMAGE FALLBACK
-const handleImageError = (event) => {
-  if (event.target.src.endsWith(characterPlaceholder)) return;
-  event.target.src = characterPlaceholder;
+//GLOBALS
+const isDev = import.meta.env.DEV;
+const hourGlassImage = import.meta.env.BASE_URL + "images/HourGlass.svg";
+const characterPlaceholder = import.meta.env.BASE_URL + "images/characterPlaceholder.avif";
+const base = import.meta.env.BASE_URL;
+const cornerImage = import.meta.env.BASE_URL + "images/cornerpurple.svg";
+const bodyImage = import.meta.env.BASE_URL + "images/Body.avif";
+const armImage = import.meta.env.BASE_URL + "images/Arm.avif";
+const characterIcons = [
+  { src: import.meta.env.BASE_URL + "images/TRIANGLE.avif", alt: "Jouw tovenaar: de driehoek" },
+  { src: import.meta.env.BASE_URL + "images/CIRCLE.avif", alt: "Jouw tovenaar: de cirkel" },
+  { src: import.meta.env.BASE_URL + "images/SQUARE.avif", alt: "Jouw tovenaar: het vierkant" },
+  { src: import.meta.env.BASE_URL + "images/DIAMOND.avif", alt: "Jouw tovenaar: de ruit" },
+];
+const questionTitles = {
+  "author question": "Wie is de auteur?",
+  "character question": "Wie is dit personage?",
+  "genre question": "Welk genre is dit boek?",
+  "story question": "Ken jij dit verhaal?",
+  "who am i question": "Wie ben ik?",
+};
+const answersDelay = 500;
+let answersTimeout = null;
+const SEND_DELAY = 500;
+
+//--- RIDDLE FLOW ---
+
+//INTRO
+const startIntro = () => {
+  showAnswers.value = false;
+  clearTimeout(answersTimeout);
+  if (props.feedbackShowing) return;
+  answersTimeout = setTimeout(revealAnswers, answersDelay);
 };
 
-//CLUES
+//REVEAL
+const revealAnswers = () => {
+  showAnswers.value = true;
+};
+
+//CLUE
 const showNextClue = () => {
   showClue.value = true;
   if (cluesLeft.value > 0) shownClues.value++;
 };
 
-//INTRO
-const revealAnswers = () => {
-  showAnswers.value = true;
+//FALLBACK
+const handleImageError = (event) => {
+  if (event.target.src.endsWith(characterPlaceholder)) return;
+  event.target.src = characterPlaceholder;
 };
 
-const startIntro = () => {
-  showAnswers.value = false;
-  clearTimeout(answersTimeout);
-  if (props.feedbackShowing) return; // wait until the answer popup is gone
-  answersTimeout = setTimeout(revealAnswers, answersDelay);
+//--- ANSWERING ---
+
+//SELECT
+const setAnswer = (answer) => {
+  showOptions.value = false;
+  selectedAnswer.value = answer;
+  resetSpell();
 };
 
-//ANSWERS
+//CONFIRM
 const answerRiddle = (answer) => {
-  if (sending) return; // already sent, ignore extra waves and taps
+  if (sending) return;
   sending = true;
   setTimeout(sendAnswer, SEND_DELAY, answer);
 };
 
+//SEND
 const sendAnswer = (answer) => {
   showButton.value = false;
   emit("answer", answer);
 };
 
-const castSpell = () => {
-  emit("castSpell");
-};
+//--- SPELLS ---
 
-const setAnswer = (answer) => {
-  showOptions.value = false;
-  selectedAnswer.value = answer;
-  resetSpell(); 
-};
-
-//SPELL DETECTION
+//DETECTED
 const onSpell = () => {
   if (selectedAnswer.value) answerRiddle(selectedAnswer.value);
+};
+
+//CAST
+const castSpell = () => {
+  emit("castSpell");
 };
 
 //LIFECYCLE
@@ -176,7 +177,7 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
-  stopSpellDetection(); // camera off and loop stopped when the game screen goes away
+  stopSpellDetection();
   clearTimeout(answersTimeout);
 });
 </script>

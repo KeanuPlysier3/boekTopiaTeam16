@@ -53,7 +53,7 @@ const stands = computed(() => {
       <p class="pdf__brand">Boektopia's Boekverslinder</p>
       <h2 class="pdf__title">Jouw boeken</h2>
       <p class="pdf__intro">
-        Jullie speelden Wizards vs. the Dragon op {{ today }}. {{ savedCount }}
+        Jullie speelden Boektopia's Boekverslinder op {{ today }}. {{ savedCount }}
         {{ savedCount === 1 ? "boek" : "boeken" }} gered, {{ toSaveCount }} nog te redden. Alle
         {{ savedCount + toSaveCount }} vind je op Boektopia: de stand staat rechts naast elk boek.
       </p>
@@ -118,7 +118,7 @@ const stands = computed(() => {
       <p class="summary__tip">Tip: <em>vraag aan de stand naar je boek.</em></p>
     </section>
 
-    <footer class="pdf__footer">Wizards vs. the Dragon op Boektopia</footer>
+    <footer class="pdf__footer">Boektopia's Boekverslinder</footer>
   </article>
 </template>
 

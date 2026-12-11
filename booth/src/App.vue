@@ -1,4 +1,5 @@
 <script setup>
+//IMPORTS
 import { ref, computed, onMounted, onUnmounted } from "vue";
 import { io } from "socket.io-client";
 import {
@@ -28,87 +29,108 @@ import End from "./components/End.vue";
 import NotPlaying from "./components/NotPlaying.vue";
 import FeedbackPill from "./components/FeedbackToast.vue";
 import PasswordScreen from "./components/PasswordScreen.vue";
-// io.to(booths[player.boothNumber]).emit(SEND_RIDDLE, { riddleId: riddle.id });
 
-let socket;
+//REFS
 const player1 = ref(false);
-const joined = ref(false); // true once the server confirms this booth joined the round (Klaar or physical button)
+const joined = ref(false);
 const feedback = ref(null);
-let feedbackTimeout = null;
-const FEEDBACK_TIME = 3300; // same as the end of the animation in FeedbackToast.vue
 const timerCount = ref(null);
 const espUsed = ref(false);
 const booth = ref(null);
 const gameState = ref(GAME_STATE.WAITING);
-const playerNumber = ref(null); // the number of this booth in the current game, e.g. 1 for the first booth that joined
+const playerNumber = ref(null);
 const QRCodeData = ref(null);
 const teamNumber = ref(null);
 const passwordScreen = ref(null);
 const password = ref(null);
-// a refreshed booth picks up its riddle again, until the server sends a new one
 const riddleId = ref(Number(localStorage.getItem("riddleId")) || null);
-const teamCheck = ref(false); // the "Iedereen klaar?" popup for player 1
-const playingBooths = ref([]); // booth numbers that joined this round, in join order
-
+const teamCheck = ref(false);
+const playingBooths = ref([]);
 const playing = ref([]);
+const count = ref(0);
+
+//COMPUTED AND WATCHERS
 const isPlaying = computed(() => playing.value.includes(booth.value));
 
-const forgetRiddle = () => {
-  localStorage.removeItem("riddleId");
-  riddleId.value = null;
-};
+//GLOBALS
+let socket;
+let feedbackTimeout = null;
+const FEEDBACK_TIME = 3300;
 
+//--- PLAYER ACTIONS ---
+
+//PASSWORD
 const handlePasswordCorrect = () => {
   passwordScreen.value = false;
   socket.emit(PASSWORD_CORRECT, { passwordCorrect: true });
 };
 
+//READY
 const sendReady = (age) => {
   socket.emit(PLAYER_READY, { age });
 };
 
+//CAST
 const castSpell = (age) => {
   socket.emit(CAST_SPELL);
 };
 
+//ANSWER
 const answer = (answer) => {
   socket.emit(RIDDLE_ANSWER, { riddleId: riddleId.value, answer });
 };
+
+//--- TEAM CHECK ---
+
+//OPEN
+const openTeamCheck = () => {
+  teamCheck.value = true;
+};
+
+//CLOSE
+const closeTeamCheck = () => {
+  teamCheck.value = false;
+  if (espUsed.value) socket.emit(TEAM_CHECK);
+};
+
+//--- GAME STATE ---
+
+//UPDATE
+const updateGameState = (state) => {
+  socket.emit(UPDATE_GAME_STATE, state);
+};
+
+//VIDEO
 const setVideoState = () => {
   teamCheck.value = false;
   updateGameState(GAME_STATE.VIDEO);
 };
 
-//TEAM CHECK
-const openTeamCheck = () => {
-  teamCheck.value = true;
-};
-
-const closeTeamCheck = () => {
-  teamCheck.value = false;
-  if (espUsed.value) socket.emit(TEAM_CHECK); // the server resets its popup flag, so the next press opens it again
-};
-
-const resetGame = () => {
-  socket.emit(RESET_GAME);
-};
-
+//START
 const setGameState = () => {
   updateGameState(GAME_STATE.GAME);
 };
 
-const updateGameState = (state) => {
-  socket.emit(UPDATE_GAME_STATE, state);
+//RESET
+const resetGame = () => {
+  socket.emit(RESET_GAME);
 };
 
+//FORGET
+const forgetRiddle = () => {
+  localStorage.removeItem("riddleId");
+  riddleId.value = null;
+};
+
+//LIFECYCLE
 onMounted(() => {
   socket = io();
 
   socket.on(UPDATE_GAME_STATE, (update) => {
     gameState.value = update.gameState;
     if (update.gameState !== GAME_STATE.GAME) forgetRiddle();
-    if (update.gameState === GAME_STATE.WAITING) joined.value = false; // a new round starts from the age screen
-    if (update.gameState !== GAME_STATE.LOBBY) teamCheck.value = false; // the popup only exists in the lobby
+    if (update.gameState === GAME_STATE.WAITING) joined.value = false;
+    if (update.gameState !== GAME_STATE.LOBBY) teamCheck.value = false;
 
     if (!update.playingBooths) return;
     playing.value = update.playingBooths;
@@ -127,7 +149,6 @@ onMounted(() => {
     teamNumber.value = null;
   });
 
-  // first press on the physical button: the server asks player 1 to check the team
   socket.on(TEAM_CHECK, () => {
     teamCheck.value = true;
   });
@@ -144,22 +165,22 @@ onMounted(() => {
 
   socket.on(PLAYERS_NUMBER, (boothNumbers) => {
     playingBooths.value = boothNumbers; // for the team check
-    const index = boothNumbers.indexOf(booth.value); // -1 if this booth isn't playing
+    const index = boothNumbers.indexOf(booth.value);
     playerNumber.value = index === -1 ? null : index + 1;
   });
 
   //RESET LOGIC
   socket.on(RESET_GAME, () => {
     timerCount.value = null; // no old timer
-    player1.value = false; // the server sends PLAYER1 again to whoever joins first
+    player1.value = false;
     playerNumber.value = null; // no old player number
     teamCheck.value = false; // no open popup
     playingBooths.value = []; // nobody joined yet
-    joined.value = false; // back to the age screen
+    joined.value = false;
     QRCodeData.value = null; // no old QR code
     clearTimeout(feedbackTimeout);
     feedback.value = null; // no old feedback pill
-    playing.value = []; // nobody plays until they join
+    playing.value = [];
     forgetRiddle(); // no old riddle
   });
 
@@ -167,36 +188,35 @@ onMounted(() => {
     player1.value = true;
   });
 
-  // the server confirms this booth joined, also after a physical button press
   socket.on(PLAYER_READY, () => {
     joined.value = true;
   });
 
   socket.on(SEND_RIDDLE, (data) => {
-    riddleId.value = data.riddleId; // data.riddleId is the number from the server, riddleId is our ref
-    localStorage.setItem("riddleId", data.riddleId); // the new one replaces the old one
+    riddleId.value = data.riddleId;
+    localStorage.setItem("riddleId", data.riddleId);
   });
 
   socket.on(ANSWER_FEEDBACK, (data) => {
-    clearTimeout(feedbackTimeout); // stop the old timer, if there is one
+    clearTimeout(feedbackTimeout);
     feedback.value = data;
     feedbackTimeout = setTimeout(() => (feedback.value = null), FEEDBACK_TIME);
   });
 
   socket.on("connect", () => {
     console.log(`Connected booth: ${socket.id}`);
-    const saved = Number(localStorage.getItem("booth")) || null; // number from an earlier visit
+    const saved = Number(localStorage.getItem("booth")) || null;
 
     socket.emit(BOOTH_JOIN, { booth: saved }, (reply) => {
       if (!reply.number) return; // all booths taken
       booth.value = reply.number;
       gameState.value = reply.gameState;
-      if (reply.gameState !== GAME_STATE.GAME) forgetRiddle(); // e.g. after a server restart: no old riddle from a past game
+      if (reply.gameState !== GAME_STATE.GAME) forgetRiddle();
       localStorage.setItem("booth", reply.number);
       player1.value = reply.player1;
-      playerNumber.value = reply.playerNumber ?? null; // a refreshed booth gets its number back
-      joined.value = reply.joined ?? false; // a refreshed booth that already joined skips the age screen
-      espUsed.value = reply.serverSettings?.espUsed ?? false; // physical button or the Klaar button
+      playerNumber.value = reply.playerNumber ?? null;
+      joined.value = reply.joined ?? false;
+      espUsed.value = reply.serverSettings?.espUsed ?? false;
 
       if (!reply.playingBooths) return;
       playing.value = reply.playingBooths;
@@ -205,7 +225,6 @@ onMounted(() => {
 });
 
 onUnmounted(() => socket.disconnect());
-const count = ref(0);
 </script>
 
 <template>
@@ -284,14 +303,11 @@ main {
   text-align: center;
 }
 
-/* TOAST TRANSITION: Vue adds these classes while the pill appears and disappears */
 .toast-enter-active,
 .toast-leave-active {
   transition: opacity 0.3s, transform 0.3s;
 }
 
-/* start (enter) and end (leave) state: invisible and a bit higher.
-   translateX(-50%) stays, because the pill uses it to stay centred */
 .toast-enter-from,
 .toast-leave-to {
   opacity: 0;

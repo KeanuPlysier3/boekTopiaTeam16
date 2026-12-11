@@ -1,12 +1,14 @@
 <script setup>
+//IMPORTS
 import { ref, onMounted, onUnmounted } from "vue";
 
-
-const dots = ref(null);
-
-
+//PROPS
 defineProps({ booth: Number });
 
+//REFS
+const dots = ref(null);
+
+//LIFECYCLE
 onMounted(() => {
   const interval = setInterval(() => {
     if (!dots.value) return;
@@ -64,7 +66,6 @@ p {
   color: #ebe5cc;
 }
 
-/* fixed width so the text doesn't shift as dots appear */
 .dots {
   display: inline-block;
   width: 1.5em;

@@ -1,20 +1,24 @@
 <script setup>
-// Popup after an answer. Right: the card turns into a spell ball that flies to the big screen. Wrong: the card fades away.
+//IMPORTS
 import { computed } from 'vue';
 import Riddles from '../../../shared/riddles.json';
 
+//PROPS
 const props = defineProps({
-  riddleId: { type: Number, required: true }, // the riddle that was answered, not the next one
+  riddleId: { type: Number, required: true },
   correct: { type: Boolean, required: true }, // decided by the server
-  booth: { type: Number, default: null },     // for the colour of this wizard's spell
+  booth: { type: Number, default: null },
 });
 
-const checkImage = import.meta.env.BASE_URL + "images/check.svg";
+//COMPUTED AND WATCHERS
+const allRiddles = Object.values(Riddles).flat();
 
-// same colours as the wands on the big screen (screen/js/constants/spell.js)
+const riddle = computed(() => allRiddles.find(riddle => riddle.id === props.riddleId));
+
 const spellColors = ['#ff2a2a', '#ffb21a', '#9b3dff', '#18b4ff'];
 
-// same shapes as the wizards: triangle, circle, square, diamond
+const spellColor = computed(() => spellColors[(props.booth ?? 1) - 1]);
+
 const shapes = [
   '<polygon points="50,8 94,88 6,88" />',
   '<circle cx="50" cy="50" r="44" />',
@@ -22,12 +26,12 @@ const shapes = [
   '<polygon points="50,4 96,50 50,96 4,50" />',
 ];
 
-// same lookup as Game.vue: all age groups in one list, find the riddle by id
-const allRiddles = Object.values(Riddles).flat();
-const riddle = computed(() => allRiddles.find(riddle => riddle.id === props.riddleId));
-const spellColor = computed(() => spellColors[(props.booth ?? 1) - 1]);
 const spellShape = computed(() => shapes[(props.booth ?? 1) - 1]);
+
 const isCharacter = computed(() => ['character question', 'who am i question'].includes(riddle.value?.label));
+
+//GLOBALS
+const checkImage = import.meta.env.BASE_URL + "images/check.svg";
 </script>
 
 <template>

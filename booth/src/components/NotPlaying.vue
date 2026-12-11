@@ -1,4 +1,5 @@
 <script setup>
+//GLOBALS
 const cornerImage = import.meta.env.BASE_URL + "images/Corner.svg";
 const moonImage = import.meta.env.BASE_URL + "images/moon.avif";
 </script>

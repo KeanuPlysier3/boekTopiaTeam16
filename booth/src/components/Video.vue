@@ -1,13 +1,19 @@
 <script setup>
+//PROPS
 defineProps({
   player1: Boolean,
   espUsed: Boolean,
-  explanation: Boolean, // false: the intro plays on the big screen, true: player 1 can start the game
+  explanation: Boolean,
 });
 const emit = defineEmits(["game"]);
+
+//GLOBALS
 const cornerImage = import.meta.env.BASE_URL + "images/Corner.svg";
 const lookUpImage = import.meta.env.BASE_URL + "images/Look-up arrow.svg";
 
+//--- GAME START ---
+
+//START
 const pressStartGame = () => {
   emit("game");
 };

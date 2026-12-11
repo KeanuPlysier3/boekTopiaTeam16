@@ -1,6 +1,9 @@
 <script setup>
+//IMPORTS
 import { ref, onMounted, onUnmounted } from "vue";
 import TeamCheck from "./TeamCheck.vue";
+
+//PROPS
 defineProps({
   player1: Boolean,
   espUsed: Boolean,
@@ -10,7 +13,15 @@ defineProps({
   teamCheck: Boolean,
   playingBooths: Array,
 });
+const emit = defineEmits(["ready", "video", "ageSelected", "openTeamCheck", "closeTeamCheck"]);
 
+//REFS
+const typedAge = ref("");
+const showKeyboard = ref(false);
+const selectedAge = ref(null);
+const startScreen = ref(true);
+
+//GLOBALS
 const images = [{
   src: import.meta.env.BASE_URL + "images/character-triangle.avif",
   alt: "Jouw tovenaar: de driehoek"
@@ -28,54 +39,56 @@ const images = [{
   alt: "Jouw tovenaar: de ruit"
 }
 ];
-
-const typedAge = ref("");
-const showKeyboard = ref(false); 
 const ageOptions = ["8-10", "11-13", "14-16", "17+"];
-const selectedAge = ref(null);
-const startScreen = ref(true); // the "tap to continue" screen, before choosing an age
-const moonImage = import.meta.env.BASE_URL + "gameAssets/moon.svg"; // public/ files are served under the base (/booth/)
+const moonImage = import.meta.env.BASE_URL + "gameAssets/moon.svg";
 const starImage = import.meta.env.BASE_URL + "images/Star.svg";
 const cornerImage = import.meta.env.BASE_URL + "images/Corner.svg";
 const crownImage = import.meta.env.BASE_URL + "images/crown.avif";
 
+//--- AGE INPUT ---
+
+//DISMISS
 const closeStartScreen = () => {
   startScreen.value = false;
 };
 
-const emit = defineEmits(["ready", "video", "ageSelected", "openTeamCheck", "closeTeamCheck"]);
-
+//KEYBOARD
 const toggleKeyboard = () => {
   showKeyboard.value = !showKeyboard.value;
-};  
+};
+
+//TYPE
 const pressKey = (key) => {
   if (key === "backspace") {
     typedAge.value = typedAge.value.slice(0, -1); // remove the last digit
   } else if (typedAge.value.length < 2) {
-    typedAge.value += key;                         // add a digit, at most 2
+    typedAge.value += key;
   }
   if (typedAge.value) emit("ageSelected", Number(typedAge.value));
 };
 
-
+//READY
 const pressReady = () => {
   showKeyboard.value = false;
-  emit("ready", Number(typedAge.value)); // the screen only changes once the server confirms (joined)
+  emit("ready", Number(typedAge.value));
 };
 
-// "Start het spel" first shows the team check, the start button lives in the popup
+//--- TEAM CHECK ---
+
+//OPEN
 const openTeamCheck = () => {
   emit("openTeamCheck");
 };
 
+//START
 const pressStartVideo = () => {
   emit("video");
 };
 
+//CLOSE
 const closeTeamCheck = () => {
   emit("closeTeamCheck");
 };
-
 </script>
 
 <template>
