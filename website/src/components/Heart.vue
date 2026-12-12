@@ -1,4 +1,5 @@
 <script setup>
+//PROPS
 const props = defineProps({
   hearts: {
     type: Number,

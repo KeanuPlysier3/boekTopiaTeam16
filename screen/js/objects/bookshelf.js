@@ -1,16 +1,19 @@
+//IMPORTS
 import * as THREE from 'three/webgpu';
-import { Bookshelf } from '../constants/bookshelf';
-import { Colors } from '../constants/colors';
+import { BOOKSHELF } from '../constants/bookshelf';
+import { COLORS } from '../constants/colors';
 
-// side: 0 for the left bookshelf, 1 for the right one
+//GROUP: BOOKSHELF
+
+//CREATE
 export const createBookshelf = (side) => {
-  const geometry = new THREE.PlaneGeometry(Bookshelf.length, Bookshelf.height);
-  const material = new THREE.MeshLambertMaterial({ color: Colors.bookshelf });
+  const geometry = new THREE.PlaneGeometry(BOOKSHELF.length, BOOKSHELF.height);
+  const material = new THREE.MeshLambertMaterial({ color: COLORS.bookshelf });
   const mesh = new THREE.Mesh(geometry, material);
 
-  const position = Bookshelf.positions[side];
+  const position = BOOKSHELF.positions[side];
   mesh.position.set(position.x, position.y, position.z);
-  mesh.rotation.y = side === 0 ? Math.PI * .5 : Math.PI * -.5; // turn the plane sideways, facing the middle of the room
+  mesh.rotation.y = side === 0 ? Math.PI * .5 : Math.PI * -.5;
 
   return mesh;
 };

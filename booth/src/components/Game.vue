@@ -1,17 +1,18 @@
 <script setup>
+//IMPORTS
 import { ref, computed, watch, onMounted, onUnmounted } from "vue";
 import Riddles from "../../../shared/riddles.json";
 import { motionDetection, stopSpellDetection, resetSpell } from "../js/motionDetection.js";
 
-//PROPS AND EMITS
+//PROPS
 const props = defineProps({
   playerNumber: {
     type: Number,
-    default: null // null until the server sends this booth's number
+    default: null
   },
   riddleId: {
     type: Number,
-    default: null // null until the server sends the first riddle
+    default: null
   },
   player1: {
     type: Boolean,
@@ -27,30 +28,39 @@ const props = defineProps({
   },
   feedbackShowing: {
     type: Boolean,
-    default: false // true while the answer popup from App.vue is on screen
+    default: false
+  },
+  connected: {
+    type: Boolean,
+    default: false
   }
 });
-
 const emit = defineEmits(["castSpell", "answer"]);
 
-//IMAGES
+//GLOBALS
+const showClue = ref(false);
+const shownClues = ref(1);
+const selectedAnswer = ref(null);
+const showButton = ref(false);
+const showOptions = ref(false);
+const firstTime = ref(true);
+const showAnswers = ref(false);
+
+const allRiddles = Object.values(Riddles).flat();
+let sending = false;
 const isDev = import.meta.env.DEV;
 const hourGlassImage = import.meta.env.BASE_URL + "images/HourGlass.svg";
 const characterPlaceholder = import.meta.env.BASE_URL + "images/characterPlaceholder.avif";
-const base = import.meta.env.BASE_URL; // for the riddle's silhouette and cover paths
+const base = import.meta.env.BASE_URL;
 const cornerImage = import.meta.env.BASE_URL + "images/cornerpurple.svg";
 const bodyImage = import.meta.env.BASE_URL + "images/Body.avif";
 const armImage = import.meta.env.BASE_URL + "images/Arm.avif";
-
-
-const characterIcons = [
+const wizardIcons = [
   { src: import.meta.env.BASE_URL + "images/TRIANGLE.avif", alt: "Jouw tovenaar: de driehoek" },
   { src: import.meta.env.BASE_URL + "images/CIRCLE.avif", alt: "Jouw tovenaar: de cirkel" },
   { src: import.meta.env.BASE_URL + "images/SQUARE.avif", alt: "Jouw tovenaar: het vierkant" },
   { src: import.meta.env.BASE_URL + "images/DIAMOND.avif", alt: "Jouw tovenaar: de ruit" },
 ];
-
-//QUESTION TITLES
 const questionTitles = {
   "author question": "Wie is de auteur?",
   "character question": "Wie is dit personage?",
@@ -58,30 +68,15 @@ const questionTitles = {
   "story question": "Ken jij dit verhaal?",
   "who am i question": "Wie ben ik?",
 };
+const answersDelay = 500;
+let answersTimeout = null;
+const SEND_DELAY = 500;
 
-//ONE LIST
-const allRiddles = Object.values(Riddles).flat();
+//COMPUTED AND WATCHERS
 const riddle = computed(() => allRiddles.find(riddle => riddle.id === props.riddleId));
 
-//REVEAL LOGIC
-const showClue = ref(false);
-const shownClues = ref(1);
-const selectedAnswer = ref(null);
 const cluesLeft = computed(() => riddle.value ? riddle.value.clues.length - shownClues.value : 0);
-const showButton = ref(false);
-const showOptions = ref(false);
-const firstTime = ref(true);
 
-//ANSWERS INTRO
-const showAnswers = ref(false);
-const answersDelay = 500; // the card first shows only the picture and question
-let answersTimeout = null;
-
-//SEND ANSWER
-const SEND_DELAY = 500; // after the wave, before the answer goes to the server
-let sending = false; // true between the wave and the next riddle
-
-//TIMER LOOK
 const timeAlmostUp = computed(() => props.timerCount !== null && props.timerCount <= "0:30" && props.timerCount.startsWith("0:"));
 
 watch(() => showClue.value, () => {
@@ -90,7 +85,6 @@ watch(() => showClue.value, () => {
   }
 });
 
-//RESET ON NEW RIDDLE
 watch(() => props.riddleId, () => {
   shownClues.value = 1;
   selectedAnswer.value = null;
@@ -99,18 +93,23 @@ watch(() => props.riddleId, () => {
   startIntro();
 });
 
+watch(() => props.connected, (connected) => {
+  if (!connected) return;
+  selectedAnswer.value = null;
+  showOptions.value = false;
+  sending = false; // an answer sent while offline is lost
+});
+
 watch(() => selectedAnswer.value, () => {
   if (firstTime.value) {
     setTimeout(() => { firstTime.value = false; }, 4000);
   }
 });
 
-//INTRO AFTER FEEDBACK
 watch(() => props.feedbackShowing, (showing) => {
   if (!showing) startIntro();
 });
 
-//FALLBACK BUTTON
 watch(selectedAnswer, (answer, oldAnswer, onCleanup) => {
   showButton.value = false;
   if (!answer) return;
@@ -118,55 +117,65 @@ watch(selectedAnswer, (answer, oldAnswer, onCleanup) => {
   onCleanup(() => clearTimeout(timeout));
 });
 
-//IMAGE FALLBACK
-const handleImageError = (event) => {
-  if (event.target.src.endsWith(characterPlaceholder)) return;
-  event.target.src = characterPlaceholder;
+//GROUP: RIDDLE FLOW
+
+//INTRO
+const startIntro = () => {
+  showAnswers.value = false;
+  clearTimeout(answersTimeout);
+  if (props.feedbackShowing) return;
+  answersTimeout = setTimeout(revealAnswers, answersDelay);
 };
 
-//CLUES
+//REVEAL
+const revealAnswers = () => {
+  showAnswers.value = true;
+};
+
+//CLUE
 const showNextClue = () => {
   showClue.value = true;
   if (cluesLeft.value > 0) shownClues.value++;
 };
 
-//INTRO
-const revealAnswers = () => {
-  showAnswers.value = true;
+//FALLBACK
+const handleImageError = (event) => {
+  if (event.target.src.endsWith(characterPlaceholder)) return;
+  event.target.src = characterPlaceholder;
 };
 
-const startIntro = () => {
-  showAnswers.value = false;
-  clearTimeout(answersTimeout);
-  if (props.feedbackShowing) return; // wait until the answer popup is gone
-  answersTimeout = setTimeout(revealAnswers, answersDelay);
+//GROUP: ANSWERING
+
+//SELECT
+const setAnswer = (answer) => {
+  showOptions.value = false;
+  selectedAnswer.value = answer;
+  resetSpell();
 };
 
-//ANSWERS
+//CONFIRM
 const answerRiddle = (answer) => {
-  if (sending) return; // already sent, ignore extra waves and taps
+  if (sending) return;
   sending = true;
   setTimeout(sendAnswer, SEND_DELAY, answer);
 };
 
+//SEND
 const sendAnswer = (answer) => {
   showButton.value = false;
   emit("answer", answer);
 };
 
-const castSpell = () => {
-  emit("castSpell");
-};
+//GROUP: SPELLS
 
-const setAnswer = (answer) => {
-  showOptions.value = false;
-  selectedAnswer.value = answer;
-  resetSpell(); 
-};
-
-//SPELL DETECTION
+//DETECTED
 const onSpell = () => {
   if (selectedAnswer.value) answerRiddle(selectedAnswer.value);
+};
+
+//CAST
+const castSpell = () => {
+  emit("castSpell");
 };
 
 //LIFECYCLE
@@ -176,7 +185,7 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
-  stopSpellDetection(); // camera off and loop stopped when the game screen goes away
+  stopSpellDetection();
   clearTimeout(answersTimeout);
 });
 </script>
@@ -196,8 +205,8 @@ onUnmounted(() => {
 
         <header class="top-bar">
           <div class="player">
-            <img v-if="booth" class="player__icon" :src="characterIcons[booth - 1].src"
-              :alt="characterIcons[booth - 1].alt" />
+            <img v-if="booth" class="player__icon" :src="wizardIcons[booth - 1].src"
+              :alt="wizardIcons[booth - 1].alt" />
             <span class="player__name">Speler {{ playerNumber }}</span>
           </div>
           <div class="timer" :class="{ 'timer--low': timeAlmostUp }">
@@ -208,9 +217,9 @@ onUnmounted(() => {
 
         <div class="riddle-area">
           <div class="riddle">
-            <div class="silhouette">
-              <img v-if="riddle.label === 'character question'" :src="riddle.silhouette ? base + riddle.silhouette : characterPlaceholder"
-                @error="handleImageError" alt="Silhouet van het personage">
+            <div class="character-image">
+              <img v-if="riddle.label === 'character question'" :src="riddle.characterImage ? base + riddle.characterImage : characterPlaceholder"
+                @error="handleImageError" alt="Afbeelding van het personage">
               <img v-else :src="base + riddle.image" @error="handleImageError" alt="Boekomslag">
             </div>
   
@@ -232,11 +241,11 @@ onUnmounted(() => {
           </div>
         </div>
 
-        <ul class="answers" :class="{ chosen: selectedAnswer }">
+        <ul class="answers" :class="{ 'answers--chosen': selectedAnswer }">
           <li v-for="(answer, index) in riddle.answers" :key="answer">
             <button class="answer" :class="[
               'answer--' + 'abcd'[index],
-              { correct: isDev && answer === riddle.correct, selected: answer === selectedAnswer }
+              { 'answer--correct': isDev && answer === riddle.correct, 'answer--selected': answer === selectedAnswer }
             ]" @click="setAnswer(answer)">
               <span class="answer__letter" aria-hidden="true">{{ 'ABCD'[index] }}</span>
               <span>{{ answer }}</span>
@@ -299,7 +308,7 @@ onUnmounted(() => {
             <span class="chosen-answer__letter" aria-hidden="true">{{ riddle ?
               'ABCD'[riddle.answers.indexOf(selectedAnswer)] : '' }}</span>
             <span>{{ showOptions ? 'Sluit' : 'Wijzig' }}</span>
-            <svg class="chosen-answer__chevron" :class="{ open: showOptions }" viewBox="0 0 24 24" aria-hidden="true">
+            <svg class="chosen-answer__chevron" :class="{ 'chosen-answer__chevron--open': showOptions }" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
                 stroke-linejoin="round" />
             </svg>
@@ -311,7 +320,7 @@ onUnmounted(() => {
               <h3>Wie is dit personage?</h3>
               <ul class="options__list">
                 <li v-for="(answer, index) in riddle.answers" :key="index">
-                  <button class="option" :class="{ selected: answer === selectedAnswer }" @click="setAnswer(answer)">
+                  <button class="option" :class="{ 'option--selected': answer === selectedAnswer }" @click="setAnswer(answer)">
                     <span class="option__letter" aria-hidden="true">{{ 'ABCD'[index] }}</span>
                     <span>{{ answer }}</span>
                   </button>
@@ -515,7 +524,7 @@ p {
   transform: translateY(calc(50cqh - 50% + 8.125rem));
 }
 
-.panel--intro .silhouette {
+.panel--intro .character-image {
   transform: scale(1.3);
 }
 
@@ -523,7 +532,7 @@ p {
   visibility: hidden;
 }
 
-.silhouette {
+.character-image {
   flex-shrink: 0;
   width: 9rem;
   aspect-ratio: 3 / 4;
@@ -533,7 +542,7 @@ p {
   transition: transform 0.7s cubic-bezier(0.34, 1.4, 0.64, 1);
 }
 
-.silhouette img {
+.character-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -648,17 +657,17 @@ p {
   font-size: 1.25rem;
 }
 
-.chosen .answer {
+.answers--chosen .answer {
   opacity: 0.55;
 }
 
-.chosen .answer.selected {
+.answers--chosen .answer.answer--selected {
   opacity: 1;
   border-color: #e8b84a;
   box-shadow: 0 0 0 0.25rem rgba(232, 184, 74, 0.45);
 }
 
-.correct {
+.answer--correct {
   outline: 0.1875rem dashed #2a1838;
   outline-offset: 0.375rem;
 }
@@ -694,7 +703,7 @@ p {
   }
 
   .riddle,
-  .silhouette {
+  .character-image {
     transition: none;
   }
 }
@@ -1166,7 +1175,7 @@ p {
   transition: transform 0.25s ease;
 }
 
-.chosen-answer__chevron.open {
+.chosen-answer__chevron.chosen-answer__chevron--open {
   transform: rotate(180deg);
 }
 
@@ -1220,7 +1229,7 @@ p {
   cursor: pointer;
 }
 
-.option.selected {
+.option.option--selected {
   border-color: #e8b84a;
 }
 

@@ -1,34 +1,33 @@
+//IMPORTS
 import { initializeApp, applicationDefault } from 'firebase-admin/app';
 import { getFirestore, FieldValue } from 'firebase-admin/firestore';
 
-
+//GLOBALS
 const app = initializeApp({ credential: applicationDefault() });
 const db = getFirestore(app);
-const status = db.doc('queue/status');//(write down where the status is stored in firestore)
+const status = db.doc('queue/status');
+let previousTicket = Promise.resolve(); // tickets are handed out one at a time
 
-//HANDING OUT TICKETS
-const giveTicket = (request) => db.runTransaction(async (t) => { //runTransaction => multiple reads and writes at once.(either all succeed or all fail(protects against wifi failure))
-  const ticket = db.doc(`tickets/${request.id}`); //(write down where the ticket is stored in firestore)
-  const [queueSnap, ticketSnap, requestSnap] = await t.getAll(status, ticket, request.ref);//looks up the status, ticket, and request documents in firestore and returns them as an array of snapshots
+//GROUP: TICKETS
 
-  if (requestSnap.exists) { // still open, so handle it
+//GIVE
+const giveTicket = (request) => db.runTransaction(async (t) => { // all reads and writes succeed or fail together
+  const ticket = db.doc(`tickets/${request.id}`);
+  const [queueSnap, ticketSnap, requestSnap] = await t.getAll(status, ticket, request.ref);
+
+  if (requestSnap.exists) {
     const { lastNumber, nowServing } = queueSnap.data();
-    if (!ticketSnap.exists || ticketSnap.data().number < nowServing) { //family can requeue after their turn is over
+    if (!ticketSnap.exists || ticketSnap.data().number < nowServing) { // can queue again after their turn
       t.set(ticket, { number: lastNumber + 1, createdAt: FieldValue.serverTimestamp() });
       t.update(status, { lastNumber: lastNumber + 1 });
     }
-    t.delete(request.ref); //delete the request so requeueing is possible.
-
+    t.delete(request.ref);
   }
 });
 
-//SET THIS PROMISE FOR THE FIRST REQUEST
-let previousTicket = Promise.resolve(); // nothing to wait for yet
-
-
-//HANDLES REQUESTS IN ORDER OF ARRIVAL
+//ORDER
 const handleInOrder = async (request, previous) => {
-  await previous; // wait until the previous ticket is done
+  await previous; // wait for the previous ticket
   try {
     await giveTicket(request);
   } catch (error) {
@@ -37,20 +36,21 @@ const handleInOrder = async (request, previous) => {
   }
 };
 
-//WATCHES FOR NEW REQUESTS
+//REQUESTS
 export const watchRequests = () => {
   db.collection('requests').orderBy('createdAt').onSnapshot(
     (snapshot) => snapshot.docChanges()
       .filter(change => change.type === 'added')
       .forEach(({ doc }) => {
-        previousTicket = handleInOrder(doc, previousTicket);//current request becomes the previous request for the next one.
+        previousTicket = handleInOrder(doc, previousTicket);
       }),
     (err) => console.error('queue stopped:', err.message),
   );
 };
 
+//GROUP: ROUND
 
-//END OF ROUND SIGNAL
+//ENDED
 export const signalRoundEnded = async (roundNumber) => {
   try {
     await db.runTransaction(async (transaction) => {
@@ -58,7 +58,6 @@ export const signalRoundEnded = async (roundNumber) => {
       const { nowServing, lastNumber } = queueSnap.data();
 
       const calledGroupPlayed = roundNumber === nowServing && nowServing <= lastNumber;
-
 
       transaction.update(status, {
         roundsEnded: FieldValue.increment(1),
@@ -71,35 +70,7 @@ export const signalRoundEnded = async (roundNumber) => {
   }
 };
 
-//WATCHES THE NUMBERS
-export const watchStatus = (onChange) => {
-  status.onSnapshot(
-    (queueSnap) => {
-      const { nowServing, lastNumber } = queueSnap.data() ?? {};
-      onChange({ nowServing, lastNumber });//call the callback with the new numbers 
-    },
-    (error) => console.error('queue status stopped:', error.message),
-  );
-};
-
-//WHEN THE TURN ENDS
-export const setSkipAt = async (skipAt) => {
-  try {
-    await status.update({ skipAt }); // milliseconds since 1970, or null
-  } catch (error) {
-    console.error('skipAt failed:', error.message);
-  }
-};
-
-
-export const setPassword = async (password) => {
-  try {
-    await status.update({ password:password  }); // set a new password
-  } catch (error) {
-    console.error('set password failed:', error.message);
-  }
-};
-
+//SKIP
 export const skipNumber = async (number) => {
   try {
     await db.runTransaction(async (transaction) => {
@@ -109,5 +80,36 @@ export const skipNumber = async (number) => {
     });
   } catch (error) {
     console.error('skip failed:', error.message);
+  }
+};
+
+//DEADLINE
+export const setSkipAt = async (skipAt) => {
+  try {
+    await status.update({ skipAt }); // ms since 1970, or null
+  } catch (error) {
+    console.error('skipAt failed:', error.message);
+  }
+};
+
+//GROUP: STATUS
+
+//WATCH
+export const watchStatus = (onChange) => {
+  status.onSnapshot(
+    (queueSnap) => {
+      const { nowServing, lastNumber } = queueSnap.data() ?? {};
+      onChange({ nowServing, lastNumber });
+    },
+    (error) => console.error('queue status stopped:', error.message),
+  );
+};
+
+//PASSWORD
+export const setPassword = async (password) => {
+  try {
+    await status.update({ password: password });
+  } catch (error) {
+    console.error('set password failed:', error.message);
   }
 };

@@ -1,10 +1,8 @@
+//IMPORTS
 import * as THREE from 'three/webgpu';
-
-//for glow effect
 import { pass, screenUV, uniform } from 'three/tsl';
 import { bloom } from 'three/addons/tsl/display/BloomNode.js';
 import { gaussianBlur } from 'three/addons/tsl/display/GaussianBlurNode.js'; // softens the haze
-
 import { createGround } from './objects/ground';
 import { createSky } from './objects/sky';
 import { createWall } from './objects/wall';
@@ -14,161 +12,39 @@ import { createBookcase, removeBookcase } from './objects/bookcase';
 import { createPile, removePile } from './objects/pile';
 import { createCeiling } from './objects/ceiling';
 import { createHaze, createLightBlocker } from './objects/haze';
-import { WindowLight } from './constants/windowLight';
+import { WINDOW_LIGHT } from './constants/windowLight';
 import { resizeRendererToDisplaySize } from './helpers/resizeRenderer';
-import { Colors } from './constants/colors';
+import { COLORS } from './constants/colors';
 import { createWizard } from './objects/wizard';
-import { Wizard } from './constants/wizard';
+import { WIZARD } from './constants/wizard';
 import { createDragon } from './objects/dragon';
-import { Dragon } from './constants/dragon';
+import { DRAGON } from './constants/dragon';
 import { createSpell, aimSpell, createAura, removeAura } from './objects/spell';
-import { Spell } from './constants/spell';
-import { Camera } from './constants/camera';
+import { SPELL } from './constants/spell';
+import { CAMERA } from './constants/camera';
 import { startFlight, updateFlight } from './objects/flight';
-import { Flight } from './constants/flight';
+import { FLIGHT } from './constants/flight';
 
-
-
+//GLOBALS
 const wizards = {};
-let scene = null; 
+let scene = null;
 let dragon = null;
-let pile = []; // the books still waiting to be saved: a spell takes the first one
-let books = []; // every book of this round, also the ones already saved
+let pile = [];
+let books = [];
 let bookcases = [];
 const slots = { left: [], right: [] };
 let flying = [];
 let fadingAuras = [];
-
-//LIBRARY
-const buildLibrary = () => {
-    bookcases = [createBookcase(0), createBookcase(1)];
-    scene.add(...bookcases);
-    slots.left = bookcases[0].userData.slots;
-    slots.right = bookcases[1].userData.slots;
-
-    books = createPile();
-    pile = [...books]; // a copy: shift() empties this one, books keeps them all
-    books.forEach((book) => scene.add(book.mesh));
-};
-
-//DRAGON BREATHING
-const wizardBreath = (wizard, time) => {
-    const t = (Math.sin(time * 0.002) + 1) / 2; // wave from 0 to 1, slowly
-    wizard.scale.y = Wizard.height * THREE.MathUtils.lerp(1, 1.03, t); // if t is 0, scale is 1; if t is 1, scale is 1.03
-}
-
-//DRAGON BREATHING
-const dragonBreath = (dragon, time) => {
-    const t = (Math.sin(time * 0.0012) + 1) / 2; // wave from 0 to 1, about once every 5 seconds
-    dragon.scale.y = Dragon.height * THREE.MathUtils.lerp(1, 1.04, t);
-}
-
-//DRAGON STATE
 const dragonAnim = {
-    state: 'flap',   // 'flap', 'waiting' or 'angry'
-    flapStart: 0,    // when the normal sheet started, so it can continue where it stopped
-    angryStart: 0,   // when the angry sheet started
-    reactAt: 0,      // the dragon may not get angry before this moment
+    state: 'flap', // 'flap', 'waiting' or 'angry'
+    flapStart: 0,
+    angryStart: 0,
+    reactAt: 0,
 };
 
-//SWAP SHEET
-const setSheet = (dragon, texture) => {
-    dragon.material.map = texture;
-    dragon.material.needsUpdate = true; // tell three.js the image changed
-};
+//GROUP: SCENE SETUP
 
-//SHOW FRAME
-// frame 0–11 is the top row, 12–21 the bottom row
-const showFrame = (sheet, frame) => {
-    const column = frame % Dragon.columns;
-    const row = Math.floor(frame / Dragon.columns);
-    sheet.offset.x = column / Dragon.columns;
-    sheet.offset.y = 1 - (row + 1) / Dragon.rows; // three.js counts from the bottom of the image
-};
-
-//DRAGON SPRITE SHEET ANIMATION
-const dragonFlap = (dragon, time) => {
-    const { normal, angry } = dragon.userData.sheets;
-
-    //ANGRY
-    if (dragonAnim.state === 'angry') {
-        const frame = Math.floor((time - dragonAnim.angryStart) / 1000 * Dragon.angryFps);
-        if (frame < Dragon.angryFrames) {
-            angry.offset.x = frame / Dragon.angryFrames;
-            return;
-        }
-        // done: continue the normal sheet right after the frame where it stopped
-        dragonAnim.state = 'flap';
-        dragonAnim.flapStart = time - (Dragon.angryAfter + 1) / Dragon.fps * 1000;
-        setSheet(dragon, normal);
-    }
-
-    //FLAP
-    const frame = Math.floor((time - dragonAnim.flapStart) / 1000 * Dragon.fps) % Dragon.frames;
-
-    //WAITING
-    if (dragonAnim.state === 'waiting' && time >= dragonAnim.reactAt && frame === Dragon.angryAfter + 1) { // the frame after angryAfter would show now
-        dragonAnim.state = 'angry';
-        dragonAnim.angryStart = time;
-        angry.offset.x = 0;
-        setSheet(dragon, angry);
-        return;
-    }
-
-    showFrame(normal, frame);
-}
-
-//WIZARD SPELL ANIMATION
-
-const wizardSpell = (entry, time) => {
-    if (entry.spellStart === null) return; // not casting
-    const sheet = entry.wizard.material.map;
-
-    //CASTING AND POINTING
-    if (entry.lowerStart === null) {
-        const frame = Math.floor((time - entry.spellStart) / 1000 * Wizard.fps);
-        sheet.offset.x = Math.min(frame, Wizard.pointFrame) / Wizard.frames;
-        return;
-    }
-
-    //LOWERING
-    const frame = Wizard.pointFrame + 1 + Math.floor((time - entry.lowerStart) / 1000 * Wizard.fps);
-    if (frame >= Wizard.frames) {
-        sheet.offset.x = 0; // back to the base position
-        entry.spellStart = null;
-        entry.lowerStart = null;
-    } else {
-        sheet.offset.x = frame / Wizard.frames;
-    }
-};
-
-// removes the previous round's wizards and spells, and adds one per playing booth
-export const setWizards = (playingBooths = []) => {
-    if (!scene) return; // the scene isn't built yet: init() calls this itself
-
-    for (const booth of Object.keys(wizards)) {
-        const { wizard, spell, aura } = wizards[booth];
-        if (aura) removeAura(aura);
-        scene.remove(wizard, spell);
-        spell.geometry.dispose(); // free the GPU memory of the old beam
-        spell.material.dispose();
-        delete wizards[booth];
-    }
-
-    playingBooths.forEach((boothNumber) => {
-        const position = Wizard.positions[boothNumber - 1]; // booth numbers start at 1, positions array starts at 0
-        if (!position) return; // more booths than positions, ignore extras
-        const wizard = createWizard(boothNumber);
-        wizard.position.set(position.x, position.y, position.z);
-        scene.add(wizard);
-
-        const spell = createSpell(boothNumber, position, dragon.position);
-        scene.add(spell);
-
-        wizards[boothNumber] = { wizard, spell, spellStart: null, lowerStart: null, holdUntil: 0, book: null, aura: null, spellId: 0 };
-    });
-};
-
+//INIT
 export const init = async (playingBooths=[]) => {
     const canvas = document.querySelector('#c');
 
@@ -181,25 +57,24 @@ export const init = async (playingBooths=[]) => {
     renderer.shadowMap.enabled = true;
 
     scene = new THREE.Scene();
-    scene.background = new THREE.Color(Colors.background);
+    scene.background = new THREE.Color(COLORS.background);
 
     //WINDOW LIGHTING
     const light = new THREE.DirectionalLight(0xfff3e3, .7);
     light.position.set(0, 5, 12);
-    light.target.position.set(Dragon.position.x, 0, Dragon.position.z); // the light points at the dragon
+    light.target.position.set(DRAGON.position.x, 0, DRAGON.position.z);
     light.castShadow = true;
-    light.shadow.mapSize.set(2048, 2048); 
+    light.shadow.mapSize.set(2048, 2048);
     scene.add(light, light.target);
 
-    
-    const windowLight = new THREE.SpotLight(WindowLight.color, WindowLight.intensity);
-    windowLight.position.set(WindowLight.position.x, WindowLight.position.y, WindowLight.position.z); 
-    windowLight.angle = Math.PI / 6;         // CONE WIDTH
-    windowLight.penumbra = 0.3;              // slightly soft edge on the cone
-    windowLight.target.position.set(Dragon.position.x, 0, 4); 
-    windowLight.castShadow = true;           // BLOCKED BY WALL 
-    windowLight.shadow.mapSize.set(2048, 2048); //SHARPER SHADOWS
-    windowLight.layers.enable(WindowLight.layer);
+    const windowLight = new THREE.SpotLight(WINDOW_LIGHT.color, WINDOW_LIGHT.intensity);
+    windowLight.position.set(WINDOW_LIGHT.position.x, WINDOW_LIGHT.position.y, WINDOW_LIGHT.position.z);
+    windowLight.angle = Math.PI / 6; // cone width
+    windowLight.penumbra = 0.3;
+    windowLight.target.position.set(DRAGON.position.x, 0, 4);
+    windowLight.castShadow = true; // blocked by the wall
+    windowLight.shadow.mapSize.set(2048, 2048); // sharper shadows
+    windowLight.layers.enable(WINDOW_LIGHT.layer);
     scene.add(windowLight, windowLight.target);
 
     //OBJECTS
@@ -215,68 +90,66 @@ export const init = async (playingBooths=[]) => {
     //BOOKCASES AND BOOK PILE
     buildLibrary();
 
-    //THE HAZE 
+    //THE HAZE
     const haze = createHaze();
     scene.add(haze, createLightBlocker());
 
     //DRAGON
     dragon = createDragon();
-    dragon.position.set(Dragon.position.x, Dragon.position.y, Dragon.position.z);
+    dragon.position.set(DRAGON.position.x, DRAGON.position.y, DRAGON.position.z);
     scene.add(dragon);
 
-    //WIZARDS 
+    //WIZARDS
     setWizards(playingBooths);
 
     //CAMERA
-    const camera = new THREE.PerspectiveCamera(Camera.fov, 2, Camera.near, Camera.far); // 2 is the canvas default aspect
-    camera.position.set(Camera.position.x, Camera.position.y, Camera.position.z);
-    camera.lookAt(Camera.lookAt.x, Camera.lookAt.y, Camera.lookAt.z);
+    const camera = new THREE.PerspectiveCamera(CAMERA.fov, 2, CAMERA.near, CAMERA.far);
+    camera.position.set(CAMERA.position.x, CAMERA.position.y, CAMERA.position.z);
+    camera.lookAt(CAMERA.lookAt.x, CAMERA.lookAt.y, CAMERA.lookAt.z);
 
-    //RENDER PIPELINE scene -> glow -> haze -> screen
     const renderPipeline = new THREE.RenderPipeline(renderer);
     const scenePass = pass(scene, camera);
     const sceneColor = scenePass.getTextureNode('output');
-    const glow = bloom(sceneColor, Spell.glowStrength, Spell.glowRadius, Spell.glowThreshold);
+    const glow = bloom(sceneColor, SPELL.glowStrength, SPELL.glowRadius, SPELL.glowThreshold);
 
-    haze.material.depthNode = scenePass.getTextureNode('depth').sample(screenUV); //the haze needs the depth buffer from the scene pass, to know where the wall and dragon are
+    haze.material.depthNode = scenePass.getTextureNode('depth').sample(screenUV);
     const hazeLayers = new THREE.Layers();
     hazeLayers.disableAll();
-    hazeLayers.enable(WindowLight.layer); //prevent redrawing the room
-    
+    hazeLayers.enable(WINDOW_LIGHT.layer); // do not redraw the room
+
     const hazePass = pass(scene, camera, { depthBuffer: false });
     hazePass.setLayers(hazeLayers);
-    hazePass.setResolutionScale(WindowLight.haze.resolution);
-    const rays = gaussianBlur(hazePass, uniform(WindowLight.haze.blur));
+    hazePass.setResolutionScale(WINDOW_LIGHT.haze.resolution);
+    const rays = gaussianBlur(hazePass, uniform(WINDOW_LIGHT.haze.blur));
 
     renderPipeline.outputNode = sceneColor.add(glow).add(rays);
 
-    const render = (time) => { // setAnimationLoop passes the time in milliseconds
+    const render = (time) => {
         if (resizeRendererToDisplaySize(renderer)) {
             const canvas = renderer.domElement;
             camera.aspect = canvas.clientWidth / canvas.clientHeight;
             camera.updateProjectionMatrix();
         }
 
-        // fade every spell back towards invisible, a little each frame
         Object.values(wizards).forEach((entry) => {
-            if (time < entry.holdUntil) return; // still holding at full strength
-            entry.spell.material.opacity = THREE.MathUtils.lerp(entry.spell.material.opacity, 0, Spell.fadeSpeed);
+            if (time < entry.holdUntil) return;
+            entry.spell.material.opacity = THREE.MathUtils.lerp(entry.spell.material.opacity, 0, SPELL.fadeSpeed);
         });
 
-        renderPipeline.render(); 
+        renderPipeline.render();
 
         Object.values(wizards).forEach(({ wizard }) => wizardBreath(wizard, time));
         dragonBreath(dragon, time);
         dragonFlap(dragon, time);
         Object.values(wizards).forEach((entry) => wizardSpell(entry, time));
 
-        //FLYING 
+        //FLYING
         flying.forEach((book) => updateFlight(book, time));
-        flying = flying.filter((book) => book.flight); // landed books flight object is deleted so they are no longer flying
+        flying = flying.filter((book) => book.flight);
 
         //BEAMS
         Object.values(wizards).forEach((entry) => {
-            if (entry.spell.material.opacity < 0.01) return; // invisible: no need to rebuild
+            if (entry.spell.material.opacity < 0.01) return;
             const target = entry.book?.flight ? centreOf(entry.book) : entry.spell.userData.target;
             aimSpell(entry.spell, target, time);
         });
@@ -284,14 +157,14 @@ export const init = async (playingBooths=[]) => {
         //AURAS
         Object.values(wizards).forEach((entry) => {
             if (!entry.aura) return;
-            entry.aura.material.opacity = entry.spell.material.opacity * Spell.auraOpacity;
+            entry.aura.material.opacity = entry.spell.material.opacity * SPELL.auraOpacity;
             if (time >= entry.holdUntil && entry.spell.material.opacity < 0.01) {
                 removeAura(entry.aura);
                 entry.aura = null;
             }
         });
         fadingAuras.forEach((aura) => {
-            aura.material.opacity = THREE.MathUtils.lerp(aura.material.opacity, 0, Spell.fadeSpeed);
+            aura.material.opacity = THREE.MathUtils.lerp(aura.material.opacity, 0, SPELL.fadeSpeed);
             if (aura.material.opacity < 0.01) removeAura(aura);
         });
         fadingAuras = fadingAuras.filter((aura) => aura.parent);
@@ -303,12 +176,48 @@ export const init = async (playingBooths=[]) => {
     return { scene, camera, renderer };
 };
 
-//NEXT BOOK
-const centreOf = (book) => new THREE.Box3().setFromObject(book.mesh).getCenter(new THREE.Vector3());
+//WIZARDS
+export const setWizards = (playingBooths = []) => {
+    if (!scene) return;
 
-//RESET SCENE
+    for (const booth of Object.keys(wizards)) {
+        const { wizard, spell, aura } = wizards[booth];
+        if (aura) removeAura(aura);
+        scene.remove(wizard, spell);
+        spell.geometry.dispose();
+        spell.material.dispose();
+        delete wizards[booth];
+    }
+
+    playingBooths.forEach((boothNumber) => {
+        const position = WIZARD.positions[boothNumber - 1];
+        if (!position) return;
+        const wizard = createWizard(boothNumber);
+        wizard.position.set(position.x, position.y, position.z);
+        scene.add(wizard);
+
+        const spell = createSpell(boothNumber, position, dragon.position);
+        scene.add(spell);
+
+        wizards[boothNumber] = { wizard, spell, spellStart: null, lowerStart: null, holdUntil: 0, book: null, aura: null, spellId: 0 };
+    });
+};
+
+//LIBRARY
+const buildLibrary = () => {
+    bookcases = [createBookcase(0), createBookcase(1)];
+    scene.add(...bookcases);
+    slots.left = bookcases[0].userData.slots;
+    slots.right = bookcases[1].userData.slots;
+
+    books = createPile();
+    pile = [...books];
+    books.forEach((book) => scene.add(book.mesh));
+};
+
+//RESET
 export const resetScene = () => {
-    if (!scene) return; // the scene isn't built yet
+    if (!scene) return;
 
     Object.values(wizards).forEach((entry) => {
         if (entry.aura) removeAura(entry.aura);
@@ -324,14 +233,91 @@ export const resetScene = () => {
     buildLibrary();
 };
 
-//RELEASE SPELL
-const releaseSpell = (entry, id) => {
-    if (entry.spellId !== id) return; // a newer spell is running
-    entry.holdUntil = 0;                   // the beam may start fading
-    entry.lowerStart = performance.now();  // the wizard lowers the wand
+//GROUP: WIZARD ANIMATION
+
+//WIZARD
+const wizardBreath = (wizard, time) => {
+    const t = (Math.sin(time * 0.002) + 1) / 2;
+    wizard.scale.y = WIZARD.height * THREE.MathUtils.lerp(1, 1.03, t);
+}
+
+//CASTING
+const wizardSpell = (entry, time) => {
+    if (entry.spellStart === null) return; // not casting
+    const sheet = entry.wizard.material.map;
+
+    //CASTING AND POINTING
+    if (entry.lowerStart === null) {
+        const frame = Math.floor((time - entry.spellStart) / 1000 * WIZARD.fps);
+        sheet.offset.x = Math.min(frame, WIZARD.pointFrame) / WIZARD.frames;
+        return;
+    }
+
+    //LOWERING
+    const frame = WIZARD.pointFrame + 1 + Math.floor((time - entry.lowerStart) / 1000 * WIZARD.fps);
+    if (frame >= WIZARD.frames) {
+        sheet.offset.x = 0;
+        entry.spellStart = null;
+        entry.lowerStart = null;
+    } else {
+        sheet.offset.x = frame / WIZARD.frames;
+    }
 };
 
-// onSaved runs when the book is in a bookcase, so host.js can tell the server
+//DRAGON
+const dragonBreath = (dragon, time) => {
+    const t = (Math.sin(time * 0.0012) + 1) / 2;
+    dragon.scale.y = DRAGON.height * THREE.MathUtils.lerp(1, 1.04, t);
+}
+
+//FLAP
+const dragonFlap = (dragon, time) => {
+    const { normal, angry } = dragon.userData.sheets;
+
+    //ANGRY
+    if (dragonAnim.state === 'angry') {
+        const frame = Math.floor((time - dragonAnim.angryStart) / 1000 * DRAGON.angryFps);
+        if (frame < DRAGON.angryFrames) {
+            angry.offset.x = frame / DRAGON.angryFrames;
+            return;
+        }
+        dragonAnim.state = 'flap';
+        dragonAnim.flapStart = time - (DRAGON.angryAfter + 1) / DRAGON.fps * 1000;
+        setSheet(dragon, normal);
+    }
+
+    //FLAP
+    const frame = Math.floor((time - dragonAnim.flapStart) / 1000 * DRAGON.fps) % DRAGON.frames;
+
+    //WAITING
+    if (dragonAnim.state === 'waiting' && time >= dragonAnim.reactAt && frame === DRAGON.angryAfter + 1) {
+        dragonAnim.state = 'angry';
+        dragonAnim.angryStart = time;
+        angry.offset.x = 0;
+        setSheet(dragon, angry);
+        return;
+    }
+
+    showFrame(normal, frame);
+}
+
+//SHEET
+const setSheet = (dragon, texture) => {
+    dragon.material.map = texture;
+    dragon.material.needsUpdate = true;
+};
+
+//FRAME
+const showFrame = (sheet, frame) => {
+    const column = frame % DRAGON.columns;
+    const row = Math.floor(frame / DRAGON.columns);
+    sheet.offset.x = column / DRAGON.columns;
+    sheet.offset.y = 1 - (row + 1) / DRAGON.rows;
+};
+
+//GROUP: SPELL CASTING
+
+//CAST
 export const castSpell = (boothNumber, onSaved = () => {}) => {
     const entry = wizards[boothNumber];
     if (!entry) return;
@@ -340,7 +326,7 @@ export const castSpell = (boothNumber, onSaved = () => {}) => {
     const id = ++entry.spellId;
 
     //TARGET
-    const book = pile.shift(); 
+    const book = pile.shift();
     aimSpell(entry.spell, book ? centreOf(book) : dragon.position);
     entry.book = book ?? null;
 
@@ -348,37 +334,37 @@ export const castSpell = (boothNumber, onSaved = () => {}) => {
     if (entry.aura) fadingAuras.push(entry.aura);
     entry.aura = book ? createAura(boothNumber, book.size) : null;
 
-    if (entry.aura) book.mesh.add(entry.aura); //AURA AS CHILD OF BOOK
+    if (entry.aura) book.mesh.add(entry.aura);
 
     entry.spellStart = performance.now();
     entry.lowerStart = null;
-    entry.holdUntil = Infinity; //TILL BOOK IN CASE OR NO BOOK
+    entry.holdUntil = Infinity;
 
-    if (dragonAnim.state === 'flap') { // already waiting or angry: keep going
+    if (dragonAnim.state === 'flap') {
         dragonAnim.state = 'waiting';
-        dragonAnim.reactAt = performance.now() + Dragon.reactDelay;
+        dragonAnim.reactAt = performance.now() + DRAGON.reactDelay;
     }
 
-    setTimeout(showBeam, 200, entry, id, book, onSaved); 
+    setTimeout(showBeam, 200, entry, id, book, onSaved);
 };
 
-//SHOW BEAM
+//BEAM
 const showBeam = (entry, id, book, onSaved) => {
     entry.spell.material.opacity = 1;
 
-    if (!book) { // no book to save: hold the beam for a moment, then let go
-        setTimeout(releaseSpell, Spell.hold, entry, id);
+    if (!book) {
+        setTimeout(releaseSpell, SPELL.hold, entry, id);
         return;
     }
-    setTimeout(flyBook, Flight.delay, entry, id, book, onSaved);
+    setTimeout(flyBook, FLIGHT.delay, entry, id, book, onSaved);
 };
 
 //FLY
 const flyBook = (entry, id, book, onSaved) => {
     const slot = takeSlot(book.destination);
-    if (!slot) { // every gap is full: the book disappears
+    if (!slot) {
         scene.remove(book.mesh);
-        bookLanded(entry, id, onSaved); 
+        bookLanded(entry, id, onSaved);
         return;
     }
     startFlight(book, slot.position, slot.room, performance.now(), bookLanded, entry, id, onSaved);
@@ -391,14 +377,24 @@ const bookLanded = (entry, id, onSaved) => {
     onSaved();
 };
 
-//TAKE SLOT
+//RELEASE
+const releaseSpell = (entry, id) => {
+    if (entry.spellId !== id) return;
+    entry.holdUntil = 0;
+    entry.lowerStart = performance.now();
+};
+
+//SLOT
 const takeSlot = (destination) => {
     const order = destination === 'left' ? ['left', 'right'] : ['right', 'left'];
     for (const side of order) {
         const free = slots[side];
-        if (free.length === 0) continue;//skip to the next side
+        if (free.length === 0) continue;
         const [position] = free.splice(Math.floor(Math.random() * free.length), 1);
-        return { position, room: side === 'left' ? 1 : -1 }; // the left case faces +x, the right one -x
+        return { position, room: side === 'left' ? 1 : -1 };
     }
     return null;
 };
+
+//CENTRE
+const centreOf = (book) => new THREE.Box3().setFromObject(book.mesh).getCenter(new THREE.Vector3());

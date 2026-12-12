@@ -1,12 +1,14 @@
 <script setup>
+//IMPORTS
 import { ref, onMounted, onUnmounted } from "vue";
 
-
-const dots = ref(null);
-
-
+//PROPS
 defineProps({ booth: Number });
 
+//GLOBALS
+const dots = ref(null);
+
+//LIFECYCLE
 onMounted(() => {
   const interval = setInterval(() => {
     if (!dots.value) return;
@@ -22,9 +24,9 @@ onMounted(() => {
 
 <template>
   <div class="waiting-screen">
-    <h1 class="title">Welkom bij booth {{ booth }}!</h1>
-    <p class="waiting">
-      Wacht tot alle iPads zijn verbonden <span ref="dots" class="dots">...</span>
+    <h1 class="waiting-screen__title">Welkom bij booth {{ booth }}!</h1>
+    <p class="waiting-screen__text">
+      Wacht tot alle iPads zijn verbonden <span ref="dots" class="waiting-screen__dots">...</span>
     </p>
   </div>
 </template>
@@ -53,19 +55,18 @@ p {
   margin: 0;
 }
 
-.title {
+.waiting-screen__title {
   margin: 0;
   font-size: 40px;
   font-weight: bold;
 }
 
-.waiting {
+.waiting-screen__text {
   font-size: 1.375rem;
   color: #ebe5cc;
 }
 
-/* fixed width so the text doesn't shift as dots appear */
-.dots {
+.waiting-screen__dots {
   display: inline-block;
   width: 1.5em;
   text-align: left;

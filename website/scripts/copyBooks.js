@@ -9,7 +9,7 @@ const riddles = JSON.parse(fs.readFileSync('../shared/riddles.json', 'utf8'));
 
 const books = Object.values(riddles) // the age groups
   .flat()                             // one list of all riddles
-  .map(({ id, label, question, character, book, author, publisher, isbn, location, price, silhouette, image, clues, correct }) => ({
+  .map(({ id, label, question, character, book, author, publisher, isbn, location, price, characterImage, image, clues, correct }) => ({
     id,
     label,
     question,
@@ -20,7 +20,7 @@ const books = Object.values(riddles) // the age groups
     isbn,
     location: location ?? [], // every place at the fair where the book lies
     price: price ?? null, // in euros
-    silhouette,
+    characterImage,
     image, // the book cover
     clues,
     answer: correct,

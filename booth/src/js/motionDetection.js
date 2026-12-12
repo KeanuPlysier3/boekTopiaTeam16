@@ -1,10 +1,8 @@
+//IMPORTS
 import * as tf from '@tensorflow/tfjs-core';
-// Add the WebGPU backend to the global backend registry.
 import '@tensorflow/tfjs-backend-webgpu';
 import '@tensorflow/tfjs-backend-webgl';
-
 import * as poseDetection from '@tensorflow-models/pose-detection';
-
 
 //GLOBALS
 let detector = undefined;
@@ -12,63 +10,47 @@ let video = undefined;
 let canvas = undefined;
 let ctx = undefined;
 let onSpell = undefined;
-let animationId = undefined; 
-let stream = undefined; 
-let running = false; 
-
-// Safari on iPad has a known bug: a <video> handed straight to the GPU (WebGPU/WebGL) arrives upside down,
-// so MoveNet measured people upside down. copying each frame onto a normal 2D canvas first avoids that bug,
-// so MoveNet always measures this canvas, never the video itself
-
+let animationId = undefined;
+let stream = undefined;
+let running = false;
 let frameCanvas = undefined;
 let frameCtx = undefined;
-
 const minScore = 0.2; //min certainity
-let booth = undefined; // this booth's number (1-4), picks the hat
-let hat = undefined;   // the loaded hat image, undefined until loaded or without a booth number
-
-
-//HAT SETTINGS
+let booth = undefined;
+let hat = undefined;
 const hats = {
     1: { src: 'gameAssets/TRIANGLE_hat.avif', lift: -0.3 },
     2: { src: 'gameAssets/CIRCLE_hat.avif',   lift: -0.3 },
     3: { src: 'gameAssets/SQUARE_hat.avif',   lift: -0.3 },
     4: { src: 'gameAssets/DIAMOND_hat.avif',  lift: -0.6 },
 };
-
 const hatStyle = {
-    width: 2.5,     // hat width, in ear-to-ear distances
-    smoothing: 0.3, // 0 to 1: how much the hat follows the new position per frame, lower is calmer
+    width: 2.5,
+    smoothing: 0.3,
 };
-
-let hatPosition = null; // the smoothed { x, y, width, angle }, so the hat doesn't tremble
-
-
-//SPELL SETTINGS
+let hatPosition = null;
 const spell = {
     raisedMargin: 0.3,
-    minStroke: 0.5, 
-    turnsNeeded: 2,    
-    turnTimeout: 1000,  
+    minStroke: 0.5,
+    turnsNeeded: 2,
+    turnTimeout: 1000,
     cooldown: 1000,
 };
-
-
-//SPELL MEMORY
+//STATE
 const newArmState = () => ({
-    start: null,  
-    peak: null,    
-    turns: 0,     
-    lastTurnAt: 0, 
+    start: null,
+    peak: null,
+    turns: 0,
+    lastTurnAt: 0,
 });
-
 const spellState = {
     arms: { left: newArmState(), right: newArmState() },
-    cooldownUntil: 0, // no new spell before this moment (ms)
+    cooldownUntil: 0,
 };
 
+//GROUP: CAMERA
 
-//START DETECTION
+//START
 export const motionDetection = async (spellCallback, boothNumber) => {
     onSpell = spellCallback;
     booth = boothNumber;
@@ -82,7 +64,6 @@ export const motionDetection = async (spellCallback, boothNumber) => {
 
     await tf.ready();
     if (!running) return; // stopped while starting up
-
 
     //WEBCAM
     video = document.querySelector("video");
@@ -111,7 +92,6 @@ export const motionDetection = async (spellCallback, boothNumber) => {
     canvas.height = video.videoHeight;
     ctx = canvas.getContext("2d");
 
-
     //MODEL
     detector = await poseDetection.createDetector(
         poseDetection.SupportedModels.MoveNet,
@@ -120,31 +100,31 @@ export const motionDetection = async (spellCallback, boothNumber) => {
             modelUrl: import.meta.env.BASE_URL + 'models/movenet/model.json', //LOCAL MODEL
         }
     );
-    if (!running) return stopSpellDetection(); // stopped while the model was loading
+    if (!running) return stopSpellDetection();
 
     detect();
 
-
 };
 
+//STREAM
+async function getMedia(constraints) {
+    try {
+        stream = await navigator.mediaDevices.getUserMedia(constraints);
+        video.srcObject = stream;
+        await new Promise(resolve => video.onloadedmetadata = resolve);
+        await video.play();
+    } catch (err) {
+    }
+}
 
-//STOP CAMERA
-// turns the camera off: clearing srcObject alone keeps it running
+//STOP
 const stopCamera = () => {
     stream?.getTracks().forEach(track => track.stop());
     stream = undefined;
     if (video) video.srcObject = null;
 };
 
-//RESET WAVING
-// forgets the turns counted so far, so a new answer starts from 0
-export const resetSpell = () => {
-    spellState.arms.left = newArmState();
-    spellState.arms.right = newArmState();
-};
-
-//STOP DETECTION
-// undoes everything motionDetection set up, safe to call at any moment
+//SHUTDOWN
 export const stopSpellDetection = () => {
     running = false;
     if (animationId) cancelAnimationFrame(animationId);
@@ -152,7 +132,7 @@ export const stopSpellDetection = () => {
 
     stopCamera();
 
-    detector?.dispose(); // frees the model's memory, a new round loads it again
+    detector?.dispose();
     detector = undefined;
 
     resetSpell();
@@ -162,36 +142,22 @@ export const stopSpellDetection = () => {
     hatPosition = null;
 };
 
-//GET CAMERA
-async function getMedia(constraints) {
-    try {
-        stream = await navigator.mediaDevices.getUserMedia(constraints);
-        video.srcObject = stream;
-        await new Promise(resolve => video.onloadedmetadata = resolve);
-        await video.play();
-    } catch (err) {
-        // no camera, or access refused: the answer can still be confirmed with the button
-    }
-}
+//GROUP: POSE TRACKING
 
-
-//DETECT LOOP
+//DETECT
 const detect = async () => {
     if (!running) return;
 
     frameCtx.drawImage(video, 0, 0);
-    const poses = await detector.estimatePoses(frameCanvas); //Get the keypoints 
+    const poses = await detector.estimatePoses(frameCanvas); //Get the keypoints
     if (!running) return;
-
 
     if (poses.length > 0) {
         drawHat(poses[0]);
-        const left = measureArm(poses[0], 'left'); //POSES[0] -> ONLY ONE PERSON 
+        const left = measureArm(poses[0], 'left'); //POSES[0] -> ONLY ONE PERSON
         const right = measureArm(poses[0], 'right');
-       
 
-
-        const now = performance.now(); // ms since the page loaded
+        const now = performance.now();
         updateSpell('left', left, now);
         updateSpell('right', right, now);
     }
@@ -199,100 +165,37 @@ const detect = async () => {
     animationId = requestAnimationFrame(detect);
 }
 
-//DRAW KEYPOINTS
+//KEYPOINTS
 const drawKeypoints = (poses) => {
-    ctx.clearRect(0, 0, canvas.width, canvas.height); // wipe the previous frame's dots
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
     if (poses.length === 0) return; // nobody in view
 
     ctx.fillStyle = "lime";
     poses[0].keypoints.forEach((keypoint) => {
         if (keypoint.score < minScore) return;
         ctx.beginPath();
-        ctx.arc(keypoint.x, keypoint.y, 15, 0, Math.PI * 2); // a full circle, radius 15 px
+        ctx.arc(keypoint.x, keypoint.y, 15, 0, Math.PI * 2);
         ctx.fill();
     });
 }
 
-//FIND POINT
-const point = (pose, name) => pose.keypoints.find((keypoint) => keypoint.name === name);
-
-
-//POINT MATH
-const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
-const sub = (a, b) => ({ x: a.x - b.x, y: a.y - b.y });
-const dot = (a, b) => a.x * b.x + a.y * b.y; // below 0: the two steps point (roughly) opposite ways
-
-
-//LOAD HAT
-const loadHat = async () => {
-    if (!hats[booth]) return; // no (valid) booth number: no hat
-    const image = new Image();
-    image.src = import.meta.env.BASE_URL + hats[booth].src;
-    try {
-        await image.decode(); // wait until the image can be drawn
-        hat = image;
-    } catch (error) {
-        hat = undefined; // image missing: the game works without a hat
-    }
-};
-
-
-//DRAW HAT
-const drawHat = (pose) => {
-     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    if (!hat) return;
-
-    const leftEar = point(pose, 'left_ear');
-    const rightEar = point(pose, 'right_ear');
-    const leftEye = point(pose, 'left_eye');
-    const rightEye = point(pose, 'right_eye');
-    if ([leftEar, rightEar, leftEye, rightEye].some((p) => p.score < minScore)) return; // head not visible enough
-
-    const earWidth = dist(leftEar, rightEar); // the ruler for the head
-    const angle = Math.atan2(leftEar.y - rightEar.y, leftEar.x - rightEar.x); // head tilt
-
-    const target = {
-        x: (leftEye.x + rightEye.x) / 2,                            // between the eyes
-        y: (leftEye.y + rightEye.y) / 2 - earWidth * hats[booth].lift, // moved up above the head
-        width: earWidth * hatStyle.width,
-        angle,
-    };
-
-    //SMOOTHING
-    if (!hatPosition) hatPosition = { ...target }; // first frame: jump straight there
-    Object.keys(target).forEach((key) => {
-        hatPosition[key] += (target[key] - hatPosition[key]) * hatStyle.smoothing;
-    });
-
-    //DRAW
-    const { x, y, width } = hatPosition;
-    const height = width * (hat.naturalHeight / hat.naturalWidth); // keep the image's shape
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(hatPosition.angle);
-    ctx.drawImage(hat, -width / 2, -height, width, height); // bottom centre of the hat on the point
-    ctx.restore();
-};
-
-
-//MEASURE ARM
+//MEASURE
 const measureArm = (pose, side) => {
     const shoulder = point(pose, side + '_shoulder');
     const elbow = point(pose, side + '_elbow');
     const wrist = point(pose, side + '_wrist');
 
-    if ([shoulder, elbow, wrist].some((p) => p.score < minScore)) return null; //NULL IF ANY POINT IS UNCERTAIN
+    if ([shoulder, elbow, wrist].some((p) => p.score < minScore)) return null;
 
-    const upperArm = Math.hypot(elbow.x - shoulder.x, elbow.y - shoulder.y); //UPPER ARM LENGTH 
+    const upperArm = Math.hypot(elbow.x - shoulder.x, elbow.y - shoulder.y); //UPPER ARM LENGTH
 
     return {
         shoulder, elbow, wrist, upperArm,
-        raised: wrist.y <= shoulder.y + upperArm * spell.raisedMargin, //ARM RAISED OR NOT WITH MARGIN
+        raised: wrist.y <= shoulder.y + upperArm * spell.raisedMargin,
     };
 };
 
-//DRAW ARM
-// draws line between shoulder, elbow and wrist.
+//ARM
 const drawArm = (arm) => {
     if (!arm) return;
     ctx.strokeStyle = performance.now() < spellState.cooldownUntil ? 'limegreen' // just cast a spell
@@ -306,10 +209,77 @@ const drawArm = (arm) => {
     ctx.stroke();
 };
 
+//GROUP: VECTOR MATH
 
-//UPDATE SPELL
+//POINT
+const point = (pose, name) => pose.keypoints.find((keypoint) => keypoint.name === name);
+
+//DISTANCE
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+
+//SUBTRACT
+const sub = (a, b) => ({ x: a.x - b.x, y: a.y - b.y });
+
+//DOT
+const dot = (a, b) => a.x * b.x + a.y * b.y;
+
+//GROUP: WIZARD HAT
+
+//LOAD
+const loadHat = async () => {
+    if (!hats[booth]) return;
+    const image = new Image();
+    image.src = import.meta.env.BASE_URL + hats[booth].src;
+    try {
+        await image.decode();
+        hat = image;
+    } catch (error) {
+        hat = undefined;
+    }
+};
+
+//DRAW
+const drawHat = (pose) => {
+     ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (!hat) return;
+
+    const leftEar = point(pose, 'left_ear');
+    const rightEar = point(pose, 'right_ear');
+    const leftEye = point(pose, 'left_eye');
+    const rightEye = point(pose, 'right_eye');
+    if ([leftEar, rightEar, leftEye, rightEye].some((p) => p.score < minScore)) return; // head not visible enough
+
+    const earWidth = dist(leftEar, rightEar);
+    const angle = Math.atan2(leftEar.y - rightEar.y, leftEar.x - rightEar.x); // head tilt
+
+    const target = {
+        x: (leftEye.x + rightEye.x) / 2,                            // between the eyes
+        y: (leftEye.y + rightEye.y) / 2 - earWidth * hats[booth].lift,
+        width: earWidth * hatStyle.width,
+        angle,
+    };
+
+    //SMOOTHING
+    if (!hatPosition) hatPosition = { ...target };
+    Object.keys(target).forEach((key) => {
+        hatPosition[key] += (target[key] - hatPosition[key]) * hatStyle.smoothing;
+    });
+
+    //DRAW
+    const { x, y, width } = hatPosition;
+    const height = width * (hat.naturalHeight / hat.naturalWidth); // keep the image's shape
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(hatPosition.angle);
+    ctx.drawImage(hat, -width / 2, -height, width, height);
+    ctx.restore();
+};
+
+//GROUP: SPELL GESTURE
+
+//UPDATE
 const updateSpell = (side, arm, now) => {
-    const wrist = arm && { x: arm.wrist.x, y: arm.wrist.y }; // a copy, so the stored points don't change with the next frame
+    const wrist = arm && { x: arm.wrist.x, y: arm.wrist.y };
 
     //RAISED
     if (!arm || !arm.raised) {
@@ -320,7 +290,6 @@ const updateSpell = (side, arm, now) => {
     const state = spellState.arms[side];
     const size = arm.upperArm;
 
-    //NEW MOVEMENT -> ARM JUST WENT UP OR MOVEMENT WAS TOO SLOW
     if (!state.start || now - state.lastTurnAt > spell.turnTimeout) {
         Object.assign(state, newArmState(), { start: wrist, peak: wrist, lastTurnAt: now });
         return;
@@ -337,7 +306,7 @@ const updateSpell = (side, arm, now) => {
     if (strokeLong && cameBack && opposite) {
         state.turns++;
         state.lastTurnAt = now;
-        state.start = state.peak; 
+        state.start = state.peak;
         state.peak = wrist;
     }
 
@@ -351,8 +320,13 @@ const updateSpell = (side, arm, now) => {
     }
 };
 
-
-//CAST SPELL
+//CAST
 const spellCast = (side) => {
-    if (onSpell) onSpell(side); // the only place onSpell is called
+    if (onSpell) onSpell(side);
+};
+
+//RESET
+export const resetSpell = () => {
+    spellState.arms.left = newArmState();
+    spellState.arms.right = newArmState();
 };

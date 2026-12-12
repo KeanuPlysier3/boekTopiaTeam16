@@ -1,45 +1,49 @@
+//IMPORTS
 import * as THREE from 'three/webgpu';
-import { Flight } from '../constants/flight';
+import { FLIGHT } from '../constants/flight';
 
-//EASING
+//GROUP: FLIGHT HELPERS
+
+//EASE
 const ease = (t) => t * t * (3 - 2 * t);
 
 //UPRIGHT
 const uprightFacing = (room) => {
-  const length = new THREE.Vector3(0, 1, 0);         
+  const length = new THREE.Vector3(0, 1, 0);
   const thickness = new THREE.Vector3(0, 0, -room);
-  const pages = new THREE.Vector3(-room, 0, 0);      
+  const pages = new THREE.Vector3(-room, 0, 0);
 
-  //ROTATION BASED ON THE THREE VECTORS
   return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(length, thickness, pages));
 };
 
-//START FLIGHT (START, END POINTS AND ROTATION)
+//GROUP: BOOK FLIGHT
+
+//START
 export const startFlight = (book, slot, room, start, onArrive, ...arriveArgs) => {
   const { length, thickness } = book.size;
   const quaternion = uprightFacing(room);
 
-  const sideways = new THREE.Vector3(0, 1, 0).applyQuaternion(quaternion).multiplyScalar(thickness / 2); // half the book's thickness, pointing along the wall
-  const target = slot.clone().add(new THREE.Vector3(0, length / 2, 0)).sub(sideways);//final position
+  const sideways = new THREE.Vector3(0, 1, 0).applyQuaternion(quaternion).multiplyScalar(thickness / 2);
+  const target = slot.clone().add(new THREE.Vector3(0, length / 2, 0)).sub(sideways); // final position
 
   book.flight = {
     start,
     from: { position: book.mesh.position.clone(), quaternion: book.mesh.quaternion.clone() },
-    up: book.mesh.position.clone().add(new THREE.Vector3(0, Flight.lift, 0)),//increase heihgt
-    front: target.clone().add(new THREE.Vector3(room * Flight.front, 0, 0)), 
+    up: book.mesh.position.clone().add(new THREE.Vector3(0, FLIGHT.lift, 0)),
+    front: target.clone().add(new THREE.Vector3(room * FLIGHT.front, 0, 0)),
     to: { position: target, quaternion },
-    onArrive, 
-    arriveArgs, 
+    onArrive,
+    arriveArgs,
   };
 };
 
-//UPDATE FLIGHT
+//UPDATE
 export const updateFlight = (book, time) => {
   const flight = book.flight;
   if (!flight) return;
 
   const { mesh } = book;
-  const { lift, hold, turn, travel, slide } = Flight.durations;
+  const { lift, hold, turn, travel, slide } = FLIGHT.durations;
   let elapsed = time - flight.start;
 
   //LIFT
@@ -52,7 +56,7 @@ export const updateFlight = (book, time) => {
   //HOLD
   if (elapsed < hold) {
     mesh.position.copy(flight.up);
-    mesh.position.y += Math.sin(elapsed / hold * Math.PI) * Flight.bob; // one soft bob
+    mesh.position.y += Math.sin(elapsed / hold * Math.PI) * FLIGHT.bob; // one soft bob
     return;
   }
   elapsed -= hold;
@@ -80,7 +84,7 @@ export const updateFlight = (book, time) => {
   }
 
   //ARRIVED
-  mesh.position.copy(flight.to.position); // exactly in the gap, no rounding leftovers
-  book.flight = null;                     // done flying, updateFlight skips it from now on
-  flight.onArrive(...flight.arriveArgs);  // tell whoever started the flight
+  mesh.position.copy(flight.to.position);
+  book.flight = null;
+  flight.onArrive(...flight.arriveArgs);
 };

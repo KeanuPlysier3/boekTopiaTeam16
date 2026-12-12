@@ -1,19 +1,23 @@
 <script setup>
+//IMPORTS
 import { computed } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 
+//PROPS
 const props = defineProps({
   riddle: { type: Object, required: true },
-  saved: { type: Boolean, default: false }, // answered correctly in the game
+  saved: { type: Boolean, default: false },
   booth: { type: Number, default: null },
-  image: { type: String, default: null }, // badge only shows when set
+  image: { type: String, default: null },
 });
 
+//GLOBALS
 const route = useRoute();
+
 const base = import.meta.env.BASE_URL; // templates can't read import.meta
-
-
 const spineColors = ['#8c3b2f', '#2f5d62', '#a7772b', '#4a4e7a', '#5f7a3a'];
+
+//COMPUTED AND WATCHERS
 const spineColor = computed(() => spineColors[props.riddle.id % spineColors.length]);
 </script>
 

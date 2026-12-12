@@ -1,32 +1,33 @@
 <script setup>
-// Popup after an answer. Right: the card turns into a spell ball that flies to the big screen. Wrong: the card fades away.
+//IMPORTS
 import { computed } from 'vue';
 import Riddles from '../../../shared/riddles.json';
 
+//PROPS
 const props = defineProps({
-  riddleId: { type: Number, required: true }, // the riddle that was answered, not the next one
+  riddleId: { type: Number, required: true },
   correct: { type: Boolean, required: true }, // decided by the server
-  booth: { type: Number, default: null },     // for the colour of this wizard's spell
+  booth: { type: Number, default: null },
 });
 
-const checkImage = import.meta.env.BASE_URL + "images/check.svg";
-
-// same colours as the wands on the big screen (screen/js/constants/spell.js)
+//GLOBALS
+const allRiddles = Object.values(Riddles).flat();
 const spellColors = ['#ff2a2a', '#ffb21a', '#9b3dff', '#18b4ff'];
-
-// same shapes as the wizards: triangle, circle, square, diamond
 const shapes = [
   '<polygon points="50,8 94,88 6,88" />',
   '<circle cx="50" cy="50" r="44" />',
   '<rect x="8" y="8" width="84" height="84" rx="6" />',
   '<polygon points="50,4 96,50 50,96 4,50" />',
 ];
+const checkImage = import.meta.env.BASE_URL + "images/check.svg";
 
-// same lookup as Game.vue: all age groups in one list, find the riddle by id
-const allRiddles = Object.values(Riddles).flat();
+//COMPUTED AND WATCHERS
 const riddle = computed(() => allRiddles.find(riddle => riddle.id === props.riddleId));
+
 const spellColor = computed(() => spellColors[(props.booth ?? 1) - 1]);
+
 const spellShape = computed(() => shapes[(props.booth ?? 1) - 1]);
+
 const isCharacter = computed(() => ['character question', 'who am i question'].includes(riddle.value?.label));
 </script>
 
@@ -35,8 +36,8 @@ const isCharacter = computed(() => ['character question', 'who am i question'].i
     :style="{ '--spell': spellColor }" role="status">
     <div class="card">
       <div class="card__content">
-        <img v-if="correct" class="badge" :src="checkImage" alt="" />
-        <span v-else class="badge" aria-hidden="true">
+        <img v-if="correct" class="card__badge" :src="checkImage" alt="" />
+        <span v-else class="card__badge" aria-hidden="true">
           <svg viewBox="0 0 24 24">
             <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" />
           </svg>
@@ -48,7 +49,7 @@ const isCharacter = computed(() => ['character question', 'who am i question'].i
       </div>
     </div>
 
-    <svg v-if="correct" class="spell-shape" viewBox="0 0 100 100" aria-hidden="true">
+    <svg v-if="correct" class="feedback__shape" viewBox="0 0 100 100" aria-hidden="true">
       <g v-html="spellShape"></g>
     </svg>
   </div>
@@ -135,7 +136,7 @@ const isCharacter = computed(() => ['character question', 'who am i question'].i
 }
 
 /* BADGE */
-.badge {
+.card__badge {
   position: absolute;
   top: 0;
   left: 50%;
@@ -148,12 +149,12 @@ const isCharacter = computed(() => ['character question', 'who am i question'].i
   transform: translate(-50%, -50%);
 }
 
-.feedback--wrong .badge {
+.feedback--wrong .card__badge {
   background-color: #b05f7c;
   box-shadow: 0 0 1.5rem rgba(176, 95, 124, 0.6);
 }
 
-.badge svg {
+.card__badge svg {
   width: 55%;
   fill: none;
   stroke: #fff;
@@ -163,7 +164,7 @@ const isCharacter = computed(() => ['character question', 'who am i question'].i
 }
 
 /* SPELL SHAPE */
-.spell-shape {
+.feedback__shape {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -229,7 +230,7 @@ const isCharacter = computed(() => ['character question', 'who am i question'].i
   .card,
   .feedback--correct .card,
   .feedback--wrong .card,
-  .spell-shape {
+  .feedback__shape {
     animation: none;
   }
 }

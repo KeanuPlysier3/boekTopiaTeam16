@@ -1,25 +1,64 @@
 <script setup>
+//IMPORTS
 import { ref, onMounted, nextTick } from 'vue';
 import BookList from './BookList.vue';
 import BookPdf from './BookPdf.vue';
 
+//GLOBALS
 const wizards = ref([]);
-const listScreen = ref(1); // 1 = the books, 2 = save the list (same route, so the link stays the same)
+const listScreen = ref(1);
 const shareMessage = ref(''); // shown under the button
 
-// remember how far the list was scrolled while the save screen is open
 let listScroll = 0;
+
+//GROUP: NAVIGATION
+
+//OPEN
 const openSave = () => {
   listScroll = window.scrollY;
   listScreen.value = 2;
 };
 
+//SCROLL
 const restoreScroll = async () => {
   await nextTick();
   window.scrollTo(0, listScreen.value === 1 ? listScroll : 0);
 };
 
+//GROUP: SHARING
 
+//PDF
+const downloadPdf = async () => {
+  const covers = [...document.querySelectorAll('.pdf img')];
+  await Promise.all(covers.map((img) => img.decode().catch(() => {}))); // wait for the covers
+  window.print();
+};
+
+//SHARE
+const handleShare = async () => {
+  const shareData = {
+    title: "Boektopia's Boekverslinder",
+    text: 'Bekijk mijn boekenlijst!',
+    url: window.location.href,
+  };
+
+  try {
+    if (navigator.canShare?.(shareData)) {
+      await navigator.share(shareData);
+    } else if (navigator.clipboard) {
+      await navigator.clipboard.writeText(shareData.url);
+      shareMessage.value = 'Link gekopieerd!';
+    } else {
+      shareMessage.value = 'Delen lukt niet. Kopieer de link bovenaan in je browser.';
+    }
+  } catch (err) {
+    if (err.name === 'AbortError') return;
+    console.error('share failed:', err);
+    shareMessage.value = 'Delen lukt niet. Kopieer de link bovenaan in je browser.';
+  }
+};
+
+//LIFECYCLE
 onMounted(() => {
   const params = new URLSearchParams(window.location.search);
   for (let booth = 1; booth <= 4; booth++) {
@@ -31,39 +70,6 @@ onMounted(() => {
     });
   }
 });
-
-
-//SAVE AS PDF
-const downloadPdf = async () => {
-  const covers = [...document.querySelectorAll('.pdf img')];
-  await Promise.all(covers.map((img) => img.decode().catch(() => {}))); // wait for the covers
-  window.print(); // the browser makes the PDF from BookPdf
-};
-
-const handleShare = async () => {
-  const shareData = {
-    title: "Boektopia's Boekverslinder",
-    text: 'Bekijk mijn boekenlijst!',
-    url: window.location.href,
-  };
-
-try {
-  if (navigator.canShare?.(shareData)) {
-    await navigator.share(shareData);
-  } else if (navigator.clipboard) {
-    await navigator.clipboard.writeText(shareData.url);
-    shareMessage.value = 'Link gekopieerd!';
-  } else {
-    shareMessage.value = 'Delen lukt niet. Kopieer de link bovenaan in je browser.';
-  }
-} catch (err) {
-  if (err.name === 'AbortError') return; // they closed the share menu
-  console.error('share failed:', err);
-  shareMessage.value = 'Delen lukt niet. Kopieer de link bovenaan in je browser.';
-}
-};
-
-
 </script>
 
 <template>

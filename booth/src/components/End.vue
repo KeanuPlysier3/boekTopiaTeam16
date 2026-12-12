@@ -1,41 +1,41 @@
 <script setup>
+//IMPORTS
 import QRCode from 'qrcode';
 import { onMounted, ref } from 'vue';
-const cornerImage = import.meta.env.BASE_URL + "images/Corner.svg";
-const emit = defineEmits(["castSpell", "reset"]);
 
+//PROPS
+const emit = defineEmits(["castSpell", "reset"]);
 const props = defineProps({
-  // from the server: { data: [{ boothNumber, correctAnswers, wrongAnswers }, ...] }, one entry per player
   qrData: {
     type: Object,
-    default: null, // null if the data hasn't arrived, e.g. after a refresh
+    default: null,
   },
   playerNumber: {
     type: Number,
-    default: null, // null until the server sends this booth's number
+    default: null,
   },
   booth: {
     type: Number,
-    default: null, // which booth this iPad is: decides the character
+    default: null,
   },
 });
 
-// one character per booth, the same order as in Age.vue
-const characters = [
+//GLOBALS
+const url = ref('');
+const qr = ref(null);
+
+const cornerImage = import.meta.env.BASE_URL + "images/Corner.svg";
+const wizards = [
   { src: import.meta.env.BASE_URL + "images/TriangleEnd.avif", alt: "Jouw tovenaar: de driehoek" },
   { src: import.meta.env.BASE_URL + "images/CircleEnd.avif", alt: "Jouw tovenaar: de cirkel" },
   { src: import.meta.env.BASE_URL + "images/SquareEnd.avif", alt: "Jouw tovenaar: het vierkant" },
   { src: import.meta.env.BASE_URL + "images/DiamondEnd.avif", alt: "Jouw tovenaar: de ruit" },
 ];
-
 const starImage = import.meta.env.BASE_URL + "images/Star.svg";
-const url = ref('');
-const qr = ref(null);
 
-onMounted(() => {
-    showBoothLink();
-});
+//GROUP: QR CODE
 
+//QUERY
 const buildQuery = (players) => {
   const params = new URLSearchParams();
   players.forEach(player => {
@@ -45,41 +45,44 @@ const buildQuery = (players) => {
   return params.toString();
 };
 
-
+//RENDER
 const showBoothLink = () => {
     const baseUrl = import.meta.env.DEV
         ?  `https://keanuplysier3.github.io/bookTopiaTeam16/`
         : `https://keanuplysier3.github.io/bookTopiaTeam16/`;
 
-    
     const players = props.qrData?.data ?? [];
     url.value = players.length ? `${baseUrl}?${buildQuery(players)}` : baseUrl;
 
     QRCode.toCanvas(qr.value, url.value, { width: 320, margin: 1 });
 };
+
+//LIFECYCLE
+onMounted(() => {
+    showBoothLink();
+});
 </script>
 
 <template>
   <section class="end-screen">
     <div class="frame" aria-hidden="true">
-      <span class="frame-line frame-line--top"></span>
-      <span class="frame-line frame-line--bottom"></span>
-      <span class="frame-line frame-line--left"></span>
-      <span class="frame-line frame-line--right"></span>
-      <img class="frame-corner frame-corner--tl" :src="cornerImage" alt="" />
-      <img class="frame-corner frame-corner--tr" :src="cornerImage" alt="" />
-      <img class="frame-corner frame-corner--bl" :src="cornerImage" alt="" />
-      <img class="frame-corner frame-corner--br" :src="cornerImage" alt="" />
+      <span class="frame__line frame__line--top"></span>
+      <span class="frame__line frame__line--bottom"></span>
+      <span class="frame__line frame__line--left"></span>
+      <span class="frame__line frame__line--right"></span>
+      <img class="frame__corner frame__corner--tl" :src="cornerImage" alt="" />
+      <img class="frame__corner frame__corner--tr" :src="cornerImage" alt="" />
+      <img class="frame__corner frame__corner--bl" :src="cornerImage" alt="" />
+      <img class="frame__corner frame__corner--br" :src="cornerImage" alt="" />
     </div>
 
-    <!-- PLAYER CARD: player number and title are placeholders until the data reaches the booth -->
     <article class="player-card">
       <h2 class="player-card__name">Speler {{ playerNumber }}</h2>
       <div class="player-card__art">
-        <span class="sparkle sparkle--1" aria-hidden="true">✦</span>
-        <span class="sparkle sparkle--2" aria-hidden="true">✦</span>
-        <span class="sparkle sparkle--3" aria-hidden="true">✦</span>
-        <img v-if="booth" :src="characters[booth - 1].src" :alt="characters[booth - 1].alt" />
+        <span class="player-card__sparkle player-card__sparkle--1" aria-hidden="true">✦</span>
+        <span class="player-card__sparkle player-card__sparkle--2" aria-hidden="true">✦</span>
+        <span class="player-card__sparkle player-card__sparkle--3" aria-hidden="true">✦</span>
+        <img v-if="booth" :src="wizards[booth - 1].src" :alt="wizards[booth - 1].alt" />
       </div>
       <p :class="['player-card__title', `player-card__title--${booth}`]"><img class="player-card__star" :src="starImage" alt="" /> Personage-expert <img class="player-card__star" :src="starImage" alt="" /></p>
     </article>
@@ -96,7 +99,7 @@ const showBoothLink = () => {
         </div>
       </div>
 
-      <button class="reset" @click="emit('reset')">Terug naar het begin</button>
+      <button class="result__reset" @click="emit('reset')">Terug naar het begin</button>
     </div>
   </section>
 </template>
@@ -162,15 +165,15 @@ const showBoothLink = () => {
   height: auto;
 }
 
-.sparkle {
+.player-card__sparkle {
   position: absolute;
   color: #f0c86e;
   font-size: 1.25rem;
 }
 
-.sparkle--1 { top: 15%; left: 8%; }
-.sparkle--2 { top: 45%; right: 6%; }
-.sparkle--3 { bottom: 12%; left: 14%; }
+.player-card__sparkle--1 { top: 15%; left: 8%; }
+.player-card__sparkle--2 { top: 45%; right: 6%; }
+.player-card__sparkle--3 { bottom: 12%; left: 14%; }
 
 .player-card__title {
   display: flex;
@@ -253,7 +256,7 @@ const showBoothLink = () => {
   color: #3b2a47;
 }
 
-.reset {
+.result__reset {
   margin-top: 1rem;
   padding: 0;
   border: 0;
@@ -272,42 +275,42 @@ const showBoothLink = () => {
   pointer-events: none;
 }
 
-.frame-line {
+.frame__line {
   position: absolute;
   background: rgba(232, 184, 74, 0.6);
 }
 
-.frame-line--top,
-.frame-line--bottom {
+.frame__line--top,
+.frame__line--bottom {
   left: 5rem;
   right: 5rem;
   height: 0.0625rem;
 }
 
-.frame-line--top {
+.frame__line--top {
   top: 1rem;
 }
 
-.frame-line--bottom {
+.frame__line--bottom {
   bottom: 1rem;
 }
 
-.frame-line--left,
-.frame-line--right {
+.frame__line--left,
+.frame__line--right {
   top: 5rem;
   bottom: 5rem;
   width: 0.0625rem;
 }
 
-.frame-line--left {
+.frame__line--left {
   left: 1rem;
 }
 
-.frame-line--right {
+.frame__line--right {
   right: 1rem;
 }
 
-.frame-corner {
+.frame__corner {
   position: absolute;
   top: 0;
   left: 0;
@@ -315,19 +318,19 @@ const showBoothLink = () => {
   height: 5rem;
 }
 
-.frame-corner--tr {
+.frame__corner--tr {
   left: auto;
   right: 0;
   transform: scaleX(-1);
 }
 
-.frame-corner--bl {
+.frame__corner--bl {
   top: auto;
   bottom: 0;
   transform: scaleY(-1);
 }
 
-.frame-corner--br {
+.frame__corner--br {
   top: auto;
   left: auto;
   right: 0;

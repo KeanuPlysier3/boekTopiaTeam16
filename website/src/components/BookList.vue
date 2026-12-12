@@ -1,8 +1,10 @@
 <script setup>
+//IMPORTS
 import { ref } from "vue";
 import PlayerBookList from "./PlayerBookList.vue";
 import { players as images } from "../data/players.js";
 
+//PROPS
 const props = defineProps({
   wizards: {
     type: Array,
@@ -11,13 +13,18 @@ const props = defineProps({
   },
 });
 
+//GLOBALS
 const activeWizard = ref(null);
 const toSave = ref(true);
 
+//GROUP: FILTERS
+
+//FILTER
 const setToSave = (value) => {
   toSave.value = value;
 };
 
+//WIZARD
 const setActiveWizard = (wizard) => {
   if (wizard === activeWizard.value) {
     activeWizard.value = null;
@@ -29,11 +36,11 @@ const setActiveWizard = (wizard) => {
 
 <template>
   <p v-if="!wizards.length" class="empty">Hier is niets te vinden.</p>
-  <ul class="player__filter">
+  <ul class="filter-bar">
     <li v-for="wizard in wizards" :key="wizard.booth + '-filter'">
       <button
         class="filter"
-        :class="{ active: !activeWizard || activeWizard.booth === wizard.booth }"
+        :class="{ 'filter--active': !activeWizard || activeWizard.booth === wizard.booth }"
         :aria-pressed="activeWizard?.booth === wizard.booth"
         @click="setActiveWizard(wizard)"
       >
@@ -42,10 +49,10 @@ const setActiveWizard = (wizard) => {
       </button>
     </li>
 
-    <li class="secondary__filters">
+    <li class="filter-bar__saved">
       <button
-        class="filter__stillToSave"
-        :class="{ active: toSave }"
+        class="filter__still-to-save"
+        :class="{ 'filter__still-to-save--active': toSave }"
         :aria-pressed="toSave"
         @click="setToSave(true)"
       >
@@ -54,7 +61,7 @@ const setActiveWizard = (wizard) => {
 
       <button
         class="filter__saved"
-        :class="{ active: !toSave }"
+        :class="{ 'filter__saved--active': !toSave }"
         :aria-pressed="!toSave"
         @click="setToSave(false)"
       >
@@ -84,7 +91,7 @@ const setActiveWizard = (wizard) => {
 
 <style scoped>
 /* PLAYERS */
-.player__filter {
+.filter-bar {
   margin: 0 0 1.5rem;
   padding: 0;
   list-style: none;
@@ -111,7 +118,7 @@ const setActiveWizard = (wizard) => {
   transition: background 0.15s, opacity 0.15s, transform 0.1s;
 }
 
-.filter.active {
+.filter.filter--active {
   opacity: 1;
 }
 
@@ -143,7 +150,7 @@ const setActiveWizard = (wizard) => {
 }
 
 /* TABS */
-.secondary__filters {
+.filter-bar__saved {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -153,7 +160,7 @@ const setActiveWizard = (wizard) => {
   border-radius: 999px;
 }
 
-.filter__stillToSave,
+.filter__still-to-save,
 .filter__saved {
   min-height: 3rem;
   display: flex;
@@ -173,25 +180,25 @@ const setActiveWizard = (wizard) => {
   transition: background 0.15s, color 0.15s, transform 0.1s;
 }
 
-.filter__stillToSave.active,
-.filter__saved.active {
+.filter__still-to-save.filter__still-to-save--active,
+.filter__saved.filter__saved--active {
   background: #86608a;
   color: #fff;
 }
 
-.filter__stillToSave:active,
+.filter__still-to-save:active,
 .filter__saved:active {
   transform: scale(0.97);
 }
 
-.filter__stillToSave:focus-visible,
+.filter__still-to-save:focus-visible,
 .filter__saved:focus-visible {
   outline: 0.1875rem solid #86608a;
   outline-offset: 0.125rem;
 }
 
 /* TAB ICONS */
-.filter__stillToSave::before,
+.filter__still-to-save::before,
 .filter__saved::before {
   width: 1.5rem;
   aspect-ratio: 1;
@@ -204,7 +211,7 @@ const setActiveWizard = (wizard) => {
   font-size: 0.8125rem;
 }
 
-.filter__stillToSave::before {
+.filter__still-to-save::before {
   content: "✕";
   background: #d9665c;
 }
@@ -240,7 +247,6 @@ const setActiveWizard = (wizard) => {
 
 .wizard__image {
   order: -1;
-  /* picture before the name, without changing the HTML order */
   width: 3.5rem;
   aspect-ratio: 1;
   object-fit: contain;
@@ -251,7 +257,6 @@ const setActiveWizard = (wizard) => {
   font-size: 1.5rem;
   font-weight: 600;
   text-transform: capitalize;
-  /* "speler 2" shows as "Speler 2" */
 }
 
 .empty {
@@ -262,7 +267,6 @@ const setActiveWizard = (wizard) => {
   color: #7a6a84;
 }
 
-/* PC: two wizards next to each other */
 @media (min-width: 48em) {
   .book-list {
     grid-template-columns: repeat(2, 1fr);

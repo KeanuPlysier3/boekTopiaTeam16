@@ -1,8 +1,8 @@
+//IMPORTS
 import * as THREE from 'three/webgpu';
-import { Wizard } from '../constants/wizard';
+import { WIZARD } from '../constants/wizard';
 
-// where each wizard stands on the ground, in metres. the order matches the booths: booth 1 is on the left, booth 4 on the right
-// they stand in a row close to the camera, so they show at the bottom of the picture with the dragon behind them
+//GLOBALS
 const playerAssets = [
   '/gameAssets/TRIANGLE.avif',
   '/gameAssets/CIRCLE.avif',
@@ -10,27 +10,28 @@ const playerAssets = [
   '/gameAssets/DIAMOND.avif',
 ];
 
+//GROUP: WIZARD
+
+//CREATE
 export const createWizard = (booth) => {
-
   const texture = new THREE.TextureLoader().load(playerAssets[booth - 1], (loaded) => {
-    const aspect = loaded.image.width / Wizard.frames / loaded.image.height; // one frame
-    mesh.scale.set(Wizard.height * aspect, Wizard.height, 1);
+    const aspect = loaded.image.width / WIZARD.frames / loaded.image.height; // one frame
+    mesh.scale.set(WIZARD.height * aspect, WIZARD.height, 1);
   });
-  texture.repeat.x = 1 / Wizard.frames; // show one frame of the sheet
-  texture.colorSpace = THREE.SRGBColorSpace; //don't wash out the image
+  texture.repeat.x = 1 / WIZARD.frames;
+  texture.colorSpace = THREE.SRGBColorSpace;
 
-
-  const geometry = new THREE.PlaneGeometry(1, 1); // 1 by 1 metre, scaled to the image size above
+  const geometry = new THREE.PlaneGeometry(1, 1);
   const material = new THREE.MeshLambertMaterial({
     map: texture,
     transparent: true, // use the image's transparency
-    alphaTest: 0.5,    // fully skip almost-transparent pixels
-    side: THREE.DoubleSide, //needed to cas shadows
+    alphaTest: 0.5, // fully skip almost-transparent pixels
+    side: THREE.DoubleSide, // needed for shadows
   });
   material.color.setScalar(6)
 
   const mesh = new THREE.Mesh(geometry, material);
-  mesh.castShadow = true; //shadow of the wizard
+  mesh.castShadow = true;
 
   return mesh;
 };

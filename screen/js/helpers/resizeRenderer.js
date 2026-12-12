@@ -1,6 +1,7 @@
-// makes a renderer's drawing size match the size its canvas has on the page. returns true when it had to resize,
-// so the caller can update its camera's aspect
-export function resizeRendererToDisplaySize(renderer) {
+//GROUP: RENDERER
+
+//RESIZE
+export function resizeRendererToDisplaySize(renderer) { // returns true when resized, so the camera aspect can update
     const canvas = renderer.domElement;
     const pixelRatio = window.devicePixelRatio;
     const width = Math.floor(canvas.clientWidth * pixelRatio);

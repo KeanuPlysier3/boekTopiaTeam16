@@ -1,20 +1,23 @@
+//IMPORTS
 import * as THREE from 'three/webgpu';
-import { Ground } from '../constants/ground';
-import { Colors } from '../constants/colors';
+import { GROUND } from '../constants/ground';
+import { COLORS } from '../constants/colors';
 
+//GROUP: GROUND
+
+//CREATE
 export const createGround = () => {
+    const texture = new THREE.TextureLoader().load("./gameAssets/ground.avif");
 
-    const texture = new THREE.TextureLoader().load("./gameAssets/ground.avif"); // size comes from Ground, the texture repeats to fill it
-  
-    texture.colorSpace = THREE.SRGBColorSpace; //don't wash out the image
-    texture.wrapS = THREE.RepeatWrapping; // repeat the image along x instead of stretching it
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.wrapS = THREE.RepeatWrapping;
     texture.wrapT = THREE.RepeatWrapping; // and along z
-    texture.repeat.set(Ground.width / 5, Ground.depth / 5); // one tile per 5 metres
+    texture.repeat.set(GROUND.width / 5, GROUND.depth / 5);
 
-  const geometry = new THREE.PlaneGeometry(Ground.width, Ground.depth);
-  const material = new THREE.MeshPhongMaterial({   map: texture, color: Colors.grass});
+  const geometry = new THREE.PlaneGeometry(GROUND.width, GROUND.depth);
+  const material = new THREE.MeshPhongMaterial({   map: texture, color: COLORS.grass});
   const mesh = new THREE.Mesh(geometry, material);
-  mesh.rotation.x = Math.PI * -.5; // a plane stands upright by default, lay it flat
+  mesh.rotation.x = Math.PI * -.5;
   mesh.receiveShadow = true;
 
   return mesh;

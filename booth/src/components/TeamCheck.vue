@@ -1,20 +1,19 @@
 <script setup>
+//PROPS
 defineProps({
   espUsed: Boolean,
-  playingBooths: Array, // booth numbers that joined this round, e.g. [1, 3]
-  images: Array,        // one character per booth, the same list as in Age.vue
+  playingBooths: Array,
+  images: Array,
 });
-
 const emit = defineEmits(["close", "start"]);
 
-
+//GLOBALS
 const shapes = [
   '<polygon points="50,12 90,86 10,86" />',
   '<circle cx="50" cy="50" r="38" />',
   '<rect x="14" y="14" width="72" height="72" />',
   '<polygon points="50,8 92,50 50,92 8,50" />',
 ];
-
 const checkImage = import.meta.env.BASE_URL + "images/check.svg";
 const cornerImage = import.meta.env.BASE_URL + "images/cornerpurple.svg";
 </script>

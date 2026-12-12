@@ -1,17 +1,46 @@
-# Setup: Wizards vs. the Dragon
+# Setup: Boektopia's Boekverslinder
 
-**Follow the sections in order. Don't skip a step.**
+Welcome! This guide helps you set up the whole game, step by step. **You don't need any technical experience.** Take your time and follow the sections in order.
+
+*Liever in het Nederlands? Lees [SETUP.nl.md](SETUP.nl.md).*
+
+**How this guide works**
+
+- Do one step at a time, and don't skip any.
+- Many steps end with **Done when:**. Check that before you go on.
+- A box with ⚠️ is something that often goes wrong. Read it before you continue.
+- Stuck? Go back one step and check it again. Most problems are one small thing, such as a cable or a typo.
+
+**Words you will see**
+
+| Word | What it means |
+|---|---|
+| **Server** | The program on the laptop that runs the game. We also call that laptop "the server" |
+| **Router** | The small box that makes our own Wi-Fi network |
+| **IP address** | The "house number" of a device on the network, such as `10.42.0.116` |
+| **MAC address** | A device's own serial number. The router uses it to recognise the device |
+| **ESP32** | A tiny computer in each booth that reads the button and lights up the LED strip |
+| **Terminal** | A window where you type commands. [How to open it](#12-how-to-use-the-terminal) |
+
 
 | | Section | What you do |
 |---|---|---|
-| ☐ | [1. Check the material list](#1-check-the-material-list) | Make sure you have everything |
-| ☐ | [2. How the system is built](#2-how-the-system-is-built) | Read how the parts work together |
-| ☐ | [3. Router](#3-router) | Set up the network, in 5 steps |
-| ☐ | [4. Server options](#4-server-options) | Choose buttons and queue on or off |
-| ☐ | [5. Build a booth](#5-build-a-booth) | Only if `espUsed` is `true` |
-| ☐ | [6. Program the ESP32s](#6-program-the-esp32s) | Only if `espUsed` is `true` |
-| ☐ | [7. Set up the queue](#7-set-up-the-queue) | Only if `queueUsed` is `true` |
-| ☐ | [8. Start the game](#8-start-the-game) | Install, configure and start |
+| | **Part A: Prepare the laptop** | |
+| ☐ | [1. Prepare the laptop](#1-prepare-the-laptop) | Install everything the game needs |
+| | **Part B: Get ready** | |
+| ☐ | [2. Check the material list](#2-check-the-material-list) | Make sure you have everything |
+| ☐ | [3. How the system is built](#3-how-the-system-is-built) | Read how the parts work together |
+| | **Part C: Network** | |
+| ☐ | [4. Router](#4-router) | Set up our own Wi-Fi |
+| | **Part D: Settings** | |
+| ☐ | [5. Server options](#5-server-options) | Choose buttons and queue on or off |
+| | **Part E: Booths** (only if `espUsed` is `true`) | |
+| ☐ | [6. Build a booth](#6-build-a-booth) | Connect the electronics |
+| ☐ | [7. Program the ESP32s](#7-program-the-esp32s) | Put our program on them |
+| | **Part F: Queue** (only if `queueUsed` is `true`) | |
+| ☐ | [8. Set up the queue](#8-set-up-the-queue) | Connect Firebase |
+| | **Part G: Play** | |
+| ☐ | [9. Start the game](#9-start-the-game) | Start the server and open the screens |
 
 <br>
 <br>
@@ -19,13 +48,198 @@
 
 ---
 
-## 1. Check the material list
+# Part A: Prepare the laptop
+
+## 1. Prepare the laptop
+
+Do this **once**, on the laptop that will run the game, while you have internet. Without these steps the game can't start.
+
+| | Step |
+|---|---|
+| ☐ | [1.1 Get the project files](#11-get-the-project-files) |
+| ☐ | [1.2 How to use the terminal](#12-how-to-use-the-terminal) |
+| ☐ | [1.3 Install Node.js](#13-install-nodejs) |
+| ☐ | [1.4 Install the packages](#14-install-the-packages) |
+| ☐ | [1.5 Create the certificate](#15-create-the-certificate) |
+| ☐ | [1.6 Create the .env file](#16-create-the-env-file) |
+| ☐ | [1.7 Build the iPad and screen apps](#17-build-the-ipad-and-screen-apps) |
+
+### 1.1 Get the project files
+
+1. Go to [github.com/KeanuPlysier3/bookTopiaTeam16](https://github.com/KeanuPlysier3/bookTopiaTeam16). If you can't see the page, ask the team for access.
+2. Click the green **Code** button, then **Download ZIP**.
+3. Unpack the downloaded file:
+
+   | Mac | Windows |
+   |---|---|
+   | Double-click the file | Right-click the file, choose **Extract All** and click **Extract** |
+
+4. Put the folder somewhere easy to find, such as your Desktop. This is the **main project folder**.
+
+### 1.2 How to use the terminal
+
+The terminal is a little window where you can give your computer instructions by typing them. It may look a bit scary, but all you have to do is copy, paste and press **Enter**.
+
+We use the terminal inside **Visual Studio Code** (VS Code), a free program. If you don't have it yet, [download it here](https://code.visualstudio.com) and install it like any other app.
+
+1. **Open the project.** Start VS Code. At the top, click **File → Open Folder** and choose the main project folder you just unpacked. On the left you now see folders such as `server` and `booth`.
+2. **Open a terminal.** At the top, click **Terminal → New Terminal**. A window appears at the bottom of the screen.
+3. **Only on Windows:** click the small arrow next to the **+** in that window, choose **Select Default Profile** and then **Command Prompt**. Close the terminal and open a new one. You only need to do this once.
+
+**Giving an instruction** works like this: copy a grey box from this guide, paste it into the terminal and press **Enter**. Then wait until you can type again. Sometimes that takes a few minutes, and that's fine.
+
+> **Good to know:** you will see lots of text scrolling by. That's normal. You only need to worry if you see the word `error` or `ERR`.
+
+### 1.3 Install Node.js
+
+**Node.js** is a free program that makes the game run. Let's first check if you already have it. Copy this into the terminal and press **Enter**:
+
+```bash
+node -v
+```
+
+- **Do you see a number, such as `v22.20.0`?** Great, you already have it. Go to the next step.
+- **Do you see an error?** No problem, you just need to install it:
+  1. Go to [nodejs.org/en/download](https://nodejs.org/en/download).
+  2. Download the version marked **LTS** and install it like any other app.
+  3. Close VS Code, open it again and try `node -v` once more.
+
+Need more help? There is an [extra guide on installing Node.js](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm).
+
+### 1.4 Install the packages
+
+The game uses some building blocks made by other people. In this step your computer downloads them, so you need internet. You do this for three folders, one at a time.
+
+**1. The `server` folder**
+
+In the list on the left, click the `server` folder with your **right** mouse button and choose **Open in Integrated Terminal**. Then copy this in and press **Enter**:
+
+```bash
+npm install
+```
+
+Wait until you can type again.
+
+**2. The `booth` folder**
+
+In the list on the left, click the `booth` folder with your **right** mouse button and choose **Open in Integrated Terminal**. Then copy this in and press **Enter**:
+
+```bash
+npm install
+```
+
+Wait until you can type again.
+
+**3. The `screen` folder**
+
+In the list on the left, click the `screen` folder with your **right** mouse button and choose **Open in Integrated Terminal**. Then copy this in and press **Enter**:
+
+```bash
+npm install
+```
+
+Wait until you can type again.
+
+You can leave the `website` folder alone: the website is already online.
+
+**Done when:** all three have finished without the word `error`.
+
+### 1.5 Create the certificate
+
+The iPads only let the game use their camera if the connection is secure. For that, the server needs two small files, called a **certificate**. You don't have to understand them: one instruction makes both for you.
+
+Open a new terminal (**Terminal → New Terminal**), then copy the box for **your** computer.
+
+#### Mac
+
+```bash
+cd server
+openssl req -x509 -out localhost.crt -keyout localhost.key \
+  -newkey rsa:2048 -nodes -sha256 -days 365 -subj '/CN=localhost' \
+  -addext "subjectAltName=DNS:localhost" -addext "extendedKeyUsage=serverAuth"
+cd ..
+```
+
+#### Windows
+
+```bat
+cd server
+openssl req -x509 -out localhost.crt -keyout localhost.key -newkey rsa:2048 -nodes -sha256 -days 365 -subj "/CN=localhost" -addext "subjectAltName=DNS:localhost" -addext "extendedKeyUsage=serverAuth"
+cd ..
+```
+
+**Did it work?** You now see `localhost.crt` and `localhost.key` in the `server` folder.
+
+**Does Windows say `'openssl' is not recognized`?** Then one tool is missing:
+
+1. Install [Git for Windows](https://git-scm.com/downloads/win).
+2. Copy the Windows box again, but replace the first word `openssl` with `"C:\Program Files\Git\usr\bin\openssl.exe"` (including the quotes).
+
+> ⚠️ **Important:** these files stop working after a year. Make new ones if yours are older than that.
+
+### 1.6 Create the .env file
+
+This is a tiny file with a few settings for the server.
+
+1. In the list on the left, click the `server` folder with your **right** mouse button and choose **New File**.
+2. Name it exactly `.env`, with the dot at the front, and press **Enter**.
+3. Copy this into the empty file:
+
+```
+NODE_ENV=development
+PORT=3000
+GOOGLE_APPLICATION_CREDENTIALS=./firebase-key.json
+```
+
+4. Save it with **Cmd+S** (Mac) or **Ctrl+S** (Windows).
+
+The last line is only used by the queue. It does no harm if you don't use it.
+
+> ⚠️ **Important:** check that the line `PORT=3000` is there. Without it, the web addresses later in this guide won't work.
+
+### 1.7 Build the iPad and screen apps
+
+Almost done! Now the computer puts together the pages that the iPads and the big screen will show.
+
+**1. The `booth` folder**
+
+In the list on the left, click the `booth` folder with your **right** mouse button and choose **Open in Integrated Terminal**. Then copy this in and press **Enter**:
+
+```bash
+npm run build
+```
+
+Wait until you can type again.
+
+**2. The `screen` folder**
+
+In the list on the left, click the `screen` folder with your **right** mouse button and choose **Open in Integrated Terminal**. Then copy this in and press **Enter**:
+
+```bash
+npm run build
+```
+
+Wait until you can type again.
+
+> ⚠️ **Important:** did someone change something in the `booth` or `screen` folder later on? Then do this step again, or you will still see the old version.
+
+**Done when:** both have finished without the word `error`. Well done, your laptop is ready!
+
+<br>
+<br>
+<br>
+
+---
+
+# Part B: Get ready
+
+## 2. Check the material list
 
 Before you set anything up, check that you have everything below. Tick each item off.
 
 Quantities are for the full installation with **4 booths**.
 
-### Central setup
+### 2.1 Central setup
 
 | ✓ | Item | Amount | Notes |
 |---|---|---|---|
@@ -38,7 +252,7 @@ Quantities are for the full installation with **4 booths**.
 | ☐ | Internet connection for the router or laptop | 1 | Only needed for the queue |
 | ☐ | Power strips / extension cords | 5 | 1 central, 1 per booth |
 
-### Booths
+### 2.2 Booths
 
 | ✓ | Item | Per booth | Total | Notes |
 |---|---|---|---|---|
@@ -46,7 +260,7 @@ Quantities are for the full installation with **4 booths**.
 | ☐ | iPad | 1 | 4 | |
 | ☐ | iPad charger + cable | 1 | 4 | |
 
-### Electronics
+### 2.3 Electronics
 
 **Recommended for sturdy booths:**
 - Join wires with terminal blocks (*kroonsteentjes* / *suikerklontjes*).
@@ -71,7 +285,7 @@ Quantities are for the full installation with **4 booths**.
 | ☐ | LED strip WS2812B, 5 m, 60 LEDs per metre (IP20) | 1 | 4 | 300 LEDs. IP20 is not water resistant |
 | ☐ | JST-SM 3-pin extension cable, 30 cm | 1 | 4 | For the LED strip |
 
-### Spares
+### 2.4 Spares
 
 | ✓ | Item | Amount |
 |---|---|---|
@@ -86,27 +300,29 @@ Quantities are for the full installation with **4 booths**.
 
 ---
 
-## 2. How the system is built
+## 3. How the system is built
+
+You only have to read this section, there is nothing to do yet. In short: **one laptop runs the game, and everything else connects to it** through our own Wi-Fi.
 
 ![Network overview: the iPads, ESP32s and MacBook share our own network. The router gets internet from Boektopia's Wi-Fi, which the MacBook uses to reach Firebase.](docs/network.png)
 
-### The parts
+### 3.1 The parts
 
 | Part | Folder | What it does |
 |---|---|---|
-| **Server** (MacBook) | `server/` | The brain. It decides everything: the timer, the dragon's health, right answers and the leaderboard |
+| **Server** (MacBook) | `server/` | The brain. It decides everything: the timer, which answers are right, how many books are saved and the leaderboard |
 | **Big screen** (MacBook, over HDMI) | `screen/` | Shows the dragon, the wizards and the leaderboard |
 | **Booth iPads** | `booth/` | Show the riddles and send the player's answers |
 | **ESP32s** | `esp32/` | Read the button and light up the LED strip |
 | **Website** (online) | `website/` | The queue and the books behind the QR code |
 
-`shared/` holds what the parts have in common, such as the message names and the riddles.
+A *folder* is just a folder in the project files. `shared/` holds what the parts have in common, such as the riddles.
 
-### How they talk to each other
+### 3.2 How they talk to each other
 
-- **iPads and big screen ↔ server:** over our own Wi-Fi network, with Socket.IO.
-- **ESP32s ↔ server:** over the same network, with a plain WebSocket. A button press goes to the server, and the server tells the strip when to light up.
-- **Server ↔ Firebase ↔ family's phone:** over the internet. This is how the queue works. The phone never talks to the MacBook directly.
+- **iPads and big screen ↔ server:** over our own Wi-Fi network.
+- **ESP32s ↔ server:** over the same Wi-Fi. A button press goes to the server, and the server tells the light strip when to light up.
+- **Server ↔ Firebase ↔ family's phone:** over the internet. Firebase is an online service from Google that keeps track of the queue. The phone never talks to the laptop directly.
 
 The iPads, screen and ESP32s never talk to each other: everything goes through the server.
 
@@ -116,9 +332,13 @@ The iPads, screen and ESP32s never talk to each other: everything goes through t
 
 ---
 
-## 3. Router
+# Part C: Network
 
-### Which router
+## 4. Router
+
+The router makes a private Wi-Fi network for the game. You set it up through a web page, called the **admin panel**. You only have to do this once.
+
+### 4.1 Choose a router
 
 We used the **GL.iNet GL-SFT1200 (Opal)**. It is small and cheap, and enough for 4 booths.
 
@@ -132,33 +352,48 @@ If you buy a new one, take a **full-size router** instead of a travel router: st
 
 **For the fewest interruptions:** if the venue can give you a network cable, plug it into the router's internet port instead of using repeater mode. A cable doesn't suffer from a hall full of Wi-Fi.
 
-### The 5 steps
+**Do these in order:**
 
 | | Step |
 |---|---|
-| ☐ | [Step 1: Open the admin panel](#step-1-open-the-admin-panel) |
-| ☐ | [Step 2: Set our network address](#step-2-set-our-network-address) |
-| ☐ | [Step 3: Turn on repeater mode](#step-3-turn-on-repeater-mode) |
-| ☐ | [Step 4: Turn off private Wi-Fi addresses](#step-4-turn-off-private-wi-fi-addresses) |
-| ☐ | [Step 5: Reserve the IP addresses](#step-5-reserve-the-ip-addresses) |
+| ☐ | [4.2 Open the admin panel](#42-open-the-admin-panel) |
+| ☐ | [4.3 Set our network address](#43-set-our-network-address) |
+| ☐ | [4.4 Turn on repeater mode](#44-turn-on-repeater-mode) |
+| ☐ | [4.5 Turn off private Wi-Fi addresses](#45-turn-off-private-wi-fi-addresses) |
+| ☐ | [4.6 Reserve the IP addresses](#46-reserve-the-ip-addresses) |
 
 ---
 
-### Step 1: Open the admin panel
+### 4.2 Open the admin panel
 
-1. Connect to the router's Wi-Fi (the name and password are on its label).
-2. Browse to `192.168.8.1` (a new router) or `10.42.0.1` (ours).
-3. Log in with the admin password. A new router asks you to create one.
+1. Plug the router into power and wait about a minute.
+2. On your laptop, click the Wi-Fi icon and connect to the router's **2.4 GHz** Wi-Fi: `BoektopiaTeam16-2.4Ghz` (ours). A new router has its name and password on a label: pick the name with **2.4G** in it.
+3. **Stop your laptop from hiding its MAC address.**
+
+
+   | Mac | Windows |
+   |---|---|
+   | 1. Open the Apple menu → **System Settings → Wi-Fi** | 1. Open **Settings → Network & internet → Wi-Fi → Manage known networks** |
+   | 2. Click **Details** next to the **2.4 GHz** network | 2. Click the **2.4 GHz** network |
+   | 3. Set **Private Wi-Fi Address** to **Off** | 3. Set **Random hardware addresses** to **Off** |
+   | 4. Turn Wi-Fi off and on again | 4. Turn Wi-Fi off and on again |
+
+4. Open a web browser (such as Chrome or Safari).
+5. Click in the address bar at the top, type `192.168.8.1` (a new router) or `10.42.0.1` (ours) and press **Enter**.
+6. Log in with the admin password. A new router asks you to make one up. Write it down.
 
 **Done when:** you see the Admin Panel.
 
 ---
 
-### Step 2: Set our network address
+### 4.3 Set our network address
 
-1. Go to **Network → LAN**.
-2. Set the router's IP address to `10.42.0.1` and apply.
-3. Reconnect to the Wi-Fi and open `10.42.0.1`.
+This gives the router a fixed address, so the rest of this guide matches your screen.
+
+1. In the menu on the left, click **Network**, then **LAN**.
+2. Change the router's IP address to `10.42.0.1` and click **Apply**.
+3. Your Wi-Fi disconnects for a moment. That is normal. Connect to the **2.4 GHz** network again.
+4. Type `10.42.0.1` in the browser's address bar.
 
 > ⚠️ **Important:** Leave **AP Isolation** off, or the devices can't reach each other.
 
@@ -168,14 +403,14 @@ If you buy a new one, take a **full-size router** instead of a travel router: st
 
 ---
 
-### Step 3: Turn on repeater mode
+### 4.4 Turn on repeater mode
 
 In repeater mode the router takes internet from another Wi-Fi network (Boektopia's) and shares it with our own network. The internet is only needed for the queue.
 
-1. Go to **Internet**.
+1. In the menu on the left, click **Internet**.
 2. Under **Repeater**, click **Connect**.
-3. Choose Boektopia's Wi-Fi (pick the **5 GHz** one if there is one) and enter its password.
-4. Apply, and wait until it shows as connected.
+3. Choose Boektopia's Wi-Fi from the list (pick the **5 GHz** one if there is one) and type its password. Ask the organisers if you don't have it.
+4. Click **Apply** and wait until it says it is connected.
 
 ![Internet page with the repeater connected](docs/router-repeater.png)
 
@@ -189,55 +424,53 @@ In repeater mode the router takes internet from another Wi-Fi network (Boektopia
 
 ---
 
-### Step 4: Turn off private Wi-Fi addresses
+### 4.5 Turn off private Wi-Fi addresses
 
-The router recognises a device by its **MAC address**. Apple and Windows devices can hide it behind a "private" one. Fix this **before** Step 5.
+The router recognises each device by its MAC address (its own serial number). iPads and laptops often make up a fake one to protect your privacy. Then the router doesn't recognise them anymore, so we turn that off for our network. Do this **before** step 4.6.
 
 | Device | What to do |
 |---|---|
 | [A. iPads](#a-ipads) | Turn Private Wi-Fi Address off |
-| [B. Server](#b-server-the-macbook) | Connect it with the cable |
+| [B. Server](#b-server-the-laptop) | Connect it with the cable |
 | [C. ESP32s](#c-esp32s) | Nothing |
 
 #### A. iPads
 
 Do this on **every** iPad:
 
-1. Open **Settings → Wi-Fi**.
-2. Tap **ⓘ** next to our network.
+1. Open **Settings → Wi-Fi** and join our **2.4 GHz** network, `BoektopiaTeam16-2.4Ghz`.
+2. Tap **ⓘ** next to it.
 3. Set **Private Wi-Fi Address** to **Off**.
 4. Rejoin the network if asked.
 
-#### B. Server (the MacBook)
+#### B. Server (the laptop)
 
-1. Plug the Ethernet cable into the router and the UE300C adapter.
-2. Turn the MacBook's Wi-Fi **off**.
+1. Plug the Ethernet cable into the router and into your laptop. No network port on the laptop? Use the UE300C adapter.
+2. Turn the laptop's Wi-Fi **off**:
 
-That's all: the adapter's MAC address never changes.
+   | Mac | Windows |
+   |---|---|
+   | Click the Wi-Fi icon at the **top** right and switch it off | Click the network icon at the **bottom** right, then click the **Wi-Fi** button so it turns off |
+
+That's all: the MAC address of the cable connection doesn't change.
 
 <details>
 <summary><strong>No cable? Use Wi-Fi instead (not recommended)</strong></summary>
 
 > ⚠️ **Important:** if the server's Wi-Fi drops, the game stops for every booth.
 
-**On a MacBook**
+| Mac | Windows |
+|---|---|
+| 1. Join `BoektopiaTeam16-2.4Ghz` | 1. Join `BoektopiaTeam16-2.4Ghz` |
+| 2. Open **System Settings → Wi-Fi → Details** | 2. Open **Settings → Network & internet → Wi-Fi → Manage known networks** |
+| 3. Set **Private Wi-Fi Address** to **Off** | 3. Click our **2.4 GHz** network |
+| 4. Keep **Automatically join this network** on | 4. Set **Random hardware addresses** to **Off** |
+| 5. Turn Wi-Fi off and on again | 5. Turn Wi-Fi off and on again |
 
-1. Join our network.
-2. Open **System Settings → Wi-Fi → Details** (next to our network).
-3. Set **Private Wi-Fi Address** to **Off**.
-4. Keep **Automatically join this network** on.
-5. Turn Wi-Fi off and on again.
+**Then, in step 4.6**
 
-**On a Windows laptop**
-
-1. Open **Settings → Network & internet → Wi-Fi**.
-2. Open our network's properties.
-3. Set **Random hardware addresses** to **Off**.
-
-**Then, in Step 5**
-
-- Reserve `10.42.0.10` for the laptop's **Wi-Fi** MAC address (shown in the router under **Clients**).
-- Remove any reservation for the cable adapter first. Two entries can't share one address.
+- Find your laptop's **Wi-Fi** IP address under **Clients** and reserve that one ([how](#find-your-laptops-ip-address)).
+- This is a different address than with the cable, so put it in the ESP32 code too.
 
 </details>
 
@@ -249,23 +482,38 @@ Nothing to do: their address is fixed.
 
 ---
 
-### Step 5: Reserve the IP addresses
+### 4.6 Reserve the IP addresses
 
-A reserved address means a device gets the same IP every time.
+Now we give every device its own fixed "house number", so the others always know where to find it.
 
 | Device | Reserved address |
 |---|---|
-| MacBook (cable, or Wi-Fi if you must) | `10.42.0.10` |
+| Your laptop (cable, or Wi-Fi if you must) | **Your own**, see below |
 | ESP32 booth 1 to 4 | `10.42.0.21` to `10.42.0.24` |
 
-1. Connect the device to our network, so the router can see it.
+> ⚠️ **Before you start:** turn **Private Wi-Fi Address off** on every iPad, and on the MacBook if it uses Wi-Fi ([step 4.5](#45-turn-off-private-wi-fi-addresses)). Otherwise the router sees a different MAC address later, and the reservation stops working.
+
+> ⚠️ **Which Wi-Fi:** connect every device to our **2.4 GHz** network, `BoektopiaTeam16-2.4Ghz`. Not the 5 GHz one.
+
+1. Connect the device to `BoektopiaTeam16-2.4Ghz`, so the router can see it.
 2. Go to **Network → LAN → Address Reservation** and click **Add**.
 3. Choose the device's MAC address, type its IP address from the table, give it a name and submit.
 4. Disconnect and reconnect the device (restart an ESP32). The new address only applies after that.
 
 ![Address Reservation list on the LAN page](docs/router-reservation.png)
 
-> ⚠️ **Important:** The ESP32 code must point to the MacBook: in `esp32/websocket/websocket.ino`, `SERVER_IP` is `"10.42.0.10"`.
+#### Find your laptop's IP address
+
+Every laptop has its own address, so yours is not the same as ours.
+
+1. Connect your laptop to our network, the way you will use it at the fair (cable **or** Wi-Fi).
+2. In the router's menu on the left, click **Clients**.
+3. Find your laptop in the list. The IP address is next to its name and looks like `10.42.0.116`.
+4. **Write it down.** Reserve this address for your laptop, and use it everywhere this guide says `<laptop-ip>`.
+
+> ⚠️ **Important:** put this address in the ESP32 code: in `esp32/websocket/websocket.ino`, set `SERVER_IP` to it ([section 7.5](#75-open-the-code-and-set-the-server-address)).
+
+> ⚠️ **Switched between cable and Wi-Fi, or using another laptop?** The address changes. Look it up again, change `SERVER_IP` and **upload the code to all 4 ESP32s again**.
 
 **Done when:** every device in the table gets its own address after reconnecting.
 
@@ -275,36 +523,54 @@ A reserved address means a device gets the same IP every time.
 
 ---
 
-# SERVER SETTINGS
+# Part D: Settings
 
 **Read this before going further: these two switches decide what else you need to set up.**
 
-## 4. Server options
+## 5. Server options
 
-The game has two switches. Decide on both **before** the fair.
+The game has two settings you can turn on (`true`) or off (`false`). Think of them as light switches. Decide on both **before** the fair.
+
+Not sure? The easiest way to play is with both set to `false`: then you only need the router, the laptop, the screen and the iPads.
 
 | Setting | `true` | `false` |
 |---|---|---|
-| [A. `espUsed`](#a-espused-physical-buttons) | Physical buttons and LED strips | Buttons on the iPad screen |
-| [B. `queueUsed`](#b-queueused-the-queue) | Families queue with their phone | Anyone can walk up and play |
+| [A. `espUsed`](#52-espused-physical-buttons) | Physical buttons and LED strips | Buttons on the iPad screen |
+| [B. `queueUsed`](#53-queueused-the-queue) | Families queue with their phone | Anyone can walk up and play |
 
-### How to change a setting
+> ⚠️ **Want the queue?** You set it up in section 8. Until then, keep `queueUsed` on `false`, or the server can't start properly.
 
-1. Open `server/index.js`.
-2. Find `serverSettings`:
+### 5.1 How to change a setting
+
+You change a setting by editing one word in a file. Use a code editor such as [Visual Studio Code](https://code.visualstudio.com) (free). Don't use Word.
+
+1. In the project folder, open the folder `server`, then open the file `index.js`.
+2. Search for `serverSettings`:
+
+   | Mac | Windows |
+   |---|---|
+   | Press **Cmd+F** | Press **Ctrl+F** |
+
+   You see this:
    ```js
    const serverSettings = {
      espUsed: false,  // physical buttons
      queueUsed: true, // queue system
    };
    ```
-3. Change `true` or `false` and save.
-4. **Restart the server:** press **Ctrl+C** in its terminal, then run `npm start` in the `server` folder.
-5. Refresh the big screen and the iPads.
+3. Change only the word `true` or `false`. Leave the commas and brackets as they are.
+4. Save the file:
+
+   | Mac | Windows |
+   |---|---|
+   | Press **Cmd+S** | Press **Ctrl+S** |
+
+5. If the game is already running, **restart it:** click in its [terminal](#12-how-to-use-the-terminal), press **Ctrl+C**, type `npm start` and press **Enter**.
+6. Refresh the page on the big screen and the iPads.
 
 ---
 
-### A. `espUsed`: physical buttons
+### 5.2 `espUsed`: physical buttons
 
 | | `true` | `false` |
 |---|---|---|
@@ -316,7 +582,7 @@ The game has two switches. Decide on both **before** the fair.
 
 ---
 
-### B. `queueUsed`: the queue
+### 5.3 `queueUsed`: the queue
 
 **With `true`**
 
@@ -332,7 +598,7 @@ The game has two switches. Decide on both **before** the fair.
 | | `true` | `false` |
 |---|---|---|
 | **Internet on the server** | Needed | Not needed |
-| **Firebase key** | Needed ([section 7](#7-set-up-the-queue)) | Not needed |
+| **Firebase key** | Needed ([section 8](#8-set-up-the-queue)) | Not needed |
 
 > ⚠️ **Important:** with `false`, the website can't hand out numbers. Don't show visitors a link or QR code to the queue.
 
@@ -344,11 +610,13 @@ The game has two switches. Decide on both **before** the fair.
 
 ---
 
-# ONLY FOR `espUsed = true`
+# Part E: Booths (only if `espUsed = true`)
 
-**Using the iPad buttons (`espUsed = false`)? Skip sections 5 and 6.**
+**Using the iPad buttons (`espUsed = false`)? Skip sections 6 and 7.**
 
-## 5. Build a booth
+## 6. Build a booth
+
+In this section you connect the electronics inside a booth. It is a bit like building with LEGO: follow the drawing, one wire at a time. If you have never soldered before, ask someone who has to help you the first time.
 
 Build **one booth, test it, then build the other three**.
 
@@ -362,6 +630,16 @@ Build **one booth, test it, then build the other three**.
 
 > ⚠️ **Never power the LED strip through the ESP32.** It takes its 5 V straight from the 5 V rail.
 
+**Some words first**
+
+| Word | What it means |
+|---|---|
+| **5 V** | The "plus" side of the power |
+| **GND** (ground) | The "minus" side of the power |
+| **Rail** | One shared point where many wires of the same kind come together |
+| **GPIO 4**, **GPIO 6** | Numbered pins on the ESP32. The number is printed next to the pin |
+| **Terminal block** (*kroonsteentje*) | A small block where you screw wires together |
+
 **Joining wires:** solder wherever you can. Where you can't, or where you want to take it apart later, use a terminal block (*kroonsteentje*). No jumper wires.
 
 | Wire | Thickness | Suggested colour |
@@ -373,7 +651,7 @@ Build **one booth, test it, then build the other three**.
 
 ---
 
-### 5.1 Power
+### 6.1 Power
 
 1. Screw a **red** wire into the **+** terminal of the DC jack.
 2. Screw a **black** wire into the **−** terminal.
@@ -382,7 +660,7 @@ Build **one booth, test it, then build the other three**.
 
 ---
 
-### 5.2 ESP32
+### 6.2 ESP32
 
 1. Solder the ESP32 onto the solderable breadboard.
 2. Connect its **5V** pin to the 5 V rail.
@@ -390,7 +668,7 @@ Build **one booth, test it, then build the other three**.
 
 ---
 
-### 5.3 Button
+### 6.3 Button
 
 Only the small switch (microswitch) under the button is used. It has three contacts.
 
@@ -402,7 +680,7 @@ Only the small switch (microswitch) under the button is used. It has three conta
 
 ---
 
-### 5.4 LED strip
+### 6.4 LED strip
 
 1. Find the **start** of the strip: the end marked **DIN**. The arrows on the strip point away from it.
 2. Connect the strip's **5V** to the 5 V rail.
@@ -413,7 +691,7 @@ Only the small switch (microswitch) under the button is used. It has three conta
 
 ---
 
-### 5.5 Capacitor (1000 µF)
+### 6.5 Capacitor (1000 µF)
 
 | Leg | Connect to |
 |---|---|
@@ -424,7 +702,7 @@ Only the small switch (microswitch) under the button is used. It has three conta
 
 ---
 
-### 5.6 Check before you plug in
+### 6.6 Check before you plug in
 
 | ✓ | Check |
 |---|---|
@@ -436,7 +714,7 @@ Only the small switch (microswitch) under the button is used. It has three conta
 | ☐ | Data goes into **DIN**, not the other end of the strip |
 | ☐ | Tugging each wire gently doesn't pull it loose |
 
-**Done when:** every box is ticked. Then program the board in section 6.
+**Done when:** every box is ticked. Then program the board in section 7.
 
 <br>
 <br>
@@ -444,9 +722,11 @@ Only the small switch (microswitch) under the button is used. It has three conta
 
 ---
 
-## 6. Program the ESP32s
+## 7. Program the ESP32s
 
-Only needed when `espUsed` is `true` ([section 4](#4-server-options)).
+Only needed when `espUsed` is `true` ([section 5](#5-server-options)).
+
+A new ESP32 is empty. In this section you copy our program onto it, using a free app called the **Arduino IDE**. Copying the program is called **uploading**.
 
 **You need:** a laptop with internet, one USB-C **data** cable and the 4 ESP32-S3 boards.
 
@@ -454,27 +734,32 @@ Only needed when `espUsed` is `true` ([section 4](#4-server-options)).
 
 | | Step | How often |
 |---|---|---|
-| ☐ | [1. Install the Arduino IDE](#61-install-the-arduino-ide) | Once |
-| ☐ | [2. Install the ESP32 boards](#62-install-the-esp32-boards) | Once |
-| ☐ | [3. Install the libraries](#63-install-the-libraries) | Once |
-| ☐ | [4. Create the secrets file](#64-create-the-secrets-file) | Once |
-| ☐ | [5. Open the code and set the server address](#65-open-the-code-and-set-the-server-address) | Once |
-| ☐ | [6. Select the board and port](#66-select-the-board-and-port) | Every board |
-| ☐ | [7. Set the booth number and upload](#67-set-the-booth-number-and-upload) | Every board |
-| ☐ | [8. Check the Serial Monitor](#68-check-the-serial-monitor) | Every board |
+| ☐ | [1. Install the Arduino IDE](#71-install-the-arduino-ide) | Once |
+| ☐ | [2. Install the ESP32 boards](#72-install-the-esp32-boards) | Once |
+| ☐ | [3. Install the libraries](#73-install-the-libraries) | Once |
+| ☐ | [4. Create the secrets file](#74-create-the-secrets-file) | Once |
+| ☐ | [5. Open the code and set the server address](#75-open-the-code-and-set-the-server-address) | Once |
+| ☐ | [6. Select the board and port](#76-select-the-board-and-port) | Every board |
+| ☐ | [7. Set the booth number and upload](#77-set-the-booth-number-and-upload) | Every board |
+| ☐ | [8. Check the Serial Monitor](#78-check-the-serial-monitor) | Every board |
 
 ---
 
-### 6.1 Install the Arduino IDE
+### 7.1 Install the Arduino IDE
 
 1. Go to [arduino.cc/en/software](https://www.arduino.cc/en/software).
 2. Download **Arduino IDE 2** for your computer and install it.
 
 ---
 
-### 6.2 Install the ESP32 boards
+### 7.2 Install the ESP32 boards
 
-1. Open the settings: **Arduino IDE → Settings** (Mac) or **File → Preferences** (Windows).
+1. Open the settings:
+
+   | Mac | Windows |
+   |---|---|
+   | **Arduino IDE → Settings** | **File → Preferences** |
+
 2. In **Additional boards manager URLs**, paste:
    ```
    https://espressif.github.io/arduino-esp32/package_esp32_index.json
@@ -490,7 +775,7 @@ Only needed when `espUsed` is `true` ([section 4](#4-server-options)).
 
 ---
 
-### 6.3 Install the libraries
+### 7.3 Install the libraries
 
 Click the **Library Manager** icon (third in the left bar) and install these two.
 
@@ -510,13 +795,19 @@ Controls the LED strip.
 
 ---
 
-### 6.4 Create the secrets file
+### 7.4 Create the secrets file
 
 This file tells the board which Wi-Fi to join.
 
 1. Open the folder `esp32/websocket/` in your file explorer.
 2. Make a copy of `secrets.example.h`.
-3. Rename the copy to **`secrets.h`**: remove the `.example` part.
+3. Rename the copy to **`secrets.h`**: remove the `.example` part. First make your computer show the full file names:
+
+   | Mac | Windows |
+   |---|---|
+   | 1. Click **Finder** in the top bar → **Settings → Advanced** | 1. In File Explorer, click **View → Show** |
+   | 2. Tick **Show all filename extensions** | 2. Tick **File name extensions** |
+
 4. Open `secrets.h` and replace the two example values, keeping the quotes:
    ```cpp
    #define WIFI_SSID "BoektopiaTeam16-2.4Ghz"
@@ -531,12 +822,12 @@ This file tells the board which Wi-Fi to join.
 
 ---
 
-### 6.5 Open the code and set the server address
+### 7.5 Open the code and set the server address
 
 1. In the Arduino IDE: **File → Open**.
 2. Choose `esp32/websocket/websocket.ino`. A tab for `secrets.h` opens with it.
-3. Find `SERVER_IP` (around line 47).
-4. Set it to the **address of the server laptop**, as reserved in [Step 5 of the router](#step-5-reserve-the-ip-addresses).
+3. Find `SERVER_IP` (around line 11).
+4. Set it to **your laptop's IP address**, the one you found in the router's **Clients** list ([how](#find-your-laptops-ip-address)).
 
 ![The SERVER_IP line in the code](docs/arduino-server-ip.png)
 
@@ -544,7 +835,7 @@ This file tells the board which Wi-Fi to join.
 
 ---
 
-### 6.6 Select the board and port
+### 7.6 Select the board and port
 
 > ⚠️ **Important:** board already built into a booth? **Unplug the 5 V adapter before connecting USB.**
 
@@ -554,16 +845,21 @@ This file tells the board which Wi-Fi to join.
 
 ![Choosing ESP32S3 Dev Module](docs/arduino-select-board.png)
 
-4. On the right, choose the **port**. It is the one that appears when you plug the board in (on a Mac it starts with `/dev/cu.usb`, on Windows it is a `COM` number).
+4. On the right, choose the **port**. It is the one that appears when you plug the board in:
+
+   | Mac | Windows |
+   |---|---|
+   | Starts with `/dev/cu.usb` | Is a `COM` number, such as `COM3` |
+
 5. Click **OK**.
 
 > ⚠️ **Important:** no new port? Your cable probably only charges. Try another cable.
 
 ---
 
-### 6.7 Set the booth number and upload
+### 7.7 Set the booth number and upload
 
-1. Change `BOOTH` (around line 13) to the booth this board belongs to: `1`, `2`, `3` or `4`.
+1. Change `BOOTH` (around line 8) to the booth this board belongs to: `1`, `2`, `3` or `4`.
 
 ![The BOOTH line in the code](docs/arduino-booth.png)
 
@@ -578,7 +874,7 @@ This file tells the board which Wi-Fi to join.
 
 ---
 
-### 6.8 Check the Serial Monitor
+### 7.8 Check the Serial Monitor
 
 1. Start the server (`npm start` in the `server` folder) with `espUsed` set to `true`.
 2. In the Arduino IDE, click the **Serial Monitor** icon (magnifier, top right).
@@ -609,15 +905,17 @@ This file tells the board which Wi-Fi to join.
 
 ---
 
-# ONLY FOR `queueUsed = true`
+# Part F: Queue (only if `queueUsed = true`)
 
-**Not using the queue (`queueUsed = false`)? Skip section 7.**
+**Not using the queue (`queueUsed = false`)? Skip section 8.**
 
-## 7. Set up the queue
+## 8. Set up the queue
 
-The queue runs through **Firebase**, an online database. Families get a number on their phone, and the server reads and writes it.
+With the queue, families take a number on their phone instead of standing in line. The numbers are kept in **Firebase**, a free online service from Google.
 
-> ⚠️ **Important:** the server laptop needs **internet** ([repeater mode](#step-3-turn-on-repeater-mode) or a cable).
+**Using the team's project? Then you only need steps 8.7 to 8.10.** That is much less work.
+
+> ⚠️ **Important:** the server laptop needs **internet** ([repeater mode](#44-turn-on-repeater-mode) or a cable).
 
 > ⚠️ **Important:** run **only one server** at a time. Two servers would both hand out numbers.
 
@@ -625,17 +923,17 @@ The queue runs through **Firebase**, an online database. Families get a number o
 
 | Situation | Do |
 |---|---|
-| Using the team's project (`boektopiateam16`) | Skip to [7.7](#77-add-the-key-file) |
-| Setting up a **new** Firebase project | Follow [7.1](#71-create-the-project) to the end |
+| Using the team's project (`boektopiateam16`) | Skip to [8.7](#87-add-the-key-file) |
+| Setting up a **new** Firebase project | Follow [8.1](#81-create-the-project) to the end |
 
-### 7.1 Create the project
+### 8.1 Create the project
 
 1. Go to [console.firebase.google.com](https://console.firebase.google.com) and sign in with a Google account.
 2. Click **Create a project** and give it a name.
 3. Turn **Google Analytics** off.
 4. Stay on the free **Spark** plan. No credit card is needed.
 
-### 7.2 Create the database
+### 8.2 Create the database
 
 1. Go to **Databases and storage → Firestore → Create database**.
 2. Edition: **Standard**. Database ID: **`(default)`**.
@@ -644,7 +942,7 @@ The queue runs through **Firebase**, an online database. Families get a number o
 
 > ⚠️ **Important:** choose **Firestore**, not *Realtime Database*. The location can't be changed later.
 
-### 7.3 Add the queue document
+### 8.3 Add the queue document
 
 In the **Data** tab:
 
@@ -662,7 +960,7 @@ The server adds the other fields (such as the magic word) by itself.
 
 ![Firestore Data tab: the queue collection with the status document and its fields](docs/firebase-database.png)
 
-### 7.4 Turn on anonymous sign-in
+### 8.4 Turn on anonymous sign-in
 
 This gives each phone a hidden ID, so nobody has to log in.
 
@@ -671,7 +969,7 @@ This gives each phone a hidden ID, so nobody has to log in.
 
 ![Authentication, Sign-in method: Anonymous is Enabled](docs/firebase-anonymous.png)
 
-### 7.5 Publish the rules
+### 8.5 Publish the rules
 
 The rules decide what phones are allowed to do.
 
@@ -705,7 +1003,7 @@ The rules decide what phones are allowed to do.
 
 ![Firestore Rules tab with the published rules](docs/firebase-rules.png)
 
-### 7.6 Connect the website
+### 8.6 Connect the website
 
 1. Go to **Settings → Project settings → General** and scroll to **Your apps**.
 2. Click the web icon **`</>`**, give it a name and click **Register app**. Leave Firebase Hosting unticked.
@@ -724,7 +1022,7 @@ The rules decide what phones are allowed to do.
 
 ![Project settings, General: the web app under Your apps](docs/firebase-webapp.png)
 
-### 7.7 Add the key file
+### 8.7 Add the key file
 
 1. **Team project:** ask a teammate for **`firebase-key.json`**, for example on a USB stick.
    **New project:** go to **Settings → Project settings → Service accounts → Generate new private key**, and rename the download to `firebase-key.json`.
@@ -734,7 +1032,7 @@ The rules decide what phones are allowed to do.
 
 ![Project settings, Service accounts: the Generate new private key button](docs/firebase-key.png)
 
-### 7.8 Tell the server where the key is
+### 8.8 Tell the server where the key is
 
 1. Open `server/.env` (create the file if it doesn't exist).
 2. Add this line:
@@ -742,20 +1040,18 @@ The rules decide what phones are allowed to do.
    GOOGLE_APPLICATION_CREDENTIALS=./firebase-key.json
    ```
 
-### 7.9 Turn the queue on and start
+### 8.9 Turn the queue on and start
 
 1. In `server/index.js`, set `queueUsed: true`.
 2. In a terminal:
    ```bash
    cd server
-   npm install
    npm start
    ```
-   `npm install` is only needed the first time, and needs internet.
 
 > ⚠️ **Important:** always start the server **from the `server` folder**, or it can't find the key.
 
-### 7.10 Test it
+### 8.10 Test it
 
 1. On your phone, open the team's website and join the queue.
 2. Check that your phone shows a number and, when it is your turn, a **magic word**.
@@ -764,14 +1060,14 @@ The rules decide what phones are allowed to do.
 
 **Done when:** the magic word from your phone is accepted on the iPad.
 
-### Empty the queue before the fair
+### 8.11 Empty the queue before the fair
 
 In the [Firebase console](https://console.firebase.google.com), open **Firestore**:
 
 1. Delete all documents in `tickets` (and in `requests`, if there are any).
 2. In `queue/status`, set `lastNumber` to `0` and `nowServing` to `1`.
 
-### When it doesn't work
+### 8.12 When it doesn't work
 
 | You see | What to do |
 |---|---|
@@ -786,124 +1082,71 @@ In the [Firebase console](https://console.firebase.google.com), open **Firestore
 
 ---
 
-# START THE GAME
+# Part G: Play
 
 **For everyone, whatever your settings are.**
 
-## 8. Start the game
+## 9. Start the game
 
-### Install Node.js first
+Do this **every day** of the fair. The laptop must be prepared first ([section 1](#1-prepare-the-laptop)).
 
-The server runs on **Node.js** (we used version 22). Check whether you already have it:
+### 9.1 Start the server
 
-```bash
-node -v
-```
+**First: stop the laptop from falling asleep.** If it sleeps, the game stops. Keep it plugged into power.
 
-A version number such as `v22.20.0` means you can continue. An error means you need to install it:
+| Mac | Windows |
+|---|---|
+| 1. Open **System Settings → Battery → Options** | 1. Open **Settings → System → Power & battery** |
+| 2. Turn on **Prevent automatic sleeping on power adapter when the display is off** | 2. Click **Screen, sleep, & hibernate timeouts** (on some laptops: **Screen and sleep**) |
+| 3. Open **System Settings → Lock Screen** | 3. Set the screen options for **plugged in** to **Never** |
+| 4. Set **Turn display off on power adapter when inactive** to **Never** | 4. Set the sleep options for **plugged in** to **Never** |
 
-- Download the installer from [nodejs.org/en/download](https://nodejs.org/en/download) and choose an **LTS** version.
-- Need more help? Follow npm's guide: [Downloading and installing Node.js and npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm).
-
-Close and reopen the terminal afterwards, then run `node -v` again.
-
-Do steps 8.1 to 8.5 **once per laptop**, while you still have internet.
-
-| | Step | How often |
-|---|---|---|
-| ☐ | [8.1 Install the packages](#81-install-the-packages) | Once |
-| ☐ | [8.2 Create the certificate](#82-create-the-certificate) | Once a year |
-| ☐ | [8.3 Create the .env file](#83-create-the-env-file) | Once |
-| ☐ | [8.4 Place the Firebase key](#84-place-the-firebase-key) | Once, only with the queue |
-| ☐ | [8.5 Build the iPad and screen apps](#85-build-the-ipad-and-screen-apps) | Once, and after code changes |
-| ☐ | [8.6 Start the server](#86-start-the-server) | Every day |
-
-All commands start from the **main project folder**.
-
-### 8.1 Install the packages
-
-```bash
-cd server && npm install && cd ..
-cd booth && npm install && cd ..
-cd screen && npm install && cd ..
-```
-
-The `website/` folder is **not** needed: the website already runs online.
-
-### 8.2 Create the certificate
-
-The server uses HTTPS, so it needs two files in `server/`: `localhost.crt` and `localhost.key`.
-
-**Mac or Linux**
-
-```bash
-cd server
-openssl req -x509 -out localhost.crt -keyout localhost.key \
-  -newkey rsa:2048 -nodes -sha256 -days 365 -subj '/CN=localhost' \
-  -addext "subjectAltName=DNS:localhost" -addext "extendedKeyUsage=serverAuth"
-cd ..
-```
-
-**Windows (PowerShell)**
-
-```powershell
-cd server
-openssl req -x509 -out localhost.crt -keyout localhost.key -newkey rsa:2048 -nodes -sha256 -days 365 -subj "/CN=localhost" -addext "subjectAltName=DNS:localhost" -addext "extendedKeyUsage=serverAuth"
-cd ..
-```
-
-> ⚠️ **Important:** the certificate expires after a year. Check it before the fair.
-
-### 8.3 Create the .env file
-
-Create a file called `.env` in the **`server/`** folder:
-
-```
-NODE_ENV=development
-PORT=3000
-GOOGLE_APPLICATION_CREDENTIALS=./firebase-key.json
-```
-
-The last line is only needed with the queue.
-
-> ⚠️ **Important:** without `PORT=3000` the server uses another port, and the addresses below won't work.
-
-### 8.4 Place the Firebase key
-
-Only when `queueUsed` is `true`.
-
-1. Get `firebase-key.json` ([step 7.7](#77-add-the-key-file)).
-2. Put it here:
-   ```
-   server/firebase-key.json
-   ```
-
-> ⚠️ **Important:** this file is secret. Never put it on GitHub or send it in a chat.
-
-### 8.5 Build the iPad and screen apps
-
-```bash
-cd booth && npm run build && cd ..
-cd screen && npm run build && cd ..
-```
-
-> ⚠️ **Important:** the server shows the **built** version. After any change in `booth/` or `screen/`, build again.
-
-### 8.6 Start the server
+**Now start it:**
 
 ```bash
 cd server
 npm start
 ```
 
-This **one** server runs everything. Leave the terminal open all day.
+This **one** server runs everything. Leave the terminal open all day: if you close it, the game stops.
 
 | Open | On | Address |
 |---|---|---|
 | Big screen | The server laptop | `https://<laptop-ip>:3000` |
 | Booth | Each iPad | `https://<laptop-ip>:3000/booth/` |
 
-Replace `<laptop-ip>` with the address the terminal prints. The browser warns about the certificate: choose to continue.
+Replace `<laptop-ip>` with the numbers the terminal shows, for example `https://10.42.0.116:3000`. Your numbers will probably be different.
+
+The browser will warn that the connection is not private. That is expected, because we made the certificate ourselves.
+
+- **On the laptop:** click **Advanced**, then **Continue**.
+- **On an iPad:** tap **Show Details**, then **visit this website**.
+
+**Did your computer ask whether Node may receive connections?** Click **Allow**. On Windows, tick **Private networks** (and **Public networks** if our Wi-Fi is marked as public).
+
+<details>
+<summary><strong>iPads can't open the page? Check the firewall</strong></summary>
+
+| Mac | Windows |
+|---|---|
+| 1. Open **System Settings → Network → Firewall** (off? Then it isn't the problem) | 1. Open **Windows Security → Firewall & network protection → Allow an app through firewall** |
+| 2. Click **Options** | 2. Click **Change settings** |
+| 3. Find **node** in the list. Not there? Click **+** and add it | 3. Find **Node.js**. Not there? Click **Allow another app** and choose `C:\Program Files\nodejs\node.exe` |
+| 4. Set it to **Allow incoming connections** | 4. Tick **Private** (and **Public** if needed) and click **OK** |
+
+</details>
+
+**Then, on the big screen**
+
+1. Connect the big screen to the laptop with the HDMI cable.
+
+   | Mac | Windows |
+   |---|---|
+   | Open **System Settings → Displays** and use the screen as an **extended** display | Press **Windows key + P** and choose **Extend** |
+
+2. Drag the browser window onto the big screen.
+3. Scan the QR code on the screen with each iPad.
+4. When all iPads are counted, click **Volgende**. The game is ready for players.
 
 **Done when:** the big screen shows the setup screen and counts every iPad.
 

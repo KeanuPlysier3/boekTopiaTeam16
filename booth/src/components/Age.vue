@@ -1,6 +1,9 @@
 <script setup>
+//IMPORTS
 import { ref, onMounted, onUnmounted } from "vue";
 import TeamCheck from "./TeamCheck.vue";
+
+//PROPS
 defineProps({
   player1: Boolean,
   espUsed: Boolean,
@@ -10,72 +13,81 @@ defineProps({
   teamCheck: Boolean,
   playingBooths: Array,
 });
+const emit = defineEmits(["ready", "video", "ageSelected", "openTeamCheck", "closeTeamCheck"]);
+
+//GLOBALS
+const typedAge = ref("");
+const showKeyboard = ref(false);
+const selectedAge = ref(null);
+const startScreen = ref(true);
 
 const images = [{
-  src: import.meta.env.BASE_URL + "images/character-triangle.avif",
+  src: import.meta.env.BASE_URL + "images/wizard-triangle.avif",
   alt: "Jouw tovenaar: de driehoek"
 },
 {
-  src: import.meta.env.BASE_URL + "images/character-circle.avif",
+  src: import.meta.env.BASE_URL + "images/wizard-circle.avif",
   alt: "Jouw tovenaar: de cirkel"
 },
 {
-  src: import.meta.env.BASE_URL + "images/character-square.avif",
+  src: import.meta.env.BASE_URL + "images/wizard-square.avif",
   alt: "Jouw tovenaar: het vierkant"
 }
   , {
-  src: import.meta.env.BASE_URL + "images/character-diamond.avif",
+  src: import.meta.env.BASE_URL + "images/wizard-diamond.avif",
   alt: "Jouw tovenaar: de ruit"
 }
 ];
-
-const typedAge = ref("");
-const showKeyboard = ref(false); 
 const ageOptions = ["8-10", "11-13", "14-16", "17+"];
-const selectedAge = ref(null);
-const startScreen = ref(true); // the "tap to continue" screen, before choosing an age
-const moonImage = import.meta.env.BASE_URL + "gameAssets/moon.svg"; // public/ files are served under the base (/booth/)
+const moonImage = import.meta.env.BASE_URL + "gameAssets/moon.svg";
 const starImage = import.meta.env.BASE_URL + "images/Star.svg";
 const cornerImage = import.meta.env.BASE_URL + "images/Corner.svg";
 const crownImage = import.meta.env.BASE_URL + "images/crown.avif";
 
+//GROUP: AGE INPUT
+
+//DISMISS
 const closeStartScreen = () => {
   startScreen.value = false;
 };
 
-const emit = defineEmits(["ready", "video", "ageSelected", "openTeamCheck", "closeTeamCheck"]);
-
+//KEYBOARD
 const toggleKeyboard = () => {
   showKeyboard.value = !showKeyboard.value;
-};  
+};
+
+//TYPE
 const pressKey = (key) => {
   if (key === "backspace") {
     typedAge.value = typedAge.value.slice(0, -1); // remove the last digit
   } else if (typedAge.value.length < 2) {
-    typedAge.value += key;                         // add a digit, at most 2
+    typedAge.value += key;
   }
   if (typedAge.value) emit("ageSelected", Number(typedAge.value));
 };
 
-
+//READY
 const pressReady = () => {
   showKeyboard.value = false;
-  emit("ready", Number(typedAge.value)); // the screen only changes once the server confirms (joined)
+  emit("ready", Number(typedAge.value));
 };
 
-// "Start het spel" first shows the team check, the start button lives in the popup
+//GROUP: TEAM CHECK
+
+//OPEN
 const openTeamCheck = () => {
   emit("openTeamCheck");
 };
 
+//START
 const pressStartVideo = () => {
   emit("video");
 };
 
+//CLOSE
 const closeTeamCheck = () => {
   emit("closeTeamCheck");
 };
-
 </script>
 
 <template>
@@ -92,25 +104,25 @@ const closeTeamCheck = () => {
       />
     </Transition>
 
-    <div class="start-screen-frame" aria-hidden="true">
-      <span class="frame-line frame-line--top"></span>
-      <span class="frame-line frame-line--bottom"></span>
-      <span class="frame-line frame-line--left"></span>
-      <span class="frame-line frame-line--right"></span>
-      <img class="frame-corner frame-corner--tl" :src="cornerImage" alt="" />
-      <img class="frame-corner frame-corner--tr" :src="cornerImage" alt="" />
-      <img class="frame-corner frame-corner--bl" :src="cornerImage" alt="" />
-      <img class="frame-corner frame-corner--br" :src="cornerImage" alt="" />
+    <div class="frame" aria-hidden="true">
+      <span class="frame__line frame__line--top"></span>
+      <span class="frame__line frame__line--bottom"></span>
+      <span class="frame__line frame__line--left"></span>
+      <span class="frame__line frame__line--right"></span>
+      <img class="frame__corner frame__corner--tl" :src="cornerImage" alt="" />
+      <img class="frame__corner frame__corner--tr" :src="cornerImage" alt="" />
+      <img class="frame__corner frame__corner--bl" :src="cornerImage" alt="" />
+      <img class="frame__corner frame__corner--br" :src="cornerImage" alt="" />
     </div>
 
     <Transition name="fade" mode="out-in">
       <section v-if="!joined && startScreen" class="start-screen">
-        <div class="start-screen-content">
-          <img class="moon" :src="moonImage" alt="">
+        <div class="start-screen__content">
+          <img class="start-screen__moon" :src="moonImage" alt="">
           <div class="divider" aria-hidden="true"><span></span><img class="divider__star" :src="starImage" alt="" /><span></span></div>
           <h1>Welkom, <br> Boektovenaar!</h1>
           <p>Sluit je aan bij de ra-ra-raad van Boektovenaars om Boektopia’s boeken te redden uit de klauwen van de draak.</p>
-          <button class="hint" @click="closeStartScreen">Tik op het scherm om verder te gaan</button>
+          <button class="start-screen__hint" @click="closeStartScreen">Tik op het scherm om verder te gaan</button>
         </div>
       </section>
 
@@ -125,18 +137,18 @@ const closeTeamCheck = () => {
 
       <section v-else class="age-screen">
         <div v-if="player1 == true" class="message message--leader">
-          <img class="crown" :src="crownImage" alt="" />
+          <img class="age-screen__crown" :src="crownImage" alt="" />
           <h1>Klaar speler 1?</h1>
-          <p class="leader">Jij start het spel voor je hele team</p>
-          <img class="character" :src="images[booth - 1].src" :alt="images[booth - 1].alt" />
+          <p class="age-screen__leader">Jij start het spel voor je hele team</p>
+          <img class="age-screen__wizard" :src="images[booth - 1].src" :alt="images[booth - 1].alt" />
           <button v-if="!espUsed" class="start-button" @click="openTeamCheck"><svg class="start-button__icon"
               viewBox="0 0 10 12" aria-hidden="true"><polygon points="0,0 10,6 0,12" /></svg> Start het spel</button>
-          <p v-else class="leader">Druk op de fysieke knop om het spel te starten</p>
+          <p v-else class="age-screen__leader">Druk op de fysieke knop om het spel te starten</p>
         </div>
         <div v-else class="message">
           <h1>Ben je er klaar voor?</h1>
-          <img class="character" :src="images[booth - 1].src" :alt="images[booth - 1].alt" />
-          <p class="wait">Wacht tot speler 1 het spel start...</p>
+          <img class="age-screen__wizard" :src="images[booth - 1].src" :alt="images[booth - 1].alt" />
+          <p class="age-screen__wait">Wacht tot speler 1 het spel start...</p>
         </div>
       </section>
     </Transition>
@@ -189,14 +201,14 @@ const closeTeamCheck = () => {
 }
 
 /* FRAME */
-.start-screen-frame {
+.frame {
   position: absolute;
   inset: 1.25rem;
   pointer-events: none;
 }
 
 /* CORNERS */
-.frame-corner {
+.frame__corner {
   position: absolute;
   top: 0;
   left: 0;
@@ -204,19 +216,19 @@ const closeTeamCheck = () => {
   height: 5rem;
 }
 
-.frame-corner--tr {
+.frame__corner--tr {
   left: auto;
   right: 0;
   transform: scaleX(-1);
 }
 
-.frame-corner--bl {
+.frame__corner--bl {
   top: auto;
   bottom: 0;
   transform: scaleY(-1);
 }
 
-.frame-corner--br {
+.frame__corner--br {
   top: auto;
   left: auto;
   right: 0;
@@ -225,42 +237,42 @@ const closeTeamCheck = () => {
 }
 
 /* FRAME LINES */
-.frame-line {
+.frame__line {
   position: absolute;
   background: rgba(232, 184, 74, 0.6);
 }
 
-.frame-line--top,
-.frame-line--bottom {
+.frame__line--top,
+.frame__line--bottom {
   left: 5rem;
   right: 5rem;
   height: 0.0625rem;
 }
 
-.frame-line--top {
+.frame__line--top {
   top: 1rem;
 }
 
-.frame-line--bottom {
+.frame__line--bottom {
   bottom: 1rem;
 }
 
-.frame-line--left,
-.frame-line--right {
+.frame__line--left,
+.frame__line--right {
   top: 5rem;
   bottom: 5rem;
   width: 0.0625rem;
 }
 
-.frame-line--left {
+.frame__line--left {
   left: 1rem;
 }
 
-.frame-line--right {
+.frame__line--right {
   right: 1rem;
 }
 
-.start-screen-content {
+.start-screen__content {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -268,7 +280,7 @@ const closeTeamCheck = () => {
   max-width: 56rem;
 }
 
-.start-screen .moon {
+.start-screen .start-screen__moon {
   width: 5rem;
   height: auto;
 }
@@ -309,7 +321,7 @@ const closeTeamCheck = () => {
   color: #ebe5cc;
 }
 
-.start-screen .hint {
+.start-screen .start-screen__hint {
   margin-top: 2rem;
   padding: 0;
   border: 0;
@@ -323,13 +335,13 @@ const closeTeamCheck = () => {
   animation: pulse 2s ease-in-out infinite;
 }
 
-.start-screen .hint::after {
+.start-screen .start-screen__hint::after {
   content: "";
   position: fixed;
   inset: 0;
 }
 
-.start-screen .hint:focus-visible {
+.start-screen .start-screen__hint:focus-visible {
   outline: 0.1875rem solid #f5d33f;
   outline-offset: 0.375rem;
 }
@@ -341,7 +353,7 @@ const closeTeamCheck = () => {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .start-screen .hint {
+  .start-screen .start-screen__hint {
     animation: none;
   }
 }
@@ -564,7 +576,7 @@ const closeTeamCheck = () => {
   -webkit-tap-highlight-color: transparent;
 }
 
-.age-card.selected {
+.age-card.age-card--selected {
   border-color: #e8b84a;
   box-shadow: 0 0 0 0.25rem rgba(232, 184, 74, 0.45), 0 0 1.5rem rgba(240, 200, 110, 0.4);
 }
@@ -574,8 +586,8 @@ const closeTeamCheck = () => {
   outline-offset: 0.25rem;
 }
 
-/* CHARACTER */
-.character {
+/* WIZARD */
+.age-screen__wizard {
   width: 18rem;
   height: auto;
   padding: 1rem;
@@ -583,7 +595,7 @@ const closeTeamCheck = () => {
   background: radial-gradient(circle, rgba(255, 228, 255, 0.35) 0%, rgba(255, 228, 255, 0) 65%);
 }
 
-.crown {
+.age-screen__crown {
   width: 4rem;
   height: auto;
   margin-bottom: -0.75rem;
@@ -599,17 +611,17 @@ const closeTeamCheck = () => {
   text-shadow: 0 0 1.5rem rgba(255, 232, 175, 0.5);
 }
 
-.message--leader .character {
+.message--leader .age-screen__wizard {
   width: 15rem;
 }
 
-.age-screen .leader,
-.wait {
+.age-screen .age-screen__leader,
+.age-screen__wait {
   font-size: 1.375rem;
   font-weight: 700;
 }
 
-.age-screen .leader {
+.age-screen .age-screen__leader {
   color: #ebe5cc;
 }
 

@@ -1,21 +1,21 @@
-export const Dragon = {
+export const DRAGON = {
+  //SIZE
   height: 6,
-  width: 10, // along x
-  depth: .2, // along z
+  width: 10,
+  depth: .2,
 
-  
-  // the sprite sheet
-  columns: 12,      // frames per row in the sheet
-  rows: 2,          // rows in the sheet
-  frames: 22,       // frames in total: 12 on the first row, 10 on the second
+  //POSITION
+  position: { x: 0, y: 3, z: -4 },
 
-  fps: 14,          // frames per second: higher flaps faster
+  //SHEET
+  columns: 12,
+  rows: 2,
+  frames: 22, // 12 on the first row, 10 on the second
+  fps: 14,
 
-  // the angry sheet, played once when a spell hits
-  angryFrames: 11,  // columns in the angry sheet (one row)
+  //ANGRY
+  angryFrames: 11,
   angryFps: 10,
-  reactDelay: 400,  // ms: the spell needs time to reach the dragon before it reacts
-  angryAfter: 11,   // the angry sheet starts after this frame of the normal sheet (frame 12, counted from 0)
-
-  position: { x: 0, y: 3, z: -4 }, // centred, floating above the floor
+  angryAfter: 11, // frame of the normal sheet where it starts
+  reactDelay: 400, // ms, the spell needs time to arrive
 };
