@@ -5,7 +5,7 @@ import { ref, onMounted, onUnmounted } from "vue";
 //PROPS
 defineProps({ booth: Number });
 
-//REFS
+//GLOBALS
 const dots = ref(null);
 
 //LIFECYCLE

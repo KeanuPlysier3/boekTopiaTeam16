@@ -10,28 +10,25 @@ const props = defineProps({
   booth: { type: Number, default: null },
 });
 
-//COMPUTED AND WATCHERS
+//GLOBALS
 const allRiddles = Object.values(Riddles).flat();
-
-const riddle = computed(() => allRiddles.find(riddle => riddle.id === props.riddleId));
-
 const spellColors = ['#ff2a2a', '#ffb21a', '#9b3dff', '#18b4ff'];
-
-const spellColor = computed(() => spellColors[(props.booth ?? 1) - 1]);
-
 const shapes = [
   '<polygon points="50,8 94,88 6,88" />',
   '<circle cx="50" cy="50" r="44" />',
   '<rect x="8" y="8" width="84" height="84" rx="6" />',
   '<polygon points="50,4 96,50 50,96 4,50" />',
 ];
+const checkImage = import.meta.env.BASE_URL + "images/check.svg";
+
+//COMPUTED AND WATCHERS
+const riddle = computed(() => allRiddles.find(riddle => riddle.id === props.riddleId));
+
+const spellColor = computed(() => spellColors[(props.booth ?? 1) - 1]);
 
 const spellShape = computed(() => shapes[(props.booth ?? 1) - 1]);
 
 const isCharacter = computed(() => ['character question', 'who am i question'].includes(riddle.value?.label));
-
-//GLOBALS
-const checkImage = import.meta.env.BASE_URL + "images/check.svg";
 </script>
 
 <template>

@@ -1,22 +1,24 @@
+//IMPORTS
 import { computed, onMounted, onUnmounted, ref } from "vue";
 import { signInAnonymously } from "firebase/auth";
 import { doc, onSnapshot, serverTimestamp, setDoc } from "firebase/firestore";
 import { auth, db } from "../../scripts/firebase.js";
 
 export const useTicket = () => {
-  const ticketNumber = ref(null);     // this phone's ticket
-  const nowServing = ref(null); // whose turn it is
-  const lastNumber = ref(null); // the last number handed out
-  const skipAt = ref(null); // when the called number is skipped
-  const ready = ref(false);     // we know whether this phone has a ticket
-  const waitingForNumber = ref(false);     // waiting for the server
+  //GLOBALS
+  const ticketNumber = ref(null);
+  const nowServing = ref(null);
+  const lastNumber = ref(null);
+  const skipAt = ref(null);
+  const ready = ref(false);
+  const waitingForNumber = ref(false);
   const error = ref(null);
-  const password = ref(null); // the password for the game, if any
+  const password = ref(null);
+
   const stopListeners = [];
   let pageClosed = false;
 
-  const handleError = (err) => { waitingForNumber.value = false; error.value = err.code; };
-
+  //COMPUTED AND WATCHERS
   const turn = computed(() => {
     if (!ready.value || nowServing.value === null) return "loading";
     if (ticketNumber.value === null) return "none";
@@ -25,47 +27,51 @@ export const useTicket = () => {
     return "passed";
   });
 
-//REQUEST A TICKET
+  //GROUP: ERRORS
+
+  //HANDLE
+  const handleError = (err) => { waitingForNumber.value = false; error.value = err.code; };
+
+  //GROUP: TICKET
+
+  //REQUEST
   const requestTicket = async () => {
     waitingForNumber.value = true;
     error.value = null;
     try {
-      await setDoc(doc(db, "requests", auth.currentUser.uid), { createdAt: serverTimestamp() });//time when the server receives the request (blank space filled by the server)
+      await setDoc(doc(db, "requests", auth.currentUser.uid), { createdAt: serverTimestamp() }); // the server fills in the time
     } catch (err) {
       handleError(err);
     }
   };
 
-  //CONNECT TO FIRESTORE AND LISTEN FOR CHANGES
+  //GROUP: QUEUE
+
+  //CONNECT
   const connectToQueue = async () => {
     try {
-      
-      const { user } = await signInAnonymously(auth); //wait for getAuth to finish (user exists in indexeddb or is created) -> await stops code below from running
-      //user is now signed in anonymously, and this gives them a token that has the right to write one thing now the createdAt field in requests/user.uid. 
+      const { user } = await signInAnonymously(auth);
 
-      if (pageClosed) return; // page closed while signing in
+      if (pageClosed) return;
 
-      //listen at queue/status
       stopListeners.push(onSnapshot(doc(db, "queue", "status"), (queueDoc) => {
         nowServing.value = queueDoc.data()?.nowServing ?? null;
         password.value = queueDoc.data()?.password ?? null;
         lastNumber.value = queueDoc.data()?.lastNumber ?? null;
         skipAt.value = queueDoc.data()?.skipAt ?? null;
-      }, handleError));//failure usually means the rules were broken.
+      }, handleError));
 
-
-      //listen at tickets/user.uid 
       stopListeners.push(onSnapshot(doc(db, "tickets", user.uid), (ticketDoc) => {
         ticketNumber.value = ticketDoc.data()?.number ?? null;
         ready.value = true;
-        if (ticketDoc.exists()) waitingForNumber.value = false;//if the ticket exists, then the request has been handled, so stop waiting
-      }, handleError));//failure usually means the rules were broken.
-
+        if (ticketDoc.exists()) waitingForNumber.value = false; // the request has been handled
+      }, handleError));
     } catch (err) {
       handleError(err);
     }
   };
 
+  //LIFECYCLE
   onMounted(connectToQueue);
   onUnmounted(() => {
     pageClosed = true;

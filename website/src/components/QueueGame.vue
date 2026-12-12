@@ -1,64 +1,92 @@
 <script setup>
+//IMPORTS
 import { recognize, SYMBOLS } from "../../scripts/recognizer.js";
 import { computed, onUnmounted, ref, watch } from "vue";
 import Heart from "./Heart.vue";
 
-const BASE = import.meta.env.BASE_URL; // "/" locally, "/bookTopiaTeam16/" on GitHub Pages
-
-// the place in the queue, from QueueGameFrame
+//PROPS
 const props = defineProps({
   ticketNumber: { type: Number, default: null },
   nowServing: { type: Number, default: null },
   turn: { type: String, required: true },
   error: { type: String, default: null },
   timer: { type: String, default: null },
-  password: { type: String, default: null }, // shown on the "Jullie beurt!" screen
+  password: { type: String, default: null },
 });
-
-const emit = defineEmits(["setStep"]); // QueueGameFrame decides which step is shown
+const emit = defineEmits(["setStep"]);
 
 //GLOBALS
-const QUEUE_STEP = 4; // the number screen in QueueGameFrame
-const SIZE = 100; //BOOK SIZE
-
-let firstTime = localStorage.getItem("firstTime") !== "false";
-const BASE_SPEED = 60; // speed at score 0
-const DEMO_FALL_SPEED = 400; // speed of the demo book
-const SPEED_STEP = 10; // extra speed per point
-const MAX_SPEED = 300; // never faster than this
-const ROUND_STEP = 60; // extra base speed per full circle
-let round = 0; // how many full circles are done
-let turnStartScore = 0; // the score when this turn started
-
-
-const TURN_TIME = 30000; // how long one player plays, in milliseconds
-let switchTimer = null;
-let switchTimeLeft = 0; // what is left of the turn, when it pauses
-let switchStartedAt = 0;
 const turnId = ref(0); // restarts the ring animation
-
-let frameId = null;
-let lastTime = 0;
-
-const EFFECT_TIME = 0.6; // seconds
-let savedEffects = [];
-
 let amountOfPlayers = ref(1);
 let currentPlayer = ref(1);
+const choosing = ref(true);
+const explaining = ref(false);
+const feedbackId = ref(0); // restarts the feedback animation
+const demo = ref("off"); // off, fall, draw, done
+const playerSwitch = ref(false);
+const paused = ref(false);
+const score = ref(0);
+const gameDisplay = ref(null);
+const drawPad = ref(null);
+const canvas = ref(null);
+const status = ref("idle");
+const message = ref("Teken een symbool");
+const hearts = ref(3);
+
+const BASE = import.meta.env.BASE_URL;
+const QUEUE_STEP = 4;
+const SIZE = 100; //BOOK SIZE
+let firstTime = localStorage.getItem("firstTime") !== "false";
+const BASE_SPEED = 60; // speed at score 0
+const DEMO_FALL_SPEED = 400;
+const SPEED_STEP = 10; // extra speed per point
+const MAX_SPEED = 300; // never faster than this
+const ROUND_STEP = 60;
+let round = 0;
+let turnStartScore = 0;
+const TURN_TIME = 30000;
+let switchTimer = null;
+let switchTimeLeft = 0;
+let switchStartedAt = 0;
+let frameId = null;
+let lastTime = 0;
+const EFFECT_TIME = 0.6; // seconds
+let savedEffects = [];
+let onScreenBooks = [];
+let ctx2 = null;
+let ctx = null;
+const characters = [
+  { amount: 1, image: BASE + "gameAssets/character-triangle.avif", alt: "triangle" },
+  { amount: 2, image: BASE + "gameAssets/character-circle.avif", alt: "circle" },
+  { amount: 3, image: BASE + "gameAssets/character-square.avif", alt: "square" },
+  { amount: 4, image: BASE + "gameAssets/character-diamond.avif", alt: "diamond" },
+];
+const books = [
+  { name: "line", image: BASE + "gameAssets/UI/verticalLine.avif" },
+  { name: "dash", image: BASE + "gameAssets/UI/horizontalLine.avif" },
+  { name: "caret", image: BASE + "gameAssets/UI/up.avif" },
+  { name: "v", image: BASE + "gameAssets/UI/down.avif" },
+  { name: "lightning", image: BASE + "gameAssets/UI/lightning.avif" },
+];
+let points = [];
+let drawing = false;
+const bookImages = Object.fromEntries(
+  books.map((book) => {
+    const img = new Image();
+    img.src = book.image;
+    return [book.name, img];
+  })
+);
+
+//COMPUTED AND WATCHERS
 const nextPlayerNumber = computed(() =>
   currentPlayer.value === amountOfPlayers.value ? 1 : currentPlayer.value + 1
 );
 
-const choosing = ref(true); // the player selection is open
-const explaining = ref(false); // "Zo werkt het" is open
-const feedbackId = ref(0); // restarts the feedback animation
+const ourTurn = computed(() => props.turn === "now");
 
-const demo = ref("off"); // off, fall, draw, done
-const playerSwitch = ref(false);
-const paused = ref(false); // the pause menu is open
-
-const ourTurn = computed(() => props.turn === "now"); // the group has to go to the installation
 const groupsBefore = computed(() => props.ticketNumber - props.nowServing);
+
 const gamePaused = computed(
   () =>
     choosing.value ||
@@ -70,44 +98,25 @@ const gamePaused = computed(
     ourTurn.value
 );
 
-const score = ref(0);
-let onScreenBooks = [];
+watch(ourTurn, (isOurTurn) => {
+  if (isOurTurn && switchTimer) {
+    clearTimeout(switchTimer);
+    switchTimer = null;
+    switchTimeLeft -= Date.now() - switchStartedAt;
+  } else if (!isOurTurn && switchTimeLeft > 0 && !playerSwitch.value && !paused.value && hearts.value > 0) {
+    startSwitchTimer(switchTimeLeft);
+  }
+});
 
-const gameDisplay = ref(null);
-const drawPad = ref(null); // the books land on top of this
-let ctx2 = null;
+//GROUP: DRAWING PAD
 
-const canvas = ref(null);
-let ctx = null;
-const status = ref("idle");
-const message = ref("Teken een symbool");
-const hearts = ref(3);
-
-const characters = [
-  { amount: 1, image: BASE + "gameAssets/character-triangle.avif", alt: "triangle" },
-  { amount: 2, image: BASE + "gameAssets/character-circle.avif", alt: "circle" },
-  { amount: 3, image: BASE + "gameAssets/character-square.avif", alt: "square" },
-  { amount: 4, image: BASE + "gameAssets/character-diamond.avif", alt: "diamond" },
-];
-
-const books = [
-  { name: "line", image: BASE + "gameAssets/UI/verticalLine.avif" },
-  { name: "dash", image: BASE + "gameAssets/UI/horizontalLine.avif" },
-  { name: "caret", image: BASE + "gameAssets/UI/up.avif" },
-  { name: "v", image: BASE + "gameAssets/UI/down.avif" },
-  { name: "lightning", image: BASE + "gameAssets/UI/lightning.avif" },
-];
-
-let points = [];
-let drawing = false;
-
-//SHARP LINES
+//RESIZE
 const resize = () => {
   const ratio = window.devicePixelRatio || 1; //devicePixel per CSS pixel
-  canvas.value.width = canvas.value.clientWidth * ratio; //more pixels than CSS pixels
+  canvas.value.width = canvas.value.clientWidth * ratio;
   canvas.value.height = canvas.value.clientHeight * ratio;
 
-  ctx.setTransform(ratio, 0, 0, ratio, 0, 0); //set to 1:1 with new devicePixelRatio
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
   //PLAY AREA
   gameDisplay.value.width = gameDisplay.value.clientWidth * ratio;
@@ -120,6 +129,7 @@ const resize = () => {
   ctx.strokeStyle = "#f0c86e";
 };
 
+//CLEAR
 const clear = () => {
   ctx.clearRect(0, 0, canvas.value.width, canvas.value.height);
   points = [];
@@ -127,7 +137,7 @@ const clear = () => {
   message.value = "Teken een symbool";
 };
 
-//SMOOTH LINE
+//SEGMENT
 const drawSegment = () => {
   const n = points.length;
   if (n < 3) return;
@@ -137,7 +147,7 @@ const drawSegment = () => {
   ctx.beginPath();
   ctx.moveTo((a.x + b.x) / 2, (a.y + b.y) / 2); //set pen position
 
-  ctx.quadraticCurveTo(b.x, b.y, (b.x + c.x) / 2, (b.y + c.y) / 2); //draw a curve to the midpoint of b and c, with b as control point (attracts the curve to b)
+  ctx.quadraticCurveTo(b.x, b.y, (b.x + c.x) / 2, (b.y + c.y) / 2);
   ctx.stroke();
 };
 
@@ -145,7 +155,7 @@ const drawSegment = () => {
 const start = (event) => {
   clear();
   drawing = true;
-  canvas.value.setPointerCapture(event.pointerId); //this finger belongs to this canvas until it is lifted
+  canvas.value.setPointerCapture(event.pointerId);
   points.push({ x: event.offsetX, y: event.offsetY });
 };
 
@@ -156,7 +166,7 @@ const move = (event) => {
   drawSegment();
 };
 
-//END
+//FINISH
 const finish = () => {
   if (!drawing) return;
   drawing = false;
@@ -172,47 +182,19 @@ const finish = () => {
   feedbackId.value++;
 };
 
-//NO SCROLLING
+//SCROLL
 const blockScroll = (event) => event.preventDefault();
 
-//GAME DISPLAY
-//LOAD IMAGES
-const bookImages = Object.fromEntries(
-  books.map((book) => {
-    const img = new Image();
-    img.src = book.image;
-    return [book.name, img];
-  })
-);
+//GROUP: BOOKS
 
-//SAVE EFFECT
-const drawSavedEffects = (seconds) => {
-  savedEffects.forEach((effect) => {
-    effect.age += seconds;
-    const progress = Math.min(effect.age / EFFECT_TIME, 1); // 0 = just saved, 1 = done
-    const centreX = effect.x + SIZE / 2;
-    const centreY = effect.y + SIZE / 2 - progress * 30; // floats up a little
-    const size = SIZE * (1 + progress * 0.6);
-
-    ctx2.save();
-    ctx2.globalAlpha = 1 - progress;
-
-    ctx2.shadowColor = "#fbdc9b";
-    ctx2.shadowBlur = 30; // golden glow around the book
-    ctx2.drawImage(
-      bookImages[effect.name],
-      centreX - size / 2,
-      centreY - size / 2,
-      size,
-      size
-    );
-
-    ctx2.restore(); // alpha and shadow only for this effect
-  });
-
-  savedEffects = savedEffects.filter((effect) => effect.age < EFFECT_TIME);
+//SPAWN
+const spawnBook = () => {
+  const book = books[Math.floor(Math.random() * books.length)];
+  const x = Math.random() * (gameDisplay.value.clientWidth - SIZE);
+  onScreenBooks.push({ name: book.name, x, y: -SIZE });
 };
 
+//SAVE
 const saveBook = (name) => {
   if (!name) return;
 
@@ -226,15 +208,66 @@ const saveBook = (name) => {
   onScreenBooks = onScreenBooks.filter((book) => book.name !== name);
 };
 
-const spawnBook = () => {
-  const book = books[Math.floor(Math.random() * books.length)];
-  const x = Math.random() * (gameDisplay.value.clientWidth - SIZE);
-  onScreenBooks.push({ name: book.name, x, y: -SIZE });
+//EFFECTS
+const drawSavedEffects = (seconds) => {
+  savedEffects.forEach((effect) => {
+    effect.age += seconds;
+    const progress = Math.min(effect.age / EFFECT_TIME, 1);
+    const centreX = effect.x + SIZE / 2;
+    const centreY = effect.y + SIZE / 2 - progress * 30; // floats up a little
+    const size = SIZE * (1 + progress * 0.6);
+
+    ctx2.save();
+    ctx2.globalAlpha = 1 - progress;
+
+    ctx2.shadowColor = "#fbdc9b";
+    ctx2.shadowBlur = 30;
+    ctx2.drawImage(
+      bookImages[effect.name],
+      centreX - size / 2,
+      centreY - size / 2,
+      size,
+      size
+    );
+
+    ctx2.restore();
+  });
+
+  savedEffects = savedEffects.filter((effect) => effect.age < EFFECT_TIME);
 };
 
-//GAME LOOP
+//GROUP: GAME LOOP
+
+//NEW
+const newGame = () => {
+  currentPlayer.value = 1;
+  round = 0;
+  score.value = 0;
+  startTurn();
+};
+
+//PLAY
+const play = () => {
+  ctx = canvas.value.getContext("2d");
+  ctx2 = gameDisplay.value.getContext("2d");
+
+  resize();
+  window.addEventListener("resize", resize);
+
+  canvas.value.addEventListener("pointerdown", start);
+  canvas.value.addEventListener("pointermove", move);
+
+  canvas.value.addEventListener("pointerup", finish);
+  canvas.value.addEventListener("pointercancel", finish);
+
+  document.addEventListener("touchmove", blockScroll, { passive: false });
+
+  frameId = requestAnimationFrame(gameLoop);
+};
+
+//LOOP
 const gameLoop = (time) => {
-  const seconds = lastTime ? Math.min((time - lastTime) / 1000, 0.1) : 0; //TIME BETWEEN FRAMES, never a big jump
+  const seconds = lastTime ? Math.min((time - lastTime) / 1000, 0.1) : 0;
   lastTime = time;
 
   const { clientWidth: width, clientHeight: height } = gameDisplay.value;
@@ -255,13 +288,12 @@ const gameLoop = (time) => {
     ctx2.drawImage(bookImages[book.name], book.x, book.y, SIZE, SIZE);
   });
 
-  // the demo book is low enough: freeze and show the drawing
   if (demo.value === "fall" && onScreenBooks[0].y > drawPad.value.offsetTop / 2)
     demo.value = "draw";
 
   drawSavedEffects(seconds);
 
-  const floor = drawPad.value.offsetTop; // the top edge of the drawing pad
+  const floor = drawPad.value.offsetTop;
   const stillFalling = onScreenBooks.filter((book) => book.y <= floor);
 
   hearts.value -= onScreenBooks.length - stillFalling.length;
@@ -270,9 +302,26 @@ const gameLoop = (time) => {
   frameId = requestAnimationFrame(gameLoop);
 };
 
-//TURNS
+//PAUSE
+const pauseGame = () => {
+  paused.value = true;
+  if (!switchTimer) return;
+  clearTimeout(switchTimer);
+  switchTimer = null;
+  switchTimeLeft -= Date.now() - switchStartedAt;
+};
+
+//RESUME
+const resumeGame = () => {
+  paused.value = false;
+  if (switchTimeLeft > 0 && !ourTurn.value) startSwitchTimer(switchTimeLeft);
+};
+
+//GROUP: PLAYER TURNS
+
+//TURN
 const startTurn = () => {
-  clearTimeout(switchTimer); // never two timers at the same time
+  clearTimeout(switchTimer);
   switchTimeLeft = 0;
   turnStartScore = score.value;
   clear();
@@ -288,6 +337,7 @@ const startTurn = () => {
   startSwitchTimer(TURN_TIME);
 };
 
+//TIMER
 const startSwitchTimer = (time) => {
   clearTimeout(switchTimer);
   switchTimeLeft = time;
@@ -298,78 +348,31 @@ const startSwitchTimer = (time) => {
   }, time);
 };
 
-//OUR TURN: THE GAME WAITS
-watch(ourTurn, (isOurTurn) => {
-  if (isOurTurn && switchTimer) {
-    clearTimeout(switchTimer);
-    switchTimer = null;
-    switchTimeLeft -= Date.now() - switchStartedAt; // keep the rest for later
-  } else if (!isOurTurn && switchTimeLeft > 0 && !playerSwitch.value && !paused.value && hearts.value > 0) {
-    startSwitchTimer(switchTimeLeft);
-  }
-});
-
-//PAUSE: same as our turn, the switch timer keeps the time that is left
-const pauseGame = () => {
-  paused.value = true;
-  if (!switchTimer) return;
-  clearTimeout(switchTimer);
-  switchTimer = null;
-  switchTimeLeft -= Date.now() - switchStartedAt;
-};
-
-const resumeGame = () => {
-  paused.value = false;
-  if (switchTimeLeft > 0 && !ourTurn.value) startSwitchTimer(switchTimeLeft);
-};
-
+//NEXT
 const nextPlayer = () => {
   if (nextPlayerNumber.value === 1) round++; // everyone has played
   currentPlayer.value = nextPlayerNumber.value;
   startTurn();
 };
 
-const newGame = () => {
-  currentPlayer.value = 1;
-  round = 0;
-  score.value = 0;
-  startTurn();
-};
+//GROUP: INSTRUCTIONS
 
-//INITIALIZE
-const play = () => {
-  ctx = canvas.value.getContext("2d");
-  ctx2 = gameDisplay.value.getContext("2d");
-
-  resize();
-  window.addEventListener("resize", resize);
-
-  canvas.value.addEventListener("pointerdown", start);
-  canvas.value.addEventListener("pointermove", move);
-
-  canvas.value.addEventListener("pointerup", finish);
-  canvas.value.addEventListener("pointercancel", finish);
-
-  document.addEventListener("touchmove", blockScroll, { passive: false });
-
-  frameId = requestAnimationFrame(gameLoop);
-};
-
-//DEMO
+//CHECK
 const checkInstructionsNeeded = () => {
   choosing.value = false;
 
   if (firstTime) {
-    explaining.value = true; // first "Zo werkt het", then the demo
+    explaining.value = true;
   } else {
     play();
     startTurn();
   }
 };
 
+//DEMO
 const startDemo = () => {
   explaining.value = false;
-  play(); // the demo runs in the real game
+  play();
   demo.value = "fall";
   onScreenBooks.push({
     name: "caret",
@@ -378,25 +381,26 @@ const startDemo = () => {
   });
 };
 
-// the line is drawn
+//FINISH
 const finishDemo = () => {
-  saveBook("caret"); // the book disappears, like in the game
+  saveBook("caret");
   score.value = 0; // the demo doesn't count
   demo.value = "done";
 };
 
+//CONTINUE
 const startAfterDemo = () => {
-  localStorage.setItem("firstTime", "false"); // only when they have seen it
+  localStorage.setItem("firstTime", "false");
   demo.value = "off";
-  startTurn(); // the time starts after the demo
+  startTurn();
 };
 
-//UNMOUNT
-//BACK TO THE QUEUE
+//QUEUE
 const goToQueue = () => {
   emit("setStep", QUEUE_STEP);
 };
 
+//LIFECYCLE
 onUnmounted(() => {
   clearTimeout(switchTimer);
   cancelAnimationFrame(frameId); // stop the game loop
@@ -407,24 +411,24 @@ onUnmounted(() => {
 
 <template>
   <div>
-    <section v-if="ourTurn" class="our_turn">
-      <h2 class="our_turn__title">
-        <span class="our_turn__team">Team {{ ticketNumber }}</span>
+    <section v-if="ourTurn" class="our-turn">
+      <h2 class="our-turn__title">
+        <span class="our-turn__team">Team {{ ticketNumber }}</span>
         Jullie beurt!
       </h2>
       <div class="switch__divider" aria-hidden="true">
         <span></span><img :src="BASE + 'images/Star.svg'" alt="" /><span></span>
       </div>
-      <img class="our_turn__dragon" :src="BASE + 'images/dragonHead.avif'" alt="" />
-      <p class="our_turn__go">Ga naar de installatie!</p>
-      <div class="our_turn__info">
-        <p v-if="timer" class="our_turn__item">
-          <img class="our_turn__icon" :src="BASE + 'images/HourGlassGold.svg'" alt="" />
+      <img class="our-turn__dragon" :src="BASE + 'images/dragonHead.avif'" alt="" />
+      <p class="our-turn__go">Ga naar de installatie!</p>
+      <div class="our-turn__info">
+        <p v-if="timer" class="our-turn__item">
+          <img class="our-turn__icon" :src="BASE + 'images/HourGlassGold.svg'" alt="" />
           Tijd om een spel te starten
           <strong>{{ timer }}</strong>
         </p>
-        <p v-if="password" class="our_turn__item">
-          <svg class="our_turn__icon our_turn__key" viewBox="0 0 24 24" aria-hidden="true">
+        <p v-if="password" class="our-turn__item">
+          <svg class="our-turn__icon our-turn__key" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="8" cy="8" r="5" />
             <path d="M11.5 11.5L21 21M17 17l2.5-2.5M14.5 14.5l2-2" />
           </svg>
@@ -433,8 +437,8 @@ onUnmounted(() => {
         </p>
       </div>
     </section>
-    <section v-else-if="hearts <= 0" class="game_over">
-      <svg class="game_over__heart" viewBox="0 0 24 24" aria-hidden="true">
+    <section v-else-if="hearts <= 0" class="game-over">
+      <svg class="game-over__heart" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 21S2 13.5 2 7.5A5 5 0 0 1 12 6a5 5 0 0 1 10 1.5C22 13.5 12 21 12 21z" />
       </svg>
       <h2 class="overlay__title">Alle harten zijn op</h2>
@@ -455,7 +459,7 @@ onUnmounted(() => {
       </button>
     </section>
 
-    <section v-else-if="playerSwitch" class="player_switch">
+    <section v-else-if="playerSwitch" class="player-switch">
       <h2 class="switch__title">
         <span class="switch__small">Geef door aan</span>
         Speler {{ nextPlayerNumber }}
@@ -488,7 +492,7 @@ onUnmounted(() => {
       </button>
     </section>
 
-    <section v-else-if="paused" class="player_switch">
+    <section v-else-if="paused" class="player-switch">
       <h2 class="switch__title">Gepauzeerd</h2>
       <div class="switch__divider" aria-hidden="true">
         <span></span>
@@ -508,25 +512,25 @@ onUnmounted(() => {
         Stoppen
       </button>
     </section>
-    <section v-else-if="choosing" class="player_selection">
+    <section v-else-if="choosing" class="player-selection">
       <button class="back" type="button" @click="goToQueue">← Terug</button>
-      <h2 class="player_selection__title">Met hoeveel spelen jullie?</h2>
-      <div class="player_selection__divider" aria-hidden="true">
+      <h2 class="player-selection__title">Met hoeveel spelen jullie?</h2>
+      <div class="player-selection__divider" aria-hidden="true">
         <span></span><img :src="BASE + 'images/Star.svg'" alt="" /><span></span>
       </div>
-      <p class="player_selection__text">Spelers wisselen elke {{ TURN_TIME / 1000 }} seconden.</p>
-      <ul class="player_selection__list">
+      <p class="player-selection__text">Spelers wisselen elke {{ TURN_TIME / 1000 }} seconden.</p>
+      <ul class="player-selection__list">
         <li v-for="(character, index) in characters" :key="index">
           <button
             @click="amountOfPlayers = character.amount"
             class="amount"
-            :class="{ active: amountOfPlayers >= character.amount }"
+            :class="{ 'amount--active': amountOfPlayers >= character.amount }"
             type="button"
             :aria-label="`${character.amount} ${character.amount === 1 ? 'speler' : 'spelers'}`"
           >
             {{ character.amount }}
           </button>
-          <span class="amount__label" :class="{ active: amountOfPlayers >= character.amount }" aria-hidden="true">Speler {{ character.amount }}</span>
+          <span class="amount__label" :class="{ 'amount__label--active': amountOfPlayers >= character.amount }" aria-hidden="true">Speler {{ character.amount }}</span>
         </li>
       </ul>
       <button class="start start--gold" type="button" @click="checkInstructionsNeeded">
@@ -602,7 +606,7 @@ onUnmounted(() => {
     </Transition>
 
     <section class="game" :class="{ 'game--demo': demo === 'draw' || demo === 'done' }">
-      <section class="game-top">
+      <section class="game__top">
         <h2 class="visually-hidden">Game</h2>
         <p v-if="turn === 'waiting' && groupsBefore === 1" class="almost">
           Bijna jullie beurt
@@ -611,7 +615,7 @@ onUnmounted(() => {
         <button class="pause" type="button" aria-label="Pauze" @click="pauseGame">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
         </button>
-        <canvas ref="gameDisplay" id="game-display" class="game-display"></canvas>
+        <canvas ref="gameDisplay" id="game__display" class="game__display"></canvas>
         <div class="hud">
           <p class="visually-hidden" aria-live="polite">
             Speler {{ currentPlayer }} is aan de beurt<template v-if="amountOfPlayers > 1">, daarna speler {{ nextPlayerNumber }}</template>
@@ -658,7 +662,7 @@ onUnmounted(() => {
         </p>
       </section>
 
-      <section ref="drawPad" class="game-bottom">
+      <section ref="drawPad" class="game__bottom">
         <span class="corner corner--tl" aria-hidden="true"></span>
         <span class="corner corner--tr" aria-hidden="true"></span>
         <span class="corner corner--bl" aria-hidden="true"></span>
@@ -672,7 +676,7 @@ onUnmounted(() => {
 
 <style scoped>
 /* PLAYER SELECTION */
-.player_selection {
+.player-selection {
   position: fixed;
   inset: 0;
   z-index: 1;
@@ -690,7 +694,7 @@ onUnmounted(() => {
   text-align: center;
 }
 
-.player_selection__title {
+.player-selection__title {
   max-width: 18rem;
   margin: 0;
   font-family: "Cinzel Decorative", Georgia, serif;
@@ -700,7 +704,7 @@ onUnmounted(() => {
   color: #fbd283;
 }
 
-.player_selection__divider {
+.player-selection__divider {
   width: min(100%, 13rem);
   margin-top: 1.25rem;
   display: flex;
@@ -708,22 +712,22 @@ onUnmounted(() => {
   gap: 0.5rem;
 }
 
-.player_selection__divider span {
+.player-selection__divider span {
   flex: 1;
   height: 0.0625rem;
   background: rgb(232 184 74 / 70%);
 }
 
-.player_selection__divider img {
+.player-selection__divider img {
   width: 1.25rem;
 }
 
-.player_selection__text {
+.player-selection__text {
   margin: 3.5rem 0 0;
   font-weight: 700;
 }
 
-.player_selection__list {
+.player-selection__list {
   margin: 2.25rem 0 0;
   padding: 0;
   display: flex;
@@ -731,7 +735,7 @@ onUnmounted(() => {
   list-style: none;
 }
 
-.player_selection__list li {
+.player-selection__list li {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -744,12 +748,12 @@ onUnmounted(() => {
   opacity: 0.6;
 }
 
-.amount__label.active {
+.amount__label.amount__label--active {
   color: #fbd283;
   opacity: 1;
 }
 
-.player_selection .start {
+.player-selection .start {
   position: absolute;
   white-space: nowrap;
   bottom: 7svh;
@@ -778,9 +782,9 @@ onUnmounted(() => {
 }
 
 /* GAME OVERLAYS */
-.game_over,
-.player_switch,
-.our_turn,
+.game-over,
+.player-switch,
+.our-turn,
 .explain {
   position: fixed;
   inset: 0;
@@ -798,8 +802,8 @@ onUnmounted(() => {
   text-align: center;
 }
 
-.player_switch,
-.our_turn {
+.player-switch,
+.our-turn {
   background: rgb(28 14 46 / 92%);
 }
 
@@ -820,7 +824,7 @@ onUnmounted(() => {
   margin-top: 1.75rem;
 }
 
-.our_turn {
+.our-turn {
   z-index: 2;
 }
 
@@ -831,7 +835,7 @@ onUnmounted(() => {
 }
 
 /* OUR TURN */
-.our_turn__title {
+.our-turn__title {
   margin: 0;
   font-family: "Cinzel Decorative", Georgia, serif;
   font-size: 2.25rem;
@@ -840,29 +844,29 @@ onUnmounted(() => {
   color: #fbd283;
 }
 
-.our_turn__team {
+.our-turn__team {
   display: block;
   font-size: 0.55em;
 }
 
-.our_turn__dragon {
+.our-turn__dragon {
   width: 13rem;
   animation: breathe 3s ease-in-out infinite;
 }
 
-.our_turn__go {
+.our-turn__go {
   margin: 1.5rem 0 2rem;
   font-size: 1.25rem;
   font-weight: 700;
   color: #fbd283;
 }
 
-.our_turn__info {
+.our-turn__info {
   display: flex;
   justify-content: center;
 }
 
-.our_turn__item {
+.our-turn__item {
   margin: 0;
   padding: 0 1.5rem;
   display: flex;
@@ -871,22 +875,22 @@ onUnmounted(() => {
   gap: 0.25rem;
 }
 
-.our_turn__item + .our_turn__item {
+.our-turn__item + .our-turn__item {
   border-left: 0.0625rem solid rgb(232 184 74 / 70%);
 }
 
-.our_turn__icon {
+.our-turn__icon {
   width: 1.5rem;
 }
 
-.our_turn__key {
+.our-turn__key {
   fill: none;
   stroke: #fbd283;
   stroke-width: 2.5;
   stroke-linecap: round;
 }
 
-.our_turn__item strong {
+.our-turn__item strong {
   font-size: 1.375rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -950,7 +954,7 @@ onUnmounted(() => {
 }
 
 /* GAME OVER */
-.game_over__heart {
+.game-over__heart {
   width: 3.5rem;
   height: 3.5rem;
   flex-shrink: 0;
@@ -1091,20 +1095,20 @@ onUnmounted(() => {
   -webkit-tap-highlight-color: transparent;
 }
 
-.player_selection li:nth-child(2) .amount {
+.player-selection li:nth-child(2) .amount {
   background: #ddb865;
   color: #3b1f4d;
 }
 
-.player_selection li:nth-child(3) .amount {
+.player-selection li:nth-child(3) .amount {
   background: #93709f;
 }
 
-.player_selection li:nth-child(4) .amount {
+.player-selection li:nth-child(4) .amount {
   background: #4f7ea8;
 }
 
-.amount.active {
+.amount.amount--active {
   box-shadow: 0 0 1rem rgb(255 240 196 / 30%);
   opacity: 1;
 }
@@ -1328,7 +1332,7 @@ onUnmounted(() => {
 }
 
 /* PLAYFIELD */
-.game-top {
+.game__top {
   position: relative;
   flex: 1;
   min-height: 0;
@@ -1336,7 +1340,7 @@ onUnmounted(() => {
   flex-direction: column;
 }
 
-.game-display {
+.game__display {
   position: absolute;
   top: 0;
   right: 0;
@@ -1534,7 +1538,7 @@ onUnmounted(() => {
 }
 
 /* DRAW PANEL */
-.game-bottom {
+.game__bottom {
   position: relative;
   height: 42svh;
   flex-shrink: 0;
@@ -1549,7 +1553,7 @@ onUnmounted(() => {
   background: #3b2c4a;
 }
 
-.game-bottom::before {
+.game__bottom::before {
   content: "";
   position: absolute;
   top: 0.5rem;
@@ -1821,7 +1825,7 @@ onUnmounted(() => {
   .swap-enter-active,
   .swap-enter-active::after,
   .number--switch,
-  .our_turn__dragon,
+  .our-turn__dragon,
   .pass__phone {
     animation: none;
   }

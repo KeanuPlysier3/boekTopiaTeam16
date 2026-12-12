@@ -6,45 +6,29 @@ import * as poseDetection from '@tensorflow-models/pose-detection';
 
 //GLOBALS
 let detector = undefined;
-
 let video = undefined;
-
 let canvas = undefined;
-
 let ctx = undefined;
-
 let onSpell = undefined;
-
 let animationId = undefined;
-
 let stream = undefined;
-
 let running = false;
-
 let frameCanvas = undefined;
-
 let frameCtx = undefined;
-
 const minScore = 0.2; //min certainity
-
 let booth = undefined;
-
 let hat = undefined;
-
 const hats = {
     1: { src: 'gameAssets/TRIANGLE_hat.avif', lift: -0.3 },
     2: { src: 'gameAssets/CIRCLE_hat.avif',   lift: -0.3 },
     3: { src: 'gameAssets/SQUARE_hat.avif',   lift: -0.3 },
     4: { src: 'gameAssets/DIAMOND_hat.avif',  lift: -0.6 },
 };
-
 const hatStyle = {
     width: 2.5,
     smoothing: 0.3,
 };
-
 let hatPosition = null;
-
 const spell = {
     raisedMargin: 0.3,
     minStroke: 0.5,
@@ -52,7 +36,6 @@ const spell = {
     turnTimeout: 1000,
     cooldown: 1000,
 };
-
 //STATE
 const newArmState = () => ({
     start: null,
@@ -60,7 +43,6 @@ const newArmState = () => ({
     turns: 0,
     lastTurnAt: 0,
 });
-
 const spellState = {
     arms: { left: newArmState(), right: newArmState() },
     cooldownUntil: 0,

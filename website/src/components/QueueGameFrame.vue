@@ -1,44 +1,39 @@
 <script setup>
+//IMPORTS
 import { computed, onUnmounted, ref, watch } from "vue";
 import QueueGame from "./QueueGame.vue";
 import { useTicket } from "../composables/useTicket.js";
 
 //GLOBALS
-const BASE = import.meta.env.BASE_URL; 
-const queueGameStep = ref(2); 
+const queueGameStep = ref(2);
 const { ticketNumber, nowServing, lastNumber, skipAt, turn, waitingForNumber, error, password, requestTicket } = useTicket();
-
 const toggleState = ref("waiting");
-
-const setToggleState = (state) => {
-  if(queueGameStep.value !== 3 && queueGameStep.value !== 4) return; 
-  toggleState.value = state;
-};
-
-const MINUTES_PER_GROUP = 5; 
-const NUMBER_TIME = 2500; 
-
-const groupsInLine = computed(() => Math.max(0, lastNumber.value - nowServing.value + 1));
-const groupsBefore = computed(() => ticketNumber.value - nowServing.value);
-//COUNTDOWN
 const now = ref(Date.now());
+
+const BASE = import.meta.env.BASE_URL;
+const MINUTES_PER_GROUP = 5;
+const NUMBER_TIME = 2500;
 const clock = setInterval(() => (now.value = Date.now()), 1000); // ticks every second
+let justJoined = false;
+let numberTimeout = null;
+
+//COMPUTED AND WATCHERS
+const groupsInLine = computed(() => Math.max(0, lastNumber.value - nowServing.value + 1));
+
+const groupsBefore = computed(() => ticketNumber.value - nowServing.value);
 
 const timer = computed(() => {
   if (turn.value !== "now" || !skipAt.value) return "";
   const secondsLeft = Math.max(0, Math.ceil((skipAt.value - now.value) / 1000));
-  if (secondsLeft === 0) return ""; // time is up, but they still have their turn
+  if (secondsLeft === 0) return "";
   const minutes = Math.floor(secondsLeft / 60);
   const seconds = String(secondsLeft % 60).padStart(2, "0");
   return `${minutes}:${seconds}`; // 2:59
 });
 
-//SHOW THE RIGHT STEP
-let justJoined = false;
-let numberTimeout = null;
-
+//UPDATE
 const updateStep = () => {
-  if (queueGameStep.value === 5) return; 
+  if (queueGameStep.value === 5) return;
   if (waitingForNumber.value) justJoined = true;
 
   if (error.value) queueGameStep.value = 1;
@@ -50,22 +45,30 @@ const updateStep = () => {
     numberTimeout = setTimeout(() => {
       if (queueGameStep.value === 3) queueGameStep.value = 4;
     }, NUMBER_TIME);
-  } else if (queueGameStep.value !== 3) queueGameStep.value = 4; //has number -> automatically go to step 4  
+  } else if (queueGameStep.value !== 3) queueGameStep.value = 4;
 };
 
 watch([turn, waitingForNumber, error], updateStep, { immediate: true });
 
-//STEP FROM QUEUEGAME (terug, stoppen)
+//GROUP: QUEUE STEPS
+
+//STEP
 const setStep = (step) => {
   queueGameStep.value = step;
 };
 
-//GO TO THE GAME
+//PLAY
 const play = () => {
   queueGameStep.value = 5;
 };
 
-//UNMOUNT
+//TOGGLE
+const setToggleState = (state) => {
+  if(queueGameStep.value !== 3 && queueGameStep.value !== 4) return;
+  toggleState.value = state;
+};
+
+//LIFECYCLE
 onUnmounted(() => {
   clearTimeout(numberTimeout);
   clearInterval(clock);
@@ -129,16 +132,15 @@ onUnmounted(() => {
     <p class="searching__text" role="status">Even jullie plek zoeken…</p>
   </section>
 
-  <!-- STEP 3 AND 4: NUMBER -->
   <section v-else-if="queueGameStep === 3 || queueGameStep === 4" class="screen number"
     :class="{ 'number--minigame': toggleState === 'minigame' }">
     <nav class="tabs">
-      <button class="tab" :class="{ active: toggleState === 'waiting' }" type="button"
+      <button class="tab" :class="{ 'tab--active': toggleState === 'waiting' }" type="button"
         @click="() => setToggleState('waiting')">
         Wachtrij
         <span class="tab__line" aria-hidden="true"><span></span><img :src="BASE + 'images/Star.svg'" alt="" /><span></span></span>
       </button>
-      <button class="tab" :class="{ active: toggleState === 'minigame' }" type="button"
+      <button class="tab" :class="{ 'tab--active': toggleState === 'minigame' }" type="button"
         @click="() => setToggleState('minigame')">
         Minigame
         <span class="tab__line" aria-hidden="true"><span></span><img :src="BASE + 'images/Star.svg'" alt="" /><span></span></span>
@@ -449,7 +451,7 @@ onUnmounted(() => {
   -webkit-tap-highlight-color: transparent;
 }
 
-.tab.active {
+.tab.tab--active {
   color: #fbd283;
 }
 
@@ -461,7 +463,7 @@ onUnmounted(() => {
   visibility: hidden;
 }
 
-.tab.active .tab__line {
+.tab.tab--active .tab__line {
   visibility: visible;
 }
 

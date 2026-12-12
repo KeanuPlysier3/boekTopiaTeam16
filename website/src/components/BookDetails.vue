@@ -1,20 +1,27 @@
 <script setup>
+//IMPORTS
 import { computed } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import allRiddles from '../data/books.json';
 import { players } from '../data/players.js';
 
-const route = { ...useRoute() }; // a copy: the book stays visible while this page fades out
+//GLOBALS
+const route = { ...useRoute() };
 const base = import.meta.env.BASE_URL; // templates can't read import.meta
+const spineColors = ['#8c3b2f', '#2f5d62', '#a7772b', '#4a4e7a', '#5f7a3a'];
+
+//COMPUTED AND WATCHERS
 const bookId = computed(() => Number(route.params.bookId));
+
 const saved = computed(() => route.query.saved === '1');
+
 const player = computed(() => {
   const booth = Number(route.query.player);
-  return booth >= 1 && booth <= players.length ? booth : null; // only a real booth number
+  return booth >= 1 && booth <= players.length ? booth : null;
 });
+
 const riddle = computed(() => allRiddles.find((r) => r.id === bookId.value));
 
-const spineColors = ['#8c3b2f', '#2f5d62', '#a7772b', '#4a4e7a', '#5f7a3a'];
 const spineColor = computed(() => spineColors[bookId.value % spineColors.length]);
 </script>
 

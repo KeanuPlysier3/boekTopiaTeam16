@@ -33,7 +33,7 @@ const props = defineProps({
 });
 const emit = defineEmits(["castSpell", "answer"]);
 
-//REFS
+//GLOBALS
 const showClue = ref(false);
 const shownClues = ref(1);
 const selectedAnswer = ref(null);
@@ -42,9 +42,33 @@ const showOptions = ref(false);
 const firstTime = ref(true);
 const showAnswers = ref(false);
 
-//COMPUTED AND WATCHERS
 const allRiddles = Object.values(Riddles).flat();
+let sending = false;
+const isDev = import.meta.env.DEV;
+const hourGlassImage = import.meta.env.BASE_URL + "images/HourGlass.svg";
+const characterPlaceholder = import.meta.env.BASE_URL + "images/characterPlaceholder.avif";
+const base = import.meta.env.BASE_URL;
+const cornerImage = import.meta.env.BASE_URL + "images/cornerpurple.svg";
+const bodyImage = import.meta.env.BASE_URL + "images/Body.avif";
+const armImage = import.meta.env.BASE_URL + "images/Arm.avif";
+const characterIcons = [
+  { src: import.meta.env.BASE_URL + "images/TRIANGLE.avif", alt: "Jouw tovenaar: de driehoek" },
+  { src: import.meta.env.BASE_URL + "images/CIRCLE.avif", alt: "Jouw tovenaar: de cirkel" },
+  { src: import.meta.env.BASE_URL + "images/SQUARE.avif", alt: "Jouw tovenaar: het vierkant" },
+  { src: import.meta.env.BASE_URL + "images/DIAMOND.avif", alt: "Jouw tovenaar: de ruit" },
+];
+const questionTitles = {
+  "author question": "Wie is de auteur?",
+  "character question": "Wie is dit personage?",
+  "genre question": "Welk genre is dit boek?",
+  "story question": "Ken jij dit verhaal?",
+  "who am i question": "Wie ben ik?",
+};
+const answersDelay = 500;
+let answersTimeout = null;
+const SEND_DELAY = 500;
 
+//COMPUTED AND WATCHERS
 const riddle = computed(() => allRiddles.find(riddle => riddle.id === props.riddleId));
 
 const cluesLeft = computed(() => riddle.value ? riddle.value.clues.length - shownClues.value : 0);
@@ -56,8 +80,6 @@ watch(() => showClue.value, () => {
     setTimeout(() => { showClue.value = false; }, 5000);
   }
 });
-
-let sending = false;
 
 watch(() => props.riddleId, () => {
   shownClues.value = 1;
@@ -83,31 +105,6 @@ watch(selectedAnswer, (answer, oldAnswer, onCleanup) => {
   const timeout = setTimeout(() => { showButton.value = true; }, 2000);
   onCleanup(() => clearTimeout(timeout));
 });
-
-//GLOBALS
-const isDev = import.meta.env.DEV;
-const hourGlassImage = import.meta.env.BASE_URL + "images/HourGlass.svg";
-const characterPlaceholder = import.meta.env.BASE_URL + "images/characterPlaceholder.avif";
-const base = import.meta.env.BASE_URL;
-const cornerImage = import.meta.env.BASE_URL + "images/cornerpurple.svg";
-const bodyImage = import.meta.env.BASE_URL + "images/Body.avif";
-const armImage = import.meta.env.BASE_URL + "images/Arm.avif";
-const characterIcons = [
-  { src: import.meta.env.BASE_URL + "images/TRIANGLE.avif", alt: "Jouw tovenaar: de driehoek" },
-  { src: import.meta.env.BASE_URL + "images/CIRCLE.avif", alt: "Jouw tovenaar: de cirkel" },
-  { src: import.meta.env.BASE_URL + "images/SQUARE.avif", alt: "Jouw tovenaar: het vierkant" },
-  { src: import.meta.env.BASE_URL + "images/DIAMOND.avif", alt: "Jouw tovenaar: de ruit" },
-];
-const questionTitles = {
-  "author question": "Wie is de auteur?",
-  "character question": "Wie is dit personage?",
-  "genre question": "Welk genre is dit boek?",
-  "story question": "Ken jij dit verhaal?",
-  "who am i question": "Wie ben ik?",
-};
-const answersDelay = 500;
-let answersTimeout = null;
-const SEND_DELAY = 500;
 
 //GROUP: RIDDLE FLOW
 

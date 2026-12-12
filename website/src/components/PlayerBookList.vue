@@ -1,18 +1,21 @@
 <script setup>
+//IMPORTS
 import { computed } from "vue";
 import { findBooks } from "../../scripts/findBooks.js";
 import BookCard from "./BookCard.vue";
 
+//PROPS
 const props = defineProps({
   wizard: { type: Object, required: true },
   toSave: { type: Boolean, required: true },
-  image: { type: String, default: null }, // player icon for the card badge
-  single: { type: Boolean, default: false }, // true when one player is selected
+  image: { type: String, default: null },
+  single: { type: Boolean, default: false },
 });
+const emit = defineEmits(["showSaved"]);
 
-const emit = defineEmits(["showSaved"]); // parent switches to the "Gered" tab
-
+//COMPUTED AND WATCHERS
 const savedBooks = computed(() => findBooks(props.wizard.correct));
+
 const notSavedBooks = computed(() => findBooks(props.wizard.wrong));
 </script>
 

@@ -30,7 +30,7 @@ import NotPlaying from "./components/NotPlaying.vue";
 import FeedbackPill from "./components/FeedbackToast.vue";
 import PasswordScreen from "./components/PasswordScreen.vue";
 
-//REFS
+//GLOBALS
 const player1 = ref(false);
 const joined = ref(false);
 const feedback = ref(null);
@@ -49,13 +49,12 @@ const playingBooths = ref([]);
 const playing = ref([]);
 const count = ref(0);
 
-//COMPUTED AND WATCHERS
-const isPlaying = computed(() => playing.value.includes(booth.value));
-
-//GLOBALS
 let socket;
 let feedbackTimeout = null;
 const FEEDBACK_TIME = 3300;
+
+//COMPUTED AND WATCHERS
+const isPlaying = computed(() => playing.value.includes(booth.value));
 
 //GROUP: PLAYER ACTIONS
 

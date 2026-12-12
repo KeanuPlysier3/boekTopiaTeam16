@@ -1,15 +1,16 @@
 <script setup>
+//IMPORTS
 import { computed } from "vue";
 import { findBooks } from "../../scripts/findBooks.js";
 import { players as images } from "../data/players.js";
 
+//PROPS
 const props = defineProps({
-  wizards: { type: Array, required: true }, // from Results: { booth, correct, wrong }
+  wizards: { type: Array, required: true },
 });
 
+//GLOBALS
 const base = import.meta.env.BASE_URL; // templates can't read import.meta
-
-//DATE
 const today = new Date().toLocaleDateString("nl-BE", {
   weekday: "long",
   day: "numeric",
@@ -17,7 +18,7 @@ const today = new Date().toLocaleDateString("nl-BE", {
   year: "numeric",
 }); // zaterdag 6 december 2026
 
-//PLAYERS
+//COMPUTED AND WATCHERS
 const players = computed(() =>
   props.wizards.map((wizard) => ({
     booth: wizard.booth,
@@ -27,12 +28,9 @@ const players = computed(() =>
   }))
 );
 
-//TOTALS
 const savedCount = computed(() => players.value.reduce((sum, player) => sum + player.saved.length, 0));
-const toSaveCount = computed(() => players.value.reduce((sum, player) => sum + player.toSave.length, 0));
 
-//STANDS
-const place = (book) => book.location?.[0]; // the first stand of a book
+const toSaveCount = computed(() => players.value.reduce((sum, player) => sum + player.toSave.length, 0));
 
 const stands = computed(() => {
   const count = {};
@@ -45,6 +43,11 @@ const stands = computed(() => {
   });
   return Object.entries(count).sort((a, b) => b[1] - a[1]); // most books first
 });
+
+//GROUP: LOCATIONS
+
+//PLACE
+const place = (book) => book.location?.[0];
 </script>
 
 <template>

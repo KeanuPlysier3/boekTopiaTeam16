@@ -15,13 +15,12 @@ defineProps({
 });
 const emit = defineEmits(["ready", "video", "ageSelected", "openTeamCheck", "closeTeamCheck"]);
 
-//REFS
+//GLOBALS
 const typedAge = ref("");
 const showKeyboard = ref(false);
 const selectedAge = ref(null);
 const startScreen = ref(true);
 
-//GLOBALS
 const images = [{
   src: import.meta.env.BASE_URL + "images/character-triangle.avif",
   alt: "Jouw tovenaar: de driehoek"

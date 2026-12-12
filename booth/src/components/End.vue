@@ -20,11 +20,10 @@ const props = defineProps({
   },
 });
 
-//REFS
+//GLOBALS
 const url = ref('');
 const qr = ref(null);
 
-//GLOBALS
 const cornerImage = import.meta.env.BASE_URL + "images/Corner.svg";
 const characters = [
   { src: import.meta.env.BASE_URL + "images/TriangleEnd.avif", alt: "Jouw tovenaar: de driehoek" },

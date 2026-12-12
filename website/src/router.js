@@ -1,9 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import Results from './components/Results.vue';
-import QueueQuestions from './components/QueueQuestionsFrame.vue';
 import BookDetails from './components/BookDetails.vue';
 import QueueGameFrame from './components/QueueGameFrame.vue';
-import QueueStatus from './components/QueueStatus.vue';
 
 const routes = [
     {

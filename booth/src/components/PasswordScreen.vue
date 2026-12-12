@@ -9,11 +9,10 @@ const props = defineProps({
 });
 const emit = defineEmits(["handlePasswordCorrect"]);
 
-//REFS
+//GLOBALS
 const input = ref("");
 const feedbackToast = ref(false);
 
-//GLOBALS
 const cornerImage = import.meta.env.BASE_URL + "images/Corner.svg";
 
 //GROUP: PASSWORD
