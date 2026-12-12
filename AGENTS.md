@@ -60,6 +60,12 @@ boektopia-game/
 - **CSS comments:** one or two words in capitals, only one per section (e.g. `/* START SCREEN */`, `/* BUTTON */`). No explanations or inline comments in CSS.
 - **Simple CSS over tricks:** prefer plain elements, borders and backgrounds over clip-paths, stacked shadows or other hard-to-read hacks.
 - **three.js on the screen:** one scene, plain JavaScript modules, no framework.
+- **Code order (JS and Vue `<script setup>`):** imports, props and emits, refs, computed and watchers, globals, exported variables, function groups, then lifecycle or startup. Leave a blank line between sections.
+  - Section comments in capitals: `//IMPORTS`, `//PROPS`, `//REFS`, `//COMPUTED AND WATCHERS`, `//GLOBALS`, `//EXPORTS`, `//LIFECYCLE` (Vue) or `//STARTUP` (JS).
+  - Functions that belong together form a group: `//GROUP: NAME`. Every function gets one comment of one capitalised word above it (`//CREATE`, `//UPDATE`).
+  - Delete long comments. A short lowercase comment stays only where a unit or a reason is not obvious.
+  - If something must be declared earlier than its section to avoid a crash (a constant used by another constant), keep it above the thing that uses it.
+- **Naming:** camelCase for JS and Vue (variables, functions, props, events, file names; components stay PascalCase). Constants and config objects are `UPPER_SNAKE_CASE` (`SPELL.radius`). CSS classes in the booth and the screen are BEM: `block__element--modifier` (lowercase words joined with hyphens inside a part, e.g. `start-screen__hint`). A modifier is always used together with its base class (`player player--ready`). The website is not converted yet.
 - **Server:** Node with ES modules (`"type": "module"`), Express and Socket.io. No database; game state lives in memory.
 - **Language:** code, comments and commits in English. Everything the players see is in Dutch, and the riddles are in Dutch.
 - **Accessibility:** big touch targets, riddles can be read aloud, no fast reading or typing required, usable from a wheelchair.

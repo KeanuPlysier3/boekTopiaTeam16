@@ -17,16 +17,10 @@ const routes = [
         component: BookDetails,
     },
     {
-        path: '/questions',
-        name: 'questions',
-        component: QueueQuestions,
-    },
-    {
         path: '/game',
         name: 'game',
         component: QueueGameFrame,
     },
-    { path: '/status', name: 'status', component: QueueStatus },
 ]
 
 const router = createRouter({

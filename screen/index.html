@@ -120,17 +120,17 @@
             text-shadow: 0 0 1.5rem rgba(255, 232, 175, 0.5);
         }
 
-        .end-star,
+        .end__star,
         .explain-divider__star {
             width: 1.75rem;
         }
 
-        .end-hourglass,
-        #end.lost .end-star {
+        .end__hourglass,
+        #end.end--lost .end__star {
             display: none;
         }
 
-        #end.lost .end-hourglass {
+        #end.end--lost .end__hourglass {
             display: block;
             width: 2.5rem;
         }
@@ -172,43 +172,43 @@
             text-align: left;
         }
 
-        .leaderboard .position {
+        .leaderboard .leaderboard__position {
             text-align: center;
             color: #a998b6;
         }
 
-        .leaderboard li.top .position {
+        .leaderboard li.leaderboard__item--top .leaderboard__position {
             color: #ffd27a;
         }
 
-        .leaderboard .group {
+        .leaderboard .leaderboard__group {
             display: flex;
             align-items: baseline;
             gap: 1rem;
         }
 
-        .leaderboard .badge {
+        .leaderboard .leaderboard__badge {
             font-size: 1.125rem;
             color: #7a5a8a;
         }
 
-        .leaderboard .books {
+        .leaderboard .leaderboard__books {
             text-align: center;
         }
 
-        .leaderboard .time {
+        .leaderboard .leaderboard__time {
             text-align: center;
             font-weight: 400;
         }
 
-        .leaderboard li.latest {
+        .leaderboard li.leaderboard__item--latest {
             min-height: 4.25rem;
             border: 0.125rem solid #e8b84a;
             background: #fbf6f2;
             color: #2a1838;
         }
 
-        .leaderboard li.latest .position {
+        .leaderboard li.leaderboard__item--latest .leaderboard__position {
             color: #2a1838;
         }
 
@@ -380,14 +380,14 @@
             object-fit: contain;
         }
 
-        .sparkle {
+        .player__sparkle {
             position: absolute;
             color: #f0c86e;
             font-size: 1.125rem;
         }
 
-        .sparkle--1 { top: 8%; left: 10%; }
-        .sparkle--2 { top: 20%; right: 10%; }
+        .player__sparkle--1 { top: 8%; left: 10%; }
+        .player__sparkle--2 { top: 20%; right: 10%; }
 
         .player__name {
             margin: 0;
@@ -420,33 +420,33 @@
             justify-content: center;
         }
 
-        .player.ready {
+        .player.player--ready {
             border: 0.125rem solid #e5d6ec;
             background: #3a2050;
         }
 
-        .player.ready .player__shape,
-        .player.ready .player__waiting {
+        .player.player--ready .player__shape,
+        .player.player--ready .player__waiting {
             display: none;
         }
 
-        .player.ready .player__art {
+        .player.player--ready .player__art {
             display: block;
         }
 
-        .player.ready .player__ready {
+        .player.player--ready .player__ready {
             display: inline-flex;
         }
 
-        .player.ready .player__name {
+        .player.player--ready .player__name {
             color: #f0c86e;
         }
 
-        .player.player1 {
+        .player.player--first {
             border: 0.125rem solid #e8b84a;
         }
 
-        .player.player1 .player__crown {
+        .player.player--first .player__crown {
             display: block;
         }
 
@@ -613,7 +613,7 @@
             pointer-events: none;
         }
 
-        .frame-corner {
+        .frame__corner {
             position: absolute;
             top: 0.75rem;
             left: 0.75rem;
@@ -621,35 +621,35 @@
             height: 7rem;
         }
 
-        .frame-corner--tr { left: auto; right: 0.75rem; transform: scaleX(-1); }
-        .frame-corner--bl { top: auto; bottom: 0.75rem; transform: scaleY(-1); }
-        .frame-corner--br { top: auto; left: auto; right: 0.75rem; bottom: 0.75rem; transform: scale(-1, -1); }
+        .frame__corner--tr { left: auto; right: 0.75rem; transform: scaleX(-1); }
+        .frame__corner--bl { top: auto; bottom: 0.75rem; transform: scaleY(-1); }
+        .frame__corner--br { top: auto; left: auto; right: 0.75rem; bottom: 0.75rem; transform: scale(-1, -1); }
 
         /* FRAME LINES */
-        .frame-line {
+        .frame__line {
             position: absolute;
             background: rgba(232, 184, 74, 0.6);
         }
 
-        .frame-line--top,
-        .frame-line--bottom {
+        .frame__line--top,
+        .frame__line--bottom {
             left: 7rem;
             right: 7rem;
             height: 0.0625rem;
         }
 
-        .frame-line--top { top: 2.2rem; }
-        .frame-line--bottom { bottom: 2.2rem; }
+        .frame__line--top { top: 2.2rem; }
+        .frame__line--bottom { bottom: 2.2rem; }
 
-        .frame-line--left,
-        .frame-line--right {
+        .frame__line--left,
+        .frame__line--right {
             top: 7rem;
             bottom: 7rem;
             width: 0.0625rem;
         }
 
-        .frame-line--left { left: 2.2rem; }
-        .frame-line--right { right: 2.2rem; }
+        .frame__line--left { left: 2.2rem; }
+        .frame__line--right { right: 2.2rem; }
         #setup p { margin: 0; font-size: 1.375rem; }
 
         #qr { border-radius: 0.5rem; }
@@ -809,14 +809,14 @@
 
     <section id="lobby" hidden>
         <div class="frame" aria-hidden="true">
-            <span class="frame-line frame-line--top"></span>
-            <span class="frame-line frame-line--bottom"></span>
-            <span class="frame-line frame-line--left"></span>
-            <span class="frame-line frame-line--right"></span>
-            <img class="frame-corner frame-corner--tl" src="/images/Corner.svg" alt="" />
-            <img class="frame-corner frame-corner--tr" src="/images/Corner.svg" alt="" />
-            <img class="frame-corner frame-corner--bl" src="/images/Corner.svg" alt="" />
-            <img class="frame-corner frame-corner--br" src="/images/Corner.svg" alt="" />
+            <span class="frame__line frame__line--top"></span>
+            <span class="frame__line frame__line--bottom"></span>
+            <span class="frame__line frame__line--left"></span>
+            <span class="frame__line frame__line--right"></span>
+            <img class="frame__corner frame__corner--tl" src="/images/Corner.svg" alt="" />
+            <img class="frame__corner frame__corner--tr" src="/images/Corner.svg" alt="" />
+            <img class="frame__corner frame__corner--bl" src="/images/Corner.svg" alt="" />
+            <img class="frame__corner frame__corner--br" src="/images/Corner.svg" alt="" />
         </div>
         <p class="lobby-eyebrow" hidden>Aan de beurt</p>
         <div class="lobby-title">
@@ -827,19 +827,19 @@
         <p class="lobby-subtitle">Stap naar een podium en word een Boektovenaar</p>
         <div id="players"></div>
         <p class="waiting">Wachten op spelers <span class="waiting__dots" aria-hidden="true"><span></span><span></span><span></span></span></p>
-        <p class="leader" hidden><span class="leader-text">Speler 1: druk op de knop om te starten</span></p>
+        <p class="leader" hidden><span class="leader__text">Speler 1: druk op de knop om te starten</span></p>
     </section>
 
     <section id="video" hidden>
         <div class="frame" aria-hidden="true">
-            <span class="frame-line frame-line--top"></span>
-            <span class="frame-line frame-line--bottom"></span>
-            <span class="frame-line frame-line--left"></span>
-            <span class="frame-line frame-line--right"></span>
-            <img class="frame-corner frame-corner--tl" src="/images/Corner.svg" alt="" />
-            <img class="frame-corner frame-corner--tr" src="/images/Corner.svg" alt="" />
-            <img class="frame-corner frame-corner--bl" src="/images/Corner.svg" alt="" />
-            <img class="frame-corner frame-corner--br" src="/images/Corner.svg" alt="" />
+            <span class="frame__line frame__line--top"></span>
+            <span class="frame__line frame__line--bottom"></span>
+            <span class="frame__line frame__line--left"></span>
+            <span class="frame__line frame__line--right"></span>
+            <img class="frame__corner frame__corner--tl" src="/images/Corner.svg" alt="" />
+            <img class="frame__corner frame__corner--tr" src="/images/Corner.svg" alt="" />
+            <img class="frame__corner frame__corner--bl" src="/images/Corner.svg" alt="" />
+            <img class="frame__corner frame__corner--br" src="/images/Corner.svg" alt="" />
         </div>
         <div class="video-panel">
             <video id="introVideo" src="/IntroExample.mp4" preload="auto" playsinline></video>
@@ -865,7 +865,7 @@
                 <h2>3. Red een boek!</h2>
             </li>
         </ol>
-        <p class="leader"><span class="leader-text">Speler 1: druk op de rode knop om te starten</span></p>
+        <p class="leader"><span class="leader__text">Speler 1: druk op de rode knop om te starten</span></p>
     </section>
 
     <div id="hud" hidden>
@@ -889,10 +889,10 @@
     </div>
 
 
-    <section id="end" hidden>
+    <section id="end" class="end" hidden>
         <div class="explain-title">
             <h1>Scorebord</h1>
-            <div class="explain-divider" aria-hidden="true"><span></span><img class="end-star" src="/images/Star.svg" alt="" /><img class="end-hourglass" src="/images/TimeIcon.svg" alt="" /><span></span></div>
+            <div class="explain-divider" aria-hidden="true"><span></span><img class="end__star" src="/images/Star.svg" alt="" /><img class="end__hourglass" src="/images/TimeIcon.svg" alt="" /><span></span></div>
         </div>
         <p id="endMessage"></p>
         <div id="leaderboard"></div>

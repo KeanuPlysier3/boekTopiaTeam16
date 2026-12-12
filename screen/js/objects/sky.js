@@ -1,14 +1,18 @@
+//IMPORTS
 import * as THREE from 'three/webgpu';
-import { Sky } from '../constants/sky';
+import { SKY } from '../constants/sky';
 
+//GROUP: SKY
+
+//CREATE
 export const createSky = () => {
   const texture = new THREE.TextureLoader().load('/gameAssets/sky.avif');
-  texture.colorSpace = THREE.SRGBColorSpace; // show the image's own colours, not washed out
+  texture.colorSpace = THREE.SRGBColorSpace;
 
-  const geometry = new THREE.PlaneGeometry(Sky.width, Sky.height);
-  const material = new THREE.MeshBasicMaterial({ map: texture }); // Basic: the sky is the outside, where the moonlight comes from, so it shows at full brightness
+  const geometry = new THREE.PlaneGeometry(SKY.width, SKY.height);
+  const material = new THREE.MeshBasicMaterial({ map: texture });
   const mesh = new THREE.Mesh(geometry, material);
-  mesh.position.set(Sky.position.x, Sky.position.y, Sky.position.z);
+  mesh.position.set(SKY.position.x, SKY.position.y, SKY.position.z);
 
   return mesh;
 };

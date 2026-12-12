@@ -1,13 +1,17 @@
+//IMPORTS
 import * as THREE from 'three/webgpu';
-import { Ceiling } from '../constants/ceiling';
-import { Colors } from '../constants/colors';
+import { CEILING } from '../constants/ceiling';
+import { COLORS } from '../constants/colors';
 
+//GROUP: CEILING
+
+//CREATE
 export const createCeiling = () => {
-  const geometry = new THREE.PlaneGeometry(Ceiling.width, Ceiling.depth);
-  const material = new THREE.MeshLambertMaterial({ color: Colors.wall }); // the same dark purple as the wall, lit by the scene lights
+  const geometry = new THREE.PlaneGeometry(CEILING.width, CEILING.depth);
+  const material = new THREE.MeshLambertMaterial({ color: COLORS.wall });
   const mesh = new THREE.Mesh(geometry, material);
-  mesh.position.set(Ceiling.position.x, Ceiling.position.y, Ceiling.position.z);
-  mesh.rotation.x = Math.PI * .5; // a plane stands upright by default: lay it flat, facing down into the room
+  mesh.position.set(CEILING.position.x, CEILING.position.y, CEILING.position.z);
+  mesh.rotation.x = Math.PI * .5;
   mesh.receiveShadow = true;
 
   return mesh;

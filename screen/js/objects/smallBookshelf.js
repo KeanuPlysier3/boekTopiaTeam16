@@ -1,10 +1,14 @@
-import { SmallBookshelf } from '../constants/smallBookshelf';
+//IMPORTS
+import { SMALL_BOOKSHELF } from '../constants/smallBookshelf';
 import { buildCase } from './bookcase';
 
-export const createSmallBookshelf = () => {
-  const group = buildCase(SmallBookshelf); // same wood, back and books as the big bookcases
+//GROUP: BOOKSHELF
 
-  group.position.set(SmallBookshelf.position.x, SmallBookshelf.position.y, SmallBookshelf.position.z);
+//CREATE
+export const createSmallBookshelf = () => {
+  const group = buildCase(SMALL_BOOKSHELF);
+
+  group.position.set(SMALL_BOOKSHELF.position.x, SMALL_BOOKSHELF.position.y, SMALL_BOOKSHELF.position.z);
 
   return group;
 };
