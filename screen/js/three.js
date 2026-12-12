@@ -233,7 +233,7 @@ export const resetScene = () => {
     buildLibrary();
 };
 
-//GROUP: CHARACTER ANIMATION
+//GROUP: WIZARD ANIMATION
 
 //WIZARD
 const wizardBreath = (wizard, time) => {

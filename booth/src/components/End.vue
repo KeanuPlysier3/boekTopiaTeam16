@@ -25,7 +25,7 @@ const url = ref('');
 const qr = ref(null);
 
 const cornerImage = import.meta.env.BASE_URL + "images/Corner.svg";
-const characters = [
+const wizards = [
   { src: import.meta.env.BASE_URL + "images/TriangleEnd.avif", alt: "Jouw tovenaar: de driehoek" },
   { src: import.meta.env.BASE_URL + "images/CircleEnd.avif", alt: "Jouw tovenaar: de cirkel" },
   { src: import.meta.env.BASE_URL + "images/SquareEnd.avif", alt: "Jouw tovenaar: het vierkant" },
@@ -82,7 +82,7 @@ onMounted(() => {
         <span class="player-card__sparkle player-card__sparkle--1" aria-hidden="true">✦</span>
         <span class="player-card__sparkle player-card__sparkle--2" aria-hidden="true">✦</span>
         <span class="player-card__sparkle player-card__sparkle--3" aria-hidden="true">✦</span>
-        <img v-if="booth" :src="characters[booth - 1].src" :alt="characters[booth - 1].alt" />
+        <img v-if="booth" :src="wizards[booth - 1].src" :alt="wizards[booth - 1].alt" />
       </div>
       <p :class="['player-card__title', `player-card__title--${booth}`]"><img class="player-card__star" :src="starImage" alt="" /> Personage-expert <img class="player-card__star" :src="starImage" alt="" /></p>
     </article>

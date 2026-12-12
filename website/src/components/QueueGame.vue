@@ -55,11 +55,11 @@ let savedEffects = [];
 let onScreenBooks = [];
 let ctx2 = null;
 let ctx = null;
-const characters = [
-  { amount: 1, image: BASE + "gameAssets/character-triangle.avif", alt: "triangle" },
-  { amount: 2, image: BASE + "gameAssets/character-circle.avif", alt: "circle" },
-  { amount: 3, image: BASE + "gameAssets/character-square.avif", alt: "square" },
-  { amount: 4, image: BASE + "gameAssets/character-diamond.avif", alt: "diamond" },
+const wizards = [
+  { amount: 1, image: BASE + "gameAssets/wizard-triangle.avif", alt: "triangle" },
+  { amount: 2, image: BASE + "gameAssets/wizard-circle.avif", alt: "circle" },
+  { amount: 3, image: BASE + "gameAssets/wizard-square.avif", alt: "square" },
+  { amount: 4, image: BASE + "gameAssets/wizard-diamond.avif", alt: "diamond" },
 ];
 const books = [
   { name: "line", image: BASE + "gameAssets/UI/verticalLine.avif" },
@@ -414,13 +414,13 @@ onUnmounted(() => {
     <section v-if="ourTurn" class="our-turn">
       <h2 class="our-turn__title">
         <span class="our-turn__team">Team {{ ticketNumber }}</span>
-        Jullie beurt!
+        {{ password ? 'Jullie beurt!' : 'Bijna aan de beurt!' }}
       </h2>
       <div class="switch__divider" aria-hidden="true">
         <span></span><img :src="BASE + 'images/Star.svg'" alt="" /><span></span>
       </div>
       <img class="our-turn__dragon" :src="BASE + 'images/dragonHead.avif'" alt="" />
-      <p class="our-turn__go">Ga naar de installatie!</p>
+      <p class="our-turn__go">{{ password ? 'Ga naar de installatie!' : 'Een andere groep speelt nog.' }}</p>
       <div class="our-turn__info">
         <p v-if="timer" class="our-turn__item">
           <img class="our-turn__icon" :src="BASE + 'images/HourGlassGold.svg'" alt="" />
@@ -520,17 +520,17 @@ onUnmounted(() => {
       </div>
       <p class="player-selection__text">Spelers wisselen elke {{ TURN_TIME / 1000 }} seconden.</p>
       <ul class="player-selection__list">
-        <li v-for="(character, index) in characters" :key="index">
+        <li v-for="(wizard, index) in wizards" :key="index">
           <button
-            @click="amountOfPlayers = character.amount"
+            @click="amountOfPlayers = wizard.amount"
             class="amount"
-            :class="{ 'amount--active': amountOfPlayers >= character.amount }"
+            :class="{ 'amount--active': amountOfPlayers >= wizard.amount }"
             type="button"
-            :aria-label="`${character.amount} ${character.amount === 1 ? 'speler' : 'spelers'}`"
+            :aria-label="`${wizard.amount} ${wizard.amount === 1 ? 'speler' : 'spelers'}`"
           >
-            {{ character.amount }}
+            {{ wizard.amount }}
           </button>
-          <span class="amount__label" :class="{ 'amount__label--active': amountOfPlayers >= character.amount }" aria-hidden="true">Speler {{ character.amount }}</span>
+          <span class="amount__label" :class="{ 'amount__label--active': amountOfPlayers >= wizard.amount }" aria-hidden="true">Speler {{ wizard.amount }}</span>
         </li>
       </ul>
       <button class="start start--gold" type="button" @click="checkInstructionsNeeded">
@@ -637,14 +637,14 @@ onUnmounted(() => {
             <Heart :hearts="hearts" :minShowHeart="3" :noHeart="2" />
           </ul>
           <Transition name="swap" mode="out-in">
-            <div :key="currentPlayer" class="character-spot" :class="`character-spot--${currentPlayer}`">
+            <div :key="currentPlayer" class="wizard-spot" :class="`wizard-spot--${currentPlayer}`">
               <img
-                v-if="characters[currentPlayer - 1]"
+                v-if="wizards[currentPlayer - 1]"
                 :key="score"
-                class="character"
-                :class="{ 'character--bounce': score > 0 }"
-                :src="characters[currentPlayer - 1].image"
-                :alt="characters[currentPlayer - 1].alt"
+                class="wizard"
+                :class="{ 'wizard--bounce': score > 0 }"
+                :src="wizards[currentPlayer - 1].image"
+                :alt="wizards[currentPlayer - 1].alt"
               />
             </div>
           </Transition>
@@ -842,6 +842,7 @@ onUnmounted(() => {
   font-weight: 700;
   line-height: 1.2;
   color: #fbd283;
+  text-wrap: balance;
 }
 
 .our-turn__team {
@@ -1367,7 +1368,7 @@ onUnmounted(() => {
   gap: 0.5rem;
 }
 
-.character-spot {
+.wizard-spot {
   position: relative;
   margin-top: auto;
   width: 44%;
@@ -1375,7 +1376,7 @@ onUnmounted(() => {
   min-height: 0;
 }
 
-.character {
+.wizard {
   display: block;
   width: 100%;
   height: 100%;
@@ -1702,12 +1703,12 @@ onUnmounted(() => {
   touch-action: none;
 }
 
-/* CHARACTER ANIMATION */
-.character--bounce {
+/* WIZARD ANIMATION */
+.wizard--bounce {
   animation: bounce 0.6s ease-out, breathe 3s ease-in-out 0.6s infinite;
 }
 
-/* CHARACTER SWITCH */
+/* WIZARD SWITCH */
 .swap-leave-active {
   transform-origin: 50% 80%;
   animation: twirl-out 0.45s ease-in both;
@@ -1731,15 +1732,15 @@ onUnmounted(() => {
   animation: ring 0.9s ease-out both;
 }
 
-.character-spot--2::after {
+.wizard-spot--2::after {
   border-color: #ddb865;
 }
 
-.character-spot--3::after {
+.wizard-spot--3::after {
   border-color: #93709f;
 }
 
-.character-spot--4::after {
+.wizard-spot--4::after {
   border-color: #4f7ea8;
 }
 
@@ -1820,7 +1821,7 @@ onUnmounted(() => {
 
 @media (prefers-reduced-motion: reduce) {
   .label,
-  .character,
+  .wizard,
   .swap-leave-active,
   .swap-enter-active,
   .swap-enter-active::after,

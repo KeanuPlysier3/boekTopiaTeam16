@@ -45,6 +45,7 @@ const passwordScreen = ref(null);
 const password = ref(null);
 const riddleId = ref(Number(localStorage.getItem("riddleId")) || null);
 const teamCheck = ref(false);
+const connected = ref(false);
 const playingBooths = ref([]);
 const playing = ref([]);
 const count = ref(0);
@@ -202,6 +203,10 @@ onMounted(() => {
     feedbackTimeout = setTimeout(() => (feedback.value = null), FEEDBACK_TIME);
   });
 
+  socket.on("disconnect", () => {
+    connected.value = false;
+  });
+
   socket.on("connect", () => {
     console.log(`Connected booth: ${socket.id}`);
     const saved = Number(localStorage.getItem("booth")) || null;
@@ -211,6 +216,11 @@ onMounted(() => {
       booth.value = reply.number;
       gameState.value = reply.gameState;
       if (reply.gameState !== GAME_STATE.GAME) forgetRiddle();
+      if (reply.riddleId) {
+        riddleId.value = reply.riddleId;
+        localStorage.setItem("riddleId", reply.riddleId);
+      }
+      connected.value = true;
       localStorage.setItem("booth", reply.number);
       player1.value = reply.player1;
       playerNumber.value = reply.playerNumber ?? null;
@@ -271,6 +281,7 @@ onUnmounted(() => socket.disconnect());
         :booth="booth"
         :timerCount="timerCount"
         :feedbackShowing="feedback !== null"
+        :connected="connected"
         @castSpell="castSpell"
         @answer="answer"
       />

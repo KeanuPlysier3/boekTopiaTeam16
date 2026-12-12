@@ -399,7 +399,7 @@ website/
 │   ├── findBooks.js       ids from the link → books
 │   ├── recognizer.js      recognises drawn symbols in the minigame
 │   └── copyBooks.js       npm run books
-└── public/                covers, characters, fonts, images
+└── public/                covers, characterImages, wizards, fonts, images
 ```
 
 How the queue works without the phone ever reaching the laptop:

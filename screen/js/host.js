@@ -17,7 +17,7 @@ const GAME_OVER_TIME = 10000;
 let gameOverTimeout = null;
 const introDropTime = 800;
 let introTimeout = null;
-const characters = [
+const wizards = [
     { image: '/images/TriangleEnd.avif', alt: 'De driehoek', shape: '<polygon points="50,12 90,86 10,86" />' },
     { image: '/images/CircleEnd.avif', alt: 'De cirkel', shape: '<circle cx="50" cy="50" r="38" />' },
     { image: '/images/SquareEnd.avif', alt: 'Het vierkant', shape: '<rect x="14" y="14" width="72" height="72" />' },
@@ -98,11 +98,12 @@ const initSocket = () => {
 
     socket.on(LEADERBOARD, ({ leaderboard, groupId, win, booksSaved }) => {
         roundResult = win === null ? null : { win, booksSaved };
+        const latest = leaderboard.find(entry => entry.groupId === groupId); // this round
 
         //END MESSAGE
         document.querySelector('#end').classList.toggle('end--lost', win === false);
         document.querySelector('#endMessage').textContent = win === null ? ''
-            : win ? `Proficiat, Team ${groupId}! Jullie redden alle boeken!` : 'De tijd is op!';
+            : win ? `Proficiat, ${latest.teamName}! Jullie redden alle boeken!` : 'De tijd is op!';
         const leaderboardElement = document.querySelector('#leaderboard');
         leaderboardElement.innerHTML = '<ul class="leaderboard"></ul>'; // reset leaderboard
 
@@ -110,8 +111,7 @@ const initSocket = () => {
 
         const rows = leaderboard.slice(0, ROWS);
         if (groupId !== null && !rows.some(entry => entry.groupId === groupId)) {
-            const groupStats = leaderboard.find(entry => entry.groupId === groupId);
-            if (groupStats) rows[ROWS - 1] = groupStats;
+            if (latest) rows[ROWS - 1] = latest;
         }
 
         rows.forEach(entry => {
@@ -121,7 +121,7 @@ const initSocket = () => {
             const position = leaderboard.findIndex(e => e.groupId === entry.groupId) + 1;
             li.classList.toggle('leaderboard__item--top', position <= 3); // gold position number
             const badge = entry.groupId === groupId ? '<span class="leaderboard__badge">Jullie team</span>' : '';
-            li.innerHTML = `<span class="leaderboard__position">${position}</span> <span class="leaderboard__group">Team ${entry.groupId} ${badge}</span> <span class="leaderboard__books">${entry.booksSaved}</span> <span class="leaderboard__time">${formatTime(entry.time)}</span>`;
+            li.innerHTML = `<span class="leaderboard__position">${position}</span> <span class="leaderboard__group">${entry.teamName} ${badge}</span> <span class="leaderboard__books">${entry.booksSaved}</span> <span class="leaderboard__time">${formatTime(entry.time)}</span>`;
             list.appendChild(li);
         });
 
@@ -265,17 +265,17 @@ const formatTime = (seconds) => `${Math.floor(seconds / 60)}:${String(seconds % 
 const showPlayers = () => {
     const players = document.querySelector('#players');
     for (let number = 1; number <= MAX_BOOTHS; number++) {
-        const character = characters[number - 1];
+        const wizard = wizards[number - 1];
         players.innerHTML += `
             <div class="player" data-booth="${number}">
                 <svg class="player__shape" viewBox="0 0 100 100" aria-hidden="true">
-                    <g fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="8 6">${character.shape}</g>
+                    <g fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="8 6">${wizard.shape}</g>
                 </svg>
                 <img class="player__crown" src="/images/crown.avif" alt="Speler 1" />
                 <div class="player__art">
                     <span class="player__sparkle player__sparkle--1" aria-hidden="true">✦</span>
                     <span class="player__sparkle player__sparkle--2" aria-hidden="true">✦</span>
-                    <img class="player__image" src="${character.image}" alt="${character.alt}" />
+                    <img class="player__image" src="${wizard.image}" alt="${wizard.alt}" />
                 </div>
                 <p class="player__name">Podium ${number}</p>
                 <p class="player__hint"><span class="player__waiting">Stap op een podium</span><span class="player__ready"><img class="player__check" src="/images/check.svg" alt="" />Klaar!</span></p>

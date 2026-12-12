@@ -22,19 +22,19 @@ const selectedAge = ref(null);
 const startScreen = ref(true);
 
 const images = [{
-  src: import.meta.env.BASE_URL + "images/character-triangle.avif",
+  src: import.meta.env.BASE_URL + "images/wizard-triangle.avif",
   alt: "Jouw tovenaar: de driehoek"
 },
 {
-  src: import.meta.env.BASE_URL + "images/character-circle.avif",
+  src: import.meta.env.BASE_URL + "images/wizard-circle.avif",
   alt: "Jouw tovenaar: de cirkel"
 },
 {
-  src: import.meta.env.BASE_URL + "images/character-square.avif",
+  src: import.meta.env.BASE_URL + "images/wizard-square.avif",
   alt: "Jouw tovenaar: het vierkant"
 }
   , {
-  src: import.meta.env.BASE_URL + "images/character-diamond.avif",
+  src: import.meta.env.BASE_URL + "images/wizard-diamond.avif",
   alt: "Jouw tovenaar: de ruit"
 }
 ];
@@ -140,14 +140,14 @@ const closeTeamCheck = () => {
           <img class="age-screen__crown" :src="crownImage" alt="" />
           <h1>Klaar speler 1?</h1>
           <p class="age-screen__leader">Jij start het spel voor je hele team</p>
-          <img class="age-screen__character" :src="images[booth - 1].src" :alt="images[booth - 1].alt" />
+          <img class="age-screen__wizard" :src="images[booth - 1].src" :alt="images[booth - 1].alt" />
           <button v-if="!espUsed" class="start-button" @click="openTeamCheck"><svg class="start-button__icon"
               viewBox="0 0 10 12" aria-hidden="true"><polygon points="0,0 10,6 0,12" /></svg> Start het spel</button>
           <p v-else class="age-screen__leader">Druk op de fysieke knop om het spel te starten</p>
         </div>
         <div v-else class="message">
           <h1>Ben je er klaar voor?</h1>
-          <img class="age-screen__character" :src="images[booth - 1].src" :alt="images[booth - 1].alt" />
+          <img class="age-screen__wizard" :src="images[booth - 1].src" :alt="images[booth - 1].alt" />
           <p class="age-screen__wait">Wacht tot speler 1 het spel start...</p>
         </div>
       </section>
@@ -586,8 +586,8 @@ const closeTeamCheck = () => {
   outline-offset: 0.25rem;
 }
 
-/* CHARACTER */
-.age-screen__character {
+/* WIZARD */
+.age-screen__wizard {
   width: 18rem;
   height: auto;
   padding: 1rem;
@@ -611,7 +611,7 @@ const closeTeamCheck = () => {
   text-shadow: 0 0 1.5rem rgba(255, 232, 175, 0.5);
 }
 
-.message--leader .age-screen__character {
+.message--leader .age-screen__wizard {
   width: 15rem;
 }
 

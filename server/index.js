@@ -12,7 +12,7 @@ import { BOOKS_TO_SAVE } from '../shared/game.js';
 
 //GLOBALS
 const MAX_BOOTHS = 4;
-let MAX_TIME = 1800000000;
+let MAX_TIME = 180;
 const SKIP_TIME = 180000; // ms to come to the podium
 const SPELL_DELAY = 3000; // ms, until the feedback card leaves the iPad
 const ESP_PORT = 3001;
@@ -61,7 +61,6 @@ const passwords = [
   'sterrenstof',
   'maneschijn',
   'vuurvogel',
-  'tovenaarshoed',
   'zilverdraak',
 ];
 
@@ -135,6 +134,9 @@ const addPlayer = (boothNumber, age) => {
   sendPlayersNumber();
   sendPlayersReady();
 };
+
+//CHECK
+const isTaken = (number) => io.sockets.sockets.has(booths[number]); // an iPad is on this booth right now
 
 //CONNECTED
 const getConnectedBooths = () => Object.values(booths).filter(id => io.sockets.sockets.has(id)).length;
@@ -212,6 +214,7 @@ const endGame = (win) => {
 
   leaderboard.push({
     groupId: groupId,
+    teamName: !serverSettings.queueUsed ? `Team ${groupId}` : roundNumber ? `Team ${roundNumber}` : 'Gasten', // same number as their ticket
     booksSaved,
     time: MAX_TIME - timerCount,
     players: players.length,
@@ -329,7 +332,8 @@ const startQueue = () => {
     queue.watchStatus((numbers) => {
       queueStatus = numbers;
       sendQueueStatus();
-      if (getCalledNumber() !== calledNumber) startSkipTimer();
+      const playersBusy = players.length > 0 && gameState !== GAME_STATE.END; // joined or playing
+      if (!playersBusy && getCalledNumber() !== calledNumber) startSkipTimer();
     });
   }
 };
@@ -370,8 +374,7 @@ const startSocket = () => {
 
     //PASSWORD
     socket.on(PASSWORD_CORRECT, () => {
-       password = null;
-       queue.setPassword(null);
+       password = null; // the phone keeps it, an empty one there means: wait
        io.emit(PASSWORD_CORRECT, {});
     });
 
@@ -398,15 +401,18 @@ const startSocket = () => {
     socket.on(BOOTH_JOIN, ({ booth }, reply) => {
       let number = booth;
 
-      const taken = booths[number] && io.sockets.sockets.has(booths[number]);
-      if (!number || taken) {
-        if (Object.keys(booths).length >= MAX_BOOTHS) return reply({ number: null }); // full
+      if (!number || isTaken(number)) {
         number = 1;
-        while (booths[number]) number++;
+        while (isTaken(number)) number++;
+        if (number > MAX_BOOTHS) return reply({ number: null }); // full
       }
+
       booths[number] = socket.id;
+      
       if (players[0]?.boothNumber === number) popup = false;
-      reply({ number, gameState, player1: players[0]?.boothNumber === number, playingBooths: players.map(player => player.boothNumber), joined: players.some(player => player.boothNumber === number), playerNumber: players.findIndex(player => player.boothNumber === number) + 1 || null, serverSettings });
+      const player = players.find(player => player.boothNumber === number);
+      const riddleId = gameState === GAME_STATE.GAME ? player?.current : null; // in case the booth missed it
+      reply({ number, riddleId, gameState, player1:players[0]?.boothNumber === number, playingBooths: players.map(player => player.boothNumber), joined: players.some(player => player.boothNumber === number), playerNumber: players.findIndex(player => player.boothNumber === number) + 1 || null, serverSettings });
       socket.emit(PASSWORD_SET, { password, calledNumber });
 
       console.log(`Booth ${number} joined: ${socket.id}`);

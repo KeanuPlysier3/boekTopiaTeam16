@@ -29,6 +29,10 @@ const props = defineProps({
   feedbackShowing: {
     type: Boolean,
     default: false
+  },
+  connected: {
+    type: Boolean,
+    default: false
   }
 });
 const emit = defineEmits(["castSpell", "answer"]);
@@ -51,7 +55,7 @@ const base = import.meta.env.BASE_URL;
 const cornerImage = import.meta.env.BASE_URL + "images/cornerpurple.svg";
 const bodyImage = import.meta.env.BASE_URL + "images/Body.avif";
 const armImage = import.meta.env.BASE_URL + "images/Arm.avif";
-const characterIcons = [
+const wizardIcons = [
   { src: import.meta.env.BASE_URL + "images/TRIANGLE.avif", alt: "Jouw tovenaar: de driehoek" },
   { src: import.meta.env.BASE_URL + "images/CIRCLE.avif", alt: "Jouw tovenaar: de cirkel" },
   { src: import.meta.env.BASE_URL + "images/SQUARE.avif", alt: "Jouw tovenaar: het vierkant" },
@@ -87,6 +91,13 @@ watch(() => props.riddleId, () => {
   showOptions.value = false;
   sending = false;
   startIntro();
+});
+
+watch(() => props.connected, (connected) => {
+  if (!connected) return;
+  selectedAnswer.value = null;
+  showOptions.value = false;
+  sending = false; // an answer sent while offline is lost
 });
 
 watch(() => selectedAnswer.value, () => {
@@ -194,8 +205,8 @@ onUnmounted(() => {
 
         <header class="top-bar">
           <div class="player">
-            <img v-if="booth" class="player__icon" :src="characterIcons[booth - 1].src"
-              :alt="characterIcons[booth - 1].alt" />
+            <img v-if="booth" class="player__icon" :src="wizardIcons[booth - 1].src"
+              :alt="wizardIcons[booth - 1].alt" />
             <span class="player__name">Speler {{ playerNumber }}</span>
           </div>
           <div class="timer" :class="{ 'timer--low': timeAlmostUp }">
@@ -206,9 +217,9 @@ onUnmounted(() => {
 
         <div class="riddle-area">
           <div class="riddle">
-            <div class="silhouette">
-              <img v-if="riddle.label === 'character question'" :src="riddle.silhouette ? base + riddle.silhouette : characterPlaceholder"
-                @error="handleImageError" alt="Silhouet van het personage">
+            <div class="character-image">
+              <img v-if="riddle.label === 'character question'" :src="riddle.characterImage ? base + riddle.characterImage : characterPlaceholder"
+                @error="handleImageError" alt="Afbeelding van het personage">
               <img v-else :src="base + riddle.image" @error="handleImageError" alt="Boekomslag">
             </div>
   
@@ -513,7 +524,7 @@ p {
   transform: translateY(calc(50cqh - 50% + 8.125rem));
 }
 
-.panel--intro .silhouette {
+.panel--intro .character-image {
   transform: scale(1.3);
 }
 
@@ -521,7 +532,7 @@ p {
   visibility: hidden;
 }
 
-.silhouette {
+.character-image {
   flex-shrink: 0;
   width: 9rem;
   aspect-ratio: 3 / 4;
@@ -531,7 +542,7 @@ p {
   transition: transform 0.7s cubic-bezier(0.34, 1.4, 0.64, 1);
 }
 
-.silhouette img {
+.character-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -692,7 +703,7 @@ p {
   }
 
   .riddle,
-  .silhouette {
+  .character-image {
     transition: none;
   }
 }

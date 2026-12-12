@@ -33,7 +33,7 @@ const timer = computed(() => {
 
 //UPDATE
 const updateStep = () => {
-  if (queueGameStep.value === 5) return;
+  if (queueGameStep.value === 5 && turn.value !== "passed") return; // a skipped team leaves the game
   if (waitingForNumber.value) justJoined = true;
 
   if (error.value) queueGameStep.value = 1;
@@ -159,7 +159,11 @@ onUnmounted(() => {
           <span></span><img class="star" :src="BASE + 'images/Star.svg'" alt="" /><span></span>
         </div>
         <div aria-live="polite">
-          <template v-if="turn === 'now'">
+          <template v-if="turn === 'now' && !password">
+            <p class="ticket__text">Bijna aan de beurt!</p>
+            <p class="ticket__text">Een andere groep speelt nog.</p>
+          </template>
+          <template v-else-if="turn === 'now'">
             <p class="ticket__text">Jullie zijn aan de beurt!</p>
             <p class="ticket__time">Paswoord: {{ password }}</p>
             <p v-if="timer" class="ticket__text">Start binnen {{ timer }} een spel.</p>
@@ -177,7 +181,7 @@ onUnmounted(() => {
         <h1 class="invite__title">Red boeken terwijl je wacht</h1>
         <p class="invite__intro">Teken de vorm om de boeken te redden.</p>
         <div class="scene" aria-hidden="true">
-          <img class="scene__wizard" :src="BASE + 'gameAssets/character-triangle.avif'" alt="" />
+          <img class="scene__wizard" :src="BASE + 'gameAssets/wizard-triangle.avif'" alt="" />
           <img class="scene__book scene__book--top" :src="BASE + 'gameAssets/UI/up.avif'" alt="" />
           <img class="scene__book scene__book--saved" :src="BASE + 'gameAssets/UI/up.avif'" alt="" />
         </div>
@@ -551,6 +555,7 @@ onUnmounted(() => {
 
 .ticket__text {
   font-size: 1.125rem;
+  text-wrap: balance;
 }
 
 .ticket__time {

@@ -173,7 +173,7 @@ The real cause turned out to be a known Safari bug: when a `<video>` is handed s
 
 **Why:** Families should be able to take the books home. The parent's phone uses mobile data and can't reach our laptop, so the results have to travel inside the QR link.
 
-**How:** The link holds each booth's right and wrong riddle ids: `?c2=12,45&w2=3`. The booth number is in the key, because every booth belongs to one wizard character. The website reads it with `URLSearchParams` (`split`, `filter(Boolean)`, `map(Number)`). It has its own `books.json` (made by `npm run books`), because the host only gets the `website/` folder; the clues and answers are left out, so nobody can look up the answers. The styling took several rounds: the AI's first versions looked generic, then too light for our dark game.
+**How:** The link holds each booth's right and wrong riddle ids: `?c2=12,45&w2=3`. The booth number is in the key, because every booth belongs to one wizard. The website reads it with `URLSearchParams` (`split`, `filter(Boolean)`, `map(Number)`). It has its own `books.json` (made by `npm run books`), because the host only gets the `website/` folder; the clues and answers are left out, so nobody can look up the answers. The styling took several rounds: the AI's first versions looked generic, then too light for our dark game.
 
 ## 2026-11-11: ESP32 button over Wi-Fi
 
@@ -254,3 +254,53 @@ The real cause turned out to be a known Safari bug: when a `<video>` is handed s
 **Why:** The logic stays in Keanu's hands, while the AI takes care of how it looks and moves.
 
 **How:** Styling tasks stay styling: no changes to scripts, events or state, only the CSS and the template structure the look needs.
+
+## 2026-12-11: Tidying the whole codebase
+
+**AI usage:** Claude Code restructured the booth, screen, server, ESP32 and website code, converted the CSS classes to BEM, removed unused website components and images, and added the code order to `AGENTS.md`. Keanu set the rules and went through the project one folder at a time.
+
+**Prompts:** "over the entire project delete long comments group functions based on their purpose with one all caps comment summarising the functions group. Each function get's it's own one worded caps comment aswell. importants on top than refs then watch and compute then globals then functions. Evertything still needs to work but just tidy.", "so in short js and vue in camelCase, css in BEM", "instead of --- groupname --- do //GROUP: GROUPNAME", and "the different services of the file are clearly split socketIO, websockets, express etc."
+
+**Why:** The files had grown feature by feature, with long comments and different naming styles, which made them hard to read and explain.
+
+**How:** Every JS file and `<script setup>` now follows the same order: imports, props and emits, globals, computed and watchers, exports, function groups, then lifecycle or startup. JS and Vue use camelCase, constants `UPPER_SNAKE_CASE` and CSS classes BEM. It was a tidy-up only, so behaviour had to stay the same: the work was done and tested in small parts, and for the website's BEM change the computed styles before and after were compared, with no differences.
+
+## 2026-12-12: Recovering from a dropped connection
+
+**AI usage:** Claude Code searched for bugs, reproduced this one, and wrote the fix in `server/index.js`, `booth/src/App.vue` and `booth/src/components/Game.vue`. Keanu asked for the tests, questioned the proposed solution and approved it before it was built.
+
+**Prompts:** "Try to locate major buggs issues that can occur during. That includes the queue the minigame.", "confirm them with testing", "how could we potentially solve problem 2, is this not a hardware limitation?", "why do we have to keep track of the amount of rejoins tho?" and "yes make the changes, but keep the correct case naming going on camelCase etc."
+
+**Why:** The booth locks after sending an answer and only unlocked when a new riddle arrived. If the Wi-Fi dropped and the answer or the next riddle got lost, that player was stuck for the rest of the round. Wi-Fi drops can't be prevented, so the game has to recover from them.
+
+**How:** The server already knows each player's riddle (`player.current`), so it now sends it in the `BOOTH_JOIN` reply during a round. The booth keeps a `connected` ref: when it turns `true` again, `Game.vue` unlocks and the player can answer again. A counter of rejoins was the first idea, but `connected` says what it means. Tested in headless Chrome by cutting the connection through a small proxy, once losing the answer and once losing the next riddle. Not yet tested on a real iPad. Known gap, seen in the code but not tested: if the iPad reconnects before the server notices the old connection is gone, it may get another booth number.
+
+## 2026-12-12: One team number everywhere
+
+**AI usage:** Claude Code found the cause during bug testing and wrote the change in `server/index.js` and `screen/js/host.js`. Keanu turned down the first solution because it added a new counter, and asked what happens when the queue is off.
+
+**Prompts:** "now this bug  Team numbers differ, what is the cause?", "I don't really like the idea of constantly adding new counters and checks.", "hve we considered what happens if the serversetting set queueUsed to false?" and "yes add the extra check."
+
+**Why:** A family could be team 16 on their phone and the booth, but Team 1 on the big screen. The leaderboard counted the rounds played, while the queue counts tickets.
+
+**How:** Each leaderboard entry now gets a `teamName`, made from `roundNumber`, which the server already kept for the queue. A family without a ticket is called "Gasten", so several walk-ins share a name; their own row is still marked "Jullie team". With the queue off, teams are numbered by round as before. `groupId` stays as the hidden unique number that highlights the row. Tested with the real big screen in headless Chrome, with a fake queue, once with the queue on and once with it off.
+
+## 2026-12-12: Swapping in a spare iPad
+
+**AI usage:** Claude Code found the bug during testing and changed the `BOOTH_JOIN` handler in `server/index.js`. Keanu questioned the first version of the code: a function inside the handler was moved outside, and it was renamed to `isTaken`.
+
+**Prompts:** "replacement iPad gets number null what did you mean by this?", "How does the server remember the current ipads exactly?", "I dont like functions in functions. […] Just place it outside and call it." and "yes that would indeed be better, throw it in and test."
+
+**Why:** If an iPad broke or ran out of battery, a spare one could not join: the server counted every number that was ever used, so it said all booths were full. Restarting the server was the only way out, and that wipes the leaderboard of the day.
+
+**How:** The server keeps `booths`, a list of booth number to connection. A number now only counts as taken while an iPad is connected on it (`isTaken`), so a new iPad gets the first free one. An iPad that reconnects still gets its own number back. Players belong to a booth number, so a spare continues that player's game. Tested with scripted clients against a copy of the server, not yet with real iPads. After a sudden drop, the server can take a short while to notice, so a spare may have to reload.
+
+## 2026-12-12: Walk-ins no longer get locked out
+
+**AI usage:** Claude Code found the bug during testing and changed `server/index.js`, `QueueGameFrame.vue` and `QueueGame.vue` on the website. Keanu questioned the solution step by step and set the rule that the waiting family keeps its turn for the next round.
+
+**Prompts:** "it checks if there is atleast one active player tho if im not misremembering.", "it shouldnt show the next number after that round it should show the number of which it is its turn the next round thn.", "how does this new code influence the password logic?" and "add it and make sure the new label is not way too large for the screen to cleanly display."
+
+**Why:** When nobody was waiting, walk-ins could join. If someone then took a number on their phone, the server called them at once, and the walk-ins got a password screen they could not pass.
+
+**How:** The server only calls a new number when nobody is using the booths (`playersBusy`). The walk-in round has no number, so the queue does not move and the waiting family is called when it ends. Their phone says "Bijna aan de beurt!" in the meantime. To tell that apart from their own turn without a new field, the password now stays in Firestore after it is typed in, so an empty password means "not called yet". It is still replaced or erased when the queue moves on. Tested against a copy of the server with a fake queue, and the phone screens on two sizes in headless Chrome. Not yet tested on a real phone. Still open: if walk-ins leave without starting, the waiting family gets no password until that round is played.
