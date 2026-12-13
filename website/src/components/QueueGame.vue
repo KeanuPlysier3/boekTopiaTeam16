@@ -83,7 +83,7 @@ const nextPlayerNumber = computed(() =>
   currentPlayer.value === amountOfPlayers.value ? 1 : currentPlayer.value + 1
 );
 
-const ourTurn = computed(() => props.turn === "now");
+const ourTurn = computed(() => props.turn === "now" && !!props.password);
 
 const groupsBefore = computed(() => props.ticketNumber - props.nowServing);
 
@@ -414,13 +414,13 @@ onUnmounted(() => {
     <section v-if="ourTurn" class="our-turn">
       <h2 class="our-turn__title">
         <span class="our-turn__team">Team {{ ticketNumber }}</span>
-        {{ password ? 'Jullie beurt!' : 'Bijna aan de beurt!' }}
+        Jullie beurt!
       </h2>
       <div class="switch__divider" aria-hidden="true">
         <span></span><img :src="BASE + 'images/Star.svg'" alt="" /><span></span>
       </div>
       <img class="our-turn__dragon" :src="BASE + 'images/dragonHead.avif'" alt="" />
-      <p class="our-turn__go">{{ password ? 'Ga naar de installatie!' : 'Een andere groep speelt nog.' }}</p>
+      <p class="our-turn__go">Ga naar de installatie!</p>
       <div class="our-turn__info">
         <p v-if="timer" class="our-turn__item">
           <img class="our-turn__icon" :src="BASE + 'images/HourGlassGold.svg'" alt="" />
@@ -608,9 +608,9 @@ onUnmounted(() => {
     <section class="game" :class="{ 'game--demo': demo === 'draw' || demo === 'done' }">
       <section class="game__top">
         <h2 class="visually-hidden">Game</h2>
-        <p v-if="turn === 'waiting' && groupsBefore === 1" class="almost">
+        <p v-if="(turn === 'waiting' && groupsBefore === 1) || (turn === 'now' && !password)" class="almost">
           Bijna jullie beurt
-          <span class="almost__hint">Ga al richting de installatie</span>
+          <span class="almost__hint">{{ turn === 'now' ? 'Een andere groep speelt nog' : 'Ga al richting de installatie' }}</span>
         </p>
         <button class="pause" type="button" aria-label="Pauze" @click="pauseGame">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
