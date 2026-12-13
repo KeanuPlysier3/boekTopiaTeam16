@@ -2,6 +2,7 @@
 //IMPORTS
 import { ref, computed, watch, onMounted, onUnmounted } from "vue";
 import Riddles from "../../../shared/riddles.json";
+import AppButton from "../../../shared/AppButton.vue";
 import { motionDetection, stopSpellDetection, resetSpell } from "../js/motionDetection.js";
 
 //PROPS
@@ -55,6 +56,7 @@ const base = import.meta.env.BASE_URL;
 const cornerImage = import.meta.env.BASE_URL + "images/cornerpurple.svg";
 const bodyImage = import.meta.env.BASE_URL + "images/Body.avif";
 const armImage = import.meta.env.BASE_URL + "images/Arm.avif";
+const tipIcon = import.meta.env.BASE_URL + "images/tipIcon.svg";
 const wizardIcons = [
   { src: import.meta.env.BASE_URL + "images/TRIANGLE.avif", alt: "Jouw tovenaar: de driehoek" },
   { src: import.meta.env.BASE_URL + "images/CIRCLE.avif", alt: "Jouw tovenaar: de cirkel" },
@@ -267,12 +269,7 @@ onUnmounted(() => {
             <img class="corner corner--bl" :src="cornerImage" alt="" />
             <img class="corner corner--br" :src="cornerImage" alt="" />
 
-            <span class="hint-popup__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"
-                  fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
-              </svg>
-            </span>
+            <img class="hint-popup__icon" :src="tipIcon" alt="" />
             <p class="hint-popup__count">Tip {{ shownClues - 1 }} van {{ riddle.clues.length - 1 }}</p>
             <p id="hintText" class="hint-popup__text">{{ riddle.clues[shownClues - 1] }}</p>
           </div>
@@ -338,7 +335,7 @@ onUnmounted(() => {
                 <p class="fallback__title">Lukt het zwaaien niet?</p>
                 <p>Zwaai groter, of verstuur je spreuk met een tik.</p>
               </div>
-              <button class="action" @click="answerRiddle(selectedAnswer)">Tik om te versturen</button>
+              <AppButton class="fallback__button" primary :ipad="false" @click="answerRiddle(selectedAnswer)">Tik om te versturen</AppButton>
             </div>
           </Transition>
         </div>
@@ -608,36 +605,35 @@ p {
 
 .answer {
   width: 100%;
-  min-height: 6.5rem;
+  min-height: 8rem;
   display: flex;
   align-items: center;
-  gap: 1.25rem;
-  padding: 0 1.5rem;
-  border: 0.125rem solid rgba(255, 255, 255, 0.35);
-  border-radius: 1rem;
+  gap: 1.5rem;
+  padding: 0 2rem;
+  border: 0;
   color: #fff;
   font-family: inherit;
-  font-size: 1.75rem;
+  font-size: 2rem;
   font-weight: 700;
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.15s, box-shadow 0.15s, opacity 0.15s;
+  transition: filter 0.15s, opacity 0.15s;
 }
 
 .answer--a {
-  background: linear-gradient(#d0757e, #b65a66);
+  background: url("/images/option1.svg") center / 100% 100% no-repeat;
 }
 
 .answer--b {
-  background: linear-gradient(#e2b448, #c8901e);
+  background: url("/images/option2.svg") center / 100% 100% no-repeat;
 }
 
 .answer--c {
-  background: linear-gradient(#9a78ad, #7a5690);
+  background: url("/images/option3.svg") center / 100% 100% no-repeat;
 }
 
 .answer--d {
-  background: linear-gradient(#7088b0, #546c96);
+  background: url("/images/option4.svg") center / 100% 100% no-repeat;
 }
 
 .answer:active {
@@ -646,15 +642,15 @@ p {
 
 .answer__letter {
   flex-shrink: 0;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 3.5rem;
+  height: 3.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
   background: #fdf6e6;
   color: #2a1838;
-  font-size: 1.25rem;
+  font-size: 1.5rem;
 }
 
 .answers--chosen .answer {
@@ -663,8 +659,7 @@ p {
 
 .answers--chosen .answer.answer--selected {
   opacity: 1;
-  border-color: #e8b84a;
-  box-shadow: 0 0 0 0.25rem rgba(232, 184, 74, 0.45);
+  filter: drop-shadow(0 0 0.5rem #e8b84a) drop-shadow(0 0 0.25rem #e8b84a);
 }
 
 .answer--correct {
@@ -730,8 +725,8 @@ p {
   gap: 0.75rem;
   padding: 3rem 4rem;
   border-radius: 1.5rem;
-  background: linear-gradient(#fdf9f0, #f6eff8);
-  box-shadow: 0 1.5rem 3rem rgba(20, 10, 30, 0.45);
+  background: linear-gradient(#fdf9f0, #f0e8f5);
+  box-shadow: 0 0 0.75rem 0.25rem rgba(253, 249, 240, 0.7), 0 1.5rem 3rem rgba(20, 10, 30, 0.45);
   text-align: center;
 }
 
@@ -756,31 +751,20 @@ p {
 }
 
 .hint-popup__icon {
-  width: 3rem;
-  height: 3rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: #ebe2ef;
-  color: #6b4a8a;
-}
-
-.hint-popup__icon svg {
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 9rem;
+  height: auto;
 }
 
 .hint-popup__count {
   font-size: 1.125rem;
-  color: #6b4a8a;
+  color: #753968;
 }
 
 .hint-popup__text {
   font-size: 2rem;
   font-weight: 700;
   line-height: 1.3;
-  color: #2a1838;
+  color: #3b2a47;
 }
 
 @keyframes hint-bar {
@@ -839,9 +823,9 @@ p {
 
 .waver {
   position: relative;
-  width: 14rem;
-  height: 19.6rem;
-  margin-top: 5.25rem;
+  width: 14.4rem;
+  height: 18.1rem;
+  margin-top: 3.4rem;
   transform: translateX(-2.5rem);
 }
 
@@ -854,10 +838,10 @@ p {
 
 .waver__arm {
   position: absolute;
-  top: -5.25rem;
-  left: 9.1rem;
-  width: 9.85rem;
-  transform-origin: 37% 96%;
+  top: -3.4rem;
+  left: 9.3rem;
+  width: 11.4rem;
+  transform-origin: 33% 96%;
   animation: wave-arm 1s ease-in-out infinite;
 }
 
@@ -920,27 +904,6 @@ p {
   .wave-leave-active p {
     transition: none;
   }
-}
-
-/* BUTTON */
-.action {
-  align-self: center;
-  padding: 1rem 2.25rem;
-  border: 0.125rem solid #e8b84a;
-  border-radius: 0.75rem;
-  background: rgba(42, 22, 56, 0.85);
-  box-shadow: 0 0 1.25rem rgba(240, 200, 110, 0.3);
-  color: #ffe8af;
-  font-family: inherit;
-  font-size: 1.5rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.action:disabled {
-  opacity: 0.45;
-  box-shadow: none;
-  cursor: not-allowed;
 }
 
 /* OVERLAY */
@@ -1137,11 +1100,9 @@ p {
   color: #3b2a47;
 }
 
-.fallback .action {
+.fallback__button {
   align-self: center;
   flex-shrink: 0;
-  font-size: 1.125rem;
-  padding: 0.75rem 1.5rem;
 }
 
 .fallback-enter-active,

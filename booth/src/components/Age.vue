@@ -2,6 +2,7 @@
 //IMPORTS
 import { ref, onMounted, onUnmounted } from "vue";
 import TeamCheck from "./TeamCheck.vue";
+import AppButton from "../../../shared/AppButton.vue";
 
 //PROPS
 defineProps({
@@ -20,6 +21,8 @@ const typedAge = ref("");
 const showKeyboard = ref(false);
 const selectedAge = ref(null);
 const startScreen = ref(true);
+
+const PLAY = "M5 2L22 12L5 22Z";
 
 const images = [{
   src: import.meta.env.BASE_URL + "images/wizard-triangle.avif",
@@ -129,8 +132,8 @@ const closeTeamCheck = () => {
       <section v-else-if="!joined" class="age-screen" :class="{ 'age-screen--typing': showKeyboard }">
         <h1>Welkom, <br> Boektovenaar!</h1>
         <p>Hoe oud ben je?</p>
-        <button class="age-display" :aria-expanded="showKeyboard" @click="toggleKeyboard">Leeftijd: {{ typedAge }}<span class="age-display__caret" aria-hidden="true"></span></button>
-        <button v-if="!espUsed" class="start-button" :disabled="!typedAge" @click="pressReady">Klaar</button>
+        <button class="age-display" :class="{ 'age-display--empty': !typedAge }" :aria-expanded="showKeyboard" aria-label="Leeftijd" @click="toggleKeyboard">{{ typedAge || "Tik hier" }}<span v-if="typedAge" class="age-display__caret" aria-hidden="true"></span></button>
+        <AppButton v-if="!espUsed" class="age-screen__button" primary :disabled="!typedAge" @click="pressReady">Klaar</AppButton>
         <p v-if="espUsed" class="message">Vul je leeftijd in, en druk op de fysieke knop om te bevestigen</p>
 
       </section>
@@ -141,8 +144,7 @@ const closeTeamCheck = () => {
           <h1>Klaar speler 1?</h1>
           <p class="age-screen__leader">Jij start het spel voor je hele team</p>
           <img class="age-screen__wizard" :src="images[booth - 1].src" :alt="images[booth - 1].alt" />
-          <button v-if="!espUsed" class="start-button" @click="openTeamCheck"><svg class="start-button__icon"
-              viewBox="0 0 10 12" aria-hidden="true"><polygon points="0,0 10,6 0,12" /></svg> Start het spel</button>
+          <AppButton v-if="!espUsed" class="age-screen__button" primary :icon="PLAY" @click="openTeamCheck">Start het spel</AppButton>
           <p v-else class="age-screen__leader">Druk op de fysieke knop om het spel te starten</p>
         </div>
         <div v-else class="message">
@@ -425,17 +427,24 @@ const closeTeamCheck = () => {
 .age-display {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.25rem;
-  padding: 1rem 2.5rem;
-  border: 0.125rem solid #b996c8;
-  border-radius: 1rem;
-  background: #f6eef8;
+  width: 18rem;
+  height: 6rem;
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  background: url("/images/ageInput.svg") center / 100% 100% no-repeat;
   color: #3b2a47;
   font-family: inherit;
   font-size: 2.25rem;
   font-weight: 700;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+}
+
+.age-display--empty {
+  color: #6b5478;
 }
 
 .age-display__caret {
@@ -625,43 +634,9 @@ const closeTeamCheck = () => {
   color: #ebe5cc;
 }
 
-/* START BUTTON */
-.start-button {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
+/* BUTTON */
+.age-screen__button {
   margin-top: 1.5rem;
-  padding: 1rem 2.25rem;
-  border: 0.125rem solid #e8b84a;
-  border-radius: 0.75rem;
-  background: rgba(42, 22, 56, 0.85);
-  box-shadow: 0 0 1.25rem rgba(240, 200, 110, 0.3);
-  color: #ffe8af;
-  font-family: inherit;
-  font-size: 1.5rem;
-  font-weight: 700;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.start-button__icon {
-  width: 0.875rem;
-  fill: #ffe8af;
-}
-
-.start-button:active {
-  transform: scale(0.97);
-}
-
-.start-button:disabled {
-  opacity: 0.45;
-  box-shadow: none;
-  cursor: not-allowed;
-}
-
-.start-button:focus-visible {
-  outline: 0.1875rem solid #f5d33f;
-  outline-offset: 0.375rem;
 }
 
 /* POPUP */
