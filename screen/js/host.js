@@ -237,7 +237,9 @@ const showEnd = (isEnd) => {
     }
 
     const { win, booksSaved } = roundResult;
-    document.querySelector('#gameOverTitle').textContent = win ? 'Alle boeken gered!' : 'De tijd is op!';
+    document.querySelector('#gameOverImage').src = win ? '/images/win.avif' : '/images/loss.avif';
+    document.querySelector('#gameOverKicker').textContent = win ? 'Goed gedaan!' : 'Helaas,';
+    document.querySelector('#gameOverTitle').textContent = win ? 'Alle boeken gered' : 'De tijd is om!';
     document.querySelector('#gameOverText').textContent = win
         ? 'De draak heeft geen enkel boek meer.'
         : `Jullie redden ${booksSaved} van de ${BOOKS_TO_SAVE} boeken.`;

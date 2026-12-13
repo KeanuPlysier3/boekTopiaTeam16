@@ -282,7 +282,7 @@ const dragonFlap = (dragon, time) => {
             return;
         }
         dragonAnim.state = 'flap';
-        dragonAnim.flapStart = time - (DRAGON.angryAfter + 1) / DRAGON.fps * 1000;
+        dragonAnim.flapStart = time; // the angry sheet ends on normal frame 21, so the flap continues at frame 0
         setSheet(dragon, normal);
     }
 
@@ -290,7 +290,7 @@ const dragonFlap = (dragon, time) => {
     const frame = Math.floor((time - dragonAnim.flapStart) / 1000 * DRAGON.fps) % DRAGON.frames;
 
     //WAITING
-    if (dragonAnim.state === 'waiting' && time >= dragonAnim.reactAt && frame === DRAGON.angryAfter + 1) {
+    if (dragonAnim.state === 'waiting' && time >= dragonAnim.reactAt && frame === DRAGON.angryAfter) {
         dragonAnim.state = 'angry';
         dragonAnim.angryStart = time;
         angry.offset.x = 0;
