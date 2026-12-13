@@ -18,7 +18,7 @@ const SPELL_DELAY = 3000; // ms, until the feedback card leaves the iPad
 const ESP_PORT = 3001;
 
 const serverSettings = {
-  espUsed: true, // physical buttons
+  espUsed: false, // physical buttons
   queueUsed: true,
 };
 const queue = serverSettings.queueUsed ? await import('./queue.js') : null;
