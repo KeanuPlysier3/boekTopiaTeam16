@@ -3,6 +3,7 @@
 import { recognize, SYMBOLS } from "../../scripts/recognizer.js";
 import { computed, onUnmounted, ref, watch } from "vue";
 import Heart from "./Heart.vue";
+import AppButton from "./AppButton.vue";
 
 //PROPS
 const props = defineProps({
@@ -34,6 +35,8 @@ const message = ref("Teken een symbool");
 const hearts = ref(3);
 
 const BASE = import.meta.env.BASE_URL;
+const PLAY = "M5 3l16 9-16 9z";
+const STOP = "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z";
 const QUEUE_STEP = 4;
 const SIZE = 100; //BOOK SIZE
 let firstTime = localStorage.getItem("firstTime") !== "false";
@@ -445,18 +448,8 @@ onUnmounted(() => {
       <p class="overlay__text">Jullie score: {{ score }}</p>
       <p v-if="turn === 'waiting'" class="overlay__text">Nog {{ ticketNumber - nowServing }} groepen voor jullie</p>
 
-      <button class="start start--again" type="button" @click="newGame">
-        <svg class="start__icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M5 3l16 9-16 9z" />
-        </svg>
-        Opnieuw
-      </button>
-      <button class="start start--stop start--quit" type="button" @click="goToQueue">
-        <svg class="start__icon" viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="2" />
-        </svg>
-        Stoppen
-      </button>
+      <AppButton class="overlay__button" primary :icon="PLAY" @click="newGame">Opnieuw</AppButton>
+      <AppButton class="overlay__button" :icon="STOP" @click="goToQueue">Stoppen</AppButton>
     </section>
 
     <section v-else-if="playerSwitch" class="player-switch">
@@ -478,18 +471,8 @@ onUnmounted(() => {
 
       <p v-if="turn === 'waiting'" class="overlay__text">Nog {{ ticketNumber - nowServing }} groepen voor jullie</p>
 
-      <button class="start start--again" type="button" @click="nextPlayer">
-        <svg class="start__icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M5 3l16 9-16 9z" />
-        </svg>
-        Speler {{ nextPlayerNumber }}
-      </button>
-      <button class="start start--stop start--quit" type="button" @click="goToQueue">
-        <svg class="start__icon" viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="2" />
-        </svg>
-        Stoppen
-      </button>
+      <AppButton class="overlay__button" primary :icon="PLAY" @click="nextPlayer">Speler {{ nextPlayerNumber }}</AppButton>
+      <AppButton class="overlay__button" :icon="STOP" @click="goToQueue">Stoppen</AppButton>
     </section>
 
     <section v-else-if="paused" class="player-switch">
@@ -499,18 +482,8 @@ onUnmounted(() => {
         <svg class="switch__pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
         <span></span>
       </div>
-      <button class="start start--again" type="button" @click="resumeGame">
-        <svg class="start__icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M5 3l16 9-16 9z" />
-        </svg>
-        Speler {{ currentPlayer }}
-      </button>
-      <button class="start start--stop start--quit" type="button" @click="goToQueue">
-        <svg class="start__icon" viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="2" />
-        </svg>
-        Stoppen
-      </button>
+      <AppButton class="overlay__button" primary :icon="PLAY" @click="resumeGame">Speler {{ currentPlayer }}</AppButton>
+      <AppButton class="overlay__button" :icon="STOP" @click="goToQueue">Stoppen</AppButton>
     </section>
     <section v-else-if="choosing" class="player-selection">
       <button class="back" type="button" @click="goToQueue">← Terug</button>
@@ -533,12 +506,7 @@ onUnmounted(() => {
           <span class="amount__label" :class="{ 'amount__label--active': amountOfPlayers >= wizard.amount }" aria-hidden="true">Speler {{ wizard.amount }}</span>
         </li>
       </ul>
-      <button class="start start--gold" type="button" @click="checkInstructionsNeeded">
-        <svg class="start__icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M5 3l16 9-16 9z" />
-        </svg>
-        Start minigame
-      </button>
+      <AppButton class="player-selection__start" primary :icon="PLAY" @click="checkInstructionsNeeded">Start minigame</AppButton>
     </section>
 
     <section v-else-if="explaining" class="explain">
@@ -569,12 +537,7 @@ onUnmounted(() => {
           Elke speler begint met 3 harten
         </li>
       </ul>
-      <button class="start" type="button" @click="startDemo">
-        <svg class="start__icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M5 3l16 9-16 9z" />
-        </svg>
-        Speel de mini-game
-      </button>
+      <AppButton primary :icon="PLAY" @click="startDemo">Speel de mini-game</AppButton>
     </section>
 
     <Transition name="fade">
@@ -753,7 +716,7 @@ onUnmounted(() => {
   opacity: 1;
 }
 
-.player-selection .start {
+.player-selection__start {
   position: absolute;
   white-space: nowrap;
   bottom: 7svh;
@@ -820,7 +783,7 @@ onUnmounted(() => {
   font-size: 1.0625rem;
 }
 
-.overlay__text + .start {
+.overlay__text + .overlay__button {
   margin-top: 1.75rem;
 }
 
@@ -1114,84 +1077,14 @@ onUnmounted(() => {
   opacity: 1;
 }
 
-/* START */
-.start {
-  width: min(100%, 17rem);
-  min-height: 3.625rem;
-  flex-shrink: 0;
-  padding: 0 1.25rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  border: 0;
-  border-radius: 999rem;
-  background: linear-gradient(#ffe6a8, #fffaf0);
-  box-shadow: 0 0 1.5rem rgb(251 220 155 / 60%);
-  color: #3b1f4d;
-  font: inherit;
-  font-size: 1.25rem;
-  font-weight: 700;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.start:active {
-  background: #ffe6a8;
-}
-
-.start--gold,
-.start--gold:active {
-  width: auto;
-  min-height: 0;
-  padding: 1rem 2.25rem;
-  border: 0.125rem solid #e8b84a;
-  border-radius: 0.75rem;
-  background: rgba(42, 22, 56, 0.85);
-  box-shadow: 0 0 1.25rem rgba(240, 200, 110, 0.3);
-  color: #ffe8af;
-  font-size: 1.375rem;
-}
-
-.start--stop,
-.start--stop:active {
+/* BUTTON */
+.overlay__button + .overlay__button {
   margin-top: 1rem;
-  background: #352344;
-  box-shadow: none;
-  color: #fff8e0;
 }
 
-.start--again,
-.start--again:active,
-.start--quit,
-.start--quit:active {
-  width: min(100%, 20rem);
-  min-height: 4rem;
-  border: 0.125rem solid #e8b84a;
-  background: #432a58;
-  box-shadow: 0 0 1.25rem rgba(240, 200, 110, 0.3);
-  color: #ffe8af;
-  font-size: 1.5rem;
-}
-
-.start--quit,
-.start--quit:active {
-  border-color: #c39bd3;
-  background: transparent;
-  box-shadow: 0 0 1.25rem rgba(195, 155, 211, 0.25);
-  color: #e3c6ef;
-}
-
-.amount:focus-visible,
-.start:focus-visible {
+.amount:focus-visible {
   outline: 0.1875rem solid #fff;
   outline-offset: 0.1875rem;
-}
-
-.start__icon {
-  width: 1.25rem;
-  height: 1.25rem;
-  fill: currentColor;
 }
 
 /* INSTRUCTIONS */

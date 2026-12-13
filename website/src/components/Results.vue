@@ -2,6 +2,7 @@
 //IMPORTS
 import { ref, onMounted, nextTick } from 'vue';
 import BookList from './BookList.vue';
+import AppButton from './AppButton.vue';
 import BookPdf from './BookPdf.vue';
 
 //GLOBALS
@@ -96,10 +97,9 @@ onMounted(() => {
 
       </section>
 
-
       <section v-else-if="listScreen === 2" class="save">
-        <button @click="listScreen = 1" class="button button--back" type="button">
-          <svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true">
+        <button @click="listScreen = 1" class="back" type="button">
+          <svg class="back__icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M15 5l-7 7 7 7" />
           </svg>
           Jouw boeken
@@ -109,20 +109,9 @@ onMounted(() => {
         <p class="save__text">Bewaar deze link, of sla je boeken lijst op als pdf document.</p>
 
         <div class="save__actions">
-          <button @click="downloadPdf" class="button button--primary" type="button">
-            <svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14" />
-            </svg>
-            Bewaar als PDF
-          </button>
+          <AppButton primary @click="downloadPdf">Bewaar als PDF</AppButton>
           
-          <button @click="handleShare" class="button button--secondary" type="button">
-            <svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="9" y="9" width="11" height="11" rx="2" />
-              <path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3" />
-            </svg>
-            Deel link
-          </button>
+          <AppButton @click="handleShare">Deel link</AppButton>
         </div>
         <p class="save__message" role="status">{{ shareMessage }}</p>
       </section>
@@ -287,13 +276,10 @@ onMounted(() => {
 }
 
 /* BUTTON */
-.button {
-  min-height: 3.5rem;
-  padding: 0 1.25rem;
+.back {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
   border: 0.125rem solid transparent;
   border-radius: 999rem;
   background: none;
@@ -302,42 +288,17 @@ onMounted(() => {
   font-weight: 700;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-}
-
-.button--back {
   min-height: 2.75rem;
   padding: 0;
   gap: 0.25rem;
 }
 
-.button--primary {
-  background: #432a56;
-  color: #fff;
-}
-
-.button--primary:active {
-  background: #321f41;
-}
-
-.button--primary .button__icon {
-  color: #f0c86e;
-}
-
-.button--secondary {
-  border-color: #ddd3e2;
-  background: #fff;
-}
-
-.button--secondary:active {
-  background: #f1e9f4;
-}
-
-.button:focus-visible {
+.back:focus-visible {
   outline: 0.1875rem solid #86608a;
   outline-offset: 0.125rem;
 }
 
-.button__icon {
+.back__icon {
   width: 1.25rem;
   height: 1.25rem;
   flex-shrink: 0;
