@@ -71,7 +71,7 @@ const cornerImage = import.meta.env.BASE_URL + "images/cornerpurple.svg";
   justify-content: center;
   padding: 2rem;
   box-sizing: border-box;
-  background: rgba(20, 10, 30, 0.7);
+  background: rgba(8, 4, 12, 0.6);
   font-family: "Lora", Georgia, serif;
 }
 

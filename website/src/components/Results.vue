@@ -10,6 +10,10 @@ const wizards = ref([]);
 const listScreen = ref(1);
 const shareMessage = ref(''); // shown under the button
 
+const base = import.meta.env.BASE_URL; // templates can't read import.meta
+
+const DOWNLOAD_ICON = 'M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16 6.3 10.3l1.4-1.4L11 12.2V3zM5 18h14v2H5v-2z';
+
 let listScroll = 0;
 
 //GROUP: NAVIGATION
@@ -78,8 +82,13 @@ onMounted(() => {
     <Transition name="page" mode="out-in" @enter="restoreScroll">
       <section v-if="listScreen === 1" class="page">
         <header class="header">
-          <p>Boektopia's Boekverslinder</p>
+          <div class="header__kicker">
+            <img class="header__ornament" :src="base + 'images/leftOrnament.svg'" alt="" />
+            <p>Welkom</p>
+            <img class="header__ornament" :src="base + 'images/rightOrnament.svg'" alt="" />
+          </div>
           <h1>Jouw boeken</h1>
+          <div class="header__divider" aria-hidden="true"></div>
         </header>
 
         <section class="sheet">
@@ -106,12 +115,12 @@ onMounted(() => {
         </button>
 
         <h1 class="save__title">Bewaar je lijst</h1>
-        <p class="save__text">Bewaar deze link, of sla je boeken lijst op als pdf document.</p>
+        <p class="save__text">Bewaar hem, zo vind je de boeken later terug op Boektopia.</p>
 
         <div class="save__actions">
-          <AppButton primary @click="downloadPdf">Bewaar als PDF</AppButton>
+          <AppButton primary :icon="DOWNLOAD_ICON" @click="downloadPdf">Download als PDF</AppButton>
           
-          <AppButton @click="handleShare">Deel link</AppButton>
+          <AppButton @click="handleShare">Deel je boeken lijst</AppButton>
         </div>
         <p class="save__message" role="status">{{ shareMessage }}</p>
       </section>
@@ -132,56 +141,76 @@ onMounted(() => {
 
 /* PAGE */
 .page {
+  position: relative;
+  z-index: 0;
   width: min(100%, 40rem);
   min-height: 100svh;
   margin: 0 auto;
-  background: #faf5fa;
+  color: #fff;
 }
 
-/* HERO */
+.page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: #412857 url('/images/backgroundResults.avif') center / cover no-repeat;
+}
+
+/* HEADER */
 .header {
-  position: relative;
-  min-height: 16rem;
+  padding: 7rem 1.25rem 0;
+  text-align: center;
+}
+
+.header__kicker {
   display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 1.5rem 1.5rem 3.5rem;
-  background: #1a1020 url('/images/Background1.jpg') center / cover no-repeat;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
 }
 
-.header__book {
-  position: absolute;
-  top: 1.5rem;
-  right: 1.25rem;
-  width: 6rem;
-  aspect-ratio: 1;
-  object-fit: contain;
+.header__ornament {
+  width: 3rem;
+  height: auto;
+  flex-shrink: 0;
 }
 
-.header p {
+.header__kicker p {
   margin: 0;
-  font-size: 1.125rem;
-  font-style: italic;
-  color: #e8dfc8;
+  font-family: 'Cinzel Decorative', Georgia, serif;
+  font-size: clamp(1.25rem, 6vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #f3c97a;
 }
 
 .header h1 {
   margin: 0;
   font-family: 'Cinzel Decorative', Georgia, serif;
-  font-size: clamp(2rem, 9vw, 2.75rem);
+  font-size: clamp(2rem, 10vw, 3.25rem);
   font-weight: 700;
   line-height: 1.1;
-  color: #e2b865;
+  text-transform: uppercase;
+  color: #f3c97a;
+  text-shadow: 0 0 1rem rgb(243 201 122 / 35%);
+}
+
+.header__divider {
+  height: 1rem;
+  margin-top: 0.75rem;
+  background:
+    url('/images/Star.svg') center / 1rem no-repeat,
+    linear-gradient(#e8b84a, #e8b84a) left center / calc(50% - 1.25rem) 0.0625rem no-repeat,
+    linear-gradient(#e8b84a, #e8b84a) right center / calc(50% - 1.25rem) 0.0625rem no-repeat;
 }
 
 /* SHEET */
 .sheet {
   position: relative;
-  margin-top: -2rem;
-  padding: 1.25rem 1.25rem 3rem;
-  border-radius: 2rem 2rem 0 0;
-  background: #faf5fa;
-  color: #3b2a47;
+  padding: 1.5rem 1.25rem 6rem;
+  color: #fff;
 }
 
 /* SHARE BUTTON */
@@ -196,21 +225,21 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 0.125rem solid #e8c97e;
+  border: 0.125rem solid #e8b84a;
   border-radius: 50%;
-  background: #86608a;
-  color: #fff;
-  box-shadow: 0 0.25rem 1rem rgb(59 42 71 / 35%);
+  background: #2f1b40;
+  color: #f3d58a;
+  box-shadow: 0 0 1.25rem rgb(232 184 74 / 30%);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 
 .share:active {
-  background: #6d4b72;
+  background: #432960;
 }
 
 .share:focus-visible {
-  outline: 0.1875rem solid #3b2a47;
+  outline: 0.1875rem solid #f3d58a;
   outline-offset: 0.1875rem;
 }
 
@@ -231,16 +260,20 @@ onMounted(() => {
   box-sizing: border-box;
   margin: 0 auto;
   padding: 1.25rem;
-  background: #faf5fa;
+  background:
+    radial-gradient(circle at 85% 100%, rgb(200 170 225 / 55%), transparent 55%),
+    #f7ecf6;
   color: #3b2a47;
+  text-align: center;
 }
 
 .save__title {
-  margin: 1rem 0 0.25rem;
+  margin: 3rem 0 1rem;
   font-family: 'Cinzel Decorative', Georgia, serif;
   font-size: clamp(1.625rem, 7vw, 2rem);
   font-weight: 700;
   line-height: 1.2;
+  text-transform: uppercase;
   color: #86608a;
 }
 
@@ -255,7 +288,7 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  margin-top: 1.5rem;
+  margin-top: 2rem;
 }
 
 /* MESSAGE */
@@ -291,6 +324,8 @@ onMounted(() => {
   min-height: 2.75rem;
   padding: 0;
   gap: 0.25rem;
+  margin-right: auto;
+  color: #7a4f80;
 }
 
 .back:focus-visible {

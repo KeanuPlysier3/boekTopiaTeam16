@@ -712,7 +712,7 @@ p {
   align-items: center;
   justify-content: center;
   padding: 2rem;
-  background: rgba(37, 17, 52, 0.55);
+  background: rgba(8, 4, 12, 0.6);
 }
 
 .hint-popup__card {
@@ -818,7 +818,7 @@ p {
   gap: 1.5rem;
   background:
     radial-gradient(circle at center, rgba(255, 240, 200, 0.18) 0%, rgba(37, 17, 52, 0) 45%),
-    rgba(37, 17, 52, 0.8);
+    rgba(8, 4, 12, 0.6);
 }
 
 .waver {

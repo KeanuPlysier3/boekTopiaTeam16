@@ -760,14 +760,9 @@ onUnmounted(() => {
   align-items: center;
   justify-content: safe center;
   overflow-y: auto;
-  background: rgb(28 14 46 / 80%);
+  background: rgb(8 4 12 / 60%);
   color: #fff8e0;
   text-align: center;
-}
-
-.player-switch,
-.our-turn {
-  background: rgb(28 14 46 / 92%);
 }
 
 .overlay__title {

@@ -8,7 +8,6 @@ import BookCard from "./BookCard.vue";
 const props = defineProps({
   wizard: { type: Object, required: true },
   toSave: { type: Boolean, required: true },
-  image: { type: String, default: null },
   single: { type: Boolean, default: false },
 });
 const emit = defineEmits(["showSaved"]);
@@ -24,7 +23,7 @@ const notSavedBooks = computed(() => findBooks(props.wizard.wrong));
     <template v-if="toSave">
       <ul v-if="notSavedBooks.length">
         <li v-for="riddle in notSavedBooks" :key="riddle.id">
-          <BookCard :riddle="riddle" :booth="wizard.booth" :image="image" />
+          <BookCard :riddle="riddle" :booth="wizard.booth" />
         </li>
       </ul>
 
@@ -49,7 +48,7 @@ const notSavedBooks = computed(() => findBooks(props.wizard.wrong));
     <template v-else>
       <ul v-if="savedBooks.length">
         <li v-for="riddle in savedBooks" :key="riddle.id">
-          <BookCard :riddle="riddle" :booth="wizard.booth" :image="image" saved />
+          <BookCard :riddle="riddle" :booth="wizard.booth" saved />
         </li>
       </ul>
       <p v-else-if="notSavedBooks.length" class="empty">
@@ -65,38 +64,42 @@ const notSavedBooks = computed(() => findBooks(props.wizard.wrong));
 
 <style scoped>
 .player-books {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
 }
 
-h3 {
-  margin: 0 0 0.25rem;
-  padding-bottom: 0.375rem;
-  border-bottom: 0.0625rem solid #dccfe0;
-  font-size: 1.125rem;
-  font-weight: 600;
-  color: #3b2a47;
-  text-align: left;
-}
-
+/* HORIZONTAL LIST */
 ul {
-  margin: 0;
-  padding: 0;
+  margin: 0 -1.25rem;
+  padding: 0 1.25rem 0.5rem;
   list-style: none;
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding: 0 1.25rem;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
 
-ul {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+ul::-webkit-scrollbar {
+  display: none;
+}
+
+li {
+  flex: 0 0 9.75rem;
+  min-width: 0;
+  scroll-snap-align: start;
 }
 
 .empty {
   font-family: 'Nunito', system-ui, sans-serif;
   margin: 0;
   font-style: italic;
-  color: #7a6a84;
+  color: #d9c9e4;
 }
 
 /* DONE */
@@ -107,9 +110,9 @@ ul {
   align-items: center;
   gap: 0.5rem;
   padding: 2rem 2.5rem;
-  border: 0.125rem solid #f0dcb0;
+  border: 0.125rem solid #e8b84a;
   border-radius: 1.5rem;
-  background: #faf6fb;
+  background: rgb(46 24 74 / 70%);
   text-align: center;
 }
 
@@ -185,13 +188,13 @@ ul {
   margin: 0.5rem 0 0;
   font-size: 1.375rem;
   font-weight: 600;
-  color: #3b2a47;
+  color: #f3c97a;
 }
 
 .done__text {
   font-family: 'Nunito', system-ui, sans-serif;
   margin: 0;
-  color: #7a6a84;
+  color: #d9c9e4;
 }
 
 /* MORE */
