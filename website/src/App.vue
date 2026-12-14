@@ -36,6 +36,7 @@ const restoreScroll = async () => {
 .book-pages {
   width: min(100%, 40rem);
   min-height: 100svh;
+  min-height: 100dvh;
   margin: 0 auto;
   background: #faf5fa;
 }

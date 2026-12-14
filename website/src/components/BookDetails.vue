@@ -94,6 +94,7 @@ const spineColor = computed(() => spineColors[bookId.value % spineColors.length]
 .page {
   width: min(100%, 40rem);
   min-height: 100svh;
+  min-height: 100dvh;
   margin: 0 auto;
   padding: 1.25rem 1.25rem 4rem;
   display: flex;

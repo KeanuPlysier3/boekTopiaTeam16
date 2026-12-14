@@ -145,6 +145,7 @@ onMounted(() => {
   z-index: 0;
   width: min(100%, 40rem);
   min-height: 100svh;
+  min-height: 100dvh;
   margin: 0 auto;
   color: #fff;
 }
@@ -257,6 +258,7 @@ onMounted(() => {
 .save {
   width: min(100%, 40rem);
   min-height: 100svh;
+  min-height: 100dvh;
   box-sizing: border-box;
   margin: 0 auto;
   padding: 1.25rem;
