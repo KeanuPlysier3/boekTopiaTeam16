@@ -53,6 +53,8 @@ const isDev = import.meta.env.DEV;
 const hourGlassImage = import.meta.env.BASE_URL + "images/HourGlass.svg";
 const characterPlaceholder = import.meta.env.BASE_URL + "images/characterPlaceholder.avif";
 const base = import.meta.env.BASE_URL;
+const answerSound = new Audio(base + "answerClick.mp3");
+answerSound.volume = 0.3;
 const cornerImage = import.meta.env.BASE_URL + "images/cornerpurple.svg";
 const bodyImage = import.meta.env.BASE_URL + "images/Body.avif";
 const armImage = import.meta.env.BASE_URL + "images/Arm.avif";
@@ -148,8 +150,15 @@ const handleImageError = (event) => {
 
 //GROUP: ANSWERING
 
+//SOUND
+const playAnswerSound = () => {
+  answerSound.currentTime = 0;
+  answerSound.play().catch(() => {});
+};
+
 //SELECT
 const setAnswer = (answer) => {
+  playAnswerSound();
   showOptions.value = false;
   selectedAnswer.value = answer;
   resetSpell();

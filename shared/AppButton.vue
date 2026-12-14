@@ -1,6 +1,9 @@
 <script setup>
+//IMPORTS
+import tapSoundFile from './buttonTap.mp3';
+
 //PROPS
-defineProps({
+const props = defineProps({
   primary: { type: Boolean, default: false },
   disabled: { type: Boolean, default: false },
   icon: { type: String, default: "" },
@@ -9,11 +12,24 @@ defineProps({
 const emit = defineEmits(["click"]);
 
 //GLOBALS
+const tapSound = new Audio(tapSoundFile);
+tapSound.volume = 0.3;
 const SPARK = "M12 1C12.6 7.5 16.5 11.4 23 12C16.5 12.6 12.6 16.5 12 23C11.4 16.5 7.5 12.6 1 12C7.5 11.4 11.4 7.5 12 1Z";
+
+//GROUP: CLICK
+
+//TAP
+const handleClick = () => {
+  if (props.ipad) {
+    tapSound.currentTime = 0;
+    tapSound.play().catch(() => {});
+  }
+  emit("click");
+};
 </script>
 
 <template>
-  <button class="button" :class="{ 'button--primary': primary, 'button--ipad': ipad }" type="button" :disabled="disabled" @click="emit('click')">
+  <button class="button" :class="{ 'button--primary': primary, 'button--ipad': ipad }" type="button" :disabled="disabled" @click="handleClick">
     <svg v-if="icon || primary" class="button__icon" viewBox="0 0 24 24" aria-hidden="true">
       <path :d="icon || SPARK" />
     </svg>

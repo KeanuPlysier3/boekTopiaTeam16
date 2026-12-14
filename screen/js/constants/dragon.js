@@ -12,6 +12,7 @@ export const DRAGON = {
   rows: 2,
   frames: 22, // 12 on the first row, 10 on the second
   fps: 14,
+  pushFrame: 4, // frame where the wing starts to push down, the flap sound starts here
 
   //ANGRY
   angryFrames: 11,

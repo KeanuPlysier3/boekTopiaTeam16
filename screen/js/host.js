@@ -2,7 +2,7 @@
 import { io } from 'socket.io-client';
 import QRCode from 'qrcode';
 import { init as initThree } from './three.js';
-import { castSpell, setWizards, resetScene } from './three.js';
+import { castSpell, setWizards, resetScene, setFlapListener } from './three.js';
 import { SCREEN_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYERS_READY, CAST_SPELL, TIMER_COUNT, LEADERBOARD, RESET_GAME, VIDEO_ENDED, QUEUE_STATUS, BOOK_SAVED } from '../../shared/events.js';
 import { BOOKS_TO_SAVE } from '../../shared/game.js';
 
@@ -11,18 +11,40 @@ const MAX_BOOTHS = 4;
 const ROWS = 5; // leaderboard rows
 let player1 = null;
 let roundResult = null;
+let inGame = false;
 let socket;
 let three;
 const GAME_OVER_TIME = 10000;
+
 let gameOverTimeout = null;
+
 const introDropTime = 800;
+
+const SOUNDS = {
+    spell: { files: ['/sounds/spell.mp3'], volume: .6 },
+    wee: { files: ['/sounds/wee1.mp3', '/sounds/wee2.mp3', '/sounds/wee3.mp3', '/sounds/wee4.mp3'], volume: 0.15, random: true },
+    battleMusic: { files: ['/sounds/battleMusic.mp3'], volume: 0.1, loop: true },
+    dragonFlap: { files: [
+        '/sounds/dragonFlap1.mp3', '/sounds/dragonFlap2.mp3', '/sounds/dragonFlap3.mp3', '/sounds/dragonFlap4.mp3',
+        '/sounds/dragonFlap5.mp3', '/sounds/dragonFlap6.mp3', '/sounds/dragonFlap7.mp3', '/sounds/dragonFlap8.mp3',
+    ], volume: 0.25 },
+};
+
+const soundIndex = {};
+const fadeTimers = {};
+const FADE_STEP = 100; // ms
+
+const audio = {};
+
 let introTimeout = null;
+
 const wizards = [
     { image: '/images/TriangleEnd.avif', alt: 'De driehoek', shape: '<polygon points="50,12 90,86 10,86" />' },
     { image: '/images/CircleEnd.avif', alt: 'De cirkel', shape: '<circle cx="50" cy="50" r="38" />' },
     { image: '/images/SquareEnd.avif', alt: 'Het vierkant', shape: '<rect x="14" y="14" width="72" height="72" />' },
     { image: '/images/DiamondEnd.avif', alt: 'De ruit', shape: '<polygon points="50,8 92,50 50,92 8,50" />' },
 ];
+
 const instructions = {
     esp: 'Speler 1: druk op de rode knop om te starten',
     iPad: 'Speler 1: tik op "Start het spel" op je iPad',
@@ -35,6 +57,8 @@ let status;
 
 //INIT
 const init = () => {
+    loadSounds();
+    setFlapListener(playFlap);
     querySelectors();
     eventListeners();
     showBoothLink();
@@ -140,6 +164,8 @@ const initSocket = () => {
     });
 
     socket.on(CAST_SPELL, ({ boothNumber }) => {
+        playSound('spell');
+        playSound('wee');
         castSpell(boothNumber, sendBookSaved);
     });
 
@@ -186,6 +212,11 @@ const showState = (state, playingBooths) => {
     document.querySelector('#video').hidden = state !== GAME_STATE.VIDEO;
     document.querySelector('#explanation').hidden = state !== GAME_STATE.EXPLANATION;
     playIntro(state === GAME_STATE.VIDEO);
+    inGame = state === GAME_STATE.GAME;
+    if (inGame) playSound('battleMusic');
+    else if (state === GAME_STATE.END) fadeOutSound('battleMusic');
+    else stopSound('battleMusic');
+    if (!inGame) stopSound('dragonFlap');
     document.querySelector('#hud').hidden = state !== GAME_STATE.GAME;
     showEnd(state === GAME_STATE.END);
 
@@ -218,6 +249,71 @@ const playIntro = (play) => {
         clearTimeout(introTimeout);
         introTimeout = null;
         if (!video.paused) video.pause();
+    }
+};
+
+//GROUP: SOUND
+
+//LOAD
+const loadSounds = () => {
+    for (const name of Object.keys(SOUNDS)) {
+        audio[name] = [];
+        soundIndex[name] = 0;
+        for (const file of SOUNDS[name].files) audio[name].push(loadSound(file, SOUNDS[name]));
+    }
+};
+
+//CREATE
+const loadSound = (file, { volume, loop = false }) => {
+    const sound = new Audio(file);
+    sound.volume = volume;
+    sound.loop = loop;
+    sound.load();
+    return sound;
+};
+
+//PLAY
+const playSound = (name) => {
+    cancelFade(name);
+    if (SOUNDS[name].loop && !audio[name][0].paused) return; // already looping
+    if (SOUNDS[name].random) soundIndex[name] = Math.floor(Math.random() * audio[name].length);
+    const sound = audio[name][soundIndex[name]];
+    if (!SOUNDS[name].random) soundIndex[name] = (soundIndex[name] + 1) % audio[name].length; // next variation
+    sound.currentTime = 0;
+    sound.play().catch(() => {});
+};
+
+//FADE
+const fadeOutSound = (name) => {
+    if (audio[name][0].paused || fadeTimers[name]) return;
+    fadeTimers[name] = setInterval(fadeStep, FADE_STEP, name);
+};
+
+//STEP
+const fadeStep = (name) => {
+    const sound = audio[name][0];
+    sound.volume = Math.max(0, sound.volume - SOUNDS[name].volume * FADE_STEP / GAME_OVER_TIME);
+    if (sound.volume === 0) stopSound(name);
+};
+
+//CANCEL
+const cancelFade = (name) => {
+    clearInterval(fadeTimers[name]);
+    fadeTimers[name] = null;
+    for (const sound of audio[name]) sound.volume = SOUNDS[name].volume;
+};
+
+//FLAP
+const playFlap = () => {
+    if (inGame) playSound('dragonFlap');
+};
+
+//STOP
+const stopSound = (name) => {
+    cancelFade(name);
+    for (const sound of audio[name]) {
+        sound.pause();
+        sound.currentTime = 0;
     }
 };
 
