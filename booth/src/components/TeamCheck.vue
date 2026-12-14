@@ -1,4 +1,7 @@
 <script setup>
+//IMPORTS
+import AppButton from "../../../shared/AppButton.vue";
+
 //PROPS
 defineProps({
   espUsed: Boolean,
@@ -6,6 +9,9 @@ defineProps({
   images: Array,
 });
 const emit = defineEmits(["close", "start"]);
+
+//GLOBALS
+const PLAY = "M5 2L22 12L5 22Z";
 
 //GLOBALS
 const shapes = [
@@ -46,8 +52,8 @@ const cornerImage = import.meta.env.BASE_URL + "images/cornerpurple.svg";
       </ul>
 
       <div class="team-check__actions">
-        <button class="button button--back" @click="emit('close')">Ga terug</button>
-        <button v-if="!espUsed" class="button button--start" @click="emit('start')"><svg class="button__icon" viewBox="0 0 10 12" aria-hidden="true"><polygon points="0,0 10,6 0,12" /></svg> Start spel</button>
+        <AppButton @click="emit('close')">Ga terug</AppButton>
+        <AppButton v-if="!espUsed" primary :icon="PLAY" @click="emit('start')">Start spel</AppButton>
         <p v-else class="team-check__cta">Druk op de knop om te starten</p>
       </div>
     </div>
@@ -65,7 +71,7 @@ const cornerImage = import.meta.env.BASE_URL + "images/cornerpurple.svg";
   justify-content: center;
   padding: 2rem;
   box-sizing: border-box;
-  background: rgba(20, 10, 30, 0.7);
+  background: rgba(8, 4, 12, 0.6);
   font-family: "Lora", Georgia, serif;
 }
 
@@ -234,48 +240,6 @@ const cornerImage = import.meta.env.BASE_URL + "images/cornerpurple.svg";
   align-items: center;
   gap: 1.5rem;
   margin-top: 2rem;
-}
-
-.button {
-  padding: 1rem 2.5rem;
-  border: 0.125rem solid #2a1838;
-  border-radius: 1rem;
-  font-family: inherit;
-  font-size: 1.375rem;
-  font-weight: 700;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.button--back {
-  background: transparent;
-  color: #2a1838;
-}
-
-.button--start {
-  border-color: #e8b84a;
-  background: #2a1838;
-  color: #fff;
-}
-
-.button--start {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.button__icon {
-  width: 0.875rem;
-  fill: #e8b84a;
-}
-
-.button:active {
-  transform: scale(0.97);
-}
-
-.button:focus-visible {
-  outline: 0.1875rem solid #f5d33f;
-  outline-offset: 0.25rem;
 }
 
 .team-check__cta {

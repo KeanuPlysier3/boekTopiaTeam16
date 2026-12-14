@@ -53,7 +53,7 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: rgba(8, 4, 12, 0.55);
+            background: rgba(8, 4, 12, 0.6);
             opacity: 1;
             transition: opacity 0.8s ease;
         }
@@ -105,7 +105,7 @@
             padding: 3rem;
             box-sizing: border-box;
             background:
-                radial-gradient(circle at center, rgba(13, 9, 15, 0.2) 0%, rgba(37, 17, 52, 0.75) 100%),
+                radial-gradient(circle at center, rgba(13, 9, 15, 0.6) 0%, rgba(37, 17, 52, 0.94) 100%),
                 url('/images/background2.avif') center / cover no-repeat,
                 #2a1838;
             font-family: 'Lora', Georgia, serif;
@@ -515,7 +515,7 @@
             padding: 4rem 3rem;
             box-sizing: border-box;
             background:
-                radial-gradient(circle at center, rgba(13, 9, 15, 0.2) 0%, rgba(37, 17, 52, 0.75) 100%),
+                radial-gradient(circle at center, rgba(13, 9, 15, 0.6) 0%, rgba(37, 17, 52, 0.94) 100%),
                 url('/images/background2.avif') center / cover no-repeat,
                 #2a1838;
             font-family: 'Lora', Georgia, serif;
@@ -677,8 +677,8 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 1.5rem;
-            background: rgba(8, 4, 12, 0.7);
+            gap: 1rem;
+            background: rgba(8, 4, 12, 0.95);
             font-family: 'Lora', Georgia, serif;
             color: #fff;
             text-align: center;
@@ -687,12 +687,28 @@
 
         #gameOver[hidden] { display: none; }
 
+        #gameOverImage {
+            width: 42rem;
+            height: auto;
+        }
+
+        #gameOver #gameOverKicker {
+            font-family: 'Cinzel Decorative', Georgia, serif;
+            font-size: 2.25rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #ffe8af;
+        }
+
         #gameOver h1 {
             margin: 0;
+            padding-bottom: 0.75rem;
+            border-bottom: 0.0625rem solid rgba(232, 184, 74, 0.6);
             font-family: 'Cinzel Decorative', Georgia, serif;
             font-size: 5rem;
             font-weight: 700;
             line-height: 1;
+            text-transform: uppercase;
             color: #ffe8af;
             text-shadow: 0 0 1.5rem rgba(255, 232, 175, 0.5);
         }
@@ -706,7 +722,7 @@
         .gameover-bar {
             width: 30rem;
             height: 0.5rem;
-            margin-top: 2rem;
+            margin-top: 1.5rem;
             border: 0.0625rem solid rgba(232, 184, 74, 0.6);
             border-radius: 1rem;
             overflow: hidden;
@@ -842,7 +858,7 @@
             <img class="frame__corner frame__corner--br" src="/images/Corner.svg" alt="" />
         </div>
         <div class="video-panel">
-            <video id="introVideo" src="/IntroExample.mp4" preload="auto" playsinline></video>
+            <video id="introVideo" src="/video.mp4" preload="auto" playsinline></video>
         </div>
     </section>
 
@@ -909,6 +925,8 @@
         </div>
     </section>
     <section id="gameOver" hidden>
+        <img id="gameOverImage" src="" alt="" />
+        <p id="gameOverKicker"></p>
         <h1 id="gameOverTitle"></h1>
         <p id="gameOverText"></p>
         <div class="gameover-bar" aria-hidden="true"><span></span></div>

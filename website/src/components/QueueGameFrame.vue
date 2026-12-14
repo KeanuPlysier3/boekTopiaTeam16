@@ -2,6 +2,7 @@
 //IMPORTS
 import { computed, onUnmounted, ref, watch } from "vue";
 import QueueGame from "./QueueGame.vue";
+import AppButton from "./AppButton.vue";
 import { useTicket } from "../composables/useTicket.js";
 
 //GLOBALS
@@ -119,9 +120,7 @@ onUnmounted(() => {
         </template>
       </template>
 
-      <button class="button button--join" type="button" :disabled="turn !== 'none' && turn !== 'passed'" @click="requestTicket">
-        Zet me in de rij!
-      </button>
+      <AppButton class="welcome__button" primary :disabled="turn !== 'none' && turn !== 'passed'" @click="requestTicket">Zet me in de rij!</AppButton>
     </div>
   </section>
 
@@ -185,7 +184,7 @@ onUnmounted(() => {
           <img class="scene__book scene__book--top" :src="BASE + 'gameAssets/UI/up.avif'" alt="" />
           <img class="scene__book scene__book--saved" :src="BASE + 'gameAssets/UI/up.avif'" alt="" />
         </div>
-        <button class="button button--join" type="button" @click="play">Naar de minigame</button>
+        <AppButton class="welcome__button" primary @click="play">Naar de minigame</AppButton>
       
       </div>
     </Transition>
@@ -402,23 +401,9 @@ onUnmounted(() => {
   }
 }
 
-/* JOIN BUTTON */
-.button.button--join {
-  width: auto;
-  min-height: 0;
+/* BUTTON */
+.welcome__button {
   margin-top: 1.25rem;
-  padding: 1rem 2.25rem;
-  border: 0.125rem solid #e8b84a;
-  border-radius: 0.75rem;
-  background: rgba(42, 22, 56, 0.85);
-  box-shadow: 0 0 1.25rem rgba(240, 200, 110, 0.3);
-  color: #ffe8af;
-  font-size: 1.5rem;
-}
-
-.button.button--join:active {
-  background: rgba(42, 22, 56, 0.85);
-  transform: scale(0.97);
 }
 
 /* NUMBER */
@@ -688,48 +673,6 @@ onUnmounted(() => {
 .fade-enter-from,
 .fade-leave-to {
   opacity: 0;
-}
-
-/* BUTTON */
-.button {
-  width: min(100%, 17rem);
-  min-height: 3.625rem;
-  margin-top: 1rem;
-  padding: 0 1.25rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  border: 0;
-  border-radius: 999rem;
-  background: linear-gradient(#ffe6a8, #fffaf0);
-  box-shadow: 0 0 1.5rem rgb(251 220 155 / 60%);
-  color: #3b1f4d;
-  font: inherit;
-  font-size: 1.25rem;
-  font-weight: 700;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.button:active {
-  background: #ffe6a8;
-}
-
-.button:focus-visible {
-  outline: 0.1875rem solid #fff;
-  outline-offset: 0.1875rem;
-}
-
-.button:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-
-.button__icon {
-  width: 1.25rem;
-  height: 1.25rem;
-  fill: currentColor;
 }
 
 </style>

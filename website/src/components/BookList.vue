@@ -15,7 +15,7 @@ const props = defineProps({
 
 //GLOBALS
 const activeWizard = ref(null);
-const toSave = ref(true);
+const toSave = ref(false); // opens on the saved books
 
 //GROUP: FILTERS
 
@@ -44,28 +44,28 @@ const setActiveWizard = (wizard) => {
         :aria-pressed="activeWizard?.booth === wizard.booth"
         @click="setActiveWizard(wizard)"
       >
-        <img class="filter__image" :src="images[wizard.booth - 1].src" alt="" />
+        <img class="filter__image" :src="images[wizard.booth - 1].result" alt="" />
         <span class="visually-hidden">Toon enkel Speler {{ wizard.booth }}</span>
       </button>
     </li>
 
     <li class="filter-bar__saved">
       <button
-        class="filter__still-to-save"
-        :class="{ 'filter__still-to-save--active': toSave }"
-        :aria-pressed="toSave"
-        @click="setToSave(true)"
-      >
-        te redden boeken ({{activeWizard ? activeWizard.wrong.length : wizards.reduce((acc, wizard) => acc + wizard.wrong.length, 0) }})
-      </button>
-
-      <button
         class="filter__saved"
         :class="{ 'filter__saved--active': !toSave }"
         :aria-pressed="!toSave"
         @click="setToSave(false)"
       >
-        <span class="filter__label">geredde boeken ({{activeWizard ? activeWizard.correct.length : wizards.reduce((acc, wizard) => acc + wizard.correct.length, 0) }})</span>
+        Gered ({{activeWizard ? activeWizard.correct.length : wizards.reduce((acc, wizard) => acc + wizard.correct.length, 0) }})
+      </button>
+
+      <button
+        class="filter__still-to-save"
+        :class="{ 'filter__still-to-save--active': toSave }"
+        :aria-pressed="toSave"
+        @click="setToSave(true)"
+      >
+        Niet gered ({{activeWizard ? activeWizard.wrong.length : wizards.reduce((acc, wizard) => acc + wizard.wrong.length, 0) }})
       </button>
     </li>
   </ul>
@@ -77,11 +77,14 @@ const setActiveWizard = (wizard) => {
         :key="wizard.booth"
         class="wizard"
       >
+        <div class="wizard__header">
+          <img class="wizard__image" :src="images[wizard.booth - 1].result" alt="" />
+          <h3 class="wizard__title">Speler {{ wizard.booth }}</h3>
+        </div>
         <PlayerBookList
           :toSave="toSave"
           @show-saved="setToSave(false)"
           :wizard="wizard"
-          :image="activeWizard ? null : images[wizard.booth - 1].src"
           :single="!!activeWizard"
         />
       </li>
@@ -92,30 +95,31 @@ const setActiveWizard = (wizard) => {
 <style scoped>
 /* PLAYERS */
 .filter-bar {
-  margin: 0 0 1.5rem;
+  margin: 0 0 2rem;
   padding: 0;
   list-style: none;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.5rem;
+  gap: 0.625rem;
 }
 
 .filter {
   width: 100%;
+  aspect-ratio: 1 / 1.1;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 0.375rem;
-  padding: 0.75rem 0.25rem;
-  border: 0.0625rem solid #c9b3cf;
-  border-radius: 1rem;
-  background: #faf5fa;
-  color: #3b2a47;
+  justify-content: center;
+  padding: 0;
+  overflow: hidden;
+  border: 0.125rem solid #d4b0e0;
+  border-radius: 1.25rem;
+  background: rgb(46 24 74 / 70%);
+  color: #fff;
   font: inherit;
   cursor: pointer;
   opacity: 0.55;
   -webkit-tap-highlight-color: transparent;
-  transition: background 0.15s, opacity 0.15s, transform 0.1s;
+  transition: border-color 0.15s, background 0.15s, opacity 0.15s, transform 0.1s;
 }
 
 .filter.filter--active {
@@ -123,8 +127,8 @@ const setActiveWizard = (wizard) => {
 }
 
 .filter[aria-pressed="true"] {
-  border-color: #86608a;
-  background: #86608a;
+  border-color: #e8b84a;
+  background: rgb(88 52 128 / 80%);
 }
 
 .filter:active {
@@ -132,58 +136,65 @@ const setActiveWizard = (wizard) => {
 }
 
 .filter:focus-visible {
-  outline: 0.1875rem solid #86608a;
+  outline: 0.1875rem solid #f3d58a;
   outline-offset: 0.125rem;
 }
 
 .filter__image {
-  width: 2.75rem;
-  aspect-ratio: 1;
+  width: 110%;
+  max-width: none;
+  flex-shrink: 0;
+  aspect-ratio: 98 / 109;
   object-fit: contain;
-}
-
-.filter__label {
-  max-width: 100%;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 /* TABS */
 .filter-bar__saved {
   grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.25rem;
-  padding: 0.25rem;
-  border: 0.125rem solid #c9b3cf;
-  border-radius: 999px;
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  margin-top: 1.25rem;
 }
 
 .filter__still-to-save,
 .filter__saved {
-  min-height: 3rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0 0.5rem;
+  position: relative;
+  padding: 0 0 1.25rem;
   border: 0;
-  border-radius: 999px;
   background: transparent;
-  color: #3b2a47;
+  color: #fff;
   font: inherit;
-  font-size: clamp(0.675rem, 3vw, 1.0625rem);
-  font-weight: 800;
+  font-size: clamp(1rem, 5vw, 1.375rem);
+  font-weight: 700;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: background 0.15s, color 0.15s, transform 0.1s;
+  transition: color 0.15s, transform 0.1s;
 }
 
 .filter__still-to-save.filter__still-to-save--active,
 .filter__saved.filter__saved--active {
-  background: #86608a;
-  color: #fff;
+  color: #f3c97a;
+}
+
+.filter__still-to-save::after,
+.filter__saved::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1rem;
+  background:
+    url("/images/Star.svg") center / 0.875rem no-repeat,
+    linear-gradient(#e8b84a, #e8b84a) left center / calc(50% - 1rem) 0.0625rem no-repeat,
+    linear-gradient(#e8b84a, #e8b84a) right center / calc(50% - 1rem) 0.0625rem no-repeat;
+  opacity: 0;
+}
+
+.filter__still-to-save--active::after,
+.filter__saved--active::after {
+  opacity: 1;
 }
 
 .filter__still-to-save:active,
@@ -193,39 +204,15 @@ const setActiveWizard = (wizard) => {
 
 .filter__still-to-save:focus-visible,
 .filter__saved:focus-visible {
-  outline: 0.1875rem solid #86608a;
+  outline: 0.1875rem solid #f3d58a;
   outline-offset: 0.125rem;
-}
-
-/* TAB ICONS */
-.filter__still-to-save::before,
-.filter__saved::before {
-  width: 1.5rem;
-  aspect-ratio: 1;
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  color: #fff;
-  font-size: 0.8125rem;
-}
-
-.filter__still-to-save::before {
-  content: "✕";
-  background: #d9665c;
-}
-
-.filter__saved::before {
-  content: "✓";
-  background: #5fae75;
 }
 
 /* HOVER */
 @media (hover: hover) {
   .filter:hover {
     opacity: 1;
-    border-color: #86608a;
+    border-color: #e8b84a;
   }
 }
 
@@ -235,28 +222,41 @@ const setActiveWizard = (wizard) => {
   padding: 0;
   list-style: none;
   display: grid;
-  gap: .5rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+
+.wizard {
+  min-width: 0;
 }
 
 .wizard__header {
   display: flex;
   align-items: center;
-  gap: 0.875rem;
+  gap: 0.5rem;
   margin-bottom: 1rem;
 }
 
+.wizard__header::after {
+  content: "";
+  flex: 1;
+  height: 0.0625rem;
+  background: #e8b84a;
+}
+
 .wizard__image {
-  order: -1;
   width: 3.5rem;
-  aspect-ratio: 1;
+  aspect-ratio: 98 / 109;
   object-fit: contain;
 }
 
-.wizard__header h2 {
+.wizard__title {
   margin: 0;
-  font-size: 1.5rem;
-  font-weight: 600;
-  text-transform: capitalize;
+  font-family: 'Cinzel Decorative', Georgia, serif;
+  font-size: 1.375rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #f3c97a;
 }
 
 .empty {
@@ -264,14 +264,6 @@ const setActiveWizard = (wizard) => {
   margin: 3rem 0;
   text-align: center;
   font-style: italic;
-  color: #7a6a84;
-}
-
-@media (min-width: 48em) {
-  .book-list {
-    grid-template-columns: repeat(2, 1fr);
-    column-gap: 2rem;
-    align-items: start;
-  }
+  color: #d9c9e4;
 }
 </style>

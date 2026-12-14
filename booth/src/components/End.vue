@@ -2,6 +2,7 @@
 //IMPORTS
 import QRCode from 'qrcode';
 import { onMounted, ref } from 'vue';
+import AppButton from "../../../shared/AppButton.vue";
 
 //PROPS
 const emit = defineEmits(["castSpell", "reset"]);
@@ -99,7 +100,7 @@ onMounted(() => {
         </div>
       </div>
 
-      <button class="result__reset" @click="emit('reset')">Terug naar het begin</button>
+      <AppButton @click="emit('reset')">Terug naar het begin</AppButton>
     </div>
   </section>
 </template>
@@ -254,18 +255,6 @@ onMounted(() => {
   font-size: 1.675rem;
   font-weight: 700;
   color: #3b2a47;
-}
-
-.result__reset {
-  margin-top: 1rem;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: #e5d6ec;
-  font-family: inherit;
-  font-size: 1rem;
-  text-decoration: underline;
-  cursor: pointer;
 }
 
 /* FRAME */

@@ -1,4 +1,7 @@
 <script setup>
+//IMPORTS
+import AppButton from "../../../shared/AppButton.vue";
+
 //PROPS
 defineProps({
   player1: Boolean,
@@ -43,7 +46,7 @@ const pressStartGame = () => {
           <polygon points="0,0 10,6 0,12" />
         </svg>
         <h1>Start het spel</h1>
-        <button v-if="!espUsed" class="action" @click="pressStartGame">We zijn er klaar voor!</button>
+        <AppButton v-if="!espUsed" primary @click="pressStartGame">We zijn er klaar voor!</AppButton>
         <p v-else class="screen__hint">Druk op de knop</p>
       </section>
 
@@ -144,30 +147,6 @@ h1 {
 
 .dots span:nth-child(3) {
   animation-delay: 0.3s;
-}
-
-/* BUTTON */
-.action {
-  padding: 1rem 2.5rem;
-  border: 0.125rem solid #e8b84a;
-  border-radius: 0.75rem;
-  background: #2a1838;
-  box-shadow: 0 0 1.5rem rgba(240, 200, 110, 0.35);
-  color: #fff;
-  font-family: inherit;
-  font-size: 1.5rem;
-  font-weight: 700;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.action:active {
-  transform: scale(0.97);
-}
-
-.action:focus-visible {
-  outline: 0.1875rem solid #f5d33f;
-  outline-offset: 0.375rem;
 }
 
 /* ANIMATIONS */

@@ -19,7 +19,9 @@ const shapes = [
   '<rect x="8" y="8" width="84" height="84" rx="6" />',
   '<polygon points="50,4 96,50 50,96 4,50" />',
 ];
-const checkImage = import.meta.env.BASE_URL + "images/check.svg";
+const correctImage = import.meta.env.BASE_URL + "images/feedbackCorrect.avif";
+const wrongImage = import.meta.env.BASE_URL + "images/feedbackWrong.avif";
+const starImage = import.meta.env.BASE_URL + "images/Star.svg";
 
 //COMPUTED AND WATCHERS
 const riddle = computed(() => allRiddles.find(riddle => riddle.id === props.riddleId));
@@ -36,16 +38,13 @@ const isCharacter = computed(() => ['character question', 'who am i question'].i
     :style="{ '--spell': spellColor }" role="status">
     <div class="card">
       <div class="card__content">
-        <img v-if="correct" class="card__badge" :src="checkImage" alt="" />
-        <span v-else class="card__badge" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" />
-          </svg>
-        </span>
+        <img class="card__badge" :src="correct ? correctImage : wrongImage" alt="" />
         <p class="card__title">{{ correct ? 'Juist!' : 'Bijna!' }}</p>
+        <div class="card__divider" aria-hidden="true">
+          <img class="card__star" :src="starImage" alt="" />
+        </div>
         <p v-if="correct" class="card__answer">{{ isCharacter ? 'Ik ben' : 'Het is' }} {{ riddle.correct }}!</p>
         <p v-else class="card__answer">Het was {{ riddle.correct }}.</p>
-        <p class="card__note">{{ correct ? 'Je spreuk vliegt naar het grote scherm' : 'Volgende vraag, je kunt het!' }}</p>
       </div>
     </div>
 
@@ -77,7 +76,7 @@ const isCharacter = computed(() => ['character question', 'who am i question'].i
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(20, 10, 30, 0.55);
+  background: rgba(8, 4, 12, 0.95);
   animation: fade-out 0.8s ease calc(var(--leave) + 0.3s) forwards;
 }
 
@@ -85,12 +84,7 @@ const isCharacter = computed(() => ['character question', 'who am i question'].i
 .card {
   position: relative;
   box-sizing: border-box;
-  width: 30rem;
-  padding: 3.5rem 2.5rem 2.5rem;
-  border: 0.125rem solid rgba(232, 184, 74, 0.6);
-  box-shadow: 0 0 1.5rem rgba(232, 184, 74, 0.25);
-  border-radius: 1.25rem;
-  background-color: #2f1b40;
+  width: 40rem;
   color: #fff;
   text-align: center;
   animation: card-in 0.4s ease-out backwards;
@@ -117,50 +111,48 @@ const isCharacter = computed(() => ['character question', 'who am i question'].i
 }
 
 .card__title {
-  font-size: 2.5rem;
+  font-family: "Cinzel Decorative", Georgia, serif;
+  font-size: 5rem;
   font-weight: 700;
-  color: #ffe8af;
-  text-shadow: 0 0 1rem rgba(255, 200, 90, 0.5);
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: #f3d89a;
+  text-shadow: 0 0 1.5rem rgba(255, 200, 90, 0.5);
 }
 
 .card__answer {
-  margin-top: 0.25rem;
-  font-size: 1.5rem;
+  margin-top: 1.25rem;
+  font-size: 2rem;
   font-weight: 700;
 }
 
-.card__note {
-  margin-top: 0.5rem;
-  font-size: 1.125rem;
-  color: #ebe5cc;
+/* DIVIDER */
+.card__divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.card__divider::before,
+.card__divider::after {
+  content: "";
+  width: 8rem;
+  border-top: 0.125rem solid rgba(232, 184, 74, 0.7);
+}
+
+.card__star {
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 /* BADGE */
 .card__badge {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 4rem;
-  height: 4rem;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-}
-
-.feedback--wrong .card__badge {
-  background-color: #b05f7c;
-  box-shadow: 0 0 1.5rem rgba(176, 95, 124, 0.6);
-}
-
-.card__badge svg {
-  width: 55%;
-  fill: none;
-  stroke: #fff;
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  display: block;
+  width: 9rem;
+  height: 9rem;
+  margin: 0 auto 0.5rem;
 }
 
 /* SPELL SHAPE */
@@ -171,11 +163,37 @@ const isCharacter = computed(() => ['character question', 'who am i question'].i
   width: 6rem;
   margin: -3rem 0 0 -3rem;
   fill: var(--spell);
-  filter: drop-shadow(0 0 1rem var(--spell));
+  filter: drop-shadow(0 0 0.4rem #fff) drop-shadow(0 0 1.2rem var(--spell));
   opacity: 0;
   animation:
     shape-in 0.5s ease-in var(--leave) forwards,
     shape-rise 0.8s ease-in calc(var(--leave) + 0.5s) forwards;
+}
+
+/* TRAIL */
+.feedback--correct::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6rem;
+  height: 16rem;
+  margin: 1rem 0 0 -3rem;
+  background:
+    radial-gradient(circle at 28% 8%, #ffe8af 0 0.15rem, transparent 0.35rem),
+    radial-gradient(circle at 70% 14%, #fff 0 0.1rem, transparent 0.3rem),
+    radial-gradient(circle at 40% 26%, #ffe8af 0 0.2rem, transparent 0.4rem),
+    radial-gradient(circle at 62% 34%, #e9b95a 0 0.15rem, transparent 0.35rem),
+    radial-gradient(circle at 24% 46%, #fff 0 0.1rem, transparent 0.3rem),
+    radial-gradient(circle at 74% 55%, #ffe8af 0 0.15rem, transparent 0.35rem),
+    radial-gradient(circle at 46% 68%, #e9b95a 0 0.2rem, transparent 0.4rem),
+    radial-gradient(circle at 30% 80%, #fff 0 0.1rem, transparent 0.3rem),
+    radial-gradient(circle at 66% 90%, #ffe8af 0 0.15rem, transparent 0.35rem),
+    linear-gradient(to bottom, var(--spell), transparent) center / 1rem 100% no-repeat;
+  mask-image: linear-gradient(to bottom, #000, transparent);
+  transform-origin: top;
+  opacity: 0;
+  animation: trail-rise 0.8s ease-in calc(var(--leave) + 0.5s) forwards;
 }
 
 /* KEYFRAMES */
@@ -189,8 +207,6 @@ const isCharacter = computed(() => ['character question', 'who am i question'].i
 @keyframes card-shrink {
   to {
     opacity: 0;
-    border-color: var(--spell);
-    background-color: var(--spell);
     transform: scale(0.15);
   }
 }
@@ -213,10 +229,35 @@ const isCharacter = computed(() => ['character question', 'who am i question'].i
     transform: scale(1);
   }
 
+  25%,
+  75% {
+    filter: drop-shadow(0 0 0.9rem #fff) drop-shadow(0 0 2rem var(--spell)) brightness(1.4);
+  }
+
+  50% {
+    filter: drop-shadow(0 0 0.5rem #fff) drop-shadow(0 0 1.4rem var(--spell)) brightness(1.2);
+  }
+
   to {
     opacity: 1;
     transform: translateY(-70svh) scale(0.8);
-    filter: drop-shadow(0 0 2rem var(--spell)) brightness(1.8);
+    filter: drop-shadow(0 0 0.9rem #fff) drop-shadow(0 0 2.5rem var(--spell)) brightness(1.8);
+  }
+}
+
+@keyframes trail-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0) scaleY(0.3);
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(-70svh) scaleY(1);
   }
 }
 
@@ -230,6 +271,7 @@ const isCharacter = computed(() => ['character question', 'who am i question'].i
   .card,
   .feedback--correct .card,
   .feedback--wrong .card,
+  .feedback--correct::after,
   .feedback__shape {
     animation: none;
   }

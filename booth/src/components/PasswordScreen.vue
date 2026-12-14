@@ -1,6 +1,7 @@
 <script setup>
 //IMPORTS
 import { ref } from 'vue';
+import AppButton from "../../../shared/AppButton.vue";
 
 //PROPS
 const props = defineProps({
@@ -48,7 +49,7 @@ const checkPassword = () =>{
       Wachtwoord
       <input v-model="input" class="password__input" type="text" placeholder="typ wachtwoord in">
     </label>
-    <button class="password__button" @click="checkPassword">Controleer</button>
+    <AppButton primary @click="checkPassword">Controleer</AppButton>
 
     <p v-if="feedbackToast" class="password__error">Wachtwoord is incorrect</p>
   </section>
@@ -193,30 +194,6 @@ const checkPassword = () =>{
 .password__input:focus-visible {
   outline: 0.1875rem solid #f5d33f;
   outline-offset: 0.25rem;
-}
-
-/* BUTTON */
-.password__button {
-  padding: 1rem 2.25rem;
-  border: 0.125rem solid #e8b84a;
-  border-radius: 0.75rem;
-  background: rgba(42, 22, 56, 0.85);
-  box-shadow: 0 0 1.25rem rgba(240, 200, 110, 0.3);
-  color: #ffe8af;
-  font-family: inherit;
-  font-size: 1.5rem;
-  font-weight: 700;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.password__button:active {
-  transform: scale(0.98);
-}
-
-.password__button:focus-visible {
-  outline: 0.1875rem solid #f5d33f;
-  outline-offset: 0.375rem;
 }
 
 /* ERROR */
