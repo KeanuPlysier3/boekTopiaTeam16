@@ -76,7 +76,7 @@ const spineColor = computed(() => spineColors[bookId.value % spineColors.length]
       </section>
 
       <section class="card card--location">
-        <img class="card__ornament" :src="base + 'images/Frame%20398.svg'" alt="" />
+        <img class="card__ornament" :src="base + 'images/decor/cardOrnament.svg'" alt="" />
         <h2 class="card__heading">Vind dit boek op Boektopia</h2>
         <ul class="locations">
           <li v-for="place in riddle.location" :key="place.label" class="location">

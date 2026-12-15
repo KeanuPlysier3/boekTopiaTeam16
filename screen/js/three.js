@@ -35,14 +35,23 @@ let bookcases = [];
 const slots = { left: [], right: [] };
 let flying = [];
 let fadingAuras = [];
+
 const dragonAnim = {
     state: 'flap', // 'flap', 'waiting' or 'angry'
     flapStart: 0,
     angryStart: 0,
     reactAt: 0,
+    lastFrame: -1,
 };
+ 
+let flapListener = () => {};
 
 //GROUP: SCENE SETUP
+
+//LISTENER
+export const setFlapListener = (listener) => {
+  flapListener = listener;
+};
 
 //INIT
 export const init = async (playingBooths=[]) => {
@@ -142,6 +151,7 @@ export const init = async (playingBooths=[]) => {
         dragonBreath(dragon, time);
         dragonFlap(dragon, time);
         Object.values(wizards).forEach((entry) => wizardSpell(entry, time));
+        Object.values(wizards).forEach((entry) => wizardJump(entry, time));
 
         //FLYING
         flying.forEach((book) => updateFlight(book, time));
@@ -199,7 +209,7 @@ export const setWizards = (playingBooths = []) => {
         const spell = createSpell(boothNumber, position, dragon.position);
         scene.add(spell);
 
-        wizards[boothNumber] = { wizard, spell, spellStart: null, lowerStart: null, holdUntil: 0, book: null, aura: null, spellId: 0 };
+        wizards[boothNumber] = { wizard, spell, spellStart: null, lowerStart: null, holdUntil: 0, book: null, aura: null, spellId: 0, baseY: position.y, baseScaleX: 0, jumpStart: null, nextJump: performance.now() + randomJumpDelay() };
     });
 };
 
@@ -240,6 +250,55 @@ const wizardBreath = (wizard, time) => {
     const t = (Math.sin(time * 0.002) + 1) / 2;
     wizard.scale.y = WIZARD.height * THREE.MathUtils.lerp(1, 1.03, t);
 }
+
+//JUMP
+const wizardJump = (entry, time) => {
+    const { wizard } = entry;
+
+    //WAITING
+    if (entry.jumpStart === null) {
+        if (time < entry.nextJump || entry.spellStart !== null) return; // never during a spell
+        entry.jumpStart = time;
+        entry.baseScaleX = wizard.scale.x;
+    }
+
+    //SPELL INTERRUPTS
+    const progress = (time - entry.jumpStart) / WIZARD.jumpTime;
+    const interrupted = entry.spellStart !== null;
+    if (progress >= 1 || interrupted) {
+        wizard.scale.x = entry.baseScaleX;
+        wizard.position.y = entry.baseY;
+        entry.jumpStart = null;
+        entry.nextJump = time + randomJumpDelay();
+        return;
+    }
+
+    //KEYFRAMES
+    const next = nextJumpFrame(progress);
+    const [fromAt, fromX, fromY, fromLift] = WIZARD.jumpFrames[next - 1];
+    const [toAt, toX, toY, toLift] = WIZARD.jumpFrames[next];
+    const t = (progress - fromAt) / (toAt - fromAt);
+    const eased = (1 - Math.cos(t * Math.PI)) / 2;
+    const squashX = THREE.MathUtils.lerp(fromX, toX, eased);
+    const squashY = THREE.MathUtils.lerp(fromY, toY, eased);
+    const lift = THREE.MathUtils.lerp(fromLift, toLift, eased);
+
+    //APPLY
+    wizard.scale.x = entry.baseScaleX * squashX;
+    const breathY = wizard.scale.y;
+    wizard.scale.y = breathY * squashY;
+    wizard.position.y = entry.baseY + lift * WIZARD.jumpHeight + (wizard.scale.y - breathY) / 2; // feet stay down
+};
+
+//FRAME
+const nextJumpFrame = (progress) => {
+    let next = 1;
+    while (WIZARD.jumpFrames[next][0] <= progress) next++;
+    return next;
+};
+
+//DELAY
+const randomJumpDelay = () => WIZARD.jumpMin + Math.random() * (WIZARD.jumpMax - WIZARD.jumpMin);
 
 //CASTING
 const wizardSpell = (entry, time) => {
@@ -297,6 +356,9 @@ const dragonFlap = (dragon, time) => {
         setSheet(dragon, angry);
         return;
     }
+
+    if (frame !== dragonAnim.lastFrame && frame === DRAGON.pushFrame) flapListener();
+    dragonAnim.lastFrame = frame;
 
     showFrame(normal, frame);
 }

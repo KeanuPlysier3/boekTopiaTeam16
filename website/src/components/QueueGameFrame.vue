@@ -85,27 +85,27 @@ onUnmounted(() => {
       <span class="frame__line frame__line--bottom"></span>
       <span class="frame__line frame__line--left"></span>
       <span class="frame__line frame__line--right"></span>
-      <img class="frame__corner frame__corner--tl" :src="BASE + 'images/Corner.svg'" alt="" />
-      <img class="frame__corner frame__corner--tr" :src="BASE + 'images/Corner.svg'" alt="" />
-      <img class="frame__corner frame__corner--bl" :src="BASE + 'images/Corner.svg'" alt="" />
-      <img class="frame__corner frame__corner--br" :src="BASE + 'images/Corner.svg'" alt="" />
+      <img class="frame__corner frame__corner--tl" :src="BASE + 'images/decor/corner.avif'" alt="" />
+      <img class="frame__corner frame__corner--tr" :src="BASE + 'images/decor/corner.avif'" alt="" />
+      <img class="frame__corner frame__corner--bl" :src="BASE + 'images/decor/corner.avif'" alt="" />
+      <img class="frame__corner frame__corner--br" :src="BASE + 'images/decor/corner.avif'" alt="" />
     </div>
 
     <h1 class="title">
       <span class="title__small">
-        <img class="title__ornament" :src="BASE + 'images/leftOrnament.svg'" alt="" />
+        <img class="title__ornament" :src="BASE + 'images/decor/leftOrnament.avif'" alt="" />
         Boektopia’s
-        <img class="title__ornament" :src="BASE + 'images/rightOrnament.svg'" alt="" />
+        <img class="title__ornament" :src="BASE + 'images/decor/rightOrnament.avif'" alt="" />
       </span>
       Boekverslinder
     </h1>
     <div class="divider" aria-hidden="true">
-      <span></span><img class="star" :src="BASE + 'images/Star.svg'" alt="" /><span></span>
+      <span></span><img class="star" :src="BASE + 'images/decor/star.svg'" alt="" /><span></span>
     </div>
     <p class="welcome__intro">
       Digitale rij heeft voorrang. Loop gerust rond, maar check af en toe wanneer je aan de beurt bent.
     </p>
-    <img class="star welcome__star" :src="BASE + 'images/Star.svg'" alt="" />
+    <img class="star welcome__star" :src="BASE + 'images/decor/star.svg'" alt="" />
 
     <div class="welcome__join">
       <p v-if="error" class="welcome__line" role="alert">Er ging iets mis ({{ error }})</p>
@@ -137,25 +137,25 @@ onUnmounted(() => {
       <button class="tab" :class="{ 'tab--active': toggleState === 'waiting' }" type="button"
         @click="() => setToggleState('waiting')">
         Wachtrij
-        <span class="tab__line" aria-hidden="true"><span></span><img :src="BASE + 'images/Star.svg'" alt="" /><span></span></span>
+        <span class="tab__line" aria-hidden="true"><span></span><img :src="BASE + 'images/decor/star.svg'" alt="" /><span></span></span>
       </button>
       <button class="tab" :class="{ 'tab--active': toggleState === 'minigame' }" type="button"
         @click="() => setToggleState('minigame')">
         Minigame
-        <span class="tab__line" aria-hidden="true"><span></span><img :src="BASE + 'images/Star.svg'" alt="" /><span></span></span>
+        <span class="tab__line" aria-hidden="true"><span></span><img :src="BASE + 'images/decor/star.svg'" alt="" /><span></span></span>
       </button>
     </nav>
 
     <Transition name="fade" mode="out-in">
       <div v-if="toggleState === 'waiting'" key="waiting" class="ticket">
-        <img class="ticket__corner ticket__corner--tl" :src="BASE + 'images/Corner.svg'" alt="" />
-        <img class="ticket__corner ticket__corner--tr" :src="BASE + 'images/Corner.svg'" alt="" />
-        <img class="ticket__corner ticket__corner--bl" :src="BASE + 'images/Corner.svg'" alt="" />
-        <img class="ticket__corner ticket__corner--br" :src="BASE + 'images/Corner.svg'" alt="" />
+        <img class="ticket__corner ticket__corner--tl" :src="BASE + 'images/decor/corner.avif'" alt="" />
+        <img class="ticket__corner ticket__corner--tr" :src="BASE + 'images/decor/corner.avif'" alt="" />
+        <img class="ticket__corner ticket__corner--bl" :src="BASE + 'images/decor/corner.avif'" alt="" />
+        <img class="ticket__corner ticket__corner--br" :src="BASE + 'images/decor/corner.avif'" alt="" />
         <h1 class="ticket__label">Jullie zijn team</h1>
         <p class="ticket__number">{{ ticketNumber }}</p>
         <div class="divider" aria-hidden="true">
-          <span></span><img class="star" :src="BASE + 'images/Star.svg'" alt="" /><span></span>
+          <span></span><img class="star" :src="BASE + 'images/decor/star.svg'" alt="" /><span></span>
         </div>
         <div aria-live="polite">
           <template v-if="turn === 'now' && !password">
@@ -180,9 +180,9 @@ onUnmounted(() => {
         <h1 class="invite__title">Red boeken terwijl je wacht</h1>
         <p class="invite__intro">Teken de vorm om de boeken te redden.</p>
         <div class="scene" aria-hidden="true">
-          <img class="scene__wizard" :src="BASE + 'gameAssets/wizard-triangle.avif'" alt="" />
-          <img class="scene__book scene__book--top" :src="BASE + 'gameAssets/UI/up.avif'" alt="" />
-          <img class="scene__book scene__book--saved" :src="BASE + 'gameAssets/UI/up.avif'" alt="" />
+          <img class="scene__wizard" :src="BASE + 'images/queueGame/wizards/triangle.avif'" alt="" />
+          <img class="scene__book scene__book--top" :src="BASE + 'images/queueGame/symbols/up.avif'" alt="" />
+          <img class="scene__book scene__book--saved" :src="BASE + 'images/queueGame/symbols/up.avif'" alt="" />
         </div>
         <AppButton class="welcome__button" primary @click="play">Naar de minigame</AppButton>
       
@@ -217,7 +217,7 @@ onUnmounted(() => {
   align-items: center;
   background:
     linear-gradient(rgb(28 14 46 / 0%) 65%, rgb(28 14 46 / 85%)),
-    #2b1a4d url("/images/background3.avif") center / cover no-repeat;
+    #2b1a4d url("/images/backgrounds/queue.avif") center / cover no-repeat;
   color: #fff8e0;
   text-align: center;
 }
@@ -415,7 +415,7 @@ onUnmounted(() => {
 .number--minigame {
   background:
     linear-gradient(rgb(28 14 46 / 55%), rgb(28 14 46 / 90%)),
-    #2b1a4d url("/images/UI/QueueGameBackground.avif") center / cover no-repeat;
+    #2b1a4d url("/images/backgrounds/queueGame.avif") center / cover no-repeat;
 }
 
 /* TABS */

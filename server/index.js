@@ -232,7 +232,7 @@ const endGame = (win) => {
     });
   });
 
-  sendQRdata(qrCodeData);
+  sendQRdata(qrCodeData, win);
   sendLeaderboard(groupId, win);
   setGameState(GAME_STATE.END);
   if (serverSettings.queueUsed) queue.signalRoundEnded(roundNumber);
@@ -306,8 +306,8 @@ const sendPlayersReady = () => {
 };
 
 //QR
-const sendQRdata = (data) => {
-  io.emit(SEND_QR_DATA, { data });
+const sendQRdata = (data, win) => {
+  io.emit(SEND_QR_DATA, { data, win });
 };
 
 //LEADERBOARD

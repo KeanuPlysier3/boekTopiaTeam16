@@ -6,7 +6,7 @@ import { DRAGON } from '../constants/dragon';
 
 //CREATE
 export const createDragon = () => {
-  const texture = new THREE.TextureLoader().load('/gameAssets/dragonSheet.avif', (loaded) => {
+  const texture = new THREE.TextureLoader().load('/textures/dragon/dragonSheet.avif', (loaded) => {
     const aspect = (loaded.image.width / DRAGON.columns) / (loaded.image.height / DRAGON.rows);
     mesh.scale.set(DRAGON.height * aspect, DRAGON.height, 1);
   });
@@ -14,7 +14,7 @@ export const createDragon = () => {
   texture.colorSpace = THREE.SRGBColorSpace;
 
   //ANGRY SHEET
-  const angry = new THREE.TextureLoader().load('/gameAssets/angryDragonSheet.avif');
+  const angry = new THREE.TextureLoader().load('/textures/dragon/angryDragonSheet.avif');
   angry.repeat.x = 1 / DRAGON.angryFrames;
   angry.colorSpace = THREE.SRGBColorSpace;
 

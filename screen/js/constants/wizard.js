@@ -16,4 +16,17 @@ export const WIZARD = {
   frames: 7,
   fps: 20,
   pointFrame: 4, // frame 5, wand furthest out, held until the book is in the case
+
+  //JUMP
+  jumpMin: 3000, // ms between jumps
+  jumpMax: 8000,
+  jumpTime: 600, // ms
+  jumpHeight: 0.3,
+  jumpFrames: [ // [progress, squash x, squash y, lift]
+    [0, 1, 1, 0],
+    [0.2, 1.08, 0.9, 0],
+    [0.5, 0.95, 1.07, 1],
+    [0.8, 1.05, 0.95, 0],
+    [1, 1, 1, 0],
+  ],
 };

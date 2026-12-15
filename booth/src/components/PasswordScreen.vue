@@ -14,7 +14,7 @@ const emit = defineEmits(["handlePasswordCorrect"]);
 const input = ref("");
 const feedbackToast = ref(false);
 
-const cornerImage = import.meta.env.BASE_URL + "images/Corner.svg";
+const cornerImage = import.meta.env.BASE_URL + "images/decor/corner.avif";
 
 //GROUP: PASSWORD
 
@@ -69,7 +69,7 @@ const checkPassword = () =>{
   padding: 3rem 3rem 16svh;
   background:
     radial-gradient(circle at center, rgba(13, 9, 15, 0.35) 0%, rgba(37, 17, 52, 0.85) 100%),
-    url("/images/background1.avif") center / cover no-repeat,
+    url("/images/backgrounds/background1.avif") center / cover no-repeat,
     #40244a;
   color: #f4ecf6;
   font-family: "Lora", Georgia, serif;

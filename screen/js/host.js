@@ -2,27 +2,54 @@
 import { io } from 'socket.io-client';
 import QRCode from 'qrcode';
 import { init as initThree } from './three.js';
-import { castSpell, setWizards, resetScene } from './three.js';
+import { castSpell, setWizards, resetScene, setFlapListener } from './three.js';
 import { SCREEN_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYERS_READY, CAST_SPELL, TIMER_COUNT, LEADERBOARD, RESET_GAME, VIDEO_ENDED, QUEUE_STATUS, BOOK_SAVED } from '../../shared/events.js';
 import { BOOKS_TO_SAVE } from '../../shared/game.js';
 
 //GLOBALS
 const MAX_BOOTHS = 4;
-const ROWS = 5; // leaderboard rows
+const ROWS = 10; // leaderboard rows
 let player1 = null;
 let roundResult = null;
+let inGame = false;
 let socket;
 let three;
 const GAME_OVER_TIME = 10000;
+
 let gameOverTimeout = null;
+
 const introDropTime = 800;
+
+const SOUNDS = {
+    spell: { files: ['/audio/spells/spell.mp3'], volume: .6 },
+    wee: { files: ['/audio/spells/wee1.mp3', '/audio/spells/wee2.mp3', '/audio/spells/wee3.mp3', '/audio/spells/wee4.mp3'], volume: 0.15, random: true },
+    uiMusic: { files: ['/audio/music/uiMusic.mp3'], volume: 0.1, loop: true },
+    battleMusic: { files: ['/audio/music/battleMusic.mp3'], volume: 0.1, loop: true },
+    victory: { files: ['/audio/results/victory.mp3'], volume: 0.4 },
+    defeat: { files: ['/audio/results/defeat.mp3'], volume: 0.4 },
+    dragonFlap: { files: [
+        '/audio/dragon/dragonFlap1.mp3', '/audio/dragon/dragonFlap2.mp3', '/audio/dragon/dragonFlap3.mp3', '/audio/dragon/dragonFlap4.mp3',
+        '/audio/dragon/dragonFlap5.mp3', '/audio/dragon/dragonFlap6.mp3', '/audio/dragon/dragonFlap7.mp3', '/audio/dragon/dragonFlap8.mp3',
+    ], volume: 0.25 },
+};
+
+const soundIndex = {};
+const fadeTimers = {};
+const fadeTargets = {};
+const FADE_STEP = 100; // ms
+const UI_FADE_TIME = 1500; // ms
+
+const audio = {};
+
 let introTimeout = null;
+
 const wizards = [
-    { image: '/images/TriangleEnd.avif', alt: 'De driehoek', shape: '<polygon points="50,12 90,86 10,86" />' },
-    { image: '/images/CircleEnd.avif', alt: 'De cirkel', shape: '<circle cx="50" cy="50" r="38" />' },
-    { image: '/images/SquareEnd.avif', alt: 'Het vierkant', shape: '<rect x="14" y="14" width="72" height="72" />' },
-    { image: '/images/DiamondEnd.avif', alt: 'De ruit', shape: '<polygon points="50,8 92,50 50,92 8,50" />' },
+    { image: '/images/characters/characterTriangle.avif', centre: [0.55, 0.545], alt: 'De driehoek', shape: '<polygon points="50,12 90,86 10,86" />' },
+    { image: '/images/characters/characterCircle.avif', centre: [0.534, 0.534], alt: 'De cirkel', shape: '<circle cx="50" cy="50" r="38" />' },
+    { image: '/images/characters/characterSquare.avif', centre: [0.434, 0.481], alt: 'Het vierkant', shape: '<rect x="14" y="14" width="72" height="72" />' },
+    { image: '/images/characters/characterDiamond.avif', centre: [0.412, 0.521], alt: 'De ruit', shape: '<polygon points="50,8 92,50 50,92 8,50" />' },
 ];
+
 const instructions = {
     esp: 'Speler 1: druk op de rode knop om te starten',
     iPad: 'Speler 1: tik op "Start het spel" op je iPad',
@@ -35,6 +62,8 @@ let status;
 
 //INIT
 const init = () => {
+    loadSounds();
+    setFlapListener(playFlap);
     querySelectors();
     eventListeners();
     showBoothLink();
@@ -100,10 +129,12 @@ const initSocket = () => {
         roundResult = win === null ? null : { win, booksSaved };
         const latest = leaderboard.find(entry => entry.groupId === groupId); // this round
 
-        //END MESSAGE
-        document.querySelector('#end').classList.toggle('end--lost', win === false);
-        document.querySelector('#endMessage').textContent = win === null ? ''
-            : win ? `Proficiat, ${latest.teamName}! Jullie redden alle boeken!` : 'De tijd is op!';
+        //END TEXT
+        const place = latest ? leaderboard.indexOf(latest) + 1 : 0;
+        document.querySelector('.end__badge').hidden = !latest;
+        document.querySelector('#endTeam').textContent = latest ? latest.teamName : '';
+        document.querySelector('#endPlace').textContent = latest ? `${place}e plaats` : '';
+        document.querySelector('#endMessage').textContent = win === null ? '' : `Jullie redden ${booksSaved} boeken!`;
         const leaderboardElement = document.querySelector('#leaderboard');
         leaderboardElement.innerHTML = '<ul class="leaderboard"></ul>'; // reset leaderboard
 
@@ -120,8 +151,7 @@ const initSocket = () => {
             li.classList.toggle('leaderboard__item--latest', entry.groupId === groupId);
             const position = leaderboard.findIndex(e => e.groupId === entry.groupId) + 1;
             li.classList.toggle('leaderboard__item--top', position <= 3); // gold position number
-            const badge = entry.groupId === groupId ? '<span class="leaderboard__badge">Jullie team</span>' : '';
-            li.innerHTML = `<span class="leaderboard__position">${position}</span> <span class="leaderboard__group">${entry.teamName} ${badge}</span> <span class="leaderboard__books">${entry.booksSaved}</span> <span class="leaderboard__time">${formatTime(entry.time)}</span>`;
+            li.innerHTML = `<span class="leaderboard__position">${position}</span> <span class="leaderboard__group">${entry.teamName}</span> <span class="leaderboard__books">${entry.booksSaved}</span> <span class="leaderboard__time">${formatTime(entry.time)}</span>`;
             list.appendChild(li);
         });
 
@@ -140,6 +170,8 @@ const initSocket = () => {
     });
 
     socket.on(CAST_SPELL, ({ boothNumber }) => {
+        playSound('spell');
+        playSound('wee');
         castSpell(boothNumber, sendBookSaved);
     });
 
@@ -186,6 +218,12 @@ const showState = (state, playingBooths) => {
     document.querySelector('#video').hidden = state !== GAME_STATE.VIDEO;
     document.querySelector('#explanation').hidden = state !== GAME_STATE.EXPLANATION;
     playIntro(state === GAME_STATE.VIDEO);
+    inGame = state === GAME_STATE.GAME;
+    fadeSound('uiMusic', state === GAME_STATE.GAME || state === GAME_STATE.VIDEO ? 0 : 1, UI_FADE_TIME);
+    if (inGame) playSound('battleMusic');
+    else if (state === GAME_STATE.END) fadeOutSound('battleMusic');
+    else stopSound('battleMusic');
+    if (!inGame) stopSound('dragonFlap');
     document.querySelector('#hud').hidden = state !== GAME_STATE.GAME;
     showEnd(state === GAME_STATE.END);
 
@@ -221,6 +259,90 @@ const playIntro = (play) => {
     }
 };
 
+//GROUP: SOUND
+
+//LOAD
+const loadSounds = () => {
+    for (const name of Object.keys(SOUNDS)) {
+        audio[name] = [];
+        soundIndex[name] = 0;
+        for (const file of SOUNDS[name].files) audio[name].push(loadSound(file, SOUNDS[name]));
+    }
+};
+
+//CREATE
+const loadSound = (file, { volume, loop = false }) => {
+    const sound = new Audio(file);
+    sound.volume = volume;
+    sound.loop = loop;
+    sound.load();
+    return sound;
+};
+
+//PLAY
+const playSound = (name) => {
+    cancelFade(name);
+    if (SOUNDS[name].loop && !audio[name][0].paused) return; // already looping
+    if (SOUNDS[name].random) soundIndex[name] = Math.floor(Math.random() * audio[name].length);
+    const sound = audio[name][soundIndex[name]];
+    if (!SOUNDS[name].random) soundIndex[name] = (soundIndex[name] + 1) % audio[name].length; // next variation
+    sound.currentTime = 0;
+    sound.play().catch(() => {});
+};
+
+//FADE
+const fadeOutSound = (name) => fadeSound(name, 0, GAME_OVER_TIME);
+
+//FADE TO
+const fadeSound = (name, target, time) => {
+    const sound = audio[name][0];
+    if (fadeTargets[name] === target) return; // already fading there
+    if (sound.paused && target === 0) return;
+    if (!sound.paused && target === 1 && fadeTargets[name] === undefined) return; // already at full volume
+    clearInterval(fadeTimers[name]);
+    fadeTargets[name] = target;
+    if (sound.paused) {
+        sound.volume = 0;
+        sound.play().catch(() => {});
+    }
+    const step = SOUNDS[name].volume * FADE_STEP / time * (target === 1 ? 1 : -1);
+    fadeTimers[name] = setInterval(fadeStep, FADE_STEP, name, step, target);
+};
+
+//STEP
+const fadeStep = (name, step, target) => {
+    const sound = audio[name][0];
+    sound.volume = Math.min(SOUNDS[name].volume, Math.max(0, sound.volume + step));
+    if (target === 0 && sound.volume === 0) stopSound(name);
+    if (target === 1 && sound.volume === SOUNDS[name].volume) {
+        clearInterval(fadeTimers[name]);
+        fadeTimers[name] = null;
+        fadeTargets[name] = undefined;
+    }
+};
+
+//CANCEL
+const cancelFade = (name) => {
+    clearInterval(fadeTimers[name]);
+    fadeTimers[name] = null;
+    fadeTargets[name] = undefined;
+    for (const sound of audio[name]) sound.volume = SOUNDS[name].volume;
+};
+
+//FLAP
+const playFlap = () => {
+    if (inGame) playSound('dragonFlap');
+};
+
+//STOP
+const stopSound = (name) => {
+    cancelFade(name);
+    for (const sound of audio[name]) {
+        sound.pause();
+        sound.currentTime = 0;
+    }
+};
+
 //GROUP: END SCREEN
 
 //END
@@ -237,13 +359,14 @@ const showEnd = (isEnd) => {
     }
 
     const { win, booksSaved } = roundResult;
-    document.querySelector('#gameOverImage').src = win ? '/images/win.avif' : '/images/loss.avif';
+    document.querySelector('#gameOverImage').src = win ? '/images/results/win.avif' : '/images/results/loss.avif';
     document.querySelector('#gameOverKicker').textContent = win ? 'Goed gedaan!' : 'Helaas,';
     document.querySelector('#gameOverTitle').textContent = win ? 'Alle boeken gered' : 'De tijd is om!';
     document.querySelector('#gameOverText').textContent = win
         ? 'De draak heeft geen enkel boek meer.'
         : `Jullie redden ${booksSaved} van de ${BOOKS_TO_SAVE} boeken.`;
     document.querySelector('#gameOver').hidden = false;
+    playSound(win ? 'victory' : 'defeat');
 
     gameOverTimeout = setTimeout(() => {
         hideGameOver();
@@ -256,6 +379,8 @@ const hideGameOver = () => {
     clearTimeout(gameOverTimeout);
     gameOverTimeout = null;
     document.querySelector('#gameOver').hidden = true;
+    stopSound('victory');
+    stopSound('defeat');
 };
 
 //TIME
@@ -273,14 +398,17 @@ const showPlayers = () => {
                 <svg class="player__shape" viewBox="0 0 100 100" aria-hidden="true">
                     <g fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="8 6">${wizard.shape}</g>
                 </svg>
-                <img class="player__crown" src="/images/crown.avif" alt="Speler 1" />
+                <img class="player__crown" src="/images/decor/crown.avif" alt="Speler 1" />
                 <div class="player__art">
                     <span class="player__sparkle player__sparkle--1" aria-hidden="true">✦</span>
                     <span class="player__sparkle player__sparkle--2" aria-hidden="true">✦</span>
-                    <img class="player__image" src="${wizard.image}" alt="${wizard.alt}" />
+                    <div class="player__stack">
+                        <img class="player__glow" src="/images/decor/glow.avif" alt="" />
+                        <img class="player__image" src="${wizard.image}" alt="${wizard.alt}" style="transform: translate(${-wizard.centre[0] * 100}%, ${-wizard.centre[1] * 100}%)" />
+                    </div>
                 </div>
                 <p class="player__name">Podium ${number}</p>
-                <p class="player__hint"><span class="player__waiting">Stap op een podium</span><span class="player__ready"><img class="player__check" src="/images/check.svg" alt="" />Klaar!</span></p>
+                <p class="player__hint"><span class="player__waiting">Stap op een podium</span><span class="player__ready"><img class="player__check" src="/images/icons/check.svg" alt="" />Klaar!</span></p>
             </div>`;
     }
 };

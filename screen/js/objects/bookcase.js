@@ -9,7 +9,7 @@ const sideMaterial = new THREE.MeshLambertMaterial({ vertexColors: true });
 
 
 //EXPORTS
-export const atlas = new THREE.TextureLoader().load('/gameAssets/spines.avif');
+export const atlas = new THREE.TextureLoader().load('/textures/books/spines.avif');
 atlas.colorSpace = THREE.SRGBColorSpace;
 export const spineMaterial = new THREE.MeshLambertMaterial({ map: atlas });
 export const COLUMNS = 10;

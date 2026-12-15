@@ -7,7 +7,7 @@ import { COLORS } from '../constants/colors';
 
 //CREATE
 export const createGround = () => {
-    const texture = new THREE.TextureLoader().load("./gameAssets/ground.avif");
+    const texture = new THREE.TextureLoader().load("./textures/environment/ground.avif");
 
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.wrapS = THREE.RepeatWrapping;

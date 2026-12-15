@@ -19,10 +19,10 @@ const minScore = 0.2; //min certainity
 let booth = undefined;
 let hat = undefined;
 const hats = {
-    1: { src: 'gameAssets/TRIANGLE_hat.avif', lift: -0.3 },
-    2: { src: 'gameAssets/CIRCLE_hat.avif',   lift: -0.3 },
-    3: { src: 'gameAssets/SQUARE_hat.avif',   lift: -0.3 },
-    4: { src: 'gameAssets/DIAMOND_hat.avif',  lift: -0.6 },
+    1: { src: 'images/hats/triangle.avif', lift: -0.3 },
+    2: { src: 'images/hats/circle.avif',   lift: -0.3 },
+    3: { src: 'images/hats/square.avif',   lift: -0.3 },
+    4: { src: 'images/hats/diamond.avif',  lift: -0.6 },
 };
 const hatStyle = {
     width: 2.5,

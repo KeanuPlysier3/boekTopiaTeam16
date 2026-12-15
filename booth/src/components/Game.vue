@@ -49,26 +49,30 @@ const showAnswers = ref(false);
 
 const allRiddles = Object.values(Riddles).flat();
 let sending = false;
-const isDev = import.meta.env.DEV;
-const hourGlassImage = import.meta.env.BASE_URL + "images/HourGlass.svg";
-const characterPlaceholder = import.meta.env.BASE_URL + "images/characterPlaceholder.avif";
+// const isDev = import.meta.env.DEV;
+const isDev = false;
+const hourGlassImage = import.meta.env.BASE_URL + "images/icons/hourGlass.svg";
+const characterPlaceholder = import.meta.env.BASE_URL + "images/characters/placeholder.avif";
 const base = import.meta.env.BASE_URL;
-const cornerImage = import.meta.env.BASE_URL + "images/cornerpurple.svg";
-const bodyImage = import.meta.env.BASE_URL + "images/Body.avif";
-const armImage = import.meta.env.BASE_URL + "images/Arm.avif";
-const tipIcon = import.meta.env.BASE_URL + "images/tipIcon.svg";
+const answerSound = new Audio(base + "audio/answerClick.mp3");
+answerSound.volume = 0.3;
+const cornerImage = import.meta.env.BASE_URL + "images/decor/cornerPurple.svg";
+const bodyImage = import.meta.env.BASE_URL + "images/wizards/waveBody.avif";
+const armImage = import.meta.env.BASE_URL + "images/wizards/waveArm.avif";
+const tipIcon = import.meta.env.BASE_URL + "images/icons/tip.svg";
+const hintIcon = import.meta.env.BASE_URL + "images/icons/hint.svg";
 const wizardIcons = [
-  { src: import.meta.env.BASE_URL + "images/TRIANGLE.avif", alt: "Jouw tovenaar: de driehoek" },
-  { src: import.meta.env.BASE_URL + "images/CIRCLE.avif", alt: "Jouw tovenaar: de cirkel" },
-  { src: import.meta.env.BASE_URL + "images/SQUARE.avif", alt: "Jouw tovenaar: het vierkant" },
-  { src: import.meta.env.BASE_URL + "images/DIAMOND.avif", alt: "Jouw tovenaar: de ruit" },
+  { src: import.meta.env.BASE_URL + "images/wizards/head1.avif", alt: "Jouw tovenaar: de driehoek" },
+  { src: import.meta.env.BASE_URL + "images/wizards/head2.avif", alt: "Jouw tovenaar: de cirkel" },
+  { src: import.meta.env.BASE_URL + "images/wizards/head3.avif", alt: "Jouw tovenaar: het vierkant" },
+  { src: import.meta.env.BASE_URL + "images/wizards/head4.avif", alt: "Jouw tovenaar: de ruit" },
 ];
 const questionTitles = {
-  "author question": "Wie is de auteur?",
-  "character question": "Wie is dit personage?",
-  "genre question": "Welk genre is dit boek?",
-  "story question": "Ken jij dit verhaal?",
-  "who am i question": "Wie ben ik?",
+  "author question": "Auteursvraag",
+  "character question": "Personagevraag",
+  "who am i question": "Personagevraag",
+  "genre question": "Themavraag",
+  "story question": "Themavraag",
 };
 const answersDelay = 500;
 let answersTimeout = null;
@@ -148,8 +152,15 @@ const handleImageError = (event) => {
 
 //GROUP: ANSWERING
 
+//SOUND
+const playAnswerSound = () => {
+  answerSound.currentTime = 0;
+  answerSound.play().catch(() => {});
+};
+
 //SELECT
 const setAnswer = (answer) => {
+  playAnswerSound();
   showOptions.value = false;
   selectedAnswer.value = answer;
   resetSpell();
@@ -195,16 +206,6 @@ onUnmounted(() => {
 <template>
   <div>
     <section v-if="riddle" class="game-screen">
-      <div class="panel" :class="{ 'panel--intro': !showAnswers }">
-        <span class="line line--top"></span>
-        <span class="line line--bottom"></span>
-        <span class="line line--left"></span>
-        <span class="line line--right"></span>
-        <img class="corner corner--tl" :src="cornerImage" alt="" />
-        <img class="corner corner--tr" :src="cornerImage" alt="" />
-        <img class="corner corner--bl" :src="cornerImage" alt="" />
-        <img class="corner corner--br" :src="cornerImage" alt="" />
-
         <header class="top-bar">
           <div class="player">
             <img v-if="booth" class="player__icon" :src="wizardIcons[booth - 1].src"
@@ -217,24 +218,32 @@ onUnmounted(() => {
           </div>
         </header>
 
+      <div class="panel" :class="{ 'panel--intro': !showAnswers }">
+        <span class="line line--top"></span>
+        <span class="line line--bottom"></span>
+        <span class="line line--left"></span>
+        <span class="line line--right"></span>
+        <img class="corner corner--tl" :src="cornerImage" alt="" />
+        <img class="corner corner--tr" :src="cornerImage" alt="" />
+        <img class="corner corner--bl" :src="cornerImage" alt="" />
+        <img class="corner corner--br" :src="cornerImage" alt="" />
+
         <div class="riddle-area">
           <div class="riddle">
             <div class="character-image">
               <img v-if="riddle.label === 'character question'" :src="riddle.characterImage ? base + riddle.characterImage : characterPlaceholder"
                 @error="handleImageError" alt="Afbeelding van het personage">
+              <img v-else-if="riddle.label === 'author question' && riddle.authorImage" :src="base + riddle.authorImage"
+                @error="handleImageError" alt="Foto van de auteur">
               <img v-else :src="base + riddle.image" @error="handleImageError" alt="Boekomslag">
             </div>
   
             <div class="question">
               <div class="question__title">
-                <h1>{{ questionTitles[riddle.label] ?? 'Wie ben ik?' }}</h1>
-                <button class="hint-button" @click="showNextClue" :disabled="cluesLeft <= 0">
-                  <svg class="hint-button__icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"
-                      fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
-                  </svg>
-                  <span v-if="cluesLeft > 0">Hint (nog {{ cluesLeft }})</span>
-                  <span v-else>Geen hints meer</span>
+                <h1>{{ questionTitles[riddle.label] ?? 'Personagevraag' }}</h1>
+                <button class="hint-button" :aria-label="cluesLeft > 0 ? `Hint, nog ${cluesLeft}` : 'Geen hints meer'" @click="showNextClue" :disabled="cluesLeft <= 0">
+                  <img class="hint-button__icon" :src="hintIcon" alt="" />
+                  <span v-if="cluesLeft > 0" class="hint-button__count">{{ cluesLeft }}</span>
                 </button>
               </div>
 
@@ -254,6 +263,8 @@ onUnmounted(() => {
             </button>
           </li>
         </ul>
+
+
       </div>
 
       <Transition name="hint">
@@ -314,7 +325,7 @@ onUnmounted(() => {
           <Transition name="options">
             <div v-if="showOptions && riddle" class="options">
               <span class="options__label">Vraag</span>
-              <h3>Wie is dit personage?</h3>
+              <h3>{{ questionTitles[riddle.label] ?? 'Personagevraag' }}</h3>
               <ul class="options__list">
                 <li v-for="(answer, index) in riddle.answers" :key="index">
                   <button class="option" :class="{ 'option--selected': answer === selectedAnswer }" @click="setAnswer(answer)">
@@ -355,10 +366,12 @@ onUnmounted(() => {
   width: 100%;
   height: 100svh;
   display: flex;
-  padding: 1.5rem;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem 1.5rem 1.5rem;
   background:
     radial-gradient(circle at center, rgba(13, 9, 15, 0.35) 0%, rgba(37, 17, 52, 0.85) 100%),
-    url("/images/background1.avif") center top / cover no-repeat,
+    url("/images/backgrounds/background1.avif") center top / cover no-repeat,
     #40244a;
   color: #2a1838;
   font-family: "Lora", Georgia, serif;
@@ -457,6 +470,7 @@ p {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding: 0 1rem;
 }
 
 .player {
@@ -466,29 +480,30 @@ p {
 }
 
 .player__icon {
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 6.5rem;
+  height: 6.5rem;
+  margin: -1.25rem -0.5rem;
   object-fit: contain;
 }
 
 .player__name {
-  font-size: 1.25rem;
+  font-size: 1.75rem;
   font-weight: 700;
-  color: #6b2a3a;
+  color: #fdf6e6;
 }
 
 .timer {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: #6b4a8a;
-  font-size: 1.375rem;
+  color: #fdf6e6;
+  font-size: 1.75rem;
   font-weight: 700;
 }
 
 .timer__icon {
-  width: 2rem;
-  height: 2rem;
+  width: 2.5rem;
+  height: 2.5rem;
 }
 
 .timer--low {
@@ -565,27 +580,40 @@ p {
 }
 
 .hint-button {
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
-  padding: 0.5rem 1rem;
+  position: relative;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0;
   border: 0;
-  border-radius: 999rem;
-  background: #ebe2ef;
-  color: #2a1838;
-  font-family: inherit;
-  font-size: 1rem;
-  font-weight: 700;
+  background: none;
   cursor: pointer;
 }
 
 .hint-button__icon {
-  width: 1.125rem;
-  height: 1.125rem;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hint-button__count {
+  position: absolute;
+  top: -0.375rem;
+  right: -0.375rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #6b4a8a;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
 }
 
 .hint-button:disabled {
-  color: #a998b6;
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
@@ -621,19 +649,19 @@ p {
 }
 
 .answer--a {
-  background: url("/images/option1.svg") center / 100% 100% no-repeat;
+  background: url("/images/cards/option1.svg") center / 100% 100% no-repeat;
 }
 
 .answer--b {
-  background: url("/images/option2.svg") center / 100% 100% no-repeat;
+  background: url("/images/cards/option2.svg") center / 100% 100% no-repeat;
 }
 
 .answer--c {
-  background: url("/images/option3.svg") center / 100% 100% no-repeat;
+  background: url("/images/cards/option3.svg") center / 100% 100% no-repeat;
 }
 
 .answer--d {
-  background: url("/images/option4.svg") center / 100% 100% no-repeat;
+  background: url("/images/cards/option4.svg") center / 100% 100% no-repeat;
 }
 
 .answer:active {
@@ -922,7 +950,7 @@ p {
   padding: 1.5rem 2rem;
   background:
     radial-gradient(circle at center, rgba(13, 9, 15, 0.35) 0%, rgba(37, 17, 52, 0.85) 100%),
-    url("/images/background1.avif") center / cover no-repeat,
+    url("/images/backgrounds/background1.avif") center / cover no-repeat,
     #40244a;
   color: #fff;
   font-family: "Lora", Georgia, serif;

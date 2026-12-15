@@ -1,7 +1,7 @@
 <script setup>
 //GLOBALS
-const cornerImage = import.meta.env.BASE_URL + "images/Corner.svg";
-const moonImage = import.meta.env.BASE_URL + "images/moon.avif";
+const cornerImage = import.meta.env.BASE_URL + "images/decor/corner.avif";
+const moonImage = import.meta.env.BASE_URL + "images/decor/moon.avif";
 </script>
 
 <template>
@@ -38,7 +38,7 @@ const moonImage = import.meta.env.BASE_URL + "images/moon.avif";
   padding: 3rem;
   background:
     radial-gradient(circle at center, rgba(13, 9, 15, 0.35) 0%, rgba(37, 17, 52, 0.85) 100%),
-    url("/images/background1.avif") center / cover no-repeat,
+    url("/images/backgrounds/background1.avif") center / cover no-repeat,
     #40244a;
   color: #fff;
   font-family: "Lora", Georgia, serif;

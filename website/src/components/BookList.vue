@@ -186,7 +186,7 @@ const setActiveWizard = (wizard) => {
   left: 0;
   height: 1rem;
   background:
-    url("/images/Star.svg") center / 0.875rem no-repeat,
+    url("/images/decor/star.svg") center / 0.875rem no-repeat,
     linear-gradient(#e8b84a, #e8b84a) left center / calc(50% - 1rem) 0.0625rem no-repeat,
     linear-gradient(#e8b84a, #e8b84a) right center / calc(50% - 1rem) 0.0625rem no-repeat;
   opacity: 0;

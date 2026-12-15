@@ -25,14 +25,9 @@ const props = defineProps({
 const url = ref('');
 const qr = ref(null);
 
-const cornerImage = import.meta.env.BASE_URL + "images/Corner.svg";
-const wizards = [
-  { src: import.meta.env.BASE_URL + "images/TriangleEnd.avif", alt: "Jouw tovenaar: de driehoek" },
-  { src: import.meta.env.BASE_URL + "images/CircleEnd.avif", alt: "Jouw tovenaar: de cirkel" },
-  { src: import.meta.env.BASE_URL + "images/SquareEnd.avif", alt: "Jouw tovenaar: het vierkant" },
-  { src: import.meta.env.BASE_URL + "images/DiamondEnd.avif", alt: "Jouw tovenaar: de ruit" },
-];
-const starImage = import.meta.env.BASE_URL + "images/Star.svg";
+const cornerImage = import.meta.env.BASE_URL + "images/decor/corner.avif";
+const curlImage = import.meta.env.BASE_URL + "images/decor/cornerCurl.svg";
+const wizardImages = ["Triangle", "Circle", "Square", "Diamond"].map(shape => `${import.meta.env.BASE_URL}images/characters/character${shape}.avif`);
 
 //GROUP: QR CODE
 
@@ -77,30 +72,30 @@ onMounted(() => {
       <img class="frame__corner frame__corner--br" :src="cornerImage" alt="" />
     </div>
 
-    <article class="player-card">
-      <h2 class="player-card__name">Speler {{ playerNumber }}</h2>
-      <div class="player-card__art">
-        <span class="player-card__sparkle player-card__sparkle--1" aria-hidden="true">✦</span>
-        <span class="player-card__sparkle player-card__sparkle--2" aria-hidden="true">✦</span>
-        <span class="player-card__sparkle player-card__sparkle--3" aria-hidden="true">✦</span>
-        <img v-if="booth" :src="wizards[booth - 1].src" :alt="wizards[booth - 1].alt" />
-      </div>
-      <p :class="['player-card__title', `player-card__title--${booth}`]"><img class="player-card__star" :src="starImage" alt="" /> Personage-expert <img class="player-card__star" :src="starImage" alt="" /></p>
-    </article>
-
     <div class="result">
-      <p class="result__intro">Evenaar de ultieme Boektovenaar</p>
-      <h1>Jij was deze ronde de personage-expert!</h1>
+      <h1>{{ qrData?.win === false ? 'Goed geprobeerd!' : 'Goed gedaan!' }}</h1>
+      <p class="result__text">Vind meer terug over de boeken waarover je vragen beantwoordde, en <strong class="result__highlight">waar je ze kunt terugvinden op Boektopia!</strong></p>
 
-      <div class="qr-card">
-        <canvas ref="qr"></canvas>
-        <div class="qr-card__text">
-          <p class="qr-card__title">Scan voor je boeken</p>
-          <p>gered + nog te redden</p>
-        </div>
+      <div class="next">
+        <p class="next__label">Volgend team?</p>
+        <img v-if="booth" class="next__wizard" :src="wizardImages[booth - 1]" alt="" />
+        <AppButton class="next__button" primary @click="emit('reset')">Terug naar start</AppButton>
       </div>
+    </div>
 
-      <AppButton @click="emit('reset')">Terug naar het begin</AppButton>
+    <div class="qr-card">
+      <p class="qr-card__title">Scan voor je boeken</p>
+      <div class="qr-card__box">
+        <canvas ref="qr"></canvas>
+        <img class="qr-card__curl qr-card__curl--tl" :src="curlImage" alt="" />
+        <img class="qr-card__curl qr-card__curl--tr" :src="curlImage" alt="" />
+        <img class="qr-card__curl qr-card__curl--bl" :src="curlImage" alt="" />
+        <img class="qr-card__curl qr-card__curl--br" :src="curlImage" alt="" />
+      </div>
+      <span class="qr-card__sparkle qr-card__sparkle--1" aria-hidden="true">✦</span>
+      <span class="qr-card__sparkle qr-card__sparkle--2" aria-hidden="true">✦</span>
+      <span class="qr-card__sparkle qr-card__sparkle--3" aria-hidden="true">✦</span>
+      <span class="qr-card__sparkle qr-card__sparkle--4" aria-hidden="true">✦</span>
     </div>
   </section>
 </template>
@@ -114,148 +109,195 @@ onMounted(() => {
   width: 100%;
   height: 100svh;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4rem;
-  padding: 3rem 5rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: calc(50svh - 13.625rem) 9.25rem 0 8.375rem;
   background:
     radial-gradient(circle at center, rgba(13, 9, 15, 0.35) 0%, rgba(37, 17, 52, 0.85) 100%),
-    url("/images/background1.avif") center / cover no-repeat,
+    url("/images/backgrounds/background1.avif") center / cover no-repeat,
     #40244a;
   color: #fff;
   font-family: "Lora", Georgia, serif;
 }
 
-/* PLAYER CARD */
-.player-card {
-  flex-shrink: 0;
-  width: 22rem;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  padding: 2rem 1.5rem;
-  border: 0.1875rem solid #e8b84a;
-  border-radius: 1.25rem;
-  outline: 0.0625rem solid #e8b84a;
-  outline-offset: -0.625rem;
-  background: linear-gradient(#4a2a60, #24102f);
-  text-align: center;
-}
-
-.player-card__name {
-  margin: 0;
-  font-family: "Cinzel Decorative", Georgia, serif;
-  font-weight: 700;
-  font-size: 2.75rem;
-  color: #f0c86e;
-}
-
-.player-card__art {
-  position: relative;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  padding: 1rem 0;
-  background: radial-gradient(circle, rgba(255, 228, 255, 0.3) 0%, rgba(255, 228, 255, 0) 60%);
-}
-
-.player-card__art img {
-  width: 15rem;
-  height: auto;
-}
-
-.player-card__sparkle {
-  position: absolute;
-  color: #f0c86e;
-  font-size: 1.25rem;
-}
-
-.player-card__sparkle--1 { top: 15%; left: 8%; }
-.player-card__sparkle--2 { top: 45%; right: 6%; }
-.player-card__sparkle--3 { bottom: 12%; left: 14%; }
-
-.player-card__title {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0.5rem 1.25rem;
-  border-radius: 999rem;
-  background: #f6eef8;
-  color: #3b2a47;
-  font-size: 1.125rem;
-  font-weight: 700;
-}
-
-.player-card__star {
-  width: 0.875rem;
-}
-
-.player-card__title--1 { background: #f6dedd; color: #7a2323; }
-.player-card__title--2 { background: #f3e6cf; color: #6b4a14; }
-.player-card__title--3 { background: #e6defa; color: #3d2c6e; }
-.player-card__title--4 { background: #dbe8f5; color: #1f4468; }
-
 /* RESULT */
 .result {
-  max-width: 34rem;
+  width: 31.25rem;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1rem;
-}
-
-.result__intro {
-  margin: 0;
-  font-size: 1.25rem;
-  font-style: italic;
-  color: #ebe5cc;
+  gap: 1.375rem;
+  text-align: left;
 }
 
 .result h1 {
-  margin: 0 0 1rem;
+  margin: 0;
   font-family: "Cinzel Decorative", Georgia, serif;
   font-weight: 700;
-  font-size: 2.5rem;
-  line-height: 1.2;
-  color: #f0c86e;
+  font-size: 2.375rem;
+  line-height: 3rem;
   text-align: left;
+  color: #fbd283;
+}
+
+.result__text {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  color: #fdf6e6;
+}
+
+.result__highlight {
+  font-weight: 400;
+  color: #fbd283;
+}
+
+/* NEXT TEAM */
+.next {
+  position: relative;
+  margin-top: 5.125rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.next__label {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 3rem;
+  color: #fff;
+}
+
+.next__wizard {
+  position: absolute;
+  left: 15.125rem;
+  bottom: 4.5rem;
+  width: 5.5rem;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  animation: wizard-hop 3.2s ease-in-out infinite;
+}
+
+.next .next__button {
+  width: 22rem;
+  min-height: 4.5rem;
+}
+
+@keyframes wizard-hop {
+  0%, 40%, 100% {
+    transform: translateY(0) rotate(0) scale(1);
+  }
+
+  10% {
+    transform: translateY(0) scale(1.08, 0.9);
+  }
+
+  20% {
+    transform: translateY(-1.5rem) rotate(-8deg) scale(0.95, 1.06);
+  }
+
+  30% {
+    transform: translateY(0) scale(1.08, 0.92);
+  }
+
+  60% {
+    transform: rotate(6deg);
+  }
+
+  72% {
+    transform: rotate(-5deg);
+  }
+
+  84% {
+    transform: rotate(3deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .next__wizard {
+    animation: none;
+  }
+}
+
+.next__button {
+  min-width: 22rem;
 }
 
 /* QR CARD */
 .qr-card {
-  width: 100%;
-  box-sizing: border-box;
+  position: relative;
+  width: 17.5rem;
+  flex-shrink: 0;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  text-align: left;
-  gap: 1.5rem;
-  padding: 1.25rem;
-  border-radius: 1.25rem;
-  background: #faf4fc;
-  color: #3b2a47;
+  gap: 1.75rem;
+}
+
+.qr-card__title {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.875rem;
+  font-weight: 700;
+  color: #fbd283;
+}
+
+.qr-card__box {
+  position: relative;
+  width: 17.5rem;
+  height: 17.5rem;
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 0 4rem 1rem rgba(190, 150, 235, 0.35);
 }
 
 .qr-card canvas {
   display: block;
-  width: 12rem !important;
-  height: 12rem !important;
-  border-radius: 0.5rem;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 0.75rem;
 }
 
-.qr-card__text p {
-  margin: 0;
-  font-size: 1.3rem;
-  color: #6b5478;
+.qr-card__curl {
+  position: absolute;
+  top: -0.75rem;
+  left: -1.125rem;
+  width: 2.75rem;
 }
 
-.qr-card__text .qr-card__title {
-  font-size: 1.675rem;
-  font-weight: 700;
-  color: #3b2a47;
+.qr-card__curl--tr {
+  left: auto;
+  right: -1.125rem;
+  transform: scaleX(-1);
 }
+
+.qr-card__curl--bl {
+  top: auto;
+  bottom: -0.75rem;
+  transform: scaleY(-1);
+}
+
+.qr-card__curl--br {
+  top: auto;
+  left: auto;
+  right: -1.125rem;
+  bottom: -0.75rem;
+  transform: scale(-1, -1);
+}
+
+.qr-card__sparkle {
+  position: absolute;
+  color: #fbd283;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.qr-card__sparkle--1 { top: 2.5rem; left: -4.5rem; }
+.qr-card__sparkle--2 { top: 1.25rem; left: 13.75rem; font-size: 1.125rem; }
+.qr-card__sparkle--3 { top: 13.875rem; left: 14.5rem; font-size: 1.5rem; }
+.qr-card__sparkle--4 { top: 15.625rem; left: -3.375rem; font-size: 1rem; }
 
 /* FRAME */
 .frame {
