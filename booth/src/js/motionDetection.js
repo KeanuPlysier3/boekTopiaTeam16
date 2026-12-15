@@ -6,6 +6,7 @@ import * as poseDetection from '@tensorflow-models/pose-detection';
 
 //GLOBALS
 let detector = undefined;
+let modelLoading = null; // promise, so the model only loads once
 let video = undefined;
 let canvas = undefined;
 let ctx = undefined;
@@ -48,6 +49,33 @@ const spellState = {
     cooldownUntil: 0,
 };
 
+//GROUP: MODEL
+
+//LOAD
+export const loadModel = () => {
+    modelLoading ??= createModel().catch(forgetModel);
+    return modelLoading;
+};
+
+//CREATE
+const createModel = async () => {
+    await tf.setBackend('webgpu') || await tf.setBackend('webgl');
+    await tf.ready();
+    return poseDetection.createDetector(
+        poseDetection.SupportedModels.MoveNet,
+        {
+            modelType: poseDetection.movenet.modelType.SINGLEPOSE_LIGHTNING,
+            modelUrl: import.meta.env.BASE_URL + 'models/movenet/model.json', //LOCAL MODEL
+        }
+    );
+};
+
+//FORGET
+const forgetModel = (error) => {
+    modelLoading = null; // try again next round
+    console.error('pose model failed:', error);
+};
+
 //GROUP: CAMERA
 
 //START
@@ -58,12 +86,6 @@ export const motionDetection = async (spellCallback, boothNumber) => {
 
     //HAT
     await loadHat();
-
-    //BACKEND
-    const success = await tf.setBackend('webgpu') || await tf.setBackend('webgl');
-
-    await tf.ready();
-    if (!running) return; // stopped while starting up
 
     //WEBCAM
     video = document.querySelector("video");
@@ -93,14 +115,9 @@ export const motionDetection = async (spellCallback, boothNumber) => {
     ctx = canvas.getContext("2d");
 
     //MODEL
-    detector = await poseDetection.createDetector(
-        poseDetection.SupportedModels.MoveNet,
-        {
-            modelType: poseDetection.movenet.modelType.SINGLEPOSE_LIGHTNING,
-            modelUrl: import.meta.env.BASE_URL + 'models/movenet/model.json', //LOCAL MODEL
-        }
-    );
+    detector = await loadModel();
     if (!running) return stopSpellDetection();
+    if (!detector) return; // loading failed, the tap button still works
 
     detect();
 
@@ -132,7 +149,7 @@ export const stopSpellDetection = () => {
 
     stopCamera();
 
-    detector?.dispose();
+    detector?.reset(); // forget the last player's pose, keep the model
     detector = undefined;
 
     resetSpell();

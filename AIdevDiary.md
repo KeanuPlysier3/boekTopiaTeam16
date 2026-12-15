@@ -304,3 +304,13 @@ The real cause turned out to be a known Safari bug: when a `<video>` is handed s
 **Why:** When nobody was waiting, walk-ins could join. If someone then took a number on their phone, the server called them at once, and the walk-ins got a password screen they could not pass.
 
 **How:** The server only calls a new number when nobody is using the booths (`playersBusy`). The walk-in round has no number, so the queue does not move and the waiting family is called when it ends. Their phone says "Bijna aan de beurt!" in the meantime. To tell that apart from their own turn without a new field, the password now stays in Firestore after it is typed in, so an empty password means "not called yet". It is still replaced or erased when the queue moves on. Tested against a copy of the server with a fake queue, and the phone screens on two sizes in headless Chrome. Not yet tested on a real phone. Still open: if walk-ins leave without starting, the waiting family gets no password until that round is played.
+
+## 2026-12-15: Loading the pose model once
+
+**AI usage:** Claude Code looked for performance gains, explained the change step by step and wrote it in `booth/src/js/motionDetection.js` and `booth/src/App.vue`. Keanu picked this change over caching and preloading, questioned how it works and approved it.
+
+**Prompts:** "ok any other way we can increase the performance between ipad and screen?", "nevermind that then, but im intrigued with the model loading. Take me through it.", "wont the camera immediately turn on?", "why do we need stopSpellDetection thn" and "id say put in the model logic. Dnt do the ipads cache fix."
+
+**Why:** Every round the booth built the pose model again and threw it away afterwards, so waving only worked once that was done.
+
+**How:** `loadModel` keeps the promise of the first load (`??=`), so every round reuses the same model, even when a round starts while it is still loading. `App.vue` calls it when the booth page opens. The camera still only turns on during the game. At the end of a round the model is reset instead of disposed, and a failed load is tried again next round. Tested in headless Chrome with a fake camera: three rounds requested the model once. Not yet tested or timed on a real iPad.
