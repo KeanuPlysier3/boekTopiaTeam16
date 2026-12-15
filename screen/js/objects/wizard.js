@@ -4,10 +4,10 @@ import { WIZARD } from '../constants/wizard';
 
 //GLOBALS
 const playerAssets = [
-  '/gameAssets/TRIANGLE.avif',
-  '/gameAssets/CIRCLE.avif',
-  '/gameAssets/SQUARE.avif',
-  '/gameAssets/DIAMOND.avif',
+  '/textures/wizards/triangle.avif',
+  '/textures/wizards/circle.avif',
+  '/textures/wizards/square.avif',
+  '/textures/wizards/diamond.avif',
 ];
 
 //GROUP: WIZARD

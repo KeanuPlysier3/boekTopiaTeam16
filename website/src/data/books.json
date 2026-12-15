@@ -33,7 +33,7 @@
     ],
     "price": 16.99,
     "characterImage": null,
-    "image": "covers/9789401480055.avif",
+    "image": "books/covers/9789401480055.avif",
     "clues": [
       "Het is zeker geen zoekboek.",
       "Op de beurs ligt dit boek in Hal 03, Kids.",
@@ -74,8 +74,8 @@
       }
     ],
     "price": 16.99,
-    "characterImage": "characterImages/vos.avif",
-    "image": "covers/9789401480055.avif",
+    "characterImage": "books/characters/vos.avif",
+    "image": "books/covers/9789401480055.avif",
     "clues": [
       "Ik ben slim, rood en mijn beste vriend heet Haas.",
       "Je vindt me in \"Vos en Haas\".",
@@ -103,7 +103,7 @@
     ],
     "price": 19.99,
     "characterImage": null,
-    "image": "covers/9789044811469.avif",
+    "image": "books/covers/9789044811469.avif",
     "clues": [
       "Het is zeker geen zoekboek.",
       "Op de beurs ligt dit boek in Hal 03, Kids.",
@@ -130,8 +130,8 @@
       }
     ],
     "price": 19.99,
-    "characterImage": "characterImages/rikki.avif",
-    "image": "covers/9789044811469.avif",
+    "characterImage": "books/characters/rikki.avif",
+    "image": "books/covers/9789044811469.avif",
     "clues": [
       "Ik ben een klein konijn met een hangend oor.",
       "Je vindt me in \"Rikki helpt Sinterklaas\".",
@@ -159,7 +159,7 @@
     ],
     "price": 20.95,
     "characterImage": null,
-    "image": "covers/9789462911239.avif",
+    "image": "books/covers/9789462911239.avif",
     "clues": [
       "Het is zeker geen zoekboek.",
       "Op de beurs ligt dit boek in Hal 03, Kids.",
@@ -186,8 +186,8 @@
       }
     ],
     "price": 20.95,
-    "characterImage": "characterImages/lotje.avif",
-    "image": "covers/9789462911239.avif",
+    "characterImage": "books/characters/lotje.avif",
+    "image": "books/covers/9789462911239.avif",
     "clues": [
       "Ik ben een klein heksje en ik wil alles weten.",
       "Je vindt me in \"Nieuwsgierige Lotje\".",
@@ -215,7 +215,7 @@
     ],
     "price": 17.99,
     "characterImage": null,
-    "image": "covers/9789044816204.avif",
+    "image": "books/covers/9789044816204.avif",
     "clues": [
       "Het is zeker geen zoekboek.",
       "Op de beurs ligt dit boek in Hal 03, Kids.",
@@ -243,7 +243,7 @@
     ],
     "price": 17.99,
     "characterImage": null,
-    "image": "covers/9789044816204.avif",
+    "image": "books/covers/9789044816204.avif",
     "clues": [
       "Hij maakt ook een mooie tekening.",
       "Je draagt het aan je voet.",
@@ -271,7 +271,7 @@
     ],
     "price": 17.99,
     "characterImage": null,
-    "image": "covers/9789044862560.avif",
+    "image": "books/covers/9789044862560.avif",
     "clues": [
       "Het is zeker geen zoekboek.",
       "Op de beurs ligt dit boek in Hal 03, Kids.",
@@ -299,7 +299,7 @@
     ],
     "price": 17.99,
     "characterImage": null,
-    "image": "covers/9789044862560.avif",
+    "image": "books/covers/9789044862560.avif",
     "clues": [
       "Ze gaat samen met haar vriendje Leon.",
       "Het is een jongensnaam met vijf letters.",
@@ -327,7 +327,7 @@
     ],
     "price": 19.99,
     "characterImage": null,
-    "image": "covers/9789044860955.avif",
+    "image": "books/covers/9789044860955.avif",
     "clues": [
       "Het is zeker geen zoekboek.",
       "Op de beurs ligt dit boek in Hal 03, Kids.",
@@ -354,8 +354,8 @@
       }
     ],
     "price": 19.99,
-    "characterImage": "characterImages/mimi.avif",
-    "image": "covers/9789044860955.avif",
+    "characterImage": "books/characters/mimi.avif",
+    "image": "books/covers/9789044860955.avif",
     "clues": [
       "Ik ben een heksje, maar mijn bezem is kapot.",
       "Je vindt me in \"Heksje Mimi en de kapotte bezem\".",
@@ -383,7 +383,7 @@
     ],
     "price": 27.5,
     "characterImage": null,
-    "image": "covers/9789002278785.avif",
+    "image": "books/covers/9789002278785.avif",
     "clues": [
       "Het is zeker geen zoekboek.",
       "Op de beurs ligt dit boek in Hal 03, Kids.",
@@ -410,8 +410,8 @@
       }
     ],
     "price": 27.5,
-    "characterImage": "characterImages/panda.avif",
-    "image": "covers/9789002278785.avif",
+    "characterImage": "books/characters/panda.avif",
+    "image": "books/covers/9789002278785.avif",
     "clues": [
       "Ik ben zwart en wit, en mijn beste vriend is een eekhoorn.",
       "Je vindt me in \"Het grote boek van Panda en Eekhoorn\".",
@@ -446,7 +446,7 @@
     ],
     "price": 10.99,
     "characterImage": null,
-    "image": "covers/9789002286728.avif",
+    "image": "books/covers/9789002286728.avif",
     "clues": [
       "Het is zeker geen prentenboek om voor te lezen.",
       "Op de beurs ligt dit boek in Hal 03, Kids.",
@@ -480,8 +480,8 @@
       }
     ],
     "price": 10.99,
-    "characterImage": "characterImages/jommeke.avif",
-    "image": "covers/9789002286728.avif",
+    "characterImage": "books/characters/jommeke.avif",
+    "image": "books/covers/9789002286728.avif",
     "clues": [
       "Ik heb blonde krullen en een papegaai die kan praten.",
       "Je vindt me in \"Jommeke: Eerste stripmopjes om zelf te lezen\".",
@@ -516,7 +516,7 @@
     ],
     "price": 10.99,
     "characterImage": null,
-    "image": "covers/9789002289958.avif",
+    "image": "books/covers/9789002289958.avif",
     "clues": [
       "Het is zeker geen prentenboek om voor te lezen.",
       "Op de beurs ligt dit boek in Hal 03, Kids.",
@@ -550,8 +550,8 @@
       }
     ],
     "price": 10.99,
-    "characterImage": "characterImages/wiske.avif",
-    "image": "covers/9789002289958.avif",
+    "characterImage": "books/characters/wiske.avif",
+    "image": "books/covers/9789002289958.avif",
     "clues": [
       "Ik heb een pop die Schanulleke heet.",
       "Je vindt me in \"Suske en Wiske: Eerste stripmopjes om zelf te lezen\".",
@@ -579,7 +579,7 @@
     ],
     "price": 24.95,
     "characterImage": null,
-    "image": "covers/9789079040520.avif",
+    "image": "books/covers/9789079040520.avif",
     "clues": [
       "Het is zeker geen zoekboek.",
       "Op de beurs ligt dit boek in Hal 03, Kids.",
@@ -606,8 +606,8 @@
       }
     ],
     "price": 24.95,
-    "characterImage": "characterImages/reinaert.avif",
-    "image": "covers/9789079040520.avif",
+    "characterImage": "books/characters/reinaert.avif",
+    "image": "books/covers/9789079040520.avif",
     "clues": [
       "Ik ben een sluwe vos en ik bedrieg alle dieren van koning Nobel.",
       "Je vindt me in \"Reinaert de Vos\".",
@@ -635,7 +635,7 @@
     ],
     "price": 22.95,
     "characterImage": null,
-    "image": "covers/9789490378448.avif",
+    "image": "books/covers/9789490378448.avif",
     "clues": [
       "Het is zeker geen zoekboek.",
       "Op de beurs ligt dit boek in Hal 03, Kids.",
@@ -662,8 +662,8 @@
       }
     ],
     "price": 22.95,
-    "characterImage": "characterImages/kapitein-winokio.avif",
-    "image": "covers/9789490378448.avif",
+    "characterImage": "books/characters/kapitein-winokio.avif",
+    "image": "books/covers/9789490378448.avif",
     "clues": [
       "Ik ben een kapitein en ik zing liedjes over groenten.",
       "Je vindt me in \"De groentjes van Kapitein Winokio\".",
@@ -691,7 +691,7 @@
     ],
     "price": 15.99,
     "characterImage": null,
-    "image": "covers/9789045124964.avif",
+    "image": "books/covers/9789045124964.avif",
     "clues": [
       "Het is zeker geen zoekboek.",
       "Op de beurs ligt dit boek in Hal 03, Kids.",
@@ -718,8 +718,8 @@
       }
     ],
     "price": 15.99,
-    "characterImage": "characterImages/krokodil.avif",
-    "image": "covers/9789045124964.avif",
+    "characterImage": "books/characters/krokodil.avif",
+    "image": "books/covers/9789045124964.avif",
     "clues": [
       "Ik heb heel veel scherpe tanden, maar ik ben eigenlijk heel lief.",
       "Je vindt me in \"De lieve krokodil\".",
@@ -747,7 +747,7 @@
     ],
     "price": 20.99,
     "characterImage": null,
-    "image": "covers/9789401443630.avif",
+    "image": "books/covers/9789401443630.avif",
     "clues": [
       "Het is zeker geen zoekboek.",
       "Op de beurs ligt dit boek in Hal 03, Kids.",
@@ -775,7 +775,7 @@
     ],
     "price": 13.99,
     "characterImage": null,
-    "image": "covers/9789401478632.avif",
+    "image": "books/covers/9789401478632.avif",
     "clues": [
       "Het is zeker geen zoekboek.",
       "Op de beurs ligt dit boek in Hal 03, Kids.",
@@ -803,7 +803,7 @@
     ],
     "price": 13.99,
     "characterImage": null,
-    "image": "covers/9789401478632.avif",
+    "image": "books/covers/9789401478632.avif",
     "clues": [
       "Tommie legt er alles op wat je kunt smeren of eten.",
       "Het komt tot helemaal boven het huis.",
@@ -831,7 +831,7 @@
     ],
     "price": 25.99,
     "characterImage": null,
-    "image": "covers/9789463889797.avif",
+    "image": "books/covers/9789463889797.avif",
     "clues": [
       "Het is zeker geen zoekboek.",
       "Op de beurs ligt dit boek in Hal 03, Kids.",
@@ -858,8 +858,8 @@
       }
     ],
     "price": 25.99,
-    "characterImage": "characterImages/spiekpietje-max.avif",
-    "image": "covers/9789463889797.avif",
+    "characterImage": "books/characters/spiekpietje-max.avif",
+    "image": "books/covers/9789463889797.avif",
     "clues": [
       "Ik ben een klein pietje en ik kijk stiekem of kinderen braaf zijn.",
       "Je vindt me in \"Spiekpietje Max\".",
@@ -887,7 +887,7 @@
     ],
     "price": 19.99,
     "characterImage": null,
-    "image": "covers/9789044843323.avif",
+    "image": "books/covers/9789044843323.avif",
     "clues": [
       "Het is zeker geen zoekboek.",
       "Op de beurs ligt dit boek in Hal 03, Kids.",
@@ -914,8 +914,8 @@
       }
     ],
     "price": 19.99,
-    "characterImage": "characterImages/luuk-en-lotje.avif",
-    "image": "covers/9789044843323.avif",
+    "characterImage": "books/characters/luuk-en-lotje.avif",
+    "image": "books/covers/9789044843323.avif",
     "clues": [
       "Wij zijn broer en zus, en we worden allebei groot.",
       "Je vindt me in \"Luuk en Lotje, grote broer en grote zus!\".",
@@ -943,7 +943,7 @@
     ],
     "price": 16.95,
     "characterImage": null,
-    "image": "covers/9789058386489.avif",
+    "image": "books/covers/9789058386489.avif",
     "clues": [
       "Het is zeker geen zoekboek.",
       "Op de beurs ligt dit boek in Hal 03, Kids.",
@@ -970,8 +970,8 @@
       }
     ],
     "price": 16.95,
-    "characterImage": "characterImages/muis.avif",
-    "image": "covers/9789058386489.avif",
+    "characterImage": "books/characters/muis.avif",
+    "image": "books/covers/9789058386489.avif",
     "clues": [
       "Ik ben klein, ik ben een ridder en mijn vriend is een draak.",
       "Je vindt me in \"Muis en Draak: Ridder Muis\".",
@@ -999,7 +999,7 @@
     ],
     "price": 10.99,
     "characterImage": null,
-    "image": "covers/9789002284441.avif",
+    "image": "books/covers/9789002284441.avif",
     "clues": [
       "Het is zeker geen zoekboek.",
       "Op de beurs ligt dit boek in Hal 03, Kids.",
@@ -1026,8 +1026,8 @@
       }
     ],
     "price": 10.99,
-    "characterImage": "characterImages/camille.avif",
-    "image": "covers/9789002284441.avif",
+    "characterImage": "books/characters/camille.avif",
+    "image": "books/covers/9789002284441.avif",
     "clues": [
       "Ik ben een meisje en mijn kat heet Moustache.",
       "Je vindt me in \"Ik leer lezen met Camille: Waar is Moustache?\".",
@@ -1055,7 +1055,7 @@
     ],
     "price": 15.95,
     "characterImage": null,
-    "image": "covers/9789464599138.avif",
+    "image": "books/covers/9789464599138.avif",
     "clues": [
       "Het is zeker geen zoekboek.",
       "Op de beurs ligt dit boek in Hal 03, Kids.",
@@ -1083,7 +1083,7 @@
     ],
     "price": 19.99,
     "characterImage": null,
-    "image": "covers/9789044862089.avif",
+    "image": "books/covers/9789044862089.avif",
     "clues": [
       "Het is zeker geen zoekboek.",
       "Op de beurs ligt dit boek in Hal 03, Kids.",
@@ -1110,8 +1110,8 @@
       }
     ],
     "price": 19.99,
-    "characterImage": "characterImages/kleine-tractor.avif",
-    "image": "covers/9789044862089.avif",
+    "characterImage": "books/characters/kleine-tractor.avif",
+    "image": "books/covers/9789044862089.avif",
     "clues": [
       "Ik rij de hele dag over de boerderij, en vandaag ben ik jarig.",
       "Je vindt me in \"Kleine Tractor is jarig\".",
@@ -1139,7 +1139,7 @@
     ],
     "price": 19.99,
     "characterImage": null,
-    "image": "covers/9789044829969.avif",
+    "image": "books/covers/9789044829969.avif",
     "clues": [
       "Het is zeker geen zoekboek.",
       "Op de beurs ligt dit boek in Hal 03, Kids.",
@@ -1166,8 +1166,8 @@
       }
     ],
     "price": 19.99,
-    "characterImage": "characterImages/lotta.avif",
-    "image": "covers/9789044829969.avif",
+    "characterImage": "books/characters/lotta.avif",
+    "image": "books/covers/9789044829969.avif",
     "clues": [
       "Ik ben een kip en ik geef een verjaardagsfeestje.",
       "Je vindt me in \"Lotta is jarig\".",
@@ -1195,7 +1195,7 @@
     ],
     "price": 19.99,
     "characterImage": null,
-    "image": "covers/9789464364996.avif",
+    "image": "books/covers/9789464364996.avif",
     "clues": [
       "Het is zeker geen zoekboek.",
       "Op de beurs ligt dit boek in Hal 03, Kids.",
@@ -1223,7 +1223,7 @@
     ],
     "price": 19.99,
     "characterImage": null,
-    "image": "covers/9789464364996.avif",
+    "image": "books/covers/9789464364996.avif",
     "clues": [
       "Het verhaal is op rijm.",
       "Iemand uit haar eigen familie plaagt haar.",
@@ -1251,7 +1251,7 @@
     ],
     "price": 19.99,
     "characterImage": null,
-    "image": "covers/9789044852110.avif",
+    "image": "books/covers/9789044852110.avif",
     "clues": [
       "Het is zeker geen zoekboek.",
       "Op de beurs ligt dit boek in Hal 03, Kids.",
@@ -1278,8 +1278,8 @@
       }
     ],
     "price": 19.99,
-    "characterImage": "characterImages/willow.avif",
-    "image": "covers/9789044852110.avif",
+    "characterImage": "books/characters/willow.avif",
+    "image": "books/covers/9789044852110.avif",
     "clues": [
       "Ik ben een pluizig turquoise wezentje en een echte natuurheld.",
       "Je vindt me in \"Willow en Warre bouwen een warm nest\".",
@@ -1307,7 +1307,7 @@
     ],
     "price": 22.99,
     "characterImage": null,
-    "image": "covers/9789044838473.avif",
+    "image": "books/covers/9789044838473.avif",
     "clues": [
       "Het is zeker geen zoekboek.",
       "Op de beurs ligt dit boek in Hal 03, Kids.",
@@ -1335,7 +1335,7 @@
     ],
     "price": 22.99,
     "characterImage": null,
-    "image": "covers/9789044838473.avif",
+    "image": "books/covers/9789044838473.avif",
     "clues": [
       "Alles wat ze verzint, wordt echt.",
       "Er klinkt muziek van Beethoven.",
@@ -1363,7 +1363,7 @@
     ],
     "price": 19.99,
     "characterImage": null,
-    "image": "covers/9789044853292.avif",
+    "image": "books/covers/9789044853292.avif",
     "clues": [
       "Het is zeker geen zoekboek.",
       "Op de beurs ligt dit boek in Hal 03, Kids.",
@@ -1390,8 +1390,8 @@
       }
     ],
     "price": 19.99,
-    "characterImage": "characterImages/zjef.avif",
-    "image": "covers/9789044853292.avif",
+    "characterImage": "books/characters/zjef.avif",
+    "image": "books/covers/9789044853292.avif",
     "clues": [
       "Ik ben gek op fietsen, en ik nodig mijn nieuwe buurmeisje Lea uit voor de club.",
       "Je vindt me in \"De wieltjesclub\".",
@@ -1419,7 +1419,7 @@
     ],
     "price": 17,
     "characterImage": null,
-    "image": "covers/9789463832595.avif",
+    "image": "books/covers/9789463832595.avif",
     "clues": [
       "Het is zeker geen zoekboek.",
       "Op de beurs ligt dit boek in Hal 03, Kids.",
@@ -1447,7 +1447,7 @@
     ],
     "price": 17,
     "characterImage": null,
-    "image": "covers/9789463832595.avif",
+    "image": "books/covers/9789463832595.avif",
     "clues": [
       "Het is het allerbelangrijkste stuk van het museum.",
       "Het is van kant, en het hoorde bij een beroemd schilderij.",
@@ -1482,7 +1482,7 @@
     ],
     "price": 15.99,
     "characterImage": null,
-    "image": "covers/9789002270352.avif",
+    "image": "books/covers/9789002270352.avif",
     "clues": [
       "Het is zeker geen zoekboek.",
       "Op de beurs ligt dit boek in Hal 03, Kids.",
@@ -1517,7 +1517,7 @@
     ],
     "price": 15.99,
     "characterImage": null,
-    "image": "covers/9789002270352.avif",
+    "image": "books/covers/9789002270352.avif",
     "clues": [
       "Je veegt roet op je snoet en vangt vallende pakjes.",
       "Het is een papier dat bewijst dat je het goed gedaan hebt.",
@@ -1545,7 +1545,7 @@
     ],
     "price": 25.5,
     "characterImage": null,
-    "image": "covers/9789462919099.avif",
+    "image": "books/covers/9789462919099.avif",
     "clues": [
       "Het is zeker geen zoekboek.",
       "Op de beurs ligt dit boek in Hal 03, Kids.",
@@ -1573,7 +1573,7 @@
     ],
     "price": 25.5,
     "characterImage": null,
-    "image": "covers/9789462919099.avif",
+    "image": "books/covers/9789462919099.avif",
     "clues": [
       "Het zijn drie zussen.",
       "Hun vader is een koning.",
@@ -1601,7 +1601,7 @@
     ],
     "price": 21.95,
     "characterImage": null,
-    "image": "covers/9789079040322.avif",
+    "image": "books/covers/9789079040322.avif",
     "clues": [
       "Het is zeker geen zoekboek.",
       "Op de beurs ligt dit boek in Hal 03, Kids.",
@@ -1628,8 +1628,8 @@
       }
     ],
     "price": 21.95,
-    "characterImage": "characterImages/kabouter-korsakov.avif",
-    "image": "covers/9789079040322.avif",
+    "characterImage": "books/characters/kabouter-korsakov.avif",
+    "image": "books/covers/9789079040322.avif",
     "clues": [
       "Ik ben een kabouter en ik beleef avonturen in de metro, de opera en het kippenhok.",
       "Je vindt me in \"Kabouter Korsakov\".",
@@ -1664,7 +1664,7 @@
     ],
     "price": 24.5,
     "characterImage": null,
-    "image": "covers/9789465305493.avif",
+    "image": "books/covers/9789465305493.avif",
     "clues": [
       "Het is zeker geen strip.",
       "Op de beurs ligt dit boek in Hal 02, Tieners.",
@@ -1698,8 +1698,8 @@
       }
     ],
     "price": 24.5,
-    "characterImage": "characterImages/de-boeboeks.avif",
-    "image": "covers/9789465305493.avif",
+    "characterImage": "books/characters/de-boeboeks.avif",
+    "image": "books/covers/9789465305493.avif",
     "clues": [
       "Wij zijn kleine groene wezentjes uit het Biezebos en we zingen heel graag.",
       "Je vindt me in \"Het Boek van de Boeboeks\".",
@@ -1734,7 +1734,7 @@
     ],
     "price": 19.5,
     "characterImage": null,
-    "image": "covers/9789465301273.avif",
+    "image": "books/covers/9789465301273.avif",
     "clues": [
       "Het is zeker geen strip.",
       "Op de beurs ligt dit boek in Hal 02, Tieners.",
@@ -1769,7 +1769,7 @@
     ],
     "price": 19.5,
     "characterImage": null,
-    "image": "covers/9789465301273.avif",
+    "image": "books/covers/9789465301273.avif",
     "clues": [
       "Ze vieren het dag én nacht.",
       "Het gaat over de langste dag van het jaar.",
@@ -1797,7 +1797,7 @@
     ],
     "price": 7.99,
     "characterImage": null,
-    "image": "covers/9789462101241.avif",
+    "image": "books/covers/9789462101241.avif",
     "clues": [
       "Het is zeker geen weetjesboek.",
       "Op de beurs ligt dit boek in Hal 02, Strips.",
@@ -1824,8 +1824,8 @@
       }
     ],
     "price": 7.99,
-    "characterImage": "characterImages/flip.avif",
-    "image": "covers/9789462101241.avif",
+    "characterImage": "books/characters/flip.avif",
+    "image": "books/covers/9789462101241.avif",
     "clues": [
       "Ik ben een papegaai die kan praten, en ik ben altijd bij Jommeke.",
       "Je vindt me in \"Jommeke: De zingende aap\".",
@@ -1853,7 +1853,7 @@
     ],
     "price": 8.5,
     "characterImage": null,
-    "image": "covers/9789002285806.avif",
+    "image": "books/covers/9789002285806.avif",
     "clues": [
       "Het is zeker geen weetjesboek.",
       "Op de beurs ligt dit boek in Hal 02, Strips.",
@@ -1880,8 +1880,8 @@
       }
     ],
     "price": 8.5,
-    "characterImage": "characterImages/grote-smurf.avif",
-    "image": "covers/9789002285806.avif",
+    "characterImage": "books/characters/grote-smurf.avif",
+    "image": "books/covers/9789002285806.avif",
     "clues": [
       "Ik ben de oudste smurf, ik draag rood en ik ben de baas in het dorp.",
       "Je vindt me in \"De Smurfen: De smurfenbeker\".",
@@ -1909,7 +1909,7 @@
     ],
     "price": 7.99,
     "characterImage": null,
-    "image": "covers/9789002279966.avif",
+    "image": "books/covers/9789002279966.avif",
     "clues": [
       "Het is zeker geen weetjesboek.",
       "Op de beurs ligt dit boek in Hal 02, Strips.",
@@ -1936,8 +1936,8 @@
       }
     ],
     "price": 7.99,
-    "characterImage": "characterImages/lambik.avif",
-    "image": "covers/9789002279966.avif",
+    "characterImage": "books/characters/lambik.avif",
+    "image": "books/covers/9789002279966.avif",
     "clues": [
       "Ik ben ijdel, ik heb nog maar een paar haren en ik denk dat ik de slimste ben.",
       "Je vindt me in \"Suske en Wiske: De boekenduikers\".",
@@ -1965,7 +1965,7 @@
     ],
     "price": 8.5,
     "characterImage": null,
-    "image": "covers/9789085587422.avif",
+    "image": "books/covers/9789085587422.avif",
     "clues": [
       "Het is zeker geen weetjesboek.",
       "Op de beurs ligt dit boek in Hal 02, Strips.",
@@ -1992,8 +1992,8 @@
       }
     ],
     "price": 8.5,
-    "characterImage": "characterImages/billie.avif",
-    "image": "covers/9789085587422.avif",
+    "characterImage": "books/characters/billie.avif",
+    "image": "books/covers/9789085587422.avif",
     "clues": [
       "Ik ben een rode cockerspaniël en de beste vriend van Bollie.",
       "Je vindt me in \"Bollie en Billie: Maak dat de kat wijs\".",
@@ -2028,7 +2028,7 @@
     ],
     "price": 13,
     "characterImage": null,
-    "image": "covers/9789464510201.avif",
+    "image": "books/covers/9789464510201.avif",
     "clues": [
       "Het is zeker geen strip.",
       "Op de beurs ligt dit boek in Hal 02, Tieners.",
@@ -2063,7 +2063,7 @@
     ],
     "price": 13,
     "characterImage": null,
-    "image": "covers/9789464510201.avif",
+    "image": "books/covers/9789464510201.avif",
     "clues": [
       "Mama draak is ernaar op zoek.",
       "Er komt iets uit als het openbreekt.",
@@ -2097,8 +2097,8 @@
       }
     ],
     "price": 13,
-    "characterImage": "characterImages/hamley.avif",
-    "image": "covers/9789464510201.avif",
+    "characterImage": "books/characters/hamley.avif",
+    "image": "books/covers/9789464510201.avif",
     "clues": [
       "Ik ben een zwart katje dat mensen verstaat, en ik vind een gigantisch drakenei.",
       "Je vindt me in \"Hamley en de Draak\".",
@@ -2126,7 +2126,7 @@
     ],
     "price": 16.99,
     "characterImage": null,
-    "image": "covers/9789044856002.avif",
+    "image": "books/covers/9789044856002.avif",
     "clues": [
       "Het is zeker geen strip.",
       "Op de beurs ligt dit boek in Hal 02, Tieners.",
@@ -2153,8 +2153,8 @@
       }
     ],
     "price": 16.99,
-    "characterImage": "characterImages/meester-haarbal.avif",
-    "image": "covers/9789044856002.avif",
+    "characterImage": "books/characters/meester-haarbal.avif",
+    "image": "books/covers/9789044856002.avif",
     "clues": [
       "Ik ben de nieuwe muziekleraar en ik leer kinderen gitaarsnaren maken van hun eigen haren.",
       "Je vindt me in \"Meester Haarbal\".",
@@ -2182,7 +2182,7 @@
     ],
     "price": 17,
     "characterImage": null,
-    "image": "covers/9789059247635.avif",
+    "image": "books/covers/9789059247635.avif",
     "clues": [
       "Het is zeker geen strip.",
       "Op de beurs ligt dit boek in Hal 02, Tieners.",
@@ -2210,7 +2210,7 @@
     ],
     "price": 17,
     "characterImage": null,
-    "image": "covers/9789059247635.avif",
+    "image": "books/covers/9789059247635.avif",
     "clues": [
       "Het eendje Tjup is er slecht aan toe.",
       "Het is zwart en plakkerig.",
@@ -2237,8 +2237,8 @@
       }
     ],
     "price": 17,
-    "characterImage": "characterImages/cato.avif",
-    "image": "covers/9789059247635.avif",
+    "characterImage": "books/characters/cato.avif",
+    "image": "books/covers/9789059247635.avif",
     "clues": [
       "Ik kan in een kat veranderen en ik kan met dieren praten.",
       "Je vindt me in \"Het kattenmeisje 1: Groene klauwen\".",
@@ -2266,7 +2266,7 @@
     ],
     "price": 7.99,
     "characterImage": null,
-    "image": "covers/9789002281372.avif",
+    "image": "books/covers/9789002281372.avif",
     "clues": [
       "Het is zeker geen weetjesboek.",
       "Op de beurs ligt dit boek in Hal 02, Strips.",
@@ -2293,8 +2293,8 @@
       }
     ],
     "price": 7.99,
-    "characterImage": "characterImages/boma.avif",
-    "image": "covers/9789002281372.avif",
+    "characterImage": "books/characters/boma.avif",
+    "image": "books/covers/9789002281372.avif",
     "clues": [
       "Ik ben beenhouwer, ik ben rijk en ik ben de voorzitter van de voetbalploeg.",
       "Je vindt me in \"F.C. De Kampioenen: De Kampioenen gaan kamperen\".",
@@ -2329,7 +2329,7 @@
     ],
     "price": 17.99,
     "characterImage": null,
-    "image": "covers/9789045131740.avif",
+    "image": "books/covers/9789045131740.avif",
     "clues": [
       "Het is zeker geen strip.",
       "Op de beurs ligt dit boek in Hal 02, Tieners.",
@@ -2363,8 +2363,8 @@
       }
     ],
     "price": 17.99,
-    "characterImage": "characterImages/atman.avif",
-    "image": "covers/9789045131740.avif",
+    "characterImage": "books/characters/atman.avif",
+    "image": "books/covers/9789045131740.avif",
     "clues": [
       "Ik ben negen en heb de sleutel van thuis op zak, maar ik weet niet meer waar ik woon.",
       "Je vindt me in \"Atman!\".",
@@ -2392,7 +2392,7 @@
     ],
     "price": 17.95,
     "characterImage": null,
-    "image": "covers/9789462919310.avif",
+    "image": "books/covers/9789462919310.avif",
     "clues": [
       "Het is zeker geen strip.",
       "Op de beurs ligt dit boek in Hal 02, Tieners.",
@@ -2419,8 +2419,8 @@
       }
     ],
     "price": 17.95,
-    "characterImage": "characterImages/frank-en-stijn.avif",
-    "image": "covers/9789462919310.avif",
+    "characterImage": "books/characters/frank-en-stijn.avif",
+    "image": "books/covers/9789462919310.avif",
     "clues": [
       "Wij zijn een tweeling en wonen met onze griezelige ouders in een oud, krakend kasteel.",
       "Je vindt me in \"Frank en Stijn en het monsterlijke plan\".",
@@ -2448,7 +2448,7 @@
     ],
     "price": 17,
     "characterImage": null,
-    "image": "covers/9789463373746.avif",
+    "image": "books/covers/9789463373746.avif",
     "clues": [
       "Het is zeker geen strip.",
       "Op de beurs ligt dit boek in Hal 02, Tieners.",
@@ -2476,7 +2476,7 @@
     ],
     "price": 17,
     "characterImage": null,
-    "image": "covers/9789463373746.avif",
+    "image": "books/covers/9789463373746.avif",
     "clues": [
       "Ze woont in een gebouw van bijna veertig verdiepingen.",
       "Ze draagt een speciaal pak met een parachute.",
@@ -2503,8 +2503,8 @@
       }
     ],
     "price": 17,
-    "characterImage": "characterImages/ribbeltje.avif",
-    "image": "covers/9789463373746.avif",
+    "characterImage": "books/characters/ribbeltje.avif",
+    "image": "books/covers/9789463373746.avif",
     "clues": [
       "Ik ben een gillende roze regenworm, en Max vloog per ongeluk tegen mij aan.",
       "Je vindt me in \"Max en Ribbeltje\".",
@@ -2532,7 +2532,7 @@
     ],
     "price": 19.95,
     "characterImage": null,
-    "image": "covers/9789462919457.avif",
+    "image": "books/covers/9789462919457.avif",
     "clues": [
       "Het is zeker geen strip.",
       "Op de beurs ligt dit boek in Hal 02, Tieners.",
@@ -2543,7 +2543,7 @@
   {
     "id": 89,
     "label": "who am i question",
-    "question": "Wie ben ik?",
+    "question": "Ik ga voor het eerst op scoutingkamp en hoor in de laatste nacht vreemde geluiden in het bos. Wie ben ik?",
     "character": "Hektor",
     "book": "Het wolvenplan",
     "author": "Marita de Sterck",
@@ -2560,7 +2560,7 @@
     ],
     "price": 19.95,
     "characterImage": null,
-    "image": "covers/9789462919457.avif",
+    "image": "books/covers/9789462919457.avif",
     "clues": [
       "Ik ga voor het eerst op scoutingkamp en hoor in de laatste nacht vreemde geluiden in het bos.",
       "Je vindt me in \"Het wolvenplan\".",
@@ -2588,7 +2588,7 @@
     ],
     "price": 17.99,
     "characterImage": null,
-    "image": "covers/9789045132082.avif",
+    "image": "books/covers/9789045132082.avif",
     "clues": [
       "Het is zeker geen strip.",
       "Op de beurs ligt dit boek in Hal 02, Tieners.",
@@ -2616,7 +2616,7 @@
     ],
     "price": 17.99,
     "characterImage": null,
-    "image": "covers/9789045132082.avif",
+    "image": "books/covers/9789045132082.avif",
     "clues": [
       "Ze liggen in het gras te filosoferen.",
       "Het gaat over hoe lang een vlinder leeft.",
@@ -2644,7 +2644,7 @@
     ],
     "price": 16.99,
     "characterImage": null,
-    "image": "covers/9789401408653.avif",
+    "image": "books/covers/9789401408653.avif",
     "clues": [
       "Het is heel klein, zacht en geel.",
       "Later wordt het een eend.",
@@ -2655,7 +2655,7 @@
   {
     "id": 93,
     "label": "who am i question",
-    "question": "Wie ben ik?",
+    "question": "Mijn beste vriend Fons wil geen vrienden meer zijn, maar van opa Vik krijg ik een geel kuiken. Wie ben ik?",
     "character": "Gaston",
     "book": "Donsdag",
     "author": "Kristien Dieltiens",
@@ -2672,7 +2672,7 @@
     ],
     "price": 16.99,
     "characterImage": null,
-    "image": "covers/9789401408653.avif",
+    "image": "books/covers/9789401408653.avif",
     "clues": [
       "Mijn beste vriend Fons wil geen vrienden meer zijn, maar van opa Vik krijg ik een geel kuiken.",
       "Je vindt me in \"Donsdag\".",
@@ -2700,7 +2700,7 @@
     ],
     "price": 17.99,
     "characterImage": null,
-    "image": "covers/9789045129426.avif",
+    "image": "books/covers/9789045129426.avif",
     "clues": [
       "Het is zeker geen zoekboek.",
       "Op de beurs ligt dit boek in Hal 03, Kids.",
@@ -2728,7 +2728,7 @@
     ],
     "price": 17.99,
     "characterImage": null,
-    "image": "covers/9789045129426.avif",
+    "image": "books/covers/9789045129426.avif",
     "clues": [
       "Iedereen roept het naar Beer, maar hij hoort het niet.",
       "Beer denkt dat hij hem bij Giraf heeft laten liggen.",
@@ -2763,7 +2763,7 @@
     ],
     "price": 17,
     "characterImage": null,
-    "image": "covers/9789463830706.avif",
+    "image": "books/covers/9789463830706.avif",
     "clues": [
       "Het is zeker geen strip.",
       "Op de beurs ligt dit boek in Hal 02, Tieners.",
@@ -2798,7 +2798,7 @@
     ],
     "price": 17,
     "characterImage": null,
-    "image": "covers/9789463830706.avif",
+    "image": "books/covers/9789463830706.avif",
     "clues": [
       "Het is hoog in een gebouw.",
       "Er werd vroeger bier gemaakt.",
@@ -2809,7 +2809,7 @@
   {
     "id": 98,
     "label": "who am i question",
-    "question": "Wie ben ik?",
+    "question": "Ik ga met pensioen, maar mijn laatste zesdeklassers ontdekken mijn geheim. Wie ben ik?",
     "character": "Meester Pluim",
     "book": "Meester Pluim en het praatpoeder",
     "author": "Marc de Bel",
@@ -2833,7 +2833,7 @@
     ],
     "price": 17,
     "characterImage": null,
-    "image": "covers/9789463830706.avif",
+    "image": "books/covers/9789463830706.avif",
     "clues": [
       "Ik ga met pensioen, maar mijn laatste zesdeklassers ontdekken mijn geheim.",
       "Je vindt me in \"Meester Pluim en het praatpoeder\".",
@@ -2861,7 +2861,7 @@
     ],
     "price": 9.99,
     "characterImage": null,
-    "image": "covers/9789030325048.avif",
+    "image": "books/covers/9789030325048.avif",
     "clues": [
       "Het is zeker geen weetjesboek.",
       "Op de beurs ligt dit boek in Hal 02, Strips.",
@@ -2888,8 +2888,8 @@
       }
     ],
     "price": 9.99,
-    "characterImage": "characterImages/kuifje.avif",
-    "image": "covers/9789030325048.avif",
+    "characterImage": "books/characters/kuifje.avif",
+    "image": "books/covers/9789030325048.avif",
     "clues": [
       "Ik ben een jonge reporter met een witte hond. In de bergen van Tibet zoek ik mijn vriend Tsjang.",
       "Je vindt me in \"Kuifje in Tibet\".",
@@ -2917,7 +2917,7 @@
     ],
     "price": 7.99,
     "characterImage": null,
-    "image": "covers/9789002242397.avif",
+    "image": "books/covers/9789002242397.avif",
     "clues": [
       "Het is zeker geen weetjesboek.",
       "Op de beurs ligt dit boek in Hal 02, Strips.",
@@ -2944,8 +2944,8 @@
       }
     ],
     "price": 7.99,
-    "characterImage": "characterImages/marcel-kiekeboe.avif",
-    "image": "covers/9789002242397.avif",
+    "characterImage": "books/characters/marcel-kiekeboe.avif",
+    "image": "books/covers/9789002242397.avif",
     "clues": [
       "Ik heb een dikke snor, een kale plek en een gezin dat altijd in rare avonturen belandt.",
       "Je vindt me in \"De Kiekeboes: De snor van Kiekeboe\".",
@@ -2973,7 +2973,7 @@
     ],
     "price": 12,
     "characterImage": null,
-    "image": "covers/9789463832168.avif",
+    "image": "books/covers/9789463832168.avif",
     "clues": [
       "Het is zeker geen strip.",
       "Op de beurs ligt dit boek in Hal 02, Tieners.",
@@ -2984,7 +2984,7 @@
   {
     "id": 104,
     "label": "who am i question",
-    "question": "Wie ben ik?",
+    "question": "Ik ben twaalf, buitengewoon goed met getallen, en ik ga naar een Engelse kostschool voor hoogbegaafde kinderen. Wie ben ik?",
     "character": "Harry",
     "book": "De donkere getallen 1: Zwarte gaten",
     "author": "Luc Descamps",
@@ -3001,7 +3001,7 @@
     ],
     "price": 12,
     "characterImage": null,
-    "image": "covers/9789463832168.avif",
+    "image": "books/covers/9789463832168.avif",
     "clues": [
       "Ik ben twaalf, buitengewoon goed met getallen, en ik ga naar een Engelse kostschool voor hoogbegaafde kinderen.",
       "Je vindt me in \"De donkere getallen 1: Zwarte gaten\".",
@@ -3029,7 +3029,7 @@
     ],
     "price": 39.99,
     "characterImage": null,
-    "image": "covers/9789031442621.avif",
+    "image": "books/covers/9789031442621.avif",
     "clues": [
       "Het is zeker geen weetjesboek.",
       "Op de beurs ligt dit boek in Hal 02, Strips.",
@@ -3056,8 +3056,8 @@
       }
     ],
     "price": 39.99,
-    "characterImage": "characterImages/lucky-luke.avif",
-    "image": "covers/9789031442621.avif",
+    "characterImage": "books/characters/lucky-luke.avif",
+    "image": "books/covers/9789031442621.avif",
     "clues": [
       "Ik schiet sneller dan mijn schaduw en mijn paard heet Jolly Jumper.",
       "Je vindt me in \"Lucky Luke Integraal 1\".",
@@ -3085,7 +3085,7 @@
     ],
     "price": 12.95,
     "characterImage": null,
-    "image": "covers/9789086240210.avif",
+    "image": "books/covers/9789086240210.avif",
     "clues": [
       "Het is zeker geen weetjesboek.",
       "Op de beurs ligt dit boek in Hal 02, Strips.",
@@ -3113,7 +3113,7 @@
     ],
     "price": 12.95,
     "characterImage": null,
-    "image": "covers/9789086240210.avif",
+    "image": "books/covers/9789086240210.avif",
     "clues": [
       "Ze nemen het er op tegen dictator Carne de Cordero.",
       "De naam klinkt als muzieknoten.",
@@ -3141,7 +3141,7 @@
     ],
     "price": 7.99,
     "characterImage": null,
-    "image": "covers/9789002265549.avif",
+    "image": "books/covers/9789002265549.avif",
     "clues": [
       "Het is zeker geen weetjesboek.",
       "Op de beurs ligt dit boek in Hal 02, Strips.",
@@ -3169,7 +3169,7 @@
     ],
     "price": 7.99,
     "characterImage": null,
-    "image": "covers/9789002265549.avif",
+    "image": "books/covers/9789002265549.avif",
     "clues": [
       "Hij krijgt er een eigen tekenfilmreeks mee.",
       "Zijn tegenstander heet Superjef.",
@@ -3197,7 +3197,7 @@
     ],
     "price": 8.99,
     "characterImage": null,
-    "image": "covers/9789031439416.avif",
+    "image": "books/covers/9789031439416.avif",
     "clues": [
       "Het is zeker geen weetjesboek.",
       "Op de beurs ligt dit boek in Hal 02, Strips.",
@@ -3224,8 +3224,8 @@
       }
     ],
     "price": 8.99,
-    "characterImage": "characterImages/blutch-en-chesterfield.avif",
-    "image": "covers/9789031439416.avif",
+    "characterImage": "books/characters/blutch-en-chesterfield.avif",
+    "image": "books/covers/9789031439416.avif",
     "clues": [
       "Wij zijn twee soldaten in het blauwe leger: de ene wil een held zijn, de andere vooral naar huis.",
       "Je vindt me in \"De Blauwbloezen: Waar is Arabesk?\".",
@@ -3267,7 +3267,7 @@
     ],
     "price": 14.95,
     "characterImage": null,
-    "image": "covers/9789083503660.avif",
+    "image": "books/covers/9789083503660.avif",
     "clues": [
       "Het is zeker geen strip.",
       "Op de beurs ligt dit boek in Hal 02, Tieners.",
@@ -3308,8 +3308,8 @@
       }
     ],
     "price": 14.95,
-    "characterImage": "characterImages/findel-en-pomido.avif",
-    "image": "covers/9789083503660.avif",
+    "characterImage": "books/characters/findel-en-pomido.avif",
+    "image": "books/covers/9789083503660.avif",
     "clues": [
       "Wij zijn twee kleine woudnimfen uit het magische land Silvaña.",
       "Je vindt me in \"Findel en Pomido: De Zeedraak van Zephyra\".",
@@ -3337,7 +3337,7 @@
     ],
     "price": 17,
     "characterImage": null,
-    "image": "covers/9789464018936.avif",
+    "image": "books/covers/9789464018936.avif",
     "clues": [
       "Het is zeker geen strip.",
       "Op de beurs ligt dit boek in Hal 02, Tieners.",
@@ -3365,7 +3365,7 @@
     ],
     "price": 17,
     "characterImage": null,
-    "image": "covers/9789464018936.avif",
+    "image": "books/covers/9789464018936.avif",
     "clues": [
       "Ze zoeken de waarheid over Stienes mama.",
       "Het is midden in de Tweede Wereldoorlog.",
@@ -3393,7 +3393,7 @@
     ],
     "price": 17,
     "characterImage": null,
-    "image": "covers/9789461318688.avif",
+    "image": "books/covers/9789461318688.avif",
     "clues": [
       "Het is zeker geen strip.",
       "Op de beurs ligt dit boek in Hal 02, Tieners.",
@@ -3421,7 +3421,7 @@
     ],
     "price": 17,
     "characterImage": null,
-    "image": "covers/9789461318688.avif",
+    "image": "books/covers/9789461318688.avif",
     "clues": [
       "Het is niet de plek die je uit de oude legende kent.",
       "Het stinkt er nogal.",
@@ -3463,7 +3463,7 @@
     ],
     "price": 24.99,
     "characterImage": null,
-    "image": "covers/9789059969315.avif",
+    "image": "books/covers/9789059969315.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"Mijn boek vol slimme weetjes over dieren\" op de beurs.",
       "De achternaam telt 7 letters.",
@@ -3505,7 +3505,7 @@
     ],
     "price": 24.99,
     "characterImage": null,
-    "image": "covers/9789059969315.avif",
+    "image": "books/covers/9789059969315.avif",
     "clues": [
       "Het is zeker geen strip.",
       "Op de beurs ligt dit boek in Hal 02, Tieners.",
@@ -3533,7 +3533,7 @@
     ],
     "price": 16.99,
     "characterImage": null,
-    "image": "covers/9789002283291.avif",
+    "image": "books/covers/9789002283291.avif",
     "clues": [
       "Het is zeker geen strip.",
       "Op de beurs ligt dit boek in Hal 02, Tieners.",
@@ -3560,8 +3560,8 @@
       }
     ],
     "price": 16.99,
-    "characterImage": "characterImages/alice.avif",
-    "image": "covers/9789002283291.avif",
+    "characterImage": "books/characters/alice.avif",
+    "image": "books/covers/9789002283291.avif",
     "clues": [
       "Ik kan helemaal niet zingen, maar door een leugen win ik de zangwedstrijd van de koning.",
       "Je vindt me in \"Little Liars Club 7: Het fopidool\".",
@@ -3589,7 +3589,7 @@
     ],
     "price": 24.99,
     "characterImage": null,
-    "image": "covers/9789044861464.avif",
+    "image": "books/covers/9789044861464.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"Alles is energie. Energie in mijn huis\" op de beurs.",
       "De achternaam telt 7 letters.",
@@ -3617,7 +3617,7 @@
     ],
     "price": 24.99,
     "characterImage": null,
-    "image": "covers/9789044861464.avif",
+    "image": "books/covers/9789044861464.avif",
     "clues": [
       "Het is zeker geen strip.",
       "Op de beurs ligt dit boek in Hal 02, Tieners.",
@@ -3645,7 +3645,7 @@
     ],
     "price": 17,
     "characterImage": null,
-    "image": "covers/9789461317063.avif",
+    "image": "books/covers/9789461317063.avif",
     "clues": [
       "Het is zeker geen thriller.",
       "Op de beurs ligt dit boek in Hal 02, Tieners.",
@@ -3656,7 +3656,7 @@
   {
     "id": 126,
     "label": "who am i question",
-    "question": "Wie ben ik?",
+    "question": "Voor mijn veertiende verjaardag neemt mijn vader me mee op een rondreis door Amerika. Wie ben ik?",
     "character": "Emma",
     "book": "En ik dan",
     "author": "Luc Descamps",
@@ -3673,7 +3673,7 @@
     ],
     "price": 17,
     "characterImage": null,
-    "image": "covers/9789461317063.avif",
+    "image": "books/covers/9789461317063.avif",
     "clues": [
       "Voor mijn veertiende verjaardag neemt mijn vader me mee op een rondreis door Amerika.",
       "Je vindt me in \"En ik dan\".",
@@ -3701,7 +3701,7 @@
     ],
     "price": 8.5,
     "characterImage": null,
-    "image": "covers/9789462106062.avif",
+    "image": "books/covers/9789462106062.avif",
     "clues": [
       "Het is zeker geen weetjesboek.",
       "Op de beurs ligt dit boek in Hal 02, Strips.",
@@ -3728,8 +3728,8 @@
       }
     ],
     "price": 8.5,
-    "characterImage": "characterImages/kleine-barbaar.avif",
-    "image": "covers/9789462106062.avif",
+    "characterImage": "books/characters/kleine-barbaar.avif",
+    "image": "books/covers/9789462106062.avif",
     "clues": [
       "Ik ben een pechvogel in een videogamewereld, en elk avontuur eindigt met \"game over\".",
       "Je vindt me in \"Ai Ai Eye\".",
@@ -3757,7 +3757,7 @@
     ],
     "price": 8.5,
     "characterImage": null,
-    "image": "covers/9789086772186.avif",
+    "image": "books/covers/9789086772186.avif",
     "clues": [
       "Het is zeker geen weetjesboek.",
       "Op de beurs ligt dit boek in Hal 02, Strips.",
@@ -3784,8 +3784,8 @@
       }
     ],
     "price": 8.5,
-    "characterImage": "characterImages/ducobu.avif",
-    "image": "covers/9789086772186.avif",
+    "characterImage": "books/characters/ducobu.avif",
+    "image": "books/covers/9789086772186.avif",
     "clues": [
       "Ik ben de luiste leerling van de klas en ik spiek altijd bij Leonie.",
       "Je vindt me in \"Op naar de top\".",
@@ -3813,7 +3813,7 @@
     ],
     "price": 9.99,
     "characterImage": null,
-    "image": "covers/9789055819706.avif",
+    "image": "books/covers/9789055819706.avif",
     "clues": [
       "Het is zeker geen weetjesboek.",
       "Op de beurs ligt dit boek in Hal 02, Strips.",
@@ -3841,7 +3841,7 @@
     ],
     "price": 9.99,
     "characterImage": null,
-    "image": "covers/9789055819706.avif",
+    "image": "books/covers/9789055819706.avif",
     "clues": [
       "Het speelt zich af tijdens de Tweede Wereldoorlog.",
       "Ze verzetten zich tegen de Duitse bezetter.",
@@ -3869,7 +3869,7 @@
     ],
     "price": 8.99,
     "characterImage": null,
-    "image": "covers/9789031439300.avif",
+    "image": "books/covers/9789031439300.avif",
     "clues": [
       "Het is zeker geen weetjesboek.",
       "Op de beurs ligt dit boek in Hal 02, Strips.",
@@ -3896,8 +3896,8 @@
       }
     ],
     "price": 8.99,
-    "characterImage": "characterImages/yoko-tsuno.avif",
-    "image": "covers/9789031439300.avif",
+    "characterImage": "books/characters/yoko-tsuno.avif",
+    "image": "books/covers/9789031439300.avif",
     "clues": [
       "Ik ben een Japanse elektronica-ingenieur en ik beleef avonturen in de ruimte en onder de grond.",
       "Je vindt me in \"De tweeling van Saturnus\".",
@@ -3925,7 +3925,7 @@
     ],
     "price": 7.99,
     "characterImage": null,
-    "image": "covers/9789002270024.avif",
+    "image": "books/covers/9789002270024.avif",
     "clues": [
       "Het is zeker geen weetjesboek.",
       "Op de beurs ligt dit boek in Hal 02, Strips.",
@@ -3953,7 +3953,7 @@
     ],
     "price": 7.99,
     "characterImage": null,
-    "image": "covers/9789002270024.avif",
+    "image": "books/covers/9789002270024.avif",
     "clues": [
       "Het bewaakt de onderwereld.",
       "De naam begint met \"Trio\".",
@@ -3981,7 +3981,7 @@
     ],
     "price": 8.99,
     "characterImage": null,
-    "image": "covers/9789002262333.avif",
+    "image": "books/covers/9789002262333.avif",
     "clues": [
       "Het is zeker geen weetjesboek.",
       "Op de beurs ligt dit boek in Hal 02, Strips.",
@@ -4008,8 +4008,8 @@
       }
     ],
     "price": 8.99,
-    "characterImage": "characterImages/krimson.avif",
-    "image": "covers/9789002262333.avif",
+    "characterImage": "books/characters/krimson.avif",
+    "image": "books/covers/9789002262333.avif",
     "clues": [
       "Ik ben de gemeenste schurk uit Suske en Wiske, en ik heb altijd een nieuw duivels plan.",
       "Je vindt me in \"De zaak Krimson #1\".",
@@ -4037,7 +4037,7 @@
     ],
     "price": 14.5,
     "characterImage": null,
-    "image": "covers/9789463374835.avif",
+    "image": "books/covers/9789463374835.avif",
     "clues": [
       "Het is zeker geen strip.",
       "Op de beurs ligt dit boek in Hal 02, Tieners.",
@@ -4048,7 +4048,7 @@
   {
     "id": 140,
     "label": "who am i question",
-    "question": "Wie ben ik?",
+    "question": "Ik ben twaalf, en ik zie hoe mijn vriend Thijs wegzakt in een klasvloer die vloeibaar wordt. Wie ben ik?",
     "character": "Otis",
     "book": "Middernacht: Duivelsschool",
     "author": "Nico De Braeckeleer",
@@ -4065,7 +4065,7 @@
     ],
     "price": 14.5,
     "characterImage": null,
-    "image": "covers/9789463374835.avif",
+    "image": "books/covers/9789463374835.avif",
     "clues": [
       "Ik ben twaalf, en ik zie hoe mijn vriend Thijs wegzakt in een klasvloer die vloeibaar wordt.",
       "Je vindt me in \"Middernacht: Duivelsschool\".",
@@ -4093,7 +4093,7 @@
     ],
     "price": 17,
     "characterImage": null,
-    "image": "covers/9789463832137.avif",
+    "image": "books/covers/9789463832137.avif",
     "clues": [
       "Het is zeker geen strip.",
       "Op de beurs ligt dit boek in Hal 02, Tieners.",
@@ -4104,7 +4104,7 @@
   {
     "id": 142,
     "label": "who am i question",
-    "question": "Wie ben ik?",
+    "question": "Wij zijn twee neefjes die in 1916 werken op de boerderij van oom Charel, aan de IJzer. Wie zijn wij?",
     "character": "Viktor en Jefke",
     "book": "Fort Fiktori",
     "author": "Mark Tijsmans",
@@ -4121,7 +4121,7 @@
     ],
     "price": 17,
     "characterImage": null,
-    "image": "covers/9789463832137.avif",
+    "image": "books/covers/9789463832137.avif",
     "clues": [
       "Wij zijn twee neefjes die in 1916 werken op de boerderij van oom Charel, aan de IJzer.",
       "Je vindt me in \"Fort Fiktori\".",
@@ -4149,7 +4149,7 @@
     ],
     "price": 17.98,
     "characterImage": null,
-    "image": "covers/9789464789188.avif",
+    "image": "books/covers/9789464789188.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"Dante Drago en de kinderen van Choefoe\" op de beurs.",
       "De achternaam telt 10 letters.",
@@ -4177,7 +4177,7 @@
     ],
     "price": 17.98,
     "characterImage": null,
-    "image": "covers/9789464789188.avif",
+    "image": "books/covers/9789464789188.avif",
     "clues": [
       "Het is zeker geen strip.",
       "Op de beurs ligt dit boek in Hal 02, Tieners.",
@@ -4205,7 +4205,7 @@
     ],
     "price": 22.99,
     "characterImage": null,
-    "image": "covers/9789401434874.avif",
+    "image": "books/covers/9789401434874.avif",
     "clues": [
       "Het is zeker geen strip.",
       "Op de beurs ligt dit boek in Hal 02, Tieners.",
@@ -4233,7 +4233,7 @@
     ],
     "price": 22.99,
     "characterImage": null,
-    "image": "covers/9789401434874.avif",
+    "image": "books/covers/9789401434874.avif",
     "clues": [
       "Hoe lager je woont, hoe beter je het hebt.",
       "Ze zijn afgesloten van de rest van de wereld.",
@@ -4268,7 +4268,7 @@
     ],
     "price": 17.99,
     "characterImage": null,
-    "image": "covers/9789464945232.avif",
+    "image": "books/covers/9789464945232.avif",
     "clues": [
       "Het is zeker geen strip.",
       "Op de beurs ligt dit boek in Hal 02, Tieners.",
@@ -4302,8 +4302,8 @@
       }
     ],
     "price": 17.99,
-    "characterImage": "characterImages/floris.avif",
-    "image": "covers/9789464945232.avif",
+    "characterImage": "books/characters/floris.avif",
+    "image": "books/covers/9789464945232.avif",
     "clues": [
       "Ik ben uit het Kamp van de Mislukte Superhelden gevlucht, omdat ik mijn vrienden in gevaar bracht.",
       "Je vindt me in \"Laatste mislukte superheld\".",
@@ -4331,7 +4331,7 @@
     ],
     "price": 19.5,
     "characterImage": null,
-    "image": "covers/9789077826843.avif",
+    "image": "books/covers/9789077826843.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"De Engelenmoord\" op de beurs.",
       "De achternaam telt 11 letters.",
@@ -4359,7 +4359,7 @@
     ],
     "price": 19.5,
     "characterImage": null,
-    "image": "covers/9789077826843.avif",
+    "image": "books/covers/9789077826843.avif",
     "clues": [
       "Het is zeker geen fantasy.",
       "Op de beurs ligt dit boek in Hal 01, Spannende boeken.",
@@ -4387,7 +4387,7 @@
     ],
     "price": 19.99,
     "characterImage": null,
-    "image": "covers/9789002275890.avif",
+    "image": "books/covers/9789002275890.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"Grensgangers\" op de beurs.",
       "De achternaam telt 3 letters.",
@@ -4415,7 +4415,7 @@
     ],
     "price": 19.99,
     "characterImage": null,
-    "image": "covers/9789002275890.avif",
+    "image": "books/covers/9789002275890.avif",
     "clues": [
       "Het is zeker geen thriller.",
       "Op de beurs ligt dit boek in Hal 02, Tieners.",
@@ -4443,7 +4443,7 @@
     ],
     "price": 19.99,
     "characterImage": null,
-    "image": "covers/9789002275890.avif",
+    "image": "books/covers/9789002275890.avif",
     "clues": [
       "Het schip hoort bij de Red Star Line.",
       "De naam heeft iets met een koning te maken.",
@@ -4478,7 +4478,7 @@
     ],
     "price": 15,
     "characterImage": null,
-    "image": "covers/9789045132679.avif",
+    "image": "books/covers/9789045132679.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"Atman!\" op de beurs.",
       "De achternaam telt 8 letters.",
@@ -4513,7 +4513,7 @@
     ],
     "price": 15,
     "characterImage": null,
-    "image": "covers/9789045132679.avif",
+    "image": "books/covers/9789045132679.avif",
     "clues": [
       "Het is zeker geen thriller.",
       "Op de beurs ligt dit boek in Hal 02, Tieners.",
@@ -4541,7 +4541,7 @@
     ],
     "price": 17,
     "characterImage": null,
-    "image": "covers/9789463832717.avif",
+    "image": "books/covers/9789463832717.avif",
     "clues": [
       "Je vindt de boeken van deze maker in Hal 01, Spannende boeken.",
       "De achternaam telt 6 letters.",
@@ -4569,7 +4569,7 @@
     ],
     "price": 17,
     "characterImage": null,
-    "image": "covers/9789463832717.avif",
+    "image": "books/covers/9789463832717.avif",
     "clues": [
       "Het is zeker geen non-fictie.",
       "Op de beurs ligt dit boek in Hal 01, Spannende boeken.",
@@ -4597,7 +4597,7 @@
     ],
     "price": 17.5,
     "characterImage": null,
-    "image": "covers/9789464018905.avif",
+    "image": "books/covers/9789464018905.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"De Engelenmoord\" op de beurs.",
       "De achternaam telt 11 letters.",
@@ -4625,7 +4625,7 @@
     ],
     "price": 17.5,
     "characterImage": null,
-    "image": "covers/9789464018905.avif",
+    "image": "books/covers/9789464018905.avif",
     "clues": [
       "Het is zeker geen non-fictie.",
       "Op de beurs ligt dit boek in Hal 01, Spannende boeken.",
@@ -4667,7 +4667,7 @@
     ],
     "price": 18.99,
     "characterImage": null,
-    "image": "covers/9789464945966.avif",
+    "image": "books/covers/9789464945966.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"De duistere school\" op de beurs.",
       "De achternaam telt 4 letters.",
@@ -4709,7 +4709,7 @@
     ],
     "price": 18.99,
     "characterImage": null,
-    "image": "covers/9789464945966.avif",
+    "image": "books/covers/9789464945966.avif",
     "clues": [
       "Het is zeker geen fantasy.",
       "Op de beurs ligt dit boek in Hal 01, Spannende boeken.",
@@ -4751,7 +4751,7 @@
     ],
     "price": 18.99,
     "characterImage": null,
-    "image": "covers/9789464945966.avif",
+    "image": "books/covers/9789464945966.avif",
     "clues": [
       "Je leest het verhaal van twee kanten.",
       "Elke kant volgt een ander meisje.",
@@ -4786,7 +4786,7 @@
     ],
     "price": 22,
     "characterImage": null,
-    "image": "covers/9789463833837.avif",
+    "image": "books/covers/9789463833837.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"De Heerser van de Natuur\" op de beurs.",
       "De achternaam telt 13 letters.",
@@ -4821,7 +4821,7 @@
     ],
     "price": 22,
     "characterImage": null,
-    "image": "covers/9789463833837.avif",
+    "image": "books/covers/9789463833837.avif",
     "clues": [
       "Het is zeker geen non-fictie.",
       "Op de beurs ligt dit boek in Hal 01, Spannende boeken.",
@@ -4849,7 +4849,7 @@
     ],
     "price": 16.5,
     "characterImage": null,
-    "image": "covers/9789083140414.avif",
+    "image": "books/covers/9789083140414.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"Dropped\" op de beurs.",
       "De achternaam telt 9 letters.",
@@ -4877,7 +4877,7 @@
     ],
     "price": 16.5,
     "characterImage": null,
-    "image": "covers/9789083140414.avif",
+    "image": "books/covers/9789083140414.avif",
     "clues": [
       "Het is zeker geen non-fictie.",
       "Op de beurs ligt dit boek in Hal 02, Tieners.",
@@ -4912,7 +4912,7 @@
     ],
     "price": 22,
     "characterImage": null,
-    "image": "covers/9789463375115.avif",
+    "image": "books/covers/9789463375115.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"Het Dorp van de Zwaluwen\" op de beurs.",
       "De achternaam telt 5 letters.",
@@ -4947,7 +4947,7 @@
     ],
     "price": 22,
     "characterImage": null,
-    "image": "covers/9789463375115.avif",
+    "image": "books/covers/9789463375115.avif",
     "clues": [
       "Het is zeker geen fantasy.",
       "Op de beurs ligt dit boek in Hal 01, Spannende boeken.",
@@ -4989,7 +4989,7 @@
     ],
     "price": 24.9,
     "characterImage": null,
-    "image": "covers/9789083503615.avif",
+    "image": "books/covers/9789083503615.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"Findel en Pomido - De Rat en de Raaf\" op de beurs.",
       "De achternaam telt 10 letters.",
@@ -5031,7 +5031,7 @@
     ],
     "price": 24.9,
     "characterImage": null,
-    "image": "covers/9789083503615.avif",
+    "image": "books/covers/9789083503615.avif",
     "clues": [
       "Het is zeker geen non-fictie.",
       "Op de beurs ligt dit boek in Hal 01, Spannende boeken.",
@@ -5059,7 +5059,7 @@
     ],
     "price": 17,
     "characterImage": null,
-    "image": "covers/9789463833738.avif",
+    "image": "books/covers/9789463833738.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"De Zielenstorm\" op de beurs.",
       "De achternaam telt 9 letters.",
@@ -5087,7 +5087,7 @@
     ],
     "price": 17,
     "characterImage": null,
-    "image": "covers/9789463833738.avif",
+    "image": "books/covers/9789463833738.avif",
     "clues": [
       "Het is zeker geen non-fictie.",
       "Op de beurs ligt dit boek in Hal 01, Spannende boeken.",
@@ -5129,7 +5129,7 @@
     ],
     "price": 22.99,
     "characterImage": null,
-    "image": "covers/9789493452077.avif",
+    "image": "books/covers/9789493452077.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"Genezer van de troon\" op de beurs.",
       "De achternaam telt 6 letters.",
@@ -5171,7 +5171,7 @@
     ],
     "price": 22.99,
     "characterImage": null,
-    "image": "covers/9789493452077.avif",
+    "image": "books/covers/9789493452077.avif",
     "clues": [
       "Het is zeker geen non-fictie.",
       "Op de beurs ligt dit boek in Hal 01, Spannende boeken.",
@@ -5199,7 +5199,7 @@
     ],
     "price": 18.99,
     "characterImage": null,
-    "image": "covers/9789045130637.avif",
+    "image": "books/covers/9789045130637.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"Properzia\" op de beurs.",
       "De achternaam telt 13 letters.",
@@ -5227,7 +5227,7 @@
     ],
     "price": 18.99,
     "characterImage": null,
-    "image": "covers/9789045130637.avif",
+    "image": "books/covers/9789045130637.avif",
     "clues": [
       "Het is zeker geen fantasy.",
       "Op de beurs ligt dit boek in Hal 01, Spannende boeken.",
@@ -5255,7 +5255,7 @@
     ],
     "price": 21.99,
     "characterImage": null,
-    "image": "covers/9789044861440.avif",
+    "image": "books/covers/9789044861440.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"Hou van mij\" op de beurs.",
       "De achternaam telt 8 letters.",
@@ -5283,7 +5283,7 @@
     ],
     "price": 21.99,
     "characterImage": null,
-    "image": "covers/9789044861440.avif",
+    "image": "books/covers/9789044861440.avif",
     "clues": [
       "Het is zeker geen non-fictie.",
       "Op de beurs ligt dit boek in Hal 01, Spannende boeken.",
@@ -5311,7 +5311,7 @@
     ],
     "price": 23.99,
     "characterImage": null,
-    "image": "covers/9789044861495.avif",
+    "image": "books/covers/9789044861495.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"Bevroren vlammenzee\" op de beurs.",
       "De achternaam telt 8 letters.",
@@ -5339,7 +5339,7 @@
     ],
     "price": 23.99,
     "characterImage": null,
-    "image": "covers/9789044861495.avif",
+    "image": "books/covers/9789044861495.avif",
     "clues": [
       "Het is zeker geen non-fictie.",
       "Op de beurs ligt dit boek in Hal 01, Spannende boeken.",
@@ -5367,7 +5367,7 @@
     ],
     "price": 19.95,
     "characterImage": null,
-    "image": "covers/9789462919396.avif",
+    "image": "books/covers/9789462919396.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"Het Hekkenhuis\" op de beurs.",
       "De achternaam telt 7 letters.",
@@ -5395,7 +5395,7 @@
     ],
     "price": 19.95,
     "characterImage": null,
-    "image": "covers/9789462919396.avif",
+    "image": "books/covers/9789462919396.avif",
     "clues": [
       "Het is zeker geen non-fictie.",
       "Op de beurs ligt dit boek in Hal 01, Spannende boeken.",
@@ -5423,7 +5423,7 @@
     ],
     "price": 17,
     "characterImage": null,
-    "image": "covers/9789463831260.avif",
+    "image": "books/covers/9789463831260.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"Dat is voor morgen\" op de beurs.",
       "De achternaam telt 8 letters.",
@@ -5451,7 +5451,7 @@
     ],
     "price": 17,
     "characterImage": null,
-    "image": "covers/9789463831260.avif",
+    "image": "books/covers/9789463831260.avif",
     "clues": [
       "Het is zeker geen non-fictie.",
       "Op de beurs ligt dit boek in Hal 01, Spannende boeken.",
@@ -5479,7 +5479,7 @@
     ],
     "price": 20.99,
     "characterImage": null,
-    "image": "covers/9789044853742.avif",
+    "image": "books/covers/9789044853742.avif",
     "clues": [
       "Je vindt de boeken van deze maker in Hal 01, Spannende boeken.",
       "De achternaam telt 10 letters.",
@@ -5507,7 +5507,7 @@
     ],
     "price": 20.99,
     "characterImage": null,
-    "image": "covers/9789044853742.avif",
+    "image": "books/covers/9789044853742.avif",
     "clues": [
       "Het is zeker geen fantasy.",
       "Op de beurs ligt dit boek in Hal 01, Spannende boeken.",
@@ -5535,7 +5535,7 @@
     ],
     "price": 18.99,
     "characterImage": null,
-    "image": "covers/9789045132068.avif",
+    "image": "books/covers/9789045132068.avif",
     "clues": [
       "Je vindt de boeken van deze maker in Hal 01, Spannende boeken.",
       "De achternaam telt 5 letters.",
@@ -5563,7 +5563,7 @@
     ],
     "price": 18.99,
     "characterImage": null,
-    "image": "covers/9789045132068.avif",
+    "image": "books/covers/9789045132068.avif",
     "clues": [
       "Het is zeker geen fantasy.",
       "Op de beurs ligt dit boek in Hal 01, Spannende boeken.",
@@ -5591,7 +5591,7 @@
     ],
     "price": 20.5,
     "characterImage": null,
-    "image": "covers/9782931105139.avif",
+    "image": "books/covers/9782931105139.avif",
     "clues": [
       "Van dezelfde makers ligt ook \"Commissaris Ansor 2: Spa 1906\" op de beurs.",
       "Dit boek heeft twee makers.",
@@ -5619,7 +5619,7 @@
     ],
     "price": 20.5,
     "characterImage": null,
-    "image": "covers/9782931105139.avif",
+    "image": "books/covers/9782931105139.avif",
     "clues": [
       "Het is zeker geen non-fictie.",
       "Op de beurs ligt dit boek in Hal 02, Strips.",
@@ -5646,8 +5646,8 @@
       }
     ],
     "price": 20.5,
-    "characterImage": "characterImages/commissaris-ansor.avif",
-    "image": "covers/9782931105139.avif",
+    "characterImage": "books/characters/commissaris-ansor.avif",
+    "image": "books/covers/9782931105139.avif",
     "clues": [
       "Ik onderzoek een zaak in Oostende, terwijl koning Leopold II er de sjah van Perzië ontvangt.",
       "Je vindt me in \"Commissaris Ansor 1: Oostende 1905\".",
@@ -5675,7 +5675,7 @@
     ],
     "price": 16.99,
     "characterImage": null,
-    "image": "covers/9789002286612.avif",
+    "image": "books/covers/9789002286612.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"Little Liars Club 7: Het fopidool\" op de beurs.",
       "De achternaam telt 5 letters.",
@@ -5703,7 +5703,7 @@
     ],
     "price": 16.99,
     "characterImage": null,
-    "image": "covers/9789002286612.avif",
+    "image": "books/covers/9789002286612.avif",
     "clues": [
       "Het is zeker geen fantasy.",
       "Op de beurs ligt dit boek in Hal 02, Tieners.",
@@ -5737,8 +5737,8 @@
       }
     ],
     "price": 10.99,
-    "characterImage": "characterImages/jommeke.avif",
-    "image": "covers/9789002286728.avif",
+    "characterImage": "books/characters/jommeke.avif",
+    "image": "books/covers/9789002286728.avif",
     "clues": [
       "Ik heb blonde krullen en een papegaai die kan praten.",
       "Je vindt me in \"Jommeke: Eerste stripmopjes om zelf te lezen\".",
@@ -5772,8 +5772,8 @@
       }
     ],
     "price": 10.99,
-    "characterImage": "characterImages/wiske.avif",
-    "image": "covers/9789002289958.avif",
+    "characterImage": "books/characters/wiske.avif",
+    "image": "books/covers/9789002289958.avif",
     "clues": [
       "Ik heb een pop die Schanulleke heet.",
       "Je vindt me in \"Suske en Wiske: Eerste stripmopjes om zelf te lezen\".",
@@ -5800,8 +5800,8 @@
       }
     ],
     "price": 7.99,
-    "characterImage": "characterImages/flip.avif",
-    "image": "covers/9789462101241.avif",
+    "characterImage": "books/characters/flip.avif",
+    "image": "books/covers/9789462101241.avif",
     "clues": [
       "Ik ben een papegaai die kan praten, en ik ben altijd bij Jommeke.",
       "Je vindt me in \"Jommeke: De zingende aap\".",
@@ -5828,8 +5828,8 @@
       }
     ],
     "price": 8.5,
-    "characterImage": "characterImages/grote-smurf.avif",
-    "image": "covers/9789002285806.avif",
+    "characterImage": "books/characters/grote-smurf.avif",
+    "image": "books/covers/9789002285806.avif",
     "clues": [
       "Ik ben de oudste smurf, ik draag rood en ik ben de baas in het dorp.",
       "Je vindt me in \"De Smurfen: De smurfenbeker\".",
@@ -5856,8 +5856,8 @@
       }
     ],
     "price": 7.99,
-    "characterImage": "characterImages/lambik.avif",
-    "image": "covers/9789002279966.avif",
+    "characterImage": "books/characters/lambik.avif",
+    "image": "books/covers/9789002279966.avif",
     "clues": [
       "Ik ben ijdel, ik heb nog maar een paar haren en ik denk dat ik de slimste ben.",
       "Je vindt me in \"Suske en Wiske: De boekenduikers\".",
@@ -5884,8 +5884,8 @@
       }
     ],
     "price": 8.5,
-    "characterImage": "characterImages/billie.avif",
-    "image": "covers/9789085587422.avif",
+    "characterImage": "books/characters/billie.avif",
+    "image": "books/covers/9789085587422.avif",
     "clues": [
       "Ik ben een rode cockerspaniël en de beste vriend van Bollie.",
       "Je vindt me in \"Bollie en Billie: Maak dat de kat wijs\".",
@@ -5912,8 +5912,8 @@
       }
     ],
     "price": 9.99,
-    "characterImage": "characterImages/kuifje.avif",
-    "image": "covers/9789030325048.avif",
+    "characterImage": "books/characters/kuifje.avif",
+    "image": "books/covers/9789030325048.avif",
     "clues": [
       "Ik ben een jonge reporter met een witte hond. In de bergen van Tibet zoek ik mijn vriend Tsjang.",
       "Je vindt me in \"Kuifje in Tibet\".",
@@ -5940,8 +5940,8 @@
       }
     ],
     "price": 7.99,
-    "characterImage": "characterImages/marcel-kiekeboe.avif",
-    "image": "covers/9789002242397.avif",
+    "characterImage": "books/characters/marcel-kiekeboe.avif",
+    "image": "books/covers/9789002242397.avif",
     "clues": [
       "Ik heb een dikke snor, een kale plek en een gezin dat altijd in rare avonturen belandt.",
       "Je vindt me in \"De Kiekeboes: De snor van Kiekeboe\".",
@@ -5968,8 +5968,8 @@
       }
     ],
     "price": 39.99,
-    "characterImage": "characterImages/lucky-luke.avif",
-    "image": "covers/9789031442621.avif",
+    "characterImage": "books/characters/lucky-luke.avif",
+    "image": "books/covers/9789031442621.avif",
     "clues": [
       "Ik schiet sneller dan mijn schaduw en mijn paard heet Jolly Jumper.",
       "Je vindt me in \"Lucky Luke Integraal 1\".",
@@ -5996,8 +5996,8 @@
       }
     ],
     "price": 8.99,
-    "characterImage": "characterImages/blutch-en-chesterfield.avif",
-    "image": "covers/9789031439416.avif",
+    "characterImage": "books/characters/blutch-en-chesterfield.avif",
+    "image": "books/covers/9789031439416.avif",
     "clues": [
       "Wij zijn twee soldaten in het blauwe leger: de ene wil een held zijn, de andere vooral naar huis.",
       "Je vindt me in \"De Blauwbloezen: Waar is Arabesk?\".",
@@ -6024,8 +6024,8 @@
       }
     ],
     "price": 7.99,
-    "characterImage": "characterImages/boma.avif",
-    "image": "covers/9789002281372.avif",
+    "characterImage": "books/characters/boma.avif",
+    "image": "books/covers/9789002281372.avif",
     "clues": [
       "Ik ben beenhouwer, ik ben rijk en ik ben de voorzitter van de voetbalploeg.",
       "Je vindt me in \"F.C. De Kampioenen: De Kampioenen gaan kamperen\".",
@@ -6052,8 +6052,8 @@
       }
     ],
     "price": 8.99,
-    "characterImage": "characterImages/krimson.avif",
-    "image": "covers/9789002262333.avif",
+    "characterImage": "books/characters/krimson.avif",
+    "image": "books/covers/9789002262333.avif",
     "clues": [
       "Ik ben de gemeenste schurk uit Suske en Wiske, en ik heb altijd een nieuw duivels plan.",
       "Je vindt me in \"De zaak Krimson #1\".",
@@ -6080,8 +6080,8 @@
       }
     ],
     "price": 8.99,
-    "characterImage": "characterImages/yoko-tsuno.avif",
-    "image": "covers/9789031439300.avif",
+    "characterImage": "books/characters/yoko-tsuno.avif",
+    "image": "books/covers/9789031439300.avif",
     "clues": [
       "Ik ben een Japanse elektronica-ingenieur en ik beleef avonturen in de ruimte en onder de grond.",
       "Je vindt me in \"De tweeling van Saturnus\".",
@@ -6108,8 +6108,8 @@
       }
     ],
     "price": 7.99,
-    "characterImage": "characterImages/urbanus.avif",
-    "image": "covers/9789002265549.avif",
+    "characterImage": "books/characters/urbanus.avif",
+    "image": "books/covers/9789002265549.avif",
     "clues": [
       "Ik woon in Tollembeek en mijn hond heet Nabuko Donosor.",
       "Je vindt me in \"Urbanus: De vliegende kerktoren\".",
@@ -6137,7 +6137,7 @@
     ],
     "price": 24.99,
     "characterImage": null,
-    "image": "covers/9789022338858.avif",
+    "image": "books/covers/9789022338858.avif",
     "clues": [
       "Je vindt de boeken van deze maker in Hal 01, Literatuur.",
       "De achternaam telt 10 letters.",
@@ -6165,7 +6165,7 @@
     ],
     "price": 24.99,
     "characterImage": null,
-    "image": "covers/9789022338858.avif",
+    "image": "books/covers/9789022338858.avif",
     "clues": [
       "Het is zeker geen thriller.",
       "Op de beurs ligt dit boek in Hal 01, Literatuur.",
@@ -6193,7 +6193,7 @@
     ],
     "price": 15,
     "characterImage": null,
-    "image": "covers/9789044650662.avif",
+    "image": "books/covers/9789044650662.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"De Draaischijf\" op de beurs.",
       "De achternaam telt 6 letters.",
@@ -6221,7 +6221,7 @@
     ],
     "price": 15,
     "characterImage": null,
-    "image": "covers/9789044650662.avif",
+    "image": "books/covers/9789044650662.avif",
     "clues": [
       "Het is zeker geen thriller.",
       "Op de beurs ligt dit boek in Hal 01, Literatuur.",
@@ -6256,7 +6256,7 @@
     ],
     "price": 25.99,
     "characterImage": null,
-    "image": "covers/9789044653090.avif",
+    "image": "books/covers/9789044653090.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"De Draaischijf\" op de beurs.",
       "De achternaam telt 6 letters.",
@@ -6291,7 +6291,7 @@
     ],
     "price": 25.99,
     "characterImage": null,
-    "image": "covers/9789044653090.avif",
+    "image": "books/covers/9789044653090.avif",
     "clues": [
       "Het is zeker geen thriller.",
       "Op de beurs ligt dit boek in Hal 01, Literatuur.",
@@ -6325,8 +6325,8 @@
       }
     ],
     "price": 25.99,
-    "characterImage": "characterImages/reinaard.avif",
-    "image": "covers/9789044653090.avif",
+    "characterImage": "books/characters/reinaard.avif",
+    "image": "books/covers/9789044653090.avif",
     "clues": [
       "Ik ben een sluwe vos uit het oudste Vlaamse dierenverhaal, en ik kreeg een nieuwe versie.",
       "Je vindt me in \"ReinAard\".",
@@ -6354,7 +6354,7 @@
     ],
     "price": 15,
     "characterImage": null,
-    "image": "covers/9789025459765.avif",
+    "image": "books/covers/9789025459765.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"In goede en kwade dagen\" op de beurs.",
       "De achternaam telt 5 letters.",
@@ -6382,7 +6382,7 @@
     ],
     "price": 15,
     "characterImage": null,
-    "image": "covers/9789025459765.avif",
+    "image": "books/covers/9789025459765.avif",
     "clues": [
       "Het is zeker geen fantasy.",
       "Op de beurs ligt dit boek in Hal 01, Literatuur.",
@@ -6410,7 +6410,7 @@
     ],
     "price": 29.99,
     "characterImage": null,
-    "image": "covers/9789403128337.avif",
+    "image": "books/covers/9789403128337.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"Revolusi\" op de beurs.",
       "De achternaam telt 12 letters.",
@@ -6438,7 +6438,7 @@
     ],
     "price": 29.99,
     "characterImage": null,
-    "image": "covers/9789403128337.avif",
+    "image": "books/covers/9789403128337.avif",
     "clues": [
       "Het is zeker geen thriller.",
       "Op de beurs ligt dit boek in Hal 04, Samenleving.",
@@ -6466,7 +6466,7 @@
     ],
     "price": 20,
     "characterImage": null,
-    "image": "covers/9789082410617.avif",
+    "image": "books/covers/9789082410617.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"Autobiografie van mijn lichaam\" op de beurs.",
       "De achternaam telt 4 letters.",
@@ -6494,7 +6494,7 @@
     ],
     "price": 20,
     "characterImage": null,
-    "image": "covers/9789082410617.avif",
+    "image": "books/covers/9789082410617.avif",
     "clues": [
       "Het is zeker geen non-fictie.",
       "Op de beurs ligt dit boek in Hal 01, Literatuur.",
@@ -6522,7 +6522,7 @@
     ],
     "price": 22.99,
     "characterImage": null,
-    "image": "covers/9789022335819.avif",
+    "image": "books/covers/9789022335819.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"Exit\" op de beurs.",
       "De achternaam telt 4 letters.",
@@ -6550,7 +6550,7 @@
     ],
     "price": 22.99,
     "characterImage": null,
-    "image": "covers/9789022335819.avif",
+    "image": "books/covers/9789022335819.avif",
     "clues": [
       "Het is zeker geen fantasy.",
       "Op de beurs ligt dit boek in Hal 01, Spannende boeken.",
@@ -6578,7 +6578,7 @@
     ],
     "price": 23.99,
     "characterImage": null,
-    "image": "covers/9789089240132.avif",
+    "image": "books/covers/9789089240132.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"De Tol van de Muze\" op de beurs.",
       "De achternaam telt 5 letters.",
@@ -6606,7 +6606,7 @@
     ],
     "price": 23.99,
     "characterImage": null,
-    "image": "covers/9789089240132.avif",
+    "image": "books/covers/9789089240132.avif",
     "clues": [
       "Het is zeker geen fantasy.",
       "Op de beurs ligt dit boek in Hal 01, Tieners.",
@@ -6634,7 +6634,7 @@
     ],
     "price": 22,
     "characterImage": null,
-    "image": "covers/9789463830102.avif",
+    "image": "books/covers/9789463830102.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"Carte blanche\" op de beurs.",
       "De achternaam telt 7 letters.",
@@ -6662,7 +6662,7 @@
     ],
     "price": 22,
     "characterImage": null,
-    "image": "covers/9789463830102.avif",
+    "image": "books/covers/9789463830102.avif",
     "clues": [
       "Het is zeker geen fantasy.",
       "Op de beurs ligt dit boek in Hal 01, Spannende boeken.",
@@ -6697,7 +6697,7 @@
     ],
     "price": 20.99,
     "characterImage": null,
-    "image": "covers/9789022330494.avif",
+    "image": "books/covers/9789022330494.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"De theorie van de 1 of 2\" op de beurs.",
       "De achternaam telt 8 letters.",
@@ -6732,7 +6732,7 @@
     ],
     "price": 20.99,
     "characterImage": null,
-    "image": "covers/9789022330494.avif",
+    "image": "books/covers/9789022330494.avif",
     "clues": [
       "Het is zeker geen fantasy.",
       "Op de beurs ligt dit boek in Hal 01, Literatuur.",
@@ -6760,7 +6760,7 @@
     ],
     "price": 21.99,
     "characterImage": null,
-    "image": "covers/9789403113012.avif",
+    "image": "books/covers/9789403113012.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"De wonderen\" op de beurs.",
       "De achternaam telt 11 letters.",
@@ -6788,7 +6788,7 @@
     ],
     "price": 21.99,
     "characterImage": null,
-    "image": "covers/9789403113012.avif",
+    "image": "books/covers/9789403113012.avif",
     "clues": [
       "Het is zeker geen fantasy.",
       "Op de beurs ligt dit boek in Hal 01, Literatuur.",
@@ -6823,7 +6823,7 @@
     ],
     "price": 22.99,
     "characterImage": null,
-    "image": "covers/9789464946444.avif",
+    "image": "books/covers/9789464946444.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"De geheime tuin\" op de beurs.",
       "De achternaam telt 7 letters.",
@@ -6858,7 +6858,7 @@
     ],
     "price": 22.99,
     "characterImage": null,
-    "image": "covers/9789464946444.avif",
+    "image": "books/covers/9789464946444.avif",
     "clues": [
       "Het is zeker geen fantasy.",
       "Op de beurs ligt dit boek in Hal 01, Spannende boeken.",
@@ -6893,7 +6893,7 @@
     ],
     "price": 39.99,
     "characterImage": null,
-    "image": "covers/9789403139005.avif",
+    "image": "books/covers/9789403139005.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"Stoute Schoenen\" op de beurs.",
       "De achternaam telt 6 letters.",
@@ -6928,7 +6928,7 @@
     ],
     "price": 39.99,
     "characterImage": null,
-    "image": "covers/9789403139005.avif",
+    "image": "books/covers/9789403139005.avif",
     "clues": [
       "Het is zeker geen thriller.",
       "Op de beurs ligt dit boek in Hal 01, Literatuur.",
@@ -6956,7 +6956,7 @@
     ],
     "price": 24.99,
     "characterImage": null,
-    "image": "covers/9789052400389.avif",
+    "image": "books/covers/9789052400389.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"Agonie\" op de beurs.",
       "De achternaam telt 9 letters.",
@@ -6984,7 +6984,7 @@
     ],
     "price": 24.99,
     "characterImage": null,
-    "image": "covers/9789052400389.avif",
+    "image": "books/covers/9789052400389.avif",
     "clues": [
       "Het is zeker geen fantasy.",
       "Op de beurs ligt dit boek in Hal 01, Spannende boeken.",
@@ -7012,7 +7012,7 @@
     ],
     "price": 22,
     "characterImage": null,
-    "image": "covers/9789464019544.avif",
+    "image": "books/covers/9789464019544.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"Gebroken passie\" op de beurs.",
       "De achternaam telt 9 letters.",
@@ -7040,7 +7040,7 @@
     ],
     "price": 22,
     "characterImage": null,
-    "image": "covers/9789464019544.avif",
+    "image": "books/covers/9789464019544.avif",
     "clues": [
       "Het is zeker geen fantasy.",
       "Op de beurs ligt dit boek in Hal 01, Spannende boeken.",
@@ -7075,7 +7075,7 @@
     ],
     "price": 22.5,
     "characterImage": null,
-    "image": "covers/9789022343135.avif",
+    "image": "books/covers/9789022343135.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"Bloed\" op de beurs.",
       "De achternaam telt 5 letters.",
@@ -7110,7 +7110,7 @@
     ],
     "price": 22.5,
     "characterImage": null,
-    "image": "covers/9789022343135.avif",
+    "image": "books/covers/9789022343135.avif",
     "clues": [
       "Het is zeker geen fantasy.",
       "Op de beurs ligt dit boek in Hal 01, Spannende boeken.",
@@ -7145,7 +7145,7 @@
     ],
     "price": 22.5,
     "characterImage": null,
-    "image": "covers/9789022343135.avif",
+    "image": "books/covers/9789022343135.avif",
     "clues": [
       "Ook de rekening van hoofdcommissaris De Kee is leeg.",
       "Van In en Versavel onderzoeken de zaak.",
@@ -7173,7 +7173,7 @@
     ],
     "price": 22.99,
     "characterImage": null,
-    "image": "covers/9789493429857.avif",
+    "image": "books/covers/9789493429857.avif",
     "clues": [
       "Je vindt de boeken van deze maker in Hal 01, Literatuur.",
       "De achternaam telt 8 letters.",
@@ -7201,7 +7201,7 @@
     ],
     "price": 22.99,
     "characterImage": null,
-    "image": "covers/9789493429857.avif",
+    "image": "books/covers/9789493429857.avif",
     "clues": [
       "Het is zeker geen fantasy.",
       "Op de beurs ligt dit boek in Hal 01, Literatuur.",
@@ -7236,7 +7236,7 @@
     ],
     "price": 23.99,
     "characterImage": null,
-    "image": "covers/9789403136721.avif",
+    "image": "books/covers/9789403136721.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"Vlaamse vergezichten\" op de beurs.",
       "De achternaam telt 7 letters.",
@@ -7271,7 +7271,7 @@
     ],
     "price": 23.99,
     "characterImage": null,
-    "image": "covers/9789403136721.avif",
+    "image": "books/covers/9789403136721.avif",
     "clues": [
       "Het is zeker geen thriller.",
       "Op de beurs ligt dit boek in Hal 01, Literatuur.",
@@ -7306,7 +7306,7 @@
     ],
     "price": 22.99,
     "characterImage": null,
-    "image": "covers/9789044662467.avif",
+    "image": "books/covers/9789044662467.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"De lamzak\" op de beurs.",
       "De achternaam telt 11 letters.",
@@ -7341,7 +7341,7 @@
     ],
     "price": 22.99,
     "characterImage": null,
-    "image": "covers/9789044662467.avif",
+    "image": "books/covers/9789044662467.avif",
     "clues": [
       "Het is zeker geen thriller.",
       "Op de beurs ligt dit boek in Hal 01, Literatuur.",
@@ -7376,7 +7376,7 @@
     ],
     "price": 22.99,
     "characterImage": null,
-    "image": "covers/9789025478599.avif",
+    "image": "books/covers/9789025478599.avif",
     "clues": [
       "Van dezelfde schrijver ligt ook \"Bechamel Mucho\" op de beurs.",
       "De achternaam telt 8 letters.",
@@ -7411,7 +7411,7 @@
     ],
     "price": 22.99,
     "characterImage": null,
-    "image": "covers/9789025478599.avif",
+    "image": "books/covers/9789025478599.avif",
     "clues": [
       "Het is zeker geen fantasy.",
       "Op de beurs ligt dit boek in Hal 01, Literatuur.",
@@ -7445,8 +7445,8 @@
       }
     ],
     "price": 10.99,
-    "characterImage": "characterImages/jommeke.avif",
-    "image": "covers/9789002286728.avif",
+    "characterImage": "books/characters/jommeke.avif",
+    "image": "books/covers/9789002286728.avif",
     "clues": [
       "Ik heb blonde krullen en een papegaai die kan praten.",
       "Je vindt me in \"Jommeke: Eerste stripmopjes om zelf te lezen\".",
@@ -7480,8 +7480,8 @@
       }
     ],
     "price": 10.99,
-    "characterImage": "characterImages/wiske.avif",
-    "image": "covers/9789002289958.avif",
+    "characterImage": "books/characters/wiske.avif",
+    "image": "books/covers/9789002289958.avif",
     "clues": [
       "Ik heb een pop die Schanulleke heet.",
       "Je vindt me in \"Suske en Wiske: Eerste stripmopjes om zelf te lezen\".",
@@ -7508,8 +7508,8 @@
       }
     ],
     "price": 7.99,
-    "characterImage": "characterImages/flip.avif",
-    "image": "covers/9789462101241.avif",
+    "characterImage": "books/characters/flip.avif",
+    "image": "books/covers/9789462101241.avif",
     "clues": [
       "Ik ben een papegaai die kan praten, en ik ben altijd bij Jommeke.",
       "Je vindt me in \"Jommeke: De zingende aap\".",
@@ -7536,8 +7536,8 @@
       }
     ],
     "price": 8.5,
-    "characterImage": "characterImages/grote-smurf.avif",
-    "image": "covers/9789002285806.avif",
+    "characterImage": "books/characters/grote-smurf.avif",
+    "image": "books/covers/9789002285806.avif",
     "clues": [
       "Ik ben de oudste smurf, ik draag rood en ik ben de baas in het dorp.",
       "Je vindt me in \"De Smurfen: De smurfenbeker\".",
@@ -7564,8 +7564,8 @@
       }
     ],
     "price": 7.99,
-    "characterImage": "characterImages/lambik.avif",
-    "image": "covers/9789002279966.avif",
+    "characterImage": "books/characters/lambik.avif",
+    "image": "books/covers/9789002279966.avif",
     "clues": [
       "Ik ben ijdel, ik heb nog maar een paar haren en ik denk dat ik de slimste ben.",
       "Je vindt me in \"Suske en Wiske: De boekenduikers\".",
@@ -7592,8 +7592,8 @@
       }
     ],
     "price": 8.5,
-    "characterImage": "characterImages/billie.avif",
-    "image": "covers/9789085587422.avif",
+    "characterImage": "books/characters/billie.avif",
+    "image": "books/covers/9789085587422.avif",
     "clues": [
       "Ik ben een rode cockerspaniël en de beste vriend van Bollie.",
       "Je vindt me in \"Bollie en Billie: Maak dat de kat wijs\".",
@@ -7620,8 +7620,8 @@
       }
     ],
     "price": 9.99,
-    "characterImage": "characterImages/kuifje.avif",
-    "image": "covers/9789030325048.avif",
+    "characterImage": "books/characters/kuifje.avif",
+    "image": "books/covers/9789030325048.avif",
     "clues": [
       "Ik ben een jonge reporter met een witte hond. In de bergen van Tibet zoek ik mijn vriend Tsjang.",
       "Je vindt me in \"Kuifje in Tibet\".",
@@ -7648,8 +7648,8 @@
       }
     ],
     "price": 7.99,
-    "characterImage": "characterImages/marcel-kiekeboe.avif",
-    "image": "covers/9789002242397.avif",
+    "characterImage": "books/characters/marcel-kiekeboe.avif",
+    "image": "books/covers/9789002242397.avif",
     "clues": [
       "Ik heb een dikke snor, een kale plek en een gezin dat altijd in rare avonturen belandt.",
       "Je vindt me in \"De Kiekeboes: De snor van Kiekeboe\".",
@@ -7676,8 +7676,8 @@
       }
     ],
     "price": 39.99,
-    "characterImage": "characterImages/lucky-luke.avif",
-    "image": "covers/9789031442621.avif",
+    "characterImage": "books/characters/lucky-luke.avif",
+    "image": "books/covers/9789031442621.avif",
     "clues": [
       "Ik schiet sneller dan mijn schaduw en mijn paard heet Jolly Jumper.",
       "Je vindt me in \"Lucky Luke Integraal 1\".",
@@ -7704,8 +7704,8 @@
       }
     ],
     "price": 8.99,
-    "characterImage": "characterImages/blutch-en-chesterfield.avif",
-    "image": "covers/9789031439416.avif",
+    "characterImage": "books/characters/blutch-en-chesterfield.avif",
+    "image": "books/covers/9789031439416.avif",
     "clues": [
       "Wij zijn twee soldaten in het blauwe leger: de ene wil een held zijn, de andere vooral naar huis.",
       "Je vindt me in \"De Blauwbloezen: Waar is Arabesk?\".",
@@ -7732,8 +7732,8 @@
       }
     ],
     "price": 7.99,
-    "characterImage": "characterImages/boma.avif",
-    "image": "covers/9789002281372.avif",
+    "characterImage": "books/characters/boma.avif",
+    "image": "books/covers/9789002281372.avif",
     "clues": [
       "Ik ben beenhouwer, ik ben rijk en ik ben de voorzitter van de voetbalploeg.",
       "Je vindt me in \"F.C. De Kampioenen: De Kampioenen gaan kamperen\".",
@@ -7760,8 +7760,8 @@
       }
     ],
     "price": 8.99,
-    "characterImage": "characterImages/krimson.avif",
-    "image": "covers/9789002262333.avif",
+    "characterImage": "books/characters/krimson.avif",
+    "image": "books/covers/9789002262333.avif",
     "clues": [
       "Ik ben de gemeenste schurk uit Suske en Wiske, en ik heb altijd een nieuw duivels plan.",
       "Je vindt me in \"De zaak Krimson #1\".",
@@ -7788,8 +7788,8 @@
       }
     ],
     "price": 8.99,
-    "characterImage": "characterImages/yoko-tsuno.avif",
-    "image": "covers/9789031439300.avif",
+    "characterImage": "books/characters/yoko-tsuno.avif",
+    "image": "books/covers/9789031439300.avif",
     "clues": [
       "Ik ben een Japanse elektronica-ingenieur en ik beleef avonturen in de ruimte en onder de grond.",
       "Je vindt me in \"De tweeling van Saturnus\".",
@@ -7816,8 +7816,8 @@
       }
     ],
     "price": 7.99,
-    "characterImage": "characterImages/urbanus.avif",
-    "image": "covers/9789002265549.avif",
+    "characterImage": "books/characters/urbanus.avif",
+    "image": "books/covers/9789002265549.avif",
     "clues": [
       "Ik woon in Tollembeek en mijn hond heet Nabuko Donosor.",
       "Je vindt me in \"Urbanus: De vliegende kerktoren\".",

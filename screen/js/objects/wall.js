@@ -6,7 +6,7 @@ import { WALL } from '../constants/wall';
 
 //CREATE
 export const createWall = () => {
-  const texture = new THREE.TextureLoader().load("./gameAssets/Backwall.avif");
+  const texture = new THREE.TextureLoader().load("./textures/environment/backwall.avif");
 
   texture.colorSpace = THREE.SRGBColorSpace;
   const geometry = new THREE.PlaneGeometry(WALL.width, WALL.height);

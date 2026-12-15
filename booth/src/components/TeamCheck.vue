@@ -1,27 +1,21 @@
 <script setup>
 //IMPORTS
 import AppButton from "../../../shared/AppButton.vue";
+import WizardStack from "../../../shared/WizardStack.vue";
 
 //PROPS
 defineProps({
   espUsed: Boolean,
   playingBooths: Array,
-  images: Array,
+  alts: Array,
 });
 const emit = defineEmits(["close", "start"]);
 
 //GLOBALS
 const PLAY = "M5 2L22 12L5 22Z";
 
-//GLOBALS
-const shapes = [
-  '<polygon points="50,12 90,86 10,86" />',
-  '<circle cx="50" cy="50" r="38" />',
-  '<rect x="14" y="14" width="72" height="72" />',
-  '<polygon points="50,8 92,50 50,92 8,50" />',
-];
-const checkImage = import.meta.env.BASE_URL + "images/check.svg";
-const cornerImage = import.meta.env.BASE_URL + "images/cornerpurple.svg";
+const checkImage = import.meta.env.BASE_URL + "images/icons/check.svg";
+const cornerImage = import.meta.env.BASE_URL + "images/decor/cornerPurple.svg";
 </script>
 
 <template>
@@ -40,11 +34,8 @@ const cornerImage = import.meta.env.BASE_URL + "images/cornerpurple.svg";
       <p class="team-check__subtitle">Kijk of je team volledig is.</p>
 
       <ul class="team-check__cards">
-        <li v-for="number in 4" :key="number" class="card" :class="{ 'card--ready': playingBooths.includes(number) }">
-          <img v-if="playingBooths.includes(number)" class="card__image" :src="images[number - 1].src" :alt="images[number - 1].alt" />
-          <svg v-else class="card__shape" viewBox="0 0 100 100" aria-hidden="true">
-            <g v-html="shapes[number - 1]"></g>
-          </svg>
+        <li v-for="number in 4" :key="number" class="card" :class="[`card--${number}`, { 'card--ready': playingBooths.includes(number) }]">
+          <WizardStack v-if="playingBooths.includes(number)" class="card__image" :booth="number" :alt="alts[number - 1]" />
           <p class="card__name">Speler {{ number }}</p>
           <p v-if="playingBooths.includes(number)" class="card__status"><img class="card__check" :src="checkImage" alt="" /> Klaar!</p>
           <p v-else class="card__status">Stap op een podium</p>
@@ -181,35 +172,45 @@ const cornerImage = import.meta.env.BASE_URL + "images/cornerpurple.svg";
 }
 
 .card {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
   gap: 0.25rem;
-  aspect-ratio: 3 / 4;
-  padding: 1rem 0.5rem;
+  aspect-ratio: 335 / 461;
+  padding: 1rem 0.5rem 2rem;
   box-sizing: border-box;
-  border: 0.125rem solid transparent;
-  border-radius: 1rem;
-  background: #2a1838;
+  background: center / 100% 100% no-repeat;
   color: #a998b6;
 }
 
+.card--1 { background-image: url("/images/cards/slot1.avif"); }
+.card--2 { background-image: url("/images/cards/slot2.avif"); }
+.card--3 { background-image: url("/images/cards/slot3.avif"); }
+.card--4 { background-image: url("/images/cards/slot4.avif"); }
+
 .card--ready {
-  border-color: #e8b84a;
-  background: #3a2050;
+  background-image: none;
   color: #ffe8af;
+}
+
+.card--ready::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: 114%;
+  height: 104.5%;
+  transform: translate(-50%, -50%);
+  background: url("/images/cards/slotSmall.avif") center / 100% 100% no-repeat;
 }
 
 .card__image {
   width: 90%;
   margin-bottom: auto;
-}
-
-.card__shape {
-  width: 40%;
-  margin: auto 0;
-  fill: #4a3759;
 }
 
 .card__name {

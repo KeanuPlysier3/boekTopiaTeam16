@@ -6,7 +6,7 @@ import { SKY } from '../constants/sky';
 
 //CREATE
 export const createSky = () => {
-  const texture = new THREE.TextureLoader().load('/gameAssets/sky.avif');
+  const texture = new THREE.TextureLoader().load('/textures/environment/sky.avif');
   texture.colorSpace = THREE.SRGBColorSpace;
 
   const geometry = new THREE.PlaneGeometry(SKY.width, SKY.height);

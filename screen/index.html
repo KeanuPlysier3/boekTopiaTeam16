@@ -38,8 +38,8 @@
             z-index: 1;
             background:
                 radial-gradient(circle at center, rgba(13, 9, 15, 0.2) 0%, rgba(37, 17, 52, 0.75) 100%),
-                url('/images/Dragon.avif') right -8% bottom -30% / 35% auto no-repeat,
-                url('/images/background1.avif') center / cover no-repeat,
+                url('/images/backgrounds/dragon.avif') right -8% bottom -30% / 35% auto no-repeat,
+                url('/images/backgrounds/background1.avif') center / cover no-repeat,
                 #40244a;
             transition: display 0.8s allow-discrete;
         }
@@ -101,145 +101,68 @@
 
         /* END SCREEN */
         #end {
-            gap: 1.25rem;
-            padding: 3rem;
+            flex-direction: row;
+            align-items: stretch;
+            justify-content: space-between;
+            gap: 0;
+            padding: 0;
             box-sizing: border-box;
             background:
-                radial-gradient(circle at center, rgba(13, 9, 15, 0.6) 0%, rgba(37, 17, 52, 0.94) 100%),
-                url('/images/background2.avif') center / cover no-repeat,
+                radial-gradient(circle at 30% 50%, rgba(13, 9, 15, 0.45) 0%, rgba(37, 17, 52, 0.85) 100%),
+                url('/images/backgrounds/background2.avif') center / cover no-repeat,
                 #2a1838;
             font-family: 'Lora', Georgia, serif;
         }
 
-        #end h1 {
-            font-family: 'Cinzel Decorative', Georgia, serif;
-            font-weight: 700;
-            font-size: 4.5rem;
-            line-height: 1;
-            color: #ffe8af;
-            text-shadow: 0 0 1.5rem rgba(255, 232, 175, 0.5);
-        }
-
-        .end__star,
-        .explain-divider__star {
-            width: 1.75rem;
-        }
-
-        .end__hourglass,
-        #end.end--lost .end__star {
-            display: none;
-        }
-
-        #end.end--lost .end__hourglass {
-            display: block;
-            width: 2.5rem;
-        }
-
-        #endMessage {
-            margin: 0;
-            font-size: 2rem;
-            font-weight: 700;
-            color: #ebe5cc;
-        }
-
-        #leaderboard {
-            width: min(56rem, 90%);
-        }
-
-        /* LEADERBOARD */
-        .leaderboard {
+        .end__side {
+            flex: 1;
             display: flex;
             flex-direction: column;
-            gap: 0.875rem;
-            margin: 0;
-            padding: 0;
-            list-style: none;
-        }
-
-        .leaderboard li {
-            display: grid;
-            grid-template-columns: 5rem 1fr 8rem 8rem;
-            align-items: center;
-            min-height: 3.75rem;
-            padding: 0 1.5rem;
-            box-sizing: border-box;
-            border: 0.0625rem solid rgba(230, 217, 236, 0.6);
-            border-radius: 0.75rem;
-            background: rgba(48, 28, 72, 0.92);
-            color: #fff;
-            font-size: 1.75rem;
-            font-weight: 700;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 1rem;
+            padding-left: 14rem;
             text-align: left;
         }
 
-        .leaderboard .leaderboard__position {
-            text-align: center;
-            color: #a998b6;
-        }
-
-        .leaderboard li.leaderboard__item--top .leaderboard__position {
-            color: #ffd27a;
-        }
-
-        .leaderboard .leaderboard__group {
-            display: flex;
-            align-items: baseline;
-            gap: 1rem;
-        }
-
-        .leaderboard .leaderboard__badge {
-            font-size: 1.125rem;
-            color: #7a5a8a;
-        }
-
-        .leaderboard .leaderboard__books {
-            text-align: center;
-        }
-
-        .leaderboard .leaderboard__time {
-            text-align: center;
-            font-weight: 400;
-        }
-
-        .leaderboard li.leaderboard__item--latest {
-            min-height: 4.25rem;
-            border: 0.125rem solid #e8b84a;
-            background: #fbf6f2;
-            color: #2a1838;
-        }
-
-        .leaderboard li.leaderboard__item--latest .leaderboard__position {
-            color: #2a1838;
-        }
-
-        /* NEXT TEAM */
-        .next-team {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.75rem;
-            margin-top: 2rem;
-        }
-
-        .next-team p {
-            margin: 0;
-        }
-
-        #nextTeamLabel {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #ffe8af;
-        }
-
-        .next-team__badge {
+        .end__badge {
             position: relative;
             display: flex;
             align-items: center;
-            gap: 2rem;
-            padding: 1rem 3rem;
+            justify-content: center;
+            min-width: 24rem;
+            padding: 1.25rem 3rem;
+            margin-bottom: 1.5rem;
         }
 
-        .next-team__shape {
+        .end__badge[hidden] {
+            display: none;
+        }
+
+        .end__badge::before,
+        .end__badge::after {
+            content: '';
+            position: absolute;
+            pointer-events: none;
+        }
+
+        .end__badge::before {
+            inset: 0 -1.25rem;
+            background:
+                url('/images/decor/star.svg') left center / 2rem 2rem no-repeat,
+                url('/images/decor/star.svg') right center / 2rem 2rem no-repeat;
+        }
+
+        .end__badge::after {
+            inset: 0.25rem 1.5rem;
+            background:
+                url('/images/decor/cornerCurlTopLeft.svg') left top / 1.75rem 1.75rem no-repeat,
+                url('/images/decor/cornerCurlTopRight.svg') right top / 1.75rem 1.75rem no-repeat,
+                url('/images/decor/cornerCurlBottomLeft.svg') left bottom / 1.75rem 1.75rem no-repeat,
+                url('/images/decor/cornerCurlBottomRight.svg') right bottom / 1.75rem 1.75rem no-repeat;
+        }
+
+        .end__badge-shape {
             position: absolute;
             inset: 0;
             width: 100%;
@@ -249,21 +172,172 @@
             stroke-width: 0.125rem;
         }
 
-        .next-team__ornament {
+        #endTeam {
             position: relative;
-            width: 3.75rem;
-            transform: rotate(-45deg);
+            margin: 0;
+            font-family: 'Cinzel Decorative', Georgia, serif;
+            font-size: 3.25rem;
+            font-weight: 700;
+            color: #ffe8af;
+            text-shadow: 0 0 1rem rgba(255, 232, 175, 0.5);
         }
 
-        .next-team__ornament--right {
-            transform: scaleX(-1) rotate(-45deg);
+        #endPlace {
+            margin: 0;
+            font-family: 'Cinzel Decorative', Georgia, serif;
+            font-size: 2.25rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #ffe8af;
+        }
+
+        #endMessage {
+            margin: 0;
+            font-size: 1.75rem;
+            color: #ebe5cc;
+        }
+
+        #endTeam:empty,
+        #endPlace:empty,
+        #endMessage:empty {
+            display: none;
+        }
+
+        .end__board {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 58rem;
+            height: calc(100% - 3rem + 4rem);
+            margin: 3rem 4.5rem -4rem 0;
+            padding: 3rem 4.5rem 0;
+            box-sizing: border-box;
+            position: relative;
+            isolation: isolate;
+            color: #4a2a5c;
+        }
+
+        .end__board::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: #fffaf5;
+            border-radius: 1.5rem;
+        }
+
+        #end .end__board h1 {
+            font-family: 'Cinzel Decorative', Georgia, serif;
+            font-weight: 700;
+            font-size: 4.5rem;
+            line-height: 1;
+            color: #6b3a7d;
+        }
+
+        .end__divider {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            width: 100%;
+            margin: 1rem 0 1.25rem;
+            color: #6b3a7d;
+            font-size: 2rem;
+        }
+
+        .end__divider span {
+            flex: 1;
+            height: 0.0625rem;
+            background: #6b3a7d;
+        }
+
+        .end__divider i {
+            font-style: normal;
+        }
+
+        #leaderboard {
+            width: 100%;
+        }
+
+        /* LEADERBOARD */
+        .leaderboard {
+            display: flex;
+            flex-direction: column;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .leaderboard li {
+            position: relative;
+            display: grid;
+            grid-template-columns: 4.5rem 1fr 5rem 6.5rem;
+            align-items: center;
+            min-height: 4.1rem;
+            padding: 0 1.5rem 0 0;
+            box-sizing: border-box;
+            border-bottom: 0.0625rem solid #dcc6e4;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        .leaderboard .leaderboard__position {
+            text-align: center;
+            font-family: 'Cinzel Decorative', Georgia, serif;
+            color: #c68ac8;
+        }
+
+        .leaderboard .leaderboard__books {
+            text-align: right;
+        }
+
+        .leaderboard .leaderboard__time {
+            text-align: right;
+            font-weight: 400;
+        }
+
+        .leaderboard li.leaderboard__item--latest {
+            min-height: 4.6rem;
+            border-bottom-color: #f1d56a;
+            background: #fdeb9d;
+            box-shadow: 0 0 1.25rem rgba(253, 220, 120, 0.7);
+        }
+
+        .leaderboard li.leaderboard__item--latest::before {
+            content: '\2726';
+            position: absolute;
+            left: -2.25rem;
+            font-size: 2rem;
+            color: #6b3a7d;
+        }
+
+        .leaderboard li.leaderboard__item--latest .leaderboard__position {
+            color: #6b3a7d;
+        }
+
+        /* NEXT TEAM */
+        .next-team {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .next-team p {
+            margin: 0;
+        }
+
+        #nextTeamLabel {
+            font-size: 1.375rem;
+            color: #e6c978;
         }
 
         #nextTeam {
-            position: relative;
             font-family: 'Cinzel Decorative', Georgia, serif;
-            font-size: 1.75rem;
+            font-size: 2.25rem;
             font-weight: 700;
+            text-transform: uppercase;
             color: #ffe8af;
             text-shadow: 0 0 1rem rgba(255, 232, 175, 0.5);
         }
@@ -275,8 +349,8 @@
             box-sizing: border-box;
             background:
                 radial-gradient(circle at center, rgba(13, 9, 15, 0.2) 0%, rgba(37, 17, 52, 0.75) 100%),
-                url('/images/Dragon.avif') right -8% bottom -30% / 35% auto no-repeat,
-                url('/images/background1.avif') center / cover no-repeat,
+                url('/images/backgrounds/dragon.avif') right -8% bottom -30% / 35% auto no-repeat,
+                url('/images/backgrounds/background1.avif') center / cover no-repeat,
                 #40244a;
             font-family: 'Lora', Georgia, serif;
         }
@@ -330,19 +404,22 @@
         .player {
             position: relative;
             width: 18rem;
-            height: 24rem;
+            height: 24.75rem;
             box-sizing: border-box;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: flex-end;
             gap: 0.5rem;
-            padding-bottom: 2rem;
-            border: 0.0625rem solid rgba(255, 255, 255, 0.08);
-            border-radius: 1.25rem;
-            background: rgba(26, 14, 36, 0.8);
-            transition: border-color 0.4s ease, background-color 0.4s ease;
+            padding-bottom: 3rem;
+            background: center / 100% 100% no-repeat;
+            isolation: isolate;
         }
+
+        .player[data-booth="1"] { background-image: url('/images/cards/slot1.avif'); }
+        .player[data-booth="2"] { background-image: url('/images/cards/slot2.avif'); }
+        .player[data-booth="3"] { background-image: url('/images/cards/slot3.avif'); }
+        .player[data-booth="4"] { background-image: url('/images/cards/slot4.avif'); }
 
         .player__crown {
             display: none;
@@ -354,6 +431,7 @@
         }
 
         .player__shape {
+            display: none;
             width: 6rem;
             height: 6rem;
             margin: auto 0 3rem;
@@ -372,12 +450,27 @@
             margin: auto 0 0.5rem;
         }
 
-        .player__image {
-            display: block;
-            width: 13rem;
-            height: 14rem;
+        .player__stack {
+            position: relative;
+            width: 15rem;
+            height: 15rem;
             margin: 0 auto;
+        }
+
+        .player__glow {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
             object-fit: contain;
+        }
+
+        .player__image {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            height: 88%;
+            width: auto;
         }
 
         .player__sparkle {
@@ -421,8 +514,23 @@
         }
 
         .player.player--ready {
-            border: 0.125rem solid #e5d6ec;
-            background: #3a2050;
+            background-image: none;
+        }
+
+        .player.player--ready::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            z-index: -1;
+            width: 21.1rem;
+            height: 26.6rem;
+            transform: translate(-50%, -50%);
+            background: url('/images/cards/activePlayer.avif') center / 100% 100% no-repeat;
+        }
+
+        .player.player--ready .player__sparkle {
+            display: none;
         }
 
         .player.player--ready .player__shape,
@@ -440,10 +548,6 @@
 
         .player.player--ready .player__name {
             color: #f0c86e;
-        }
-
-        .player.player--first {
-            border: 0.125rem solid #e8b84a;
         }
 
         .player.player--first .player__crown {
@@ -516,7 +620,7 @@
             box-sizing: border-box;
             background:
                 radial-gradient(circle at center, rgba(13, 9, 15, 0.6) 0%, rgba(37, 17, 52, 0.94) 100%),
-                url('/images/background2.avif') center / cover no-repeat,
+                url('/images/backgrounds/background2.avif') center / cover no-repeat,
                 #2a1838;
             font-family: 'Lora', Georgia, serif;
         }
@@ -555,7 +659,7 @@
         .explain-steps {
             display: flex;
             align-items: flex-start;
-            gap: 2rem;
+            gap: 4rem;
             margin: 0;
             padding: 0;
             list-style: none;
@@ -567,13 +671,31 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 1rem;
-            padding: 1rem 1rem 1.5rem;
-            border-radius: 1.25rem;
-            background: #faf4fc;
-            color: #3b2a47;
+            gap: 1.5rem;
+            padding: 0 0 1.5rem;
+            color: #ffe8af;
             opacity: 0;
             animation: step-in 0.5s ease-out forwards;
+        }
+
+        .explain-step {
+            position: relative;
+        }
+
+        .explain-step::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -1.3rem;
+            z-index: 1;
+            width: calc(100% + 2.6rem);
+            height: 16.25rem;
+            pointer-events: none;
+            background:
+                url('/images/decor/cornerCurlTopLeft.svg') left top / 2.6rem 2.6rem no-repeat,
+                url('/images/decor/cornerCurlTopRight.svg') right top / 2.6rem 2.6rem no-repeat,
+                url('/images/decor/cornerCurlBottomLeft.svg') left bottom / 2.6rem 2.6rem no-repeat,
+                url('/images/decor/cornerCurlBottomRight.svg') right bottom / 2.6rem 2.6rem no-repeat;
         }
 
         .explain-step:nth-child(2) { animation-delay: 1.5s; }
@@ -584,17 +706,67 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .explain-step__image {
+/* EXPLAIN SCENE */
+        .explain-scene {
+            position: relative;
             width: 100%;
             aspect-ratio: 16 / 10;
+            overflow: hidden;
             border-radius: 0.75rem;
-            object-fit: cover;
+            box-shadow: 0 0 2.5rem 0.5rem rgba(190, 150, 235, 0.4);
+        }
+
+        .explain-scene__layer {
+            position: absolute;
+            display: block;
+            width: 100%;
+        }
+
+        .explain-scene__layer:first-child {
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+        }
+
+        .explain-scene__layer--ipad { top: 9.11%; left: 2.98%; width: 90.61%; }
+        .explain-scene__layer--hand { top: 53.93%; left: 10.13%; width: 53.95%; transform-origin: 90% 5%; animation: hand-tap 8s ease-in-out infinite; }
+        .explain-scene__layer--body { top: 15.79%; left: 15.2%; width: 47.7%; }
+        .explain-scene__layer--arm { top: 17.93%; left: 52.46%; width: 36.96%; transform-origin: 20% 92%; animation: arm-wave 1.8s ease-in-out infinite alternate; }
+        .explain-scene__layer--spell { top: 29.61%; left: 29.36%; width: 25.93%; filter: drop-shadow(0 0 0.4rem #ff3b3b); mask-image: linear-gradient(to right, transparent 22%, #000 22%); -webkit-mask-image: linear-gradient(to right, transparent 22%, #000 22%); animation: spell-shoot 2.4s ease-out infinite; }
+
+        @keyframes hand-tap {
+            0%, 10% { transform: translate(-53%, 1.6%) scale(1); }
+            6% { transform: translate(-53%, 1.6%) scale(0.95); }
+            25%, 35% { transform: translate(5.5%, 1.6%) scale(1); }
+            31% { transform: translate(5.5%, 1.6%) scale(0.95); }
+            50%, 60% { transform: translate(1.9%, 21.6%) scale(1); }
+            56% { transform: translate(1.9%, 21.6%) scale(0.95); }
+            75%, 85% { transform: translate(-56.1%, 21.6%) scale(1); }
+            81% { transform: translate(-56.1%, 21.6%) scale(0.95); }
+            100% { transform: translate(-53%, 1.6%) scale(1); }
+        }
+
+        @keyframes arm-wave {
+            from { transform: rotate(-9deg); }
+            to { transform: rotate(9deg); }
+        }
+
+        @keyframes spell-shoot {
+            0%, 8% { clip-path: inset(100% 0 0 0); opacity: 1; }
+            30% { clip-path: inset(0 0 0 0); opacity: 1; }
+            50% { clip-path: inset(0 0 0 0); opacity: 1; }
+            65%, 100% { clip-path: inset(0 0 0 0); opacity: 0; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .explain-scene__layer { animation: none; }
         }
 
         .explain-step h2 {
             margin: 0;
             font-size: 1.75rem;
             line-height: 1.25;
+            text-shadow: 0 0 1rem rgba(0, 0, 0, 0.6);
         }
 
         #explanation .leader {
@@ -829,16 +1001,16 @@
             <span class="frame__line frame__line--bottom"></span>
             <span class="frame__line frame__line--left"></span>
             <span class="frame__line frame__line--right"></span>
-            <img class="frame__corner frame__corner--tl" src="/images/Corner.svg" alt="" />
-            <img class="frame__corner frame__corner--tr" src="/images/Corner.svg" alt="" />
-            <img class="frame__corner frame__corner--bl" src="/images/Corner.svg" alt="" />
-            <img class="frame__corner frame__corner--br" src="/images/Corner.svg" alt="" />
+            <img class="frame__corner frame__corner--tl" src="/images/decor/corner.avif" alt="" />
+            <img class="frame__corner frame__corner--tr" src="/images/decor/corner.avif" alt="" />
+            <img class="frame__corner frame__corner--bl" src="/images/decor/corner.avif" alt="" />
+            <img class="frame__corner frame__corner--br" src="/images/decor/corner.avif" alt="" />
         </div>
         <p class="lobby-eyebrow" hidden>Aan de beurt</p>
         <div class="lobby-title">
-            <img class="lobby-title__ornament" src="/images/leftOrnament.svg" alt="" />
+            <img class="lobby-title__ornament" src="/images/decor/leftOrnament.avif" alt="" />
             <h1 id="lobbyTitle">De raad zoekt boektovenaars!</h1>
-            <img class="lobby-title__ornament" src="/images/rightOrnament.svg" alt="" />
+            <img class="lobby-title__ornament" src="/images/decor/rightOrnament.avif" alt="" />
         </div>
         <p class="lobby-subtitle">Stap naar een podium en word een Boektovenaar</p>
         <div id="players"></div>
@@ -852,32 +1024,43 @@
             <span class="frame__line frame__line--bottom"></span>
             <span class="frame__line frame__line--left"></span>
             <span class="frame__line frame__line--right"></span>
-            <img class="frame__corner frame__corner--tl" src="/images/Corner.svg" alt="" />
-            <img class="frame__corner frame__corner--tr" src="/images/Corner.svg" alt="" />
-            <img class="frame__corner frame__corner--bl" src="/images/Corner.svg" alt="" />
-            <img class="frame__corner frame__corner--br" src="/images/Corner.svg" alt="" />
+            <img class="frame__corner frame__corner--tl" src="/images/decor/corner.avif" alt="" />
+            <img class="frame__corner frame__corner--tr" src="/images/decor/corner.avif" alt="" />
+            <img class="frame__corner frame__corner--bl" src="/images/decor/corner.avif" alt="" />
+            <img class="frame__corner frame__corner--br" src="/images/decor/corner.avif" alt="" />
         </div>
         <div class="video-panel">
-            <video id="introVideo" src="/video.mp4" preload="auto" playsinline></video>
+            <video id="introVideo" src="/video/intro.mp4" preload="auto" playsinline></video>
         </div>
     </section>
 
     <section id="explanation" hidden>
         <div class="explain-title">
             <h1>Red de boeken!</h1>
-            <div class="explain-divider" aria-hidden="true"><span></span><img class="explain-divider__star" src="/images/Star.svg" alt="" /><span></span></div>
+            <div class="explain-divider" aria-hidden="true"><span></span><img class="explain-divider__star" src="/images/decor/star.svg" alt="" /><span></span></div>
         </div>
         <ol class="explain-steps">
             <li class="explain-step">
-                <img class="explain-step__image" src="/images/instruction1.avif" alt="" />
+                <div class="explain-scene" aria-hidden="true">
+                    <img class="explain-scene__layer" src="/images/explanation/step1/frame.avif" alt="" />
+                    <img class="explain-scene__layer explain-scene__layer--ipad" src="/images/explanation/step1/ipad.avif" alt="" />
+                    <img class="explain-scene__layer explain-scene__layer--hand" src="/images/explanation/step1/hand.avif" alt="" />
+                </div>
                 <h2>1. Beantwoord de vraag</h2>
             </li>
             <li class="explain-step">
-                <img class="explain-step__image" src="/images/instruction2.avif" alt="" />
+                <div class="explain-scene" aria-hidden="true">
+                    <img class="explain-scene__layer" src="/images/explanation/step2/frame.avif" alt="" />
+                    <img class="explain-scene__layer explain-scene__layer--body" src="/images/explanation/step2/body.avif" alt="" />
+                    <img class="explain-scene__layer explain-scene__layer--arm" src="/images/explanation/step2/arm.avif" alt="" />
+                </div>
                 <h2>2. Verstuur je antwoord</h2>
             </li>
             <li class="explain-step">
-                <img class="explain-step__image" src="/images/instruction3.avif" alt="" />
+                <div class="explain-scene" aria-hidden="true">
+                    <img class="explain-scene__layer" src="/images/explanation/step3/frame.avif" alt="" />
+                    <img class="explain-scene__layer explain-scene__layer--spell" src="/images/explanation/step3/spell.svg" alt="" />
+                </div>
                 <h2>3. Red een boek!</h2>
             </li>
         </ol>
@@ -888,14 +1071,14 @@
         <p class="hud-team" id="hudTeam">Team</p>
         <dl class="hud-stats">
             <div class="hud-stat">
-                <img src="/images/IconBook.svg" alt="" />
+                <img src="/images/icons/book.svg" alt="" />
                 <div>
                     <dt>Gered</dt>
                     <dd id="savedCount">0/20</dd>
                 </div>
             </div>
             <div class="hud-stat">
-                <img src="/images/IconClock.svg" alt="" />
+                <img src="/images/icons/clock.svg" alt="" />
                 <div>
                     <dt>Tijd</dt>
                     <dd id="timer"></dd>
@@ -906,22 +1089,24 @@
 
 
     <section id="end" class="end" hidden>
-        <div class="explain-title">
-            <h1>Scorebord</h1>
-            <div class="explain-divider" aria-hidden="true"><span></span><img class="end__star" src="/images/Star.svg" alt="" /><img class="end__hourglass" src="/images/TimeIcon.svg" alt="" /><span></span></div>
-        </div>
-        <p id="endMessage"></p>
-        <div id="leaderboard"></div>
-        <div class="next-team" aria-live="polite">
-            <p id="nextTeamLabel"></p>
-            <div class="next-team__badge">
-                <svg class="next-team__shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <div class="end__side">
+            <div class="end__badge">
+                <svg class="end__badge-shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
                     <polygon points="6,0 94,0 100,50 94,100 6,100 0,50" vector-effect="non-scaling-stroke" />
                 </svg>
-                <img class="next-team__ornament" src="/images/Ui%20design/Corner%20ornament%20(organic).svg" alt="" />
-                <p id="nextTeam"></p>
-                <img class="next-team__ornament next-team__ornament--right" src="/images/Ui%20design/Corner%20ornament%20(organic).svg" alt="" />
+                <p id="endTeam"></p>
             </div>
+            <p id="endPlace"></p>
+            <p id="endMessage"></p>
+            <div class="next-team" aria-live="polite">
+                <p id="nextTeamLabel"></p>
+                <p id="nextTeam"></p>
+            </div>
+        </div>
+        <div class="end__board">
+            <h1>Scorebord</h1>
+            <div class="end__divider" aria-hidden="true"><span></span><i>&#10022;</i><span></span></div>
+            <div id="leaderboard"></div>
         </div>
     </section>
     <section id="gameOver" hidden>

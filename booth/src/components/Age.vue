@@ -2,6 +2,7 @@
 //IMPORTS
 import { ref, onMounted, onUnmounted } from "vue";
 import TeamCheck from "./TeamCheck.vue";
+import WizardStack from "../../../shared/WizardStack.vue";
 import AppButton from "../../../shared/AppButton.vue";
 
 //PROPS
@@ -24,28 +25,17 @@ const startScreen = ref(true);
 
 const PLAY = "M5 2L22 12L5 22Z";
 
-const images = [{
-  src: import.meta.env.BASE_URL + "images/wizard-triangle.avif",
-  alt: "Jouw tovenaar: de driehoek"
-},
-{
-  src: import.meta.env.BASE_URL + "images/wizard-circle.avif",
-  alt: "Jouw tovenaar: de cirkel"
-},
-{
-  src: import.meta.env.BASE_URL + "images/wizard-square.avif",
-  alt: "Jouw tovenaar: het vierkant"
-}
-  , {
-  src: import.meta.env.BASE_URL + "images/wizard-diamond.avif",
-  alt: "Jouw tovenaar: de ruit"
-}
+const wizardAlts = [
+  "Jouw tovenaar: de driehoek",
+  "Jouw tovenaar: de cirkel",
+  "Jouw tovenaar: het vierkant",
+  "Jouw tovenaar: de ruit",
 ];
 const ageOptions = ["8-10", "11-13", "14-16", "17+"];
-const moonImage = import.meta.env.BASE_URL + "gameAssets/moon.svg";
-const starImage = import.meta.env.BASE_URL + "images/Star.svg";
-const cornerImage = import.meta.env.BASE_URL + "images/Corner.svg";
-const crownImage = import.meta.env.BASE_URL + "images/crown.avif";
+const moonImage = import.meta.env.BASE_URL + "images/decor/moonOutline.svg";
+const starImage = import.meta.env.BASE_URL + "images/decor/star.svg";
+const cornerImage = import.meta.env.BASE_URL + "images/decor/corner.avif";
+const crownImage = import.meta.env.BASE_URL + "images/decor/crown.avif";
 
 //GROUP: AGE INPUT
 
@@ -101,7 +91,7 @@ const closeTeamCheck = () => {
         v-if="teamCheck"
         :espUsed="espUsed"
         :playingBooths="playingBooths"
-        :images="images"
+        :alts="wizardAlts"
         @close="closeTeamCheck"
         @start="pressStartVideo"
       />
@@ -143,13 +133,13 @@ const closeTeamCheck = () => {
           <img class="age-screen__crown" :src="crownImage" alt="" />
           <h1>Klaar speler 1?</h1>
           <p class="age-screen__leader">Jij start het spel voor je hele team</p>
-          <img class="age-screen__wizard" :src="images[booth - 1].src" :alt="images[booth - 1].alt" />
+          <WizardStack class="age-screen__wizard" :booth="booth" :alt="wizardAlts[booth - 1]" />
           <AppButton v-if="!espUsed" class="age-screen__button" primary :icon="PLAY" @click="openTeamCheck">Start het spel</AppButton>
           <p v-else class="age-screen__leader">Druk op de fysieke knop om het spel te starten</p>
         </div>
         <div v-else class="message">
           <h1>Ben je er klaar voor?</h1>
-          <img class="age-screen__wizard" :src="images[booth - 1].src" :alt="images[booth - 1].alt" />
+          <WizardStack class="age-screen__wizard" :booth="booth" :alt="wizardAlts[booth - 1]" />
           <p class="age-screen__wait">Wacht tot speler 1 het spel start...</p>
         </div>
       </section>
@@ -180,8 +170,8 @@ const closeTeamCheck = () => {
   inset: 0;
   background:
     radial-gradient(circle at center, rgba(13, 9, 15, 0.35) 0%, rgba(37, 17, 52, 0.85) 100%),
-    url("/images/Dragon.avif") right -18% bottom -40% / 55% auto no-repeat,
-    url("/images/background1.avif") center / cover no-repeat,
+    url("/images/backgrounds/dragon.avif") right -18% bottom -40% / 55% auto no-repeat,
+    url("/images/backgrounds/background1.avif") center / cover no-repeat,
     #40244a;
 }
 
@@ -434,7 +424,7 @@ const closeTeamCheck = () => {
   flex-shrink: 0;
   padding: 0;
   border: 0;
-  background: url("/images/ageInput.svg") center / 100% 100% no-repeat;
+  background: url("/images/cards/ageInput.svg") center / 100% 100% no-repeat;
   color: #3b2a47;
   font-family: inherit;
   font-size: 2.25rem;
@@ -598,10 +588,6 @@ const closeTeamCheck = () => {
 /* WIZARD */
 .age-screen__wizard {
   width: 18rem;
-  height: auto;
-  padding: 1rem;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 228, 255, 0.35) 0%, rgba(255, 228, 255, 0) 65%);
 }
 
 .age-screen__crown {

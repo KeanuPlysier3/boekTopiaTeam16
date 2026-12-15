@@ -258,7 +258,23 @@ booth/
 │   └── js/
 │       ├── motionDetection.js  camera → arm waving → spell, plus the wizard hat
 │       └── mediapipePose.js    stand-in so the build works
-└── public/                     covers, fonts, images, pose model (all offline)
+└── public/                     everything is offline
+    ├── books/
+    │   ├── covers/             book covers
+    │   ├── characters/         comic and book characters
+    │   └── authors/            author photos + CREDITS.md
+    ├── images/
+    │   ├── backgrounds/        full-screen backgrounds
+    │   ├── decor/              corners, stars, glow, moon, crown
+    │   ├── icons/              check, hint, tip, hourglass, arrow
+    │   ├── characters/         the big wizards
+    │   ├── wizards/            wizard heads, waving body and arm
+    │   ├── hats/               hats drawn on the camera
+    │   ├── cards/              podium slots, answer buttons, age input
+    │   └── feedback/           right and wrong
+    ├── audio/                  click sound
+    ├── fonts/
+    └── models/                 pose model
 ```
 
 Data goes one way in, events go back up:
@@ -300,7 +316,27 @@ screen/
 │   │       bookshelf.js  smallBookshelf.js
 │   ├── constants/  sizes, positions, speeds and colours per object
 │   └── helpers/    resizing the renderer
-└── public/         intro video, fonts, images, textures
+└── public/
+    ├── images/
+    │   ├── backgrounds/    full-screen backgrounds
+    │   ├── decor/          corners, ornaments, stars, glow, crown
+    │   ├── icons/          check, book, clock
+    │   ├── characters/     wizards in the lobby
+    │   ├── cards/          podium slots
+    │   ├── explanation/    layers of step1/, step2/, step3/
+    │   └── results/        win and loss
+    ├── textures/           used by three.js
+    │   ├── environment/    wall, ground, sky
+    │   ├── dragon/         dragon sprite sheets
+    │   ├── wizards/        the four wizards
+    │   └── books/          book spines
+    ├── audio/
+    │   ├── music/          menu and battle music
+    │   ├── spells/         casting sounds
+    │   ├── dragon/         wing flaps
+    │   └── results/        victory and defeat
+    ├── video/              intro video
+    └── fonts/
 ```
 
 ```mermaid
@@ -399,7 +435,17 @@ website/
 │   ├── findBooks.js       ids from the link → books
 │   ├── recognizer.js      recognises drawn symbols in the minigame
 │   └── copyBooks.js       npm run books
-└── public/                covers, characterImages, wizards, fonts, images
+└── public/
+    ├── books/
+    │   ├── covers/            book covers
+    │   └── characters/        comic and book characters
+    ├── images/
+    │   ├── backgrounds/       full-screen backgrounds
+    │   ├── decor/             corners, ornaments, stars, dragon
+    │   ├── icons/             hourglass
+    │   ├── wizards/           wizard portraits, results/ for the book list
+    │   └── queueGame/         wizards/ and symbols/ of the minigame
+    └── fonts/
 ```
 
 How the queue works without the phone ever reaching the laptop:

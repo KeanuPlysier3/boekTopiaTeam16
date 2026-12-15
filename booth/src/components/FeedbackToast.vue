@@ -19,9 +19,9 @@ const shapes = [
   '<rect x="8" y="8" width="84" height="84" rx="6" />',
   '<polygon points="50,4 96,50 50,96 4,50" />',
 ];
-const correctImage = import.meta.env.BASE_URL + "images/feedbackCorrect.avif";
-const wrongImage = import.meta.env.BASE_URL + "images/feedbackWrong.avif";
-const starImage = import.meta.env.BASE_URL + "images/Star.svg";
+const correctImage = import.meta.env.BASE_URL + "images/feedback/correct.avif";
+const wrongImage = import.meta.env.BASE_URL + "images/feedback/wrong.avif";
+const starImage = import.meta.env.BASE_URL + "images/decor/star.svg";
 
 //COMPUTED AND WATCHERS
 const riddle = computed(() => allRiddles.find(riddle => riddle.id === props.riddleId));

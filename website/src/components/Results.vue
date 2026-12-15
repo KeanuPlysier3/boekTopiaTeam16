@@ -83,9 +83,9 @@ onMounted(() => {
       <section v-if="listScreen === 1" class="page">
         <header class="header">
           <div class="header__kicker">
-            <img class="header__ornament" :src="base + 'images/leftOrnament.svg'" alt="" />
+            <img class="header__ornament" :src="base + 'images/decor/leftOrnament.avif'" alt="" />
             <p>Welkom</p>
-            <img class="header__ornament" :src="base + 'images/rightOrnament.svg'" alt="" />
+            <img class="header__ornament" :src="base + 'images/decor/rightOrnament.avif'" alt="" />
           </div>
           <h1>Jouw boeken</h1>
           <div class="header__divider" aria-hidden="true"></div>
@@ -155,7 +155,7 @@ onMounted(() => {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: #412857 url('/images/backgroundResults.avif') center / cover no-repeat;
+  background: #412857 url('/images/backgrounds/results.avif') center / cover no-repeat;
 }
 
 /* HEADER */
@@ -202,7 +202,7 @@ onMounted(() => {
   height: 1rem;
   margin-top: 0.75rem;
   background:
-    url('/images/Star.svg') center / 1rem no-repeat,
+    url('/images/decor/star.svg') center / 1rem no-repeat,
     linear-gradient(#e8b84a, #e8b84a) left center / calc(50% - 1.25rem) 0.0625rem no-repeat,
     linear-gradient(#e8b84a, #e8b84a) right center / calc(50% - 1.25rem) 0.0625rem no-repeat;
 }

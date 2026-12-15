@@ -59,17 +59,17 @@ let onScreenBooks = [];
 let ctx2 = null;
 let ctx = null;
 const wizards = [
-  { amount: 1, image: BASE + "gameAssets/wizard-triangle.avif", alt: "triangle" },
-  { amount: 2, image: BASE + "gameAssets/wizard-circle.avif", alt: "circle" },
-  { amount: 3, image: BASE + "gameAssets/wizard-square.avif", alt: "square" },
-  { amount: 4, image: BASE + "gameAssets/wizard-diamond.avif", alt: "diamond" },
+  { amount: 1, image: BASE + "images/queueGame/wizards/triangle.avif", alt: "triangle" },
+  { amount: 2, image: BASE + "images/queueGame/wizards/circle.avif", alt: "circle" },
+  { amount: 3, image: BASE + "images/queueGame/wizards/square.avif", alt: "square" },
+  { amount: 4, image: BASE + "images/queueGame/wizards/diamond.avif", alt: "diamond" },
 ];
 const books = [
-  { name: "line", image: BASE + "gameAssets/UI/verticalLine.avif" },
-  { name: "dash", image: BASE + "gameAssets/UI/horizontalLine.avif" },
-  { name: "caret", image: BASE + "gameAssets/UI/up.avif" },
-  { name: "v", image: BASE + "gameAssets/UI/down.avif" },
-  { name: "lightning", image: BASE + "gameAssets/UI/lightning.avif" },
+  { name: "line", image: BASE + "images/queueGame/symbols/verticalLine.avif" },
+  { name: "dash", image: BASE + "images/queueGame/symbols/horizontalLine.avif" },
+  { name: "caret", image: BASE + "images/queueGame/symbols/up.avif" },
+  { name: "v", image: BASE + "images/queueGame/symbols/down.avif" },
+  { name: "lightning", image: BASE + "images/queueGame/symbols/lightning.avif" },
 ];
 let points = [];
 let drawing = false;
@@ -420,13 +420,13 @@ onUnmounted(() => {
         Jullie beurt!
       </h2>
       <div class="switch__divider" aria-hidden="true">
-        <span></span><img :src="BASE + 'images/Star.svg'" alt="" /><span></span>
+        <span></span><img :src="BASE + 'images/decor/star.svg'" alt="" /><span></span>
       </div>
-      <img class="our-turn__dragon" :src="BASE + 'images/dragonHead.avif'" alt="" />
+      <img class="our-turn__dragon" :src="BASE + 'images/decor/dragonHead.avif'" alt="" />
       <p class="our-turn__go">Ga naar de installatie!</p>
       <div class="our-turn__info">
         <p v-if="timer" class="our-turn__item">
-          <img class="our-turn__icon" :src="BASE + 'images/HourGlassGold.svg'" alt="" />
+          <img class="our-turn__icon" :src="BASE + 'images/icons/hourGlassGold.svg'" alt="" />
           Tijd om een spel te starten
           <strong>{{ timer }}</strong>
         </p>
@@ -458,7 +458,7 @@ onUnmounted(() => {
         Speler {{ nextPlayerNumber }}
       </h2>
       <div class="switch__divider" aria-hidden="true">
-        <span></span><img :src="BASE + 'images/Star.svg'" alt="" /><span></span>
+        <span></span><img :src="BASE + 'images/decor/star.svg'" alt="" /><span></span>
       </div>
       <p class="overlay__text">Speler {{ nextPlayerNumber }} neemt over</p>
       <p class="number number--switch" :class="`number--${nextPlayerNumber}`" aria-hidden="true">{{ nextPlayerNumber }}</p>
@@ -489,7 +489,7 @@ onUnmounted(() => {
       <button class="back" type="button" @click="goToQueue">← Terug</button>
       <h2 class="player-selection__title">Met hoeveel spelen jullie?</h2>
       <div class="player-selection__divider" aria-hidden="true">
-        <span></span><img :src="BASE + 'images/Star.svg'" alt="" /><span></span>
+        <span></span><img :src="BASE + 'images/decor/star.svg'" alt="" /><span></span>
       </div>
       <p class="player-selection__text">Spelers wisselen elke {{ TURN_TIME / 1000 }} seconden.</p>
       <ul class="player-selection__list">
@@ -652,7 +652,7 @@ onUnmounted(() => {
   justify-content: center;
   background:
     linear-gradient(rgb(28 14 46 / 55%), rgb(28 14 46 / 90%)),
-    #2b1a4d url("/images/UI/QueueGameBackground.avif") center / cover no-repeat;
+    #2b1a4d url("/images/backgrounds/queueGame.avif") center / cover no-repeat;
   color: #fff8e0;
   text-align: center;
 }
@@ -1196,7 +1196,7 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: #1a1020 url("/images/UI/QueueGameBackground.avif") center top / cover
+  background: #1a1020 url("/images/backgrounds/queueGame.avif") center top / cover
     no-repeat;
   color: #fbdc9b;
 }
@@ -1209,7 +1209,7 @@ onUnmounted(() => {
 /* DEMO */
 .game--demo {
   background: linear-gradient(rgb(28 14 46 / 70%), rgb(28 14 46 / 70%)),
-    #1a1020 url("/images/UI/QueueGameBackground.avif") center top / cover no-repeat;
+    #1a1020 url("/images/backgrounds/queueGame.avif") center top / cover no-repeat;
 }
 
 .game--demo .hud {
