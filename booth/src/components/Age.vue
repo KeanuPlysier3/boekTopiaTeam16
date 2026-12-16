@@ -36,6 +36,7 @@ const moonImage = import.meta.env.BASE_URL + "images/decor/moonOutline.svg";
 const starImage = import.meta.env.BASE_URL + "images/decor/star.svg";
 const cornerImage = import.meta.env.BASE_URL + "images/decor/corner.avif";
 const crownImage = import.meta.env.BASE_URL + "images/decor/crown.avif";
+const tapImage = import.meta.env.BASE_URL + "images/icons/tap.svg";
 
 //GROUP: AGE INPUT
 
@@ -115,7 +116,10 @@ const closeTeamCheck = () => {
           <div class="divider" aria-hidden="true"><span></span><img class="divider__star" :src="starImage" alt="" /><span></span></div>
           <h1>Welkom, <br> Boektovenaar!</h1>
           <p>Sluit je aan bij de ra-ra-raad van Boektovenaars om Boektopia’s boeken te redden uit de klauwen van de draak.</p>
-          <button class="start-screen__hint" @click="closeStartScreen">Tik op het scherm om verder te gaan</button>
+          <button class="start-screen__hint" @click="closeStartScreen">
+            <span class="start-screen__tap" aria-hidden="true"><img class="start-screen__hand" :src="tapImage" alt="" /></span>
+            <span class="start-screen__word">Tik</span>
+          </button>
         </div>
       </section>
 
@@ -314,17 +318,20 @@ const closeTeamCheck = () => {
 }
 
 .start-screen .start-screen__hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
   margin-top: 2rem;
   padding: 0;
   border: 0;
   background: none;
   font: inherit;
-  font-size: 1.125rem;
+  font-size: 1.5rem;
   font-weight: 700;
   color: #fff;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  animation: pulse 2s ease-in-out infinite;
 }
 
 .start-screen .start-screen__hint::after {
@@ -338,14 +345,59 @@ const closeTeamCheck = () => {
   outline-offset: 0.375rem;
 }
 
-@keyframes pulse {
-  50% {
-    opacity: 0.4;
-  }
+/* TAP */
+.start-screen__tap {
+  position: relative;
+  display: block;
+  width: 4.5rem;
+}
+
+.start-screen__tap::before {
+  content: "";
+  position: absolute;
+  top: -0.75rem;
+  left: -0.5rem;
+  width: 3rem;
+  height: 3rem;
+  border: 0.1875rem solid #ffe8af;
+  border-radius: 50%;
+  opacity: 0;
+  animation: tap-ring 1.6s ease-out infinite;
+}
+
+.start-screen__hand {
+  position: relative;
+  display: block;
+  width: 100%;
+  transform: rotate(-20deg);
+  animation: tap-press 1.6s ease-in-out infinite;
+}
+
+@keyframes tap-press {
+  0%, 70%, 100% { transform: translate(0.5rem, 0.625rem) rotate(-20deg) scale(1); }
+  35% { transform: translate(0, 0) rotate(-20deg) scale(0.88); }
+}
+
+@keyframes tap-ring {
+  0%, 30% { opacity: 0; transform: scale(0.3); }
+  40% { opacity: 1; }
+  80%, 100% { opacity: 0; transform: scale(1.6); }
+}
+
+.start-screen__word {
+  display: block;
+  animation: tap-word 1.6s ease-in-out infinite;
+}
+
+@keyframes tap-word {
+  0%, 25%, 65%, 100% { transform: scale(1); color: #fff; }
+  40% { transform: scale(1.35); color: #ffe8af; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .start-screen .start-screen__hint {
+  .start-screen__tap::before,
+  .start-screen__hand,
+  .start-screen__word {
     animation: none;
   }
 }
