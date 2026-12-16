@@ -145,7 +145,7 @@ sequenceDiagram
 
 Everything in the game talks to **one laptop** over **our own router**. Internet is only needed for the queue.
 
-![Network overview: the iPads, ESP32s and MacBook share our own network. The router gets internet from Boektopia's Wi-Fi, which the MacBook uses to reach Firebase.](docs/network.png)
+![Network overview: the iPads, ESP32s, MacBook and big screen are on our own local network. The router gets internet by repeating the Boektopia Wi-Fi. Waiting families scan a QR poster, load the website from GitHub Pages and take a ticket in Firestore, which the MacBook listens to.](docs/network.png)
 
 ```mermaid
 flowchart TB

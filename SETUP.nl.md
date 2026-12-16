@@ -305,7 +305,7 @@ De aantallen zijn voor de volledige opstelling met **4 booths**.
 
 Dit onderdeel hoef je alleen te lezen, je moet nog niets doen. Kort gezegd: **één laptop draait het spel, en al de rest maakt er verbinding mee** via ons eigen wifinetwerk.
 
-![Overzicht van het netwerk: de iPads, ESP32's en de MacBook zitten op ons eigen netwerk. De router haalt internet van de wifi van Boektopia, die de MacBook gebruikt om Firebase te bereiken.](docs/network.png)
+![Overzicht van het netwerk: de iPads, ESP32’s, MacBook en het grote scherm zitten op ons eigen lokale netwerk. De router haalt internet door de wifi van Boektopia te herhalen. Wachtende gezinnen scannen een QR-poster, laden de website van GitHub Pages en nemen een nummer in Firestore, waar de MacBook naar luistert.](docs/network.png)
 
 ### 3.1 De onderdelen
 

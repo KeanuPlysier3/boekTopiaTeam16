@@ -306,7 +306,7 @@ Quantities are for the full installation with **4 booths**.
 
 You only have to read this section, there is nothing to do yet. In short: **one laptop runs the game, and everything else connects to it** through our own Wi-Fi.
 
-![Network overview: the iPads, ESP32s and MacBook share our own network. The router gets internet from Boektopia's Wi-Fi, which the MacBook uses to reach Firebase.](docs/network.png)
+![Network overview: the iPads, ESP32s, MacBook and big screen are on our own local network. The router gets internet by repeating the Boektopia Wi-Fi. Waiting families scan a QR poster, load the website from GitHub Pages and take a ticket in Firestore, which the MacBook listens to.](docs/network.png)
 
 ### 3.1 The parts
 
