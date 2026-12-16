@@ -52,3 +52,5 @@ export const PASSWORD_SET = 'password:set'; // Server to booths: the password fo
 export const PASSWORD_CORRECT = 'password:correct'; // Server to booths: the password was correct
 
 export const TEAM_CHECK = 'team:check'; // Server to booths: the team check event
+
+export const FAIL_SPELL = 'fail:spell'; // Server to booths: the spell failed

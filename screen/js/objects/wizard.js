@@ -10,6 +10,13 @@ const playerAssets = [
   '/textures/wizards/diamond.avif',
 ];
 
+const explodeAssets = [
+  '/textures/wizards/explode-red.avif',
+  '/textures/wizards/explode-yellow.avif',
+  '/textures/wizards/explode-purple.avif',
+  '/textures/wizards/explode-blue.avif',
+];
+
 //GROUP: WIZARD
 
 //CREATE
@@ -32,6 +39,14 @@ export const createWizard = (booth) => {
 
   const mesh = new THREE.Mesh(geometry, material);
   mesh.castShadow = true;
+
+  //FAILED SPELL SHEET
+  const explode = new THREE.TextureLoader().load(explodeAssets[booth - 1], (loaded) => {
+    mesh.userData.explodeScaleX = WIZARD.height * loaded.image.width / WIZARD.explodeFrames / loaded.image.height;
+  });
+  explode.repeat.x = 1 / WIZARD.explodeFrames;
+  explode.colorSpace = THREE.SRGBColorSpace;
+  mesh.userData.explode = explode;
 
   return mesh;
 };

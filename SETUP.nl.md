@@ -40,6 +40,8 @@ Welkom! Deze handleiding helpt je om het hele spel stap voor stap op te stellen.
 | ☐ | [8. De wachtrij instellen](#8-de-wachtrij-instellen) | Firebase verbinden |
 | | **Deel G: Spelen** | |
 | ☐ | [9. Het spel starten](#9-het-spel-starten) | De server starten en de schermen openen |
+| | **Deel H: Podium** (bouw voor Deel E) | |
+| ☐ | [10. Het podium bouwen](#10-het-podium-bouwen) | De vier podia maken |
 
 <br>
 <br>
@@ -255,7 +257,7 @@ De aantallen zijn voor de volledige opstelling met **4 booths**.
 
 | ✓ | Onderdeel | Per booth | Totaal | Opmerking |
 |---|---|---|---|---|
-| ☐ | Booth / podium | 1 | 4 | |
+| ☐ | Booth / podium | 1 | 4 | Zie sectie 10 |
 | ☐ | iPad | 1 | 4 | |
 | ☐ | iPad-oplader + kabel | 1 | 4 | |
 
@@ -1165,3 +1167,104 @@ Gebruik drie terminals:
 Start eerst de server, anders geven de andere twee verbindingsfouten.
 
 </details>
+
+<br>
+<br>
+<br>
+
+---
+
+---
+
+# Deel H: Podium
+
+## 10. Het podium bouwen
+
+Elke booth staat op een podium. Bouw de vier podia **voor** je aan sectie 6 begint, want de elektronica wordt erin bevestigd.
+
+Het podium moet voor iedereen werken: een jong kind, een tiener, een volwassene en iemand in een rolstoel. Daarom bestaat het uit **twee delen die in elkaar schuiven** en kan het op elke hoogte tussen **750 mm en 1100 mm** worden gezet.
+
+### 10.1 Wie gebruikt het podium
+
+Het podium gaat van **750 mm** tot **1100 mm**. Zet de bovenplaat ongeveer op **ellebooghoogte** van de speler (0,62 x lichaamslengte, afgerond op 50 mm). De lengtes komen uit de Belgische tabellen (DINBelg).
+
+![Vijf gebruikers naast het podium, met lichaamslengte, ooghoogte en podiumhoogte in mm](docs/podium/users-heights.png)
+
+| Speler | Lichaamslengte | Ooghoogte | Zet het podium op |
+|---|---|---|---|
+| Kind, 6 jaar (kleinste 5%) | 1085 | 959 | 750 |
+| Kind, 11 jaar (gemiddeld) | 1463 | 1345 | 900 |
+| Volwassene in een rolstoel (gemiddeld) | 1380 (hoofd, zittend) | 1262 | 750 |
+| Volwassene, kleinste 5% | 1551 | 1446 | 950 |
+| Volwassene, grootste 5% | 1861 | 1743 | 1100 |
+
+Alle maten zijn in mm. Oranje is lichaamslengte en blauw is ooghoogte in de tekening.
+
+**Het podium gebruiken in een rolstoel**
+
+![Vooraanzicht: het podium op 750 naast een rolstoel van 630 breed](docs/podium/user-wheelchair-check.png)
+
+1. Laat minstens **1,5 m vrije vloer** rond het podium, zodat de rolstoel kan aanrijden en draaien.
+2. Zet het podium op **750 mm** en draai de knop vast (zie 10.2).
+3. De rolstoel is **630 mm** breed over de wielen en de voet van het podium is maar **459 mm**, dus de stoel rijdt naast het podium.
+4. De speler bereikt de iPad en de knop met de arm. De spreuk gaat met een zwaai van de arm, of met de **tikknop** op de iPad. Niemand hoeft op te staan of een stap terug te doen.
+
+> ⚠️ Leg geen kabels of stekkerdoos op de vloer voor het podium. Een rolstoel (en een klein kind) kan erin blijven haken. Leg ze achter het podium.
+
+### 10.2 Hoe het podium in elkaar zit
+
+Het podium heeft een **onderdeel** en een **bovendeel**. Het bovendeel houdt de iPad vast en schuift door een opening in het onderdeel omhoog en omlaag. Met een **knop** (een bout met draaiknop) zet je het vast op de juiste hoogte.
+
+![Tekening van het onder- en bovendeel en hoe de knop ze vastzet](docs/podium/podium-assembly.png)
+
+- Het **bovendeel** schuift door de **opening** in de achterkant van het onderdeel.
+- De **knop** drukt de achterkant van het bovendeel tegen de achterkant van het onderdeel. Hij klemt beter als de twee stukken niet door de zijstukken worden tegengehouden.
+- De kleine **zijstukjes** zorgen er alleen voor dat de achterkant van het bovendeel niet naar voren valt. Ze dragen geen gewicht.
+- Laagste hoogte is **750 mm**, hoogste is **1100 mm**.
+
+### 10.3 De onderdelen maken
+
+Wij sneden alle onderdelen met een **lasersnijder** uit **MDF**.
+
+1. Open de podiumtekening in Figma (bestand *BAP16 Illustration FINAL Summary*, pagina *Design Decision*).
+2. Exporteer de onderdelen als **SVG**, een bestand per onderdeel.
+3. Controleer in de lasersoftware dat de tekening 1:1 is (1 eenheid is 1 mm) en dat de lijnkleuren kloppen met de instellingen van je lasersnijder (snijlijn, graveerlijn).
+4. Doe eerst een **proefsnede** met een klein stuk. De laserstraal brandt een dun streepje materiaal weg (de *kerf*), waardoor sleuven te los kunnen zitten. Passen de stukken niet strak, maak de sleuven dan iets smaller in de tekening.
+5. Snijd alle onderdelen. Dik MDF snijden gaat traag en ruikt sterk, dus gebruik de afzuiging en vraag het aan de persoon die de machine beheert.
+6. Schuur de randen. Verbrande MDF-randen zijn zwart en scherp.
+7. Monteer met **houtlijm**, een onderdeel per keer, en veeg lijm weg die eruit komt. Laat een paar uur drogen.
+8. Schuif het bovendeel door de opening en monteer de knop. Controleer dat het bovendeel soepel beweegt en op 750 mm en 1100 mm stevig vastzit.
+9. Verf of verzegel het MDF. Kaal MDF zwelt op bij water en slijt snel waar handen komen.
+
+**Klaar als:** het bovendeel soepel schuift, met de knop vastzit en niet wiebelt op 750 mm of op 1100 mm.
+
+### 10.4 Andere materialen en wat ze kosten
+
+MDF is goedkoop en snijdt netjes, maar het is niet sterk, het zwelt bij water en het breekt als het op een hoek valt. Moet het podium langer meegaan dan een beurs, kies dan een steviger materiaal.
+
+**Wat onze podia kostten.** We maakten alle vier de podia van MDF en houtlijm:
+
+| Onderdeel | Prijs (euro) |
+|---|---|
+| MDF-onderdelen | 12 |
+| Houtlijm | 10 |
+| **Totaal** | **22** |
+
+De tabellen hieronder zijn voor het bouwen van de podia met andere, steviger materialen.
+
+Dit zijn **schattingen** voor **2 platen van 18 mm, 244 x 122 cm**. Dat is ongeveer 6 m² materiaal, genoeg voor vier podia met verlies (we nemen ongeveer 1 m² onderdelen per podium; controleer dit met je tekening). Prijzen zijn inclusief btw, zonder transport en snijden.
+
+| Materiaal | Prijs per plaat | Prijs voor 2 platen | Voordeel | Nadeel |
+|---|---|---|---|---|
+| [MDF, gewoon](https://www.gamma.be/nl/assortiment/mdf-plaat-244-x-122-cm-18-mm/p/B284873) (wat wij gebruikten, wat we echt betaalden) | n/a | 12 | Goedkoopst, heel glad, snijdt netjes | Zwelt bij water, bros, zwaar |
+| [MDF, vochtwerend](https://www.gamma.be/nl/assortiment/mdf-plaat-244-x-122-cm-18-mm-vochtwerend/p/B284877) | 70 tot 80 | 140 tot 160 | Even netjes te snijden, kan tegen een natte vloer of een gemorst drankje | Nog steeds bros |
+| [Multiplex, basis](https://www.gamma.nl/assortiment/multiplex-garantplaat-18-mm-250x122-cm/p/B447189) | 65 tot 95 | 130 tot 190 | Veel sterker aan de randen, lichter | Lagen kunnen ongelijk branden in een lasersnijder |
+| [Berken multiplex](https://www.gamma.nl/assortiment/multiplex-plaat-berken-244-x-122-cm-18-mm/p/B436641) | 140 | 280 | Sterkst en mooist, houdt schroeven goed vast | Duur, dikke platen zijn traag te lasersnijden |
+
+Ons advies:
+
+- **Zoals nu, voor een paar beurzen:** vochtwerend MDF, geverfd. Ongeveer 150 euro voor alle vier de podia.
+- **Voor jaren gebruik, of om te verhuren:** berken multiplex, ongeveer 280 euro. Kan de lasersnijder geen 18 mm multiplex aan, stuur de bestanden dan naar een CNC-freesdienst of een plaatselijke schrijnwerker en vraag een prijs per plaat.
+- Controleer de prijzen in de winkel voor je koopt. Ze veranderen vaak en verschillen per winkel en per land. De prijzen hierboven komen van winkelwebsites in 2026.
+
+Bij multiplex of hardhout kan een lasersnijder 18 mm vaak niet helemaal doorsnijden. Vraag de beheerder van de machine naar de maximale dikte voor je kiest.

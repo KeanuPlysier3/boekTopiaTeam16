@@ -4,6 +4,76 @@ An interactive installation for the Boektopia book fair. A dragon has thrown the
 
 **Setting it up at the fair?** Follow **[SETUP.md](SETUP.md)** (materials, router, wiring, Arduino, Firebase, starting the game). This README explains how the project is built.
 
+## Materials
+
+Only the components are listed here, not the booths themselves. Both lists have the **same items and amounts**: the first one is everything bought new, the second one is the same list bought second hand. Prices include VAT and leave out shipping. The full checklist for the fair is in [SETUP.md](SETUP.md#2-check-the-material-list).
+
+The amounts count **4 booths**: every booth has its own iPad, button, LED strip, ESP32, adapter and so on. The TV, laptop, router, Ethernet adapter and cables are central and bought once, and the power strips are 1 central plus 1 per booth. A price with **~** is an estimate, not taken from a shop page.
+
+### Bought new
+
+| Item | Amount | Shop | Unit price (euro) | Total (euro) |
+|---|---|---|---|---|
+| [43 inch 4K TV, big screen](https://www.coolblue.be/en/televisions/43-inch-televisions) | 1 | Coolblue | 415.00 | 415.00 |
+| [Server laptop (MacBook Air 13 inch)](https://www.bechtle.com/be/shop/apple-macbook-air-13-m4-16-256gb-sky--4890639-73--p) | 1 | Bechtle (M4, 16 GB, 256 GB) | 857.00 | 857.00 |
+| [iPad, 64 GB](https://swappie.com/be/ipad/ipad-9-2021-10.2/ipad-9-2021-10-2-64gb-zilver/) | 4 | Amazon (10th generation) | 306.00 | 1224.00 |
+| iPad charger and cable | 4 | Apple or any shop | ~20.00 | ~80.00 |
+| [HDMI cable, 2 m](https://www.kiwi-electronics.com/nl/hdmi-2-0-high-speed-kabel-2m-4016) | 1 | Kiwi Electronics | 9.95 | 9.95 |
+| Ethernet cable | 1 | any shop | ~5.00 | ~5.00 |
+| Power strip | 5 | any shop | ~10.00 | ~50.00 |
+| [GL.iNet GL-SFT1200 (Opal) router](https://www.amazon.com.be/-/en/GL-iNet-GL-SFT1200-Secure-Travel-Router/dp/B09N72FMH5) | 1 | Amazon.com.be | 40.99 | 40.99 |
+| [TP-Link UE300C USB-C to Ethernet adapter](https://www.amazon.com.be/-/en/TP-Link-Gigabit-Ethernet-UE300C-Compatible/dp/B08FYB5HHK) | 1 | Amazon.com.be | 10.99 | 10.99 |
+| [Large arcade button with LED, 60 mm, white](https://www.kiwi-electronics.com/en/large-arcade-button-with-led-60mm-white-1564) | 4 | Kiwi Electronics | n/a | n/a |
+| [WS2812B LED strip, 5 m, 60 LEDs per metre, IP20](https://www.hobbyelectronica.nl/en/product/led-strip-ws2812b-rgb-5m-60led-ip20/) | 4 | HobbyElectronica | 19.95 | 79.80 |
+| [JST-SM 3-pin extension cable, 30 cm](https://www.tinytronics.nl/nl/verlichting/led-strips/accessoires/jst-sm-3p-compatible-verlengkabel-30cm) | 4 | TinyTronics | 2.00 | 8.00 |
+| [Electrolytic capacitor, 1000 uF 25 V (pack of 5)](https://www.tinytronics.nl/nl/componenten/condensatoren/aishi-elektrolytische-condensator-1000uf-25v-5-stuks) | 4 | TinyTronics | 1.10 | 1.10 |
+| [DC jack, female, 2.1 x 5.5 mm, screw terminals](https://www.bitsandparts.nl/en/power-jack-plug-female-dc-2-1x5-5mm-with-block-terminal-connection-p103240) | 4 | Bits & Parts | 1.25 | 5.00 |
+| [ESP32-S3-DevKitC-1 N8R8 development board](https://www.tinytronics.nl/nl/development-boards/microcontroller-boards/met-wi-fi/espressif-esp32-s3-devkitc-1-n8r8-8mb-flash-8mb-psram) | 4 | TinyTronics | 22.25 | 89.00 |
+| [5 V, 3 A power adapter, barrel plug 5.5 x 2.1 mm](https://benl.rs-online.com/web/p/ac-dc-adapters/2064920) | 4 | RS | 18.13 | 72.52 |
+| USB-C data cable | 1 | any shop | ~5.00 | ~5.00 |
+| [Solderable breadboard](https://eu.robotshop.com/nl/products/sparkfun-soldeerbaar-breadboard) | 4 | RobotShop | 7.65 | 30.60 |
+| [Resistor, 330 ohm](https://www.bitsandparts.nl/en/resistor-330-ohm-1-4w-5pct-p101277) | 4 | Bits & Parts | ~0.10 | ~0.40 |
+| [Terminal block (WAGO 222, 3-way)](https://www.bitsandparts.nl/en/wire-clamp-wago-222-3-way-p1934043) | 4 | Bits & Parts | ~1.00 | ~4.00 |
+| Power wire, 0.75 mm2, red and black (4 m of each) | 8 | Bits & Parts or Tinytronics (per metre) | ~1.20 | ~9.60 |
+| [Thin wire, 0.14 to 0.35 mm2 (4 m)](https://www.bitsandparts.nl/en/Wire-for-connecting-RGB-LEDs-0.35mm%C2%B2-22AWG-per-meter-p1920157) | 4 | Bits & Parts (per metre) | ~0.40 | ~1.60 |
+| MDF pieces for the 4 podiums (what we paid) | 4 podiums | our podiums | n/a | 12.00 |
+| Wood glue for the 4 podiums (what we paid) | 1 | our podiums | n/a | 10.00 |
+| **Total** (without the arcade buttons, price unknown) | | | | **3021.55** |
+
+Only 1 LED strip is in the order emails so far, so 3 more strips (59.85) still have to be bought or confirmed. A few prices are from the orders in our mailbox (strip, cables, jack, capacitor, router, adapter), the rest are shop prices from December 2026.
+
+### Second hand
+
+Estimates in euro, based on refurbished and used offers online. No private second-hand listings could be checked, so real prices may be lower. Items that cannot be found second hand (new electronics, parts that are sold by the metre, router) are not counted in the total, so this total is lower than the real cost of the whole list.
+
+| Item | Amount | Where to look | Unit price (euro) | Total (euro) |
+|---|---|---|---|---|
+| 43 inch 4K TV, big screen | 1 | Coolblue Tweedekans, 2dehands | ~332.00 | ~332.00 |
+| Server laptop (MacBook Air 13 inch) | 1 | Swappie, Leapp (M1) | ~499.00 | ~499.00 |
+| iPad, 64 GB | 4 | Swappie, 2dehands (9th generation) | ~199.00 | ~796.00 |
+| iPad charger and cable | 4 | 2dehands | ~10.00 | ~40.00 |
+| HDMI cable, 2 m | 1 | 2dehands | ~5.00 | ~5.00 |
+| Ethernet cable | 1 | 2dehands | ~3.00 | ~3.00 |
+| Power strip | 5 | 2dehands | ~5.00 | ~25.00 |
+| GL.iNet GL-SFT1200 (Opal) router | 1 | not found second hand | n/a | n/a |
+| TP-Link UE300C USB-C to Ethernet adapter | 1 | not found second hand | n/a | n/a |
+| Large arcade button with LED, 60 mm, white | 4 | not found second hand | n/a | n/a |
+| WS2812B LED strip, 5 m, 60 LEDs per metre, IP20 | 4 | not found second hand | n/a | n/a |
+| JST-SM 3-pin extension cable, 30 cm | 4 | not found second hand | n/a | n/a |
+| Electrolytic capacitor, 1000 uF 25 V (pack of 5) | 4 | not found second hand | n/a | n/a |
+| DC jack, female, 2.1 x 5.5 mm, screw terminals | 4 | not found second hand | n/a | n/a |
+| ESP32-S3-DevKitC-1 N8R8 development board | 4 | not found second hand | n/a | n/a |
+| 5 V, 3 A power adapter, barrel plug 5.5 x 2.1 mm | 4 | not found second hand | n/a | n/a |
+| USB-C data cable | 1 | not found second hand | n/a | n/a |
+| Solderable breadboard | 4 | not found second hand | n/a | n/a |
+| Resistor, 330 ohm | 4 | not found second hand | n/a | n/a |
+| Terminal block (WAGO 222, 3-way) | 4 | not found second hand | n/a | n/a |
+| Power wire, 0.75 mm2, red and black (4 m of each) | 8 | not found second hand | n/a | n/a |
+| Thin wire, 0.14 to 0.35 mm2 (4 m) | 4 | not found second hand | n/a | n/a |
+| MDF pieces for the 4 podiums | 4 podiums | not found second hand | n/a | n/a |
+| Wood glue for the 4 podiums | 1 | not found second hand | n/a | n/a |
+| **Total** (only the items found second hand) | | | | **~1700.00** |
+
 ## Contents
 
 1. [The game in one picture](#1-the-game-in-one-picture)
@@ -333,7 +403,8 @@ screen/
     ├── audio/
     │   ├── music/          menu and battle music
     │   ├── spells/         casting sounds
-    │   ├── dragon/         wing flaps
+    │   ├── dragon/         wing flaps, roars/ for the angry dragon
+    │   ├── wizards/        jump voices
     │   └── results/        victory and defeat
     ├── video/              intro video
     └── fonts/

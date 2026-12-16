@@ -17,6 +17,12 @@ export const WIZARD = {
   fps: 20,
   pointFrame: 4, // frame 5, wand furthest out, held until the book is in the case
 
+  //FAILED SPELL
+  explodeFrames: 12,
+  explodeFps: 10,
+  explodeFrame: 5, // frame 6, the burst is biggest, the sound plays here
+  explodeShift: [0.129, 0.089, -0.116, -0.206], // world units per booth, the wizard sits differently in each explode sheet
+
   //JUMP
   jumpMin: 3000, // ms between jumps
   jumpMax: 8000,
