@@ -538,7 +538,7 @@ sequenceDiagram
 The QR code carries the results in the URL, so nothing has to be stored:
 
 ```
-…/bookTopiaTeam16/?c1=3,12&w1=7
+…/boekTopiaTeam16/?c1=3,12&w1=7
                     │       └── booth 1 got riddle 7 wrong
                     └────────── booth 1 got riddles 3 and 12 right
 ```

@@ -44,8 +44,8 @@ const buildQuery = (players) => {
 //RENDER
 const showBoothLink = () => {
     const baseUrl = import.meta.env.DEV
-        ?  `https://keanuplysier3.github.io/bookTopiaTeam16/`
-        : `https://keanuplysier3.github.io/bookTopiaTeam16/`;
+        ?  `https://keanuplysier3.github.io/boekTopiaTeam16/`
+        : `https://keanuplysier3.github.io/boekTopiaTeam16/`;
 
     const players = props.qrData?.data ?? [];
     url.value = players.length ? `${baseUrl}?${buildQuery(players)}` : baseUrl;

@@ -68,7 +68,7 @@ Do this **once**, on the laptop that will run the game, while you have internet.
 
 ### 1.1 Get the project files
 
-1. Go to [github.com/KeanuPlysier3/bookTopiaTeam16](https://github.com/KeanuPlysier3/bookTopiaTeam16). If you can't see the page, ask the team for access.
+1. Go to [github.com/KeanuPlysier3/boekTopiaTeam16](https://github.com/KeanuPlysier3/boekTopiaTeam16). If you can't see the page, ask the team for access.
 2. Click the green **Code** button, then **Download ZIP**.
 3. Unpack the downloaded file:
 

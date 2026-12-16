@@ -67,7 +67,7 @@ Doe dit **één keer**, op de laptop die het spel gaat draaien, terwijl je inter
 
 ### 1.1 Haal de bestanden van het project op
 
-1. Ga naar [github.com/KeanuPlysier3/bookTopiaTeam16](https://github.com/KeanuPlysier3/bookTopiaTeam16). Zie je de pagina niet, vraag dan toegang aan het team.
+1. Ga naar [github.com/KeanuPlysier3/boekTopiaTeam16](https://github.com/KeanuPlysier3/boekTopiaTeam16). Zie je de pagina niet, vraag dan toegang aan het team.
 2. Klik op de groene knop **Code** en dan op **Download ZIP**.
 3. Pak het gedownloade bestand uit:
 
