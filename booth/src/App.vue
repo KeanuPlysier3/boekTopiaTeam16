@@ -21,6 +21,7 @@ import {
   PASSWORD_CORRECT,
   TEAM_CHECK
 } from "../../shared/events.js";
+import { loadModel } from "./js/motionDetection.js";
 import Waiting from "./components/Waiting.vue";
 import Age from "./components/Age.vue";
 import Video from "./components/Video.vue";
@@ -124,6 +125,7 @@ const forgetRiddle = () => {
 
 //LIFECYCLE
 onMounted(() => {
+  loadModel(); // in the background, ready before the first round
   socket = io();
 
   socket.on(UPDATE_GAME_STATE, (update) => {

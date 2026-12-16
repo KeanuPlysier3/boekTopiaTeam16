@@ -6,7 +6,7 @@ import https from 'https';
 import express from 'express';
 import { WebSocketServer } from 'ws';
 import { Server } from 'socket.io';
-import { SCREEN_JOIN, BOOTH_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYER1, PLAYER_READY, PLAYERS_READY, CAST_SPELL, RIDDLE_ANSWER, SEND_RIDDLE, TIMER_COUNT, ANSWER_FEEDBACK, LEADERBOARD, SEND_QR_DATA, AGE_SELECTED, RESET_GAME, VIDEO_ENDED, PLAYERS_NUMBER, QUEUE_STATUS, PASSWORD_SET, PASSWORD_CORRECT, BOOK_SAVED, TEAM_CHECK } from '../shared/events.js';
+import { SCREEN_JOIN, BOOTH_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYER1, PLAYER_READY, PLAYERS_READY, CAST_SPELL, RIDDLE_ANSWER, SEND_RIDDLE, TIMER_COUNT, ANSWER_FEEDBACK, LEADERBOARD, SEND_QR_DATA, AGE_SELECTED, RESET_GAME, VIDEO_ENDED, PLAYERS_NUMBER, QUEUE_STATUS, PASSWORD_SET, PASSWORD_CORRECT, BOOK_SAVED, TEAM_CHECK, FAIL_SPELL } from '../shared/events.js';
 import Riddles from '../shared/riddles.json' with { type: 'json' };
 import { BOOKS_TO_SAVE } from '../shared/game.js';
 
@@ -265,6 +265,13 @@ const castSpell = (boothNumber) => {
   setTimeout(shootSpell, SPELL_DELAY, boothNumber);
 }
 
+//FAILED SPELL
+const failSpell = (boothNumber) => {
+  if (!players.some(player => player.boothNumber === boothNumber)) return;
+  if (!boothNumber || gameState !== GAME_STATE.GAME) return;
+  io.to(screenId).emit(FAIL_SPELL, { boothNumber });
+};
+
 //SHOOT
 const shootSpell = (boothNumber) => {
   if(gameState !== GAME_STATE.GAME) return;
@@ -509,6 +516,7 @@ const startSocket = () => {
 
       else {
         player.wrongAnswers.push(riddleId);
+        failSpell(boothNumber); // wrong answer, fail spell
         sendAnswerFeedback(false, riddleId, socket.id)
       }
 

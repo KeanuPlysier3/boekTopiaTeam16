@@ -41,6 +41,8 @@ Welcome! This guide helps you set up the whole game, step by step. **You don't n
 | ☐ | [8. Set up the queue](#8-set-up-the-queue) | Connect Firebase |
 | | **Part G: Play** | |
 | ☐ | [9. Start the game](#9-start-the-game) | Start the server and open the screens |
+| | **Part H: Podium** (build before Part E) | |
+| ☐ | [10. Build the podium](#10-build-the-podium) | Make the four podiums |
 
 <br>
 <br>
@@ -256,7 +258,7 @@ Quantities are for the full installation with **4 booths**.
 
 | ✓ | Item | Per booth | Total | Notes |
 |---|---|---|---|---|
-| ☐ | Booth / podium | 1 | 4 | |
+| ☐ | Booth / podium | 1 | 4 | See section 10 |
 | ☐ | iPad | 1 | 4 | |
 | ☐ | iPad charger + cable | 1 | 4 | |
 
@@ -1164,3 +1166,104 @@ Use three terminals:
 Start the server first, or the other two show connection errors.
 
 </details>
+
+<br>
+<br>
+<br>
+
+---
+
+---
+
+# Part H: Podium
+
+## 10. Build the podium
+
+Every booth stands on a podium. Build the four podiums **before** you start section 6, because the electronics are fixed inside them.
+
+The podium has to work for everyone: a young child, a teenager, an adult and a person in a wheelchair. That is why it has **two parts that slide into each other** and can be set to any height between **750 mm and 1100 mm**.
+
+### 10.1 Who uses the podium
+
+The podium goes from **750 mm** to **1100 mm**. Set the top plate about at **elbow height** of the player (0.62 x body height, rounded to 50 mm). Heights are from the Belgian population tables (DINBelg).
+
+![Five users next to the podium, with body height, eye height and podium height in mm](docs/podium/users-heights.png)
+
+| Player | Body height | Eye height | Set the podium to |
+|---|---|---|---|
+| Child, 6 years (smallest 5%) | 1085 | 959 | 750 |
+| Child, 11 years (average) | 1463 | 1345 | 900 |
+| Adult in a wheelchair (average) | 1380 (head, seated) | 1262 | 750 |
+| Adult, smallest 5% | 1551 | 1446 | 950 |
+| Adult, tallest 5% | 1861 | 1743 | 1100 |
+
+All sizes are in mm. Orange is body height and blue is eye height in the drawing.
+
+**Using the podium in a wheelchair**
+
+![Front view: the podium at 750 next to a wheelchair that is 630 wide](docs/podium/user-wheelchair-check.png)
+
+1. Leave at least **1.5 m of free floor** around the podium, so the wheelchair can drive up and turn.
+2. Set the podium to **750 mm** and tighten the nob (see 10.2).
+3. The wheelchair is **630 mm** wide over the wheels and the podium base is only **459 mm**, so the chair rolls up beside the podium.
+4. The player reaches the iPad and the button with their arm. The spell is cast with a wave of the arm, or with the **tap button** on the iPad. Nobody has to stand up or step back.
+
+> ⚠️ Do not put cables or the power strip on the floor in front of the podium. A wheelchair (and a small child) can get stuck on them. Run them behind the podium.
+
+### 10.2 How the podium is built
+
+The podium has a **lower part** and an **upper part**. The upper part holds the iPad and slides up and down through a gap in the lower part. A **nob** (a bolt with a knob) is tightened to lock it at the right height.
+
+![Drawing of the lower and upper part, and how the nob locks them](docs/podium/podium-assembly.png)
+
+- The **upper part** slides through the **gap** in the back of the lower part.
+- The **nob** pushes the back of the upper part against the back of the lower part. It tightens better when the two pieces are not pressed by the pieces on the side.
+- The small **side pieces** only stop the back of the upper part from falling forward. They do not carry weight.
+- Lowest height is **750 mm**, highest is **1100 mm**.
+
+### 10.3 Make the parts
+
+We cut every part with a **laser cutter** out of **MDF**.
+
+1. Open the podium drawing in Figma (file *BAP16 Illustration FINAL Summary*, page *Design Decision*).
+2. Export the parts as **SVG**, one file per part.
+3. Check in the laser software that the drawing is 1:1 (1 unit is 1 mm), and that the line colours match the settings of your laser cutter (cut line, engrave line).
+4. Do a **test cut** of a small piece first. Laser beams burn away a thin line of material (the *kerf*), so slots can end up too loose. If the pieces do not fit tightly, make the slots a little narrower in the drawing.
+5. Cut all parts. Cutting thick MDF is slow and smells strongly, so use the extraction and ask the person who runs the machine.
+6. Sand the edges. Burnt MDF edges are black and sharp.
+7. Assemble with **wood glue**, one part at a time, and wipe away glue that squeezes out. Let it dry for a few hours.
+8. Slide the upper part through the gap and fit the nob. Check that the upper part moves smoothly and locks firmly at 750 mm and 1100 mm.
+9. Paint or seal the MDF. Bare MDF swells when it gets wet and wears quickly where hands touch it.
+
+**Done when:** the upper part slides smoothly, locks tight with the nob and does not wobble at either 750 mm or 1100 mm.
+
+### 10.4 Other materials and what they cost
+
+MDF is cheap and cuts cleanly, but it is not strong, it swells with water and it breaks if it is dropped on a corner. If the podium has to last longer than a fair, a sturdier material is better.
+
+**What our podiums cost.** We made all four podiums from MDF and wood glue:
+
+| Item | Price (euro) |
+|---|---|
+| MDF pieces | 12 |
+| Wood glue | 10 |
+| **Total** | **22** |
+
+The tables below are for building the podiums from other, sturdier materials.
+
+These are **estimates** for **2 sheets of 18 mm, 244 x 122 cm**. That is about 6 m² of material, enough for four podiums with waste (we assume about 1 m² of parts per podium; check this against your drawing). Prices include VAT and leave out transport and cutting.
+
+| Material | Price per sheet | Price for 2 sheets | Good | Bad |
+|---|---|---|---|---|
+| [MDF, normal](https://www.gamma.be/nl/assortiment/mdf-plaat-244-x-122-cm-18-mm/p/B284873) (what we used, what we really paid) | n/a | 12 | Cheapest, very smooth, cuts cleanly | Swells with water, brittle, heavy |
+| [MDF, moisture resistant](https://www.gamma.be/nl/assortiment/mdf-plaat-244-x-122-cm-18-mm-vochtwerend/p/B284877) | 70 to 80 | 140 to 160 | Same cut quality, survives a wet floor or a spilled drink | Still brittle |
+| [Plywood, basic (multiplex)](https://www.gamma.nl/assortiment/multiplex-garantplaat-18-mm-250x122-cm/p/B447189) | 65 to 95 | 130 to 190 | Much stronger on the edges, lighter | Layers can burn unevenly in a laser cutter |
+| [Birch plywood](https://www.gamma.nl/assortiment/multiplex-plaat-berken-244-x-122-cm-18-mm/p/B436641) | 140 | 280 | Strongest and nicest looking, holds screws well | Expensive, thick sheets are slow to laser cut |
+
+Our advice:
+
+- **Same as now, for a few fairs:** moisture-resistant MDF, painted. About 150 euro for all four podiums.
+- **For years of use, or for rent to others:** birch plywood, about 280 euro. If the laser cutter cannot cut 18 mm plywood, send the files to a CNC milling service or a local carpenter. Ask them for a price per sheet.
+- Check the prices in the shop before you buy. They change often and differ per shop and per country. The prices above are from shop websites in 2026.
+
+If you use plywood or hardwood, a laser cutter often cannot cut all the way through 18 mm. Ask the owner of the machine for their maximum thickness before you choose.

@@ -126,60 +126,44 @@
         }
 
         .end__badge {
-            position: relative;
             display: flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 24rem;
-            padding: 1.25rem 3rem;
+            align-items: stretch;
+            height: 6.08rem;
             margin-bottom: 1.5rem;
+            filter: drop-shadow(0 0 1.5rem rgba(254, 212, 132, 0.4));
         }
 
         .end__badge[hidden] {
             display: none;
         }
 
-        .end__badge::before,
-        .end__badge::after {
-            content: '';
-            position: absolute;
-            pointer-events: none;
+        .end__cap {
+            height: 6.08rem;
+            width: auto;
         }
 
-        .end__badge::before {
-            inset: 0 -1.25rem;
-            background:
-                url('/images/decor/star.svg') left center / 2rem 2rem no-repeat,
-                url('/images/decor/star.svg') right center / 2rem 2rem no-repeat;
+        .end__cap--left {
+            transform: scaleX(-1);
+            margin-right: -0.0625rem;
         }
 
-        .end__badge::after {
-            inset: 0.25rem 1.5rem;
-            background:
-                url('/images/decor/cornerCurlTopLeft.svg') left top / 1.75rem 1.75rem no-repeat,
-                url('/images/decor/cornerCurlTopRight.svg') right top / 1.75rem 1.75rem no-repeat,
-                url('/images/decor/cornerCurlBottomLeft.svg') left bottom / 1.75rem 1.75rem no-repeat,
-                url('/images/decor/cornerCurlBottomRight.svg') right bottom / 1.75rem 1.75rem no-repeat;
-        }
-
-        .end__badge-shape {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            fill: rgba(48, 28, 72, 0.92);
-            stroke: rgba(232, 184, 74, 0.8);
-            stroke-width: 0.125rem;
+        .end__cap--right {
+            margin-left: -0.0625rem;
         }
 
         #endTeam {
-            position: relative;
+            display: flex;
+            align-items: center;
             margin: 0;
+            padding: 0 2rem;
+            border-top: 0.116rem solid #e9b95a;
+            border-bottom: 0.116rem solid #e9b95a;
+            background: #4a2e63;
             font-family: 'Cinzel Decorative', Georgia, serif;
-            font-size: 3.25rem;
+            font-size: 3.9rem;
             font-weight: 700;
-            color: #ffe8af;
-            text-shadow: 0 0 1rem rgba(255, 232, 175, 0.5);
+            color: #fed484;
+            text-shadow: 0 0 0.8rem rgba(254, 212, 132, 0.45);
         }
 
         #endPlace {
@@ -187,7 +171,6 @@
             font-family: 'Cinzel Decorative', Georgia, serif;
             font-size: 2.25rem;
             font-weight: 700;
-            text-transform: uppercase;
             color: #ffe8af;
         }
 
@@ -542,6 +525,23 @@
             display: block;
         }
 
+        .player.player--ready .player__image {
+            transform-origin: 0 0;
+            animation: join-twirl 0.9s ease-out both;
+        }
+
+        .player.player--ready[data-booth="2"] .player__image {
+            animation: join-pop 0.8s ease-out both;
+        }
+
+        .player.player--ready[data-booth="3"] .player__image {
+            animation: join-jump 0.6s ease-out both;
+        }
+
+        .player.player--ready[data-booth="4"] .player__image {
+            animation: join-twirl 0.9s ease-out both;
+        }
+
         .player.player--ready .player__ready {
             display: inline-flex;
         }
@@ -607,6 +607,30 @@
 
         .waiting__dots span:nth-child(2) { animation-delay: 0.2s; }
         .waiting__dots span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes join-twirl {
+            0% { translate: 0 -5rem; rotate: 0 1 0 -720deg; scale: 0 0; }
+            55% { translate: 0 0; rotate: 0 1 0 0deg; scale: 0.95 1.1; }
+            68% { translate: 0 0; rotate: 0 1 0 0deg; scale: 1.18 0.8; }
+            84% { translate: 0 0; rotate: 0 1 0 0deg; scale: 0.95 1.06; }
+            100% { translate: 0 0; rotate: 0 1 0 0deg; scale: 1 1; }
+        }
+
+        @keyframes join-pop {
+            0% { translate: 0 4rem; scale: 0 0; }
+            50% { translate: 0 -2.5rem; scale: 0.9 1.15; }
+            70% { translate: 0 0; scale: 1.15 0.85; }
+            85% { translate: 0 -0.6rem; scale: 0.97 1.04; }
+            100% { translate: 0 0; scale: 1 1; }
+        }
+
+        @keyframes join-jump {
+            0% { translate: 0 0; scale: 1 1; }
+            15% { translate: 0 0; scale: 1.1 0.88; }
+            45% { translate: 0 -3rem; scale: 0.92 1.1; }
+            75% { translate: 0 0; scale: 1.12 0.86; }
+            100% { translate: 0 0; scale: 1 1; }
+        }
 
         @keyframes waiting-dot {
             0%, 100% { opacity: 0.3; }
@@ -921,60 +945,82 @@
         #hud {
             position: absolute;
             top: 2rem;
-            left: 2rem;
+            left: 0;
             display: flex;
             flex-direction: column;
-            align-items: center;
+            align-items: flex-start;
+            gap: 0;
             font-family: 'Lora', Georgia, serif;
-            color: #fff;
         }
 
         #hud[hidden] { display: none; }
 
-        .hud-team {
-            position: relative;
-            z-index: 1;
-            margin: 0 0 -1rem;
-            padding: 0.25rem 1.75rem;
-            border: 0.125rem solid rgba(232, 184, 74, 0.8);
-            border-radius: 0.75rem;
-            background: #2a1838;
+        .hud__banner {
+            display: flex;
+            align-items: stretch;
+            height: 4.86rem;
+            filter: drop-shadow(0 0 1.25rem rgba(254, 212, 132, 0.35));
+        }
+
+        .hud__team {
+            display: flex;
+            align-items: center;
+            margin: 0;
+            padding: 0 1.85rem 0 2.4rem;
+            border-top: 0.116rem solid #e9b95a;
+            border-bottom: 0.116rem solid #e9b95a;
+            background: #4a2e63;
             font-family: 'Cinzel Decorative', Georgia, serif;
-            font-size: 1.5rem;
+            font-size: 3.125rem;
             font-weight: 700;
-            color: #ffe8af;
+            color: #fed484;
+            text-shadow: 0 0 0.8rem rgba(254, 212, 132, 0.45);
         }
 
-        .hud-stats {
+        .hud__cap {
+            height: 4.86rem;
+            width: auto;
+            margin-left: -0.0625rem;
+        }
+
+        .hud__stats {
             display: flex;
-            gap: 4rem;
-            margin: 0;
-            padding: 1.75rem 2rem 1rem;
-            border: 0.125rem solid rgba(232, 184, 74, 0.8);
-            border-radius: 1rem;
-            background: rgba(26, 14, 36, 0.92);
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1.85rem;
+            margin: 1.75rem 0 0;
         }
 
-        .hud-stat {
+        .hud__stat {
             display: flex;
-            align-items: flex-end;
-            gap: 0.75rem;
+            align-items: center;
+            gap: 0.5rem;
+            margin-left: -3rem;
+            padding: 0 2.4rem 0 3.6rem;
+            height: 3.65rem;
+            border-radius: 1.1rem;
+            background: #fffaf5;
+            box-shadow: 0 0 1.25rem 0.25rem rgba(255, 250, 245, 0.8);
+            color: #7a4e78;
         }
 
-        .hud-stat img {
-            width: 2rem;
-            height: 2rem;
+        .hud__icon {
+            width: 3.2rem;
+            height: 2.7rem;
+            object-fit: contain;
         }
 
-        .hud-stat dt {
-            font-size: 1rem;
-            color: #a998b6;
-            text-align: left;
+        .hud__label {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
         }
 
-        .hud-stat dd {
+        .hud__value {
             margin: 0;
-            font-size: 2.25rem;
+            font-size: 2.2rem;
             font-weight: 700;
             line-height: 1;
             font-variant-numeric: tabular-nums;
@@ -1068,21 +1114,20 @@
     </section>
 
     <div id="hud" hidden>
-        <p class="hud-team" id="hudTeam">Team</p>
-        <dl class="hud-stats">
-            <div class="hud-stat">
-                <img src="/images/icons/book.svg" alt="" />
-                <div>
-                    <dt>Gered</dt>
-                    <dd id="savedCount">0/20</dd>
-                </div>
+        <div class="hud__banner">
+            <p class="hud__team" id="hudTeam">Team</p>
+            <img class="hud__cap" src="/images/decor/bannerEnd.svg" alt="" />
+        </div>
+        <dl class="hud__stats">
+            <div class="hud__stat">
+                <img class="hud__icon" src="/images/icons/Time icon.svg" alt="" />
+                <dt class="hud__label">Tijd</dt>
+                <dd class="hud__value" id="timer"></dd>
             </div>
-            <div class="hud-stat">
-                <img src="/images/icons/clock.svg" alt="" />
-                <div>
-                    <dt>Tijd</dt>
-                    <dd id="timer"></dd>
-                </div>
+            <div class="hud__stat">
+                <img class="hud__icon" src="/images/icons/Books saved icon.svg" alt="" />
+                <dt class="hud__label">Gered</dt>
+                <dd class="hud__value" id="savedCount">0/20</dd>
             </div>
         </dl>
     </div>
@@ -1091,10 +1136,9 @@
     <section id="end" class="end" hidden>
         <div class="end__side">
             <div class="end__badge">
-                <svg class="end__badge-shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                    <polygon points="6,0 94,0 100,50 94,100 6,100 0,50" vector-effect="non-scaling-stroke" />
-                </svg>
+                <img class="end__cap end__cap--left" src="/images/decor/bannerEnd.svg" alt="" />
                 <p id="endTeam"></p>
+                <img class="end__cap end__cap--right" src="/images/decor/bannerEnd.svg" alt="" />
             </div>
             <p id="endPlace"></p>
             <p id="endMessage"></p>

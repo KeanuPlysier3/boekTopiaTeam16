@@ -2,8 +2,8 @@
 import { io } from 'socket.io-client';
 import QRCode from 'qrcode';
 import { init as initThree } from './three.js';
-import { castSpell, setWizards, resetScene, setFlapListener } from './three.js';
-import { SCREEN_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYERS_READY, CAST_SPELL, TIMER_COUNT, LEADERBOARD, RESET_GAME, VIDEO_ENDED, QUEUE_STATUS, BOOK_SAVED } from '../../shared/events.js';
+import { castSpell, setWizards, resetScene, setFlapListener, setJumpListener, setRoarListener, setExplodeListener, failSpell } from './three.js';
+import { SCREEN_JOIN, BOOTHS_CONNECTED, UPDATE_GAME_STATE, GAME_STATE, PLAYERS_READY, CAST_SPELL, TIMER_COUNT, LEADERBOARD, RESET_GAME, VIDEO_ENDED, QUEUE_STATUS, BOOK_SAVED, FAIL_SPELL } from '../../shared/events.js';
 import { BOOKS_TO_SAVE } from '../../shared/game.js';
 
 //GLOBALS
@@ -26,7 +26,18 @@ const SOUNDS = {
     uiMusic: { files: ['/audio/music/uiMusic.mp3'], volume: 0.1, loop: true },
     battleMusic: { files: ['/audio/music/battleMusic.mp3'], volume: 0.1, loop: true },
     victory: { files: ['/audio/results/victory.mp3'], volume: 0.4 },
-    defeat: { files: ['/audio/results/defeat.mp3'], volume: 0.4 },
+    defeat: { files: ['/audio/results/defeat.mp3'], volume: 0.25 },
+    explosion: { files: ['/audio/spells/failedspell.mp3'], volume: 0.15 },
+    jump: { files: [
+        '/audio/wizards/bijna.mp3', '/audio/wizards/hmph1.mp3', '/audio/wizards/hmph2.mp3', '/audio/wizards/hmph3.mp3',
+        '/audio/wizards/komOp.mp3', '/audio/wizards/komaan.mp3', '/audio/wizards/wee.mp3',
+        '/audio/wizards/hihi.mp3', '/audio/wizards/jaaa.mp3', '/audio/wizards/jaaaa.mp3', '/audio/wizards/ohYeah.mp3',
+        '/audio/wizards/weee.mp3', '/audio/wizards/yay.mp3',
+    ], volume: .07, random: true },
+    roar: { files: [
+        '/audio/dragon/roars/roar1.mp3', '/audio/dragon/roars/roar2.mp3', '/audio/dragon/roars/roar3.mp3',
+        '/audio/dragon/roars/roar4.mp3', '/audio/dragon/roars/hmph.mp3',
+    ], volume: 0.2, random: true },
     dragonFlap: { files: [
         '/audio/dragon/dragonFlap1.mp3', '/audio/dragon/dragonFlap2.mp3', '/audio/dragon/dragonFlap3.mp3', '/audio/dragon/dragonFlap4.mp3',
         '/audio/dragon/dragonFlap5.mp3', '/audio/dragon/dragonFlap6.mp3', '/audio/dragon/dragonFlap7.mp3', '/audio/dragon/dragonFlap8.mp3',
@@ -64,6 +75,9 @@ let status;
 const init = () => {
     loadSounds();
     setFlapListener(playFlap);
+    setJumpListener(playJump);
+    setRoarListener(playRoar);
+    setExplodeListener(playExplosion);
     querySelectors();
     eventListeners();
     showBoothLink();
@@ -169,10 +183,17 @@ const initSocket = () => {
         document.querySelector('#timer').textContent = `${minutes}:${seconds}`;
     });
 
+
+    //SPELLCAST
     socket.on(CAST_SPELL, ({ boothNumber }) => {
         playSound('spell');
         playSound('wee');
         castSpell(boothNumber, sendBookSaved);
+    });
+
+    //FAILED SPELL
+    socket.on(FAIL_SPELL, ({ boothNumber }) => {
+        failSpell(boothNumber);
     });
 
     //BOOKS SAVED
@@ -192,6 +213,7 @@ const initSocket = () => {
 
     socket.on(PLAYERS_READY, boothNumbers => {
         if (!boothNumbers.length) return;
+        playSound('jump');
         player1 = boothNumbers[0];
         document.querySelectorAll('.player').forEach(card => {
             card.classList.toggle('player--first', Number(card.dataset.booth) === player1);
@@ -281,6 +303,7 @@ const loadSound = (file, { volume, loop = false }) => {
 
 //PLAY
 const playSound = (name) => {
+    if (!audio[name]) return;
     cancelFade(name);
     if (SOUNDS[name].loop && !audio[name][0].paused) return; // already looping
     if (SOUNDS[name].random) soundIndex[name] = Math.floor(Math.random() * audio[name].length);
@@ -332,6 +355,21 @@ const cancelFade = (name) => {
 //FLAP
 const playFlap = () => {
     if (inGame) playSound('dragonFlap');
+};
+
+//JUMP
+const playJump = () => {
+    if (inGame) playSound('jump');
+};
+
+//EXPLOSION
+const playExplosion = () => {
+    if (inGame) playSound('explosion');
+};
+
+//ROAR
+const playRoar = () => {
+    if (inGame) playSound('roar');
 };
 
 //STOP
