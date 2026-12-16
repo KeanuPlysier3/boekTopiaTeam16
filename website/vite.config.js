@@ -5,7 +5,7 @@ import vue from '@vitejs/plugin-vue';
 // no socket.io, no proxy, no shared server certificates.
 export default defineConfig(({ mode }) => ({
   plugins: [vue()],
-  base: mode === 'production' ? '/boekTopiaTeam16/' : '/', // GitHub Pages serves the site from the repo's folder
+  base: mode === 'production' ? '/boekTopiaTeam16/' : '/', // GitHub Pages serves the site from a folder named after the repo
   server: {
     port: 5175, // booth is 5173, screen is 5174
     strictPort: true,
