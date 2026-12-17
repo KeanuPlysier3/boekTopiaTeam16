@@ -57,9 +57,19 @@ export const loadModel = () => {
     return modelLoading;
 };
 
+//BACKEND
+const chooseBackend = async () => {
+    try {
+        if (await tf.setBackend('webgpu')) return;
+    } catch (error) {
+        // no WebGPU on this device
+    }
+    await tf.setBackend('webgl');
+};
+
 //CREATE
 const createModel = async () => {
-    await tf.setBackend('webgpu') || await tf.setBackend('webgl');
+    await chooseBackend();
     await tf.ready();
     return poseDetection.createDetector(
         poseDetection.SupportedModels.MoveNet,
