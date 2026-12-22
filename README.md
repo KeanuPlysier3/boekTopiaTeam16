@@ -2,6 +2,8 @@
 
 An interactive installation for the Boektopia book fair. A dragon has thrown the books on a pile. Families team up as wizards, answer riddles about books and characters, and cast spells that fly the books back into the bookcases.
 
+**Live:** https://keanuplysier3.github.io/boekTopiaTeam16/
+
 **Setting it up at the fair?** Follow **[SETUP.md](SETUP.md)** (materials, router, wiring, Arduino, Firebase, starting the game). This README explains how the project is built.
 
 ## Materials
